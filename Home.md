@@ -1,3 +1,3 @@
 Welcome to the sidekiq wiki!
 
-## [FAQ][FAQ]
+## [FAQ](wiki/FAQ)
