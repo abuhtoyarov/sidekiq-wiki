@@ -12,4 +12,4 @@ Essentially all three perform the same task, asynchronous message processing, bu
 
 My initial performance testing shows about 125,000 msg/min with a no-op worker and 25 threads on Ruby 1.9.3.
 
-The sidekiq client API can push about 100,000 small jobs in 12 seconds.
+The sidekiq client API can push about 500,000 msg/min.
