@@ -1,0 +1,25 @@
+I've tried to make Sidekiq compatible with Resque where possible and appropriate; this makes it easy to try out Sidekiq for those who are already using Resque.
+
+* Sidekiq uses the exact same message format as Resque in redis so it can process the exact same messages.
+* Because of this, the Resque client API can push messages onto Redis for Sidekiq to process.
+* Sidekiq exposes the exact same metrics so the resque-ui web interface can be used to monitor Sidekiq.
+
+Sidekiq does require a slightly different worker API because your worker must be threadsafe.  Asking for a class method to be threadsafe is a hilarious joke to most software developers:
+
+resque:
+
+    class MyWorker
+      def self.perform(name, count)
+        # do something
+      end
+    end
+
+sidekiq:
+
+    class MyWorker
+      def perform(name, count)
+        # do something
+      end
+    end
+
+Not a huge change but one that should make writing workers easier and more intuitive.
