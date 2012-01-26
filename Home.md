@@ -2,7 +2,7 @@ sidekiq provides simple and efficient message processing for Ruby applications. 
 
 Read for more info:
 
-* [Getting Started](wiki/GettingStarted)
-* [Advanced Options](wiki/AdvancedOptions)
+* [Getting Started](wiki/Getting-Started)
+* [Advanced Options](wiki/Advanced-Options)
 * [Internals](wiki/Internals)
 * [FAQ](wiki/FAQ)
