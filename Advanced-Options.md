@@ -45,3 +45,5 @@ sidekiq includes the [connection_pool gem](/mperham/connection_pool) which your 
         end
       end
     end
+
+This ensures that even if you have lots of Processors, you'll only have 10 connections open to Redis.
