@@ -34,3 +34,14 @@ Note that ActiveRecord has a connection pool which needs to be properly configur
 ## Connection Pooling
 
 sidekiq includes the [connection_pool gem](/mperham/connection_pool) which your Workers can use.  With a connection pool, you can share a limited number of I/O connections among a larger number of threads.  
+
+    class HardWorker
+      include Sidekiq::Worker
+
+      REDIS_POOL = ConnectionPool.new(:size => 10, :timeout => 3) { Redis.new }
+      def perform(args)
+        REDIS_POOL.with_connection do |redis|
+          redis.lsize(:foo)
+        end
+      end
+    end
