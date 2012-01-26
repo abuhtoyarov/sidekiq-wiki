@@ -1,4 +1,4 @@
-Sidekiq makes every effort to make usage with Rails 3 applications as simple as possible.  If you want to use sidekiq with a generic Ruby daemon, please see [Advanced Options](wiki/Advanced).  sidekiq does not support Rails 2.x.
+Sidekiq makes every effort to make usage with Rails 3 applications as simple as possible.  sidekiq does not support Rails 2.x.
 
 ## Rails 3.x
 
@@ -22,3 +22,7 @@ Sidekiq makes every effort to make usage with Rails 3 applications as simple as 
 4) Start sidekiq from the root of your Rails application so the message will be processed:
 
     sidekiq
+
+## Plain Ole Ruby
+
+I'd like feedback on how best to use sidekiq from Ruby apps.  If you have ideas, please open an issue and we'll discuss.
