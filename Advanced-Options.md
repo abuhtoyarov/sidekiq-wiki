@@ -8,11 +8,11 @@ By default, sidekiq assumes Redis is at localhost:3679.  This is fine for develo
 
 ## Queues
 
-By default, sidekiq uses a single queue called "queue:default" in Redis.  If you want to use multiple queues, you can pass them to sidekiq with an optional weight argument:
+By default, sidekiq uses a single queue called "default" in Redis.  If you want to use multiple queues, you can pass them to sidekiq with an optional weight argument:
 
     sidekiq -q foo,1 -q bar,2
 
-A weight of 2 means that that queue will be checked twice as often as a queue of weight 1.
+A weight of 2 means that queue will be checked twice as often as a queue of weight 1.
 
 You need to use the `Sidekiq::Client` API directly if you want to push messages onto custom queues:
 
