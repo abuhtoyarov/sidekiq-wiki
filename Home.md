@@ -4,5 +4,6 @@ Read for more info:
 
 * [Getting Started](wiki/Getting-Started)
 * [Advanced Options](wiki/Advanced-Options)
+* [Resque Compatibility](wiki/Resque-Compatibility)
 * [Internals](wiki/Internals)
 * [FAQ](wiki/FAQ)
