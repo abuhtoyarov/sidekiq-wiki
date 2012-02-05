@@ -1,4 +1,4 @@
-I've tried to make Sidekiq compatible with Resque where possible and appropriate; this makes it easy to try out Sidekiq for those who are already using Resque.
+I try to make Sidekiq compatible with Resque where possible and appropriate; this makes it easy to try out Sidekiq for those who are already using Resque.
 
 * Sidekiq uses the exact same message format as Resque in redis so it can process the exact same messages.
 * Because of this, the Resque client API can push messages onto Redis for Sidekiq to process.
