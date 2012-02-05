@@ -51,3 +51,28 @@ This ensures that even if you have lots of Processors, you'll only have 10 conne
 ## Airbrake
 
 If you have Airbrake configured for your Rails 3 application, sidekiq will use it to send any exceptions caught during processing.  The message will also be sent as part of the context for easier debugging.
+
+## Middleware
+
+Sidekiq has a similar notion of middleware to Rack: these are small bits of code that can implement functionality before or after each message is processed.  The Airbrake feature above is implemented as a simple middleware.  Writing your own middleware is easy; this is the middleware which ensures that ActiveRecord connections are closed after each message is processed:
+
+    class Sidekiq::ActiveRecord
+      def initialize(options=nil)
+      end
+
+      def call(worker, msg)
+        yield
+      ensure
+        ActiveRecord::Base.clear_active_connections! if defined?(::ActiveRecord)
+      end
+    end
+
+Your middleware will be called with the worker instance which will process the message along with the full Hash which represents the message to process.
+
+You then register your middleware as part of the chain:
+
+    Sidekiq::Middleware::Chain.register do
+      use AcmeCo::MyMiddleware, :foo => 1, :bar => 2
+    end
+
+I'd suggest putting this code in `config/initializers/sidekiq.rb` in your Rails app.
