@@ -5,5 +5,6 @@ Read for more info:
 * [Getting Started](wiki/Getting-Started)
 * [Advanced Options](wiki/Advanced-Options)
 * [Resque Compatibility](wiki/Resque-Compatibility)
+* [Heroku](wiki/Heroku)
 * [Internals](wiki/Internals)
 * [FAQ](wiki/FAQ)
