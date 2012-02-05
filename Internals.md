@@ -2,4 +2,4 @@ Sidekiq is different from most other Ruby systems in that it is multithreaded.  
 
 In order to make threading manageable, sidekiq uses [Celluloid](/tarcieri/celluloid) which provides a nice Actor API for building concurrent applications.  sidekiq starts a Manager actor who starts N Processor actors.  The Manager actor is responsible for pulling messages from redis and dispatching them to a Processor.  The Processor actor instantiates your Worker class, runs the middleware chain and then calls `perform`.  Once the Worker is finished, the Processor informs the Manager it is idle so that it can be given a new message.
 
-If your Worker raises an exception, the Processor logs the exception and dies.  The Manager is notified of the death and creates a fresh Processor to replace its deceased colleague.
+If your Worker raises an exception, the Processor logs the exception and dies.  The Manager is notified of the death and creates a fresh Processor to replace its deceased colleague.  Alas, there's no room for sentimentality in scalable messaging systems.
