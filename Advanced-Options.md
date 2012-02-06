@@ -2,7 +2,7 @@ sidekiq offers a few advanced options:
 
 ## Location of Redis
 
-By default, sidekiq assumes Redis is at localhost:3679.  This is fine for development but for most deployments you'll need to point sidekiq to an external Redis server:
+By default, sidekiq assumes Redis is at localhost:6379.  This is fine for development but for most deployments you'll need to point sidekiq to an external Redis server:
 
     sidekiq -s redis://redis.example.com:7372/db
 
