@@ -5,7 +5,7 @@
 Essentially all three perform the same task, asynchronous message processing, but go about it differently:
 
 1. delayed_job uses your SQL database for storage and processes messages in a single-threaded process.  It's simple to set up but the performance and scalability aren't great.  I would not use delayed_job for systems processing 100,000s of messages/day.
-1. resque uses redis for storage and processes messages in a single-threaded process.  The redis requirement makes it a little more difficult to set up but redis is far better as a queue than a SQL database.  Being single-threaded means that processing 20 messages in parallel requires 20 processes, which can take a lot of memory.
+1. resque uses redis for storage and processes messages in a single-threaded process.  The redis requirement makes it a little more difficult to set up, compared to delayed_job, but redis is far better as a queue than a SQL database.  Being single-threaded means that processing 20 messages in parallel requires 20 processes, which can take a lot of memory.
 1. sidekiq uses redis for storage and processes messages in a multi-threaded process.  It's just as easy to set up as resque but more efficient in terms of raw processing speed.  Your worker code does need to be thread-safe.
 
 ## What kind of performance can I expect to see with sidekiq?
