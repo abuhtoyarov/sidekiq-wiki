@@ -23,6 +23,6 @@ Sidekiq makes every effort to make usage with Rails 3 applications as simple as 
 
     sidekiq
 
-## Plain Ole Ruby
+## Plain Old Ruby
 
 Sidekiq currently requires a Rails 3 app because it provides worker code loading and a set of conventions I can plug into.  I'd love to support plain Ruby apps but need feedback on how to solve these needs.  If you have ideas, please open an issue and we'll discuss.
