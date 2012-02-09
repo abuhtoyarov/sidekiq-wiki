@@ -6,7 +6,7 @@ Sidekiq makes every effort to make usage with Rails 3 applications as simple as 
 
        gem 'sidekiq'
 
-2) Add a worker in `app/worker` to process messages asynchronously:
+2) Add a worker in `app/workers` to process messages asynchronously:
 
     class HardWorker
       include Sidekiq::Worker
