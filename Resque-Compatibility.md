@@ -25,3 +25,9 @@ sidekiq:
     end
 
 Not a huge change but one that should make writing workers easier and more intuitive.
+
+## Monitoring
+
+Sidekiq emits the same metrics as resque for monitoring purposes.  You can actually use resque-web to monitor Sidekiq, just make sure you use the exact same Redis configuration as Resque, including the namespace.  This usually means passing -n on the command line:
+
+    sidekiq -n resque
