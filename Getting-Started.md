@@ -25,4 +25,4 @@ Sidekiq makes every effort to make usage with Rails 3 applications as simple as 
 
 ## Plain Old Ruby
 
-As of `a1f7881` Sidekiq supports non-Rails projects. If you have an example, please open a pull request. Examples should go in `examples/`.
+There are some non-Rails examples in `examples/`. `por.rb` is a "Plain Old Ruby" example, and `sinkiq.rb` is a Sinatra integration.
