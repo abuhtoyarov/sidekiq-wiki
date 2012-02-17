@@ -2,7 +2,7 @@ I try to make Sidekiq compatible with Resque where possible and appropriate; thi
 
 * Sidekiq uses the exact same message format as Resque in redis so it can process the exact same messages.
 * Because of this, the Resque client API can push messages onto Redis for Sidekiq to process.
-* TODO Sidekiq exposes the exact same metrics so the resque-ui web interface can be used to monitor Sidekiq.
+* Sidekiq exposes the exact same metrics so the resque-web interface can be used to monitor Sidekiq.
 
 Sidekiq does require a slightly different worker API because your worker must be threadsafe.  Asking for a class method to be threadsafe is a hilarious joke to most software developers:
 
@@ -31,3 +31,7 @@ Not a huge change but one that should make writing workers easier and more intui
 Sidekiq emits the same metrics as resque for monitoring purposes.  You can actually use resque-web to monitor Sidekiq, just make sure you use the exact same Redis configuration as Resque, including the namespace.  This usually means passing -n on the command line:
 
     sidekiq -n resque
+
+## Plugins
+
+Sidekiq does not support Resque's callback-based plugins.  It provides a middleware API for registering your own plugins to execute code before/after a message is processed.
