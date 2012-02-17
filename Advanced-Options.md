@@ -13,15 +13,22 @@ sidekiq -s redis://redis.example.com:7372/db
 By default, sidekiq uses a single queue called "default" in Redis.  If you want to use multiple queues, you can pass them to sidekiq with an optional weight argument:
 
 ```
-sidekiq -q foo,1 -q bar,2
+sidekiq -q default,1 -q critical,2
 ```
 
 A weight of 2 means that queue will be checked twice as often as a queue of weight 1.
 
-You need to use the `Sidekiq::Client` API directly if you want to push messages onto custom queues:
+Your workers can use a custom queue just by declaring it:
 
 ```ruby
-Sidekiq::Client.push('foo', 'class' => 'HardWorker', 'args' => ['bob', 5])
+class ImportantWorker
+  include Sidekiq::Worker
+  queue :critical
+
+  def perform(*important_args)
+    puts "Doing critical work"
+  end
+end
 ```
 
 ## Concurrency
@@ -69,19 +76,19 @@ If you have Airbrake configured for your Rails 3 application, sidekiq will use i
 Sidekiq has a similar notion of middleware to Rack: these are small bits of code that can implement functionality before or after each message is processed.  The Airbrake feature above is implemented as a simple middleware.  Writing your own middleware is easy; this is the middleware which ensures that ActiveRecord connections are closed after each message is processed:
 
 ```ruby
-class Sidekiq::ActiveRecord
+class Sidekiq::Middleware::Server::ActiveRecord
   def initialize(options=nil)
   end
 
-  def call(worker, msg)
+  def call(worker, msg, queue)
     yield
   ensure
-    ActiveRecord::Base.clear_active_connections! if defined?(::ActiveRecord)
+    ::ActiveRecord::Base.clear_active_connections! if defined?(::ActiveRecord)
   end
 end
 ```
 
-Your middleware will be called with the worker instance which will process the message along with the full Hash which represents the message to process.
+Your middleware will be called with the worker instance which will process the message along with the full Hash which represents the message to process and the name of the queue it was pulled from.
 
 You then register your middleware as part of the chain:
 
