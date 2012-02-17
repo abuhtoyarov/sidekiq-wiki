@@ -4,24 +4,32 @@ Sidekiq makes every effort to make usage with Rails 3 applications as simple as 
 
 1) Add sidekiq to your Gemfile:
 
-       gem 'sidekiq'
+```ruby
+gem 'sidekiq'
+```
 
 2) Add a worker in `app/workers` to process messages asynchronously:
 
-    class HardWorker
-      include Sidekiq::Worker
-      def perform(name, count)
-        # do something
-      end
-    end
+```ruby
+class HardWorker
+  include Sidekiq::Worker
+  def perform(name, count)
+    # do something
+  end
+end
+```
 
 3) Send a message to be processed asynchronously:
 
-    HardWorker.perform_async('bob', 5)
+```ruby
+HardWorker.perform_async('bob', 5)
+```
 
 4) Start sidekiq from the root of your Rails application so the message will be processed:
 
-    sidekiq
+```
+sidekiq
+```
 
 ## non-Rails
 
