@@ -4,47 +4,59 @@ sidekiq offers a few advanced options:
 
 By default, sidekiq assumes Redis is at localhost:6379.  This is fine for development but for most deployments you'll need to point sidekiq to an external Redis server:
 
-    sidekiq -s redis://redis.example.com:7372/db
+```
+sidekiq -s redis://redis.example.com:7372/db
+```
 
 ## Queues
 
 By default, sidekiq uses a single queue called "default" in Redis.  If you want to use multiple queues, you can pass them to sidekiq with an optional weight argument:
 
-    sidekiq -q foo,1 -q bar,2
+```
+sidekiq -q foo,1 -q bar,2
+```
 
 A weight of 2 means that queue will be checked twice as often as a queue of weight 1.
 
 You need to use the `Sidekiq::Client` API directly if you want to push messages onto custom queues:
 
-    Sidekiq::Client.push('foo', 'class' => 'HardWorker', 'args' => ['bob', 5])
+```ruby
+Sidekiq::Client.push('foo', 'class' => 'HardWorker', 'args' => ['bob', 5])
+```
 
 ## Concurrency
 
 You can tune the amount of concurrency in your sidekiq process.  By default, sidekiq creates 25 Processors.  If you have a lot of I/O heavy processing, why not try 100?
 
-    sidekiq -c 100
+```
+sidekiq -c 100
+```
 
 Note that ActiveRecord has a connection pool which needs to be properly configured in `config/database.yml` to work well with heavy concurrency.  Set the `pool` setting to something close or equal to the number of Processors:
 
-    production:
-      adapter: mysql
-      database: foo_production
-      pool: 25
+```yml
+production:
+  adapter: mysql
+  database: foo_production
+  pool: 25
+```
 
 ## Connection Pooling
 
 sidekiq includes the [connection_pool gem](/mperham/connection_pool) which your Workers can use.  With a connection pool, you can share a limited number of I/O connections among a larger number of threads.  
 
-    class HardWorker
-      include Sidekiq::Worker
+```ruby
+class HardWorker
+  include Sidekiq::Worker
 
-      REDIS_POOL = ConnectionPool.new(:size => 10, :timeout => 3) { Redis.new }
-      def perform(args)
-        REDIS_POOL.with_connection do |redis|
-          redis.lsize(:foo)
-        end
-      end
+  REDIS_POOL = ConnectionPool.new(:size => 10, :timeout => 3) { Redis.new }
+  def perform(args)
+    REDIS_POOL.with_connection do |redis|
+      redis.lsize(:foo)
     end
+  end
+end
+```
 
 This ensures that even if you have lots of Processors, you'll only have 10 connections open to Redis.
 
@@ -56,23 +68,27 @@ If you have Airbrake configured for your Rails 3 application, sidekiq will use i
 
 Sidekiq has a similar notion of middleware to Rack: these are small bits of code that can implement functionality before or after each message is processed.  The Airbrake feature above is implemented as a simple middleware.  Writing your own middleware is easy; this is the middleware which ensures that ActiveRecord connections are closed after each message is processed:
 
-    class Sidekiq::ActiveRecord
-      def initialize(options=nil)
-      end
+```ruby
+class Sidekiq::ActiveRecord
+  def initialize(options=nil)
+  end
 
-      def call(worker, msg)
-        yield
-      ensure
-        ActiveRecord::Base.clear_active_connections! if defined?(::ActiveRecord)
-      end
-    end
+  def call(worker, msg)
+    yield
+  ensure
+    ActiveRecord::Base.clear_active_connections! if defined?(::ActiveRecord)
+  end
+end
+```
 
 Your middleware will be called with the worker instance which will process the message along with the full Hash which represents the message to process.
 
 You then register your middleware as part of the chain:
 
-    Sidekiq::Middleware::Chain.register do
-      use AcmeCo::MyMiddleware, :foo => 1, :bar => 2
-    end
+```ruby
+Sidekiq::Middleware::Chain.register do
+  use AcmeCo::MyMiddleware, :foo => 1, :bar => 2
+end
+```
 
 I'd suggest putting this code in `config/initializers/sidekiq.rb` in your Rails app.
