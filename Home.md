@@ -7,6 +7,7 @@ Read for more info:
 * [Resque Compatibility](wiki/Resque-Compatibility)
 * [Heroku](wiki/Heroku)
 * [Internals](wiki/Internals)
+* [Middleware](wiki/Middleware)
 * [FAQ](wiki/FAQ)
 * [Delayed Extensions](wiki/Delayed-Extensions)
 * [Other Projects](wiki/Other-Projects)
