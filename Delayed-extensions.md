@@ -1,0 +1,18 @@
+Sidekiq includes a similar feature to DelayedJob which allows you to make ActiveRecord method calls and ActionMailer deliveries asynchronous.
+
+== ActionMailer
+
+Use `delay` to deliver your emails asynchronously.
+
+```ruby
+UserMailer.delay.welcome_email(@user)
+```
+
+== ActiveRecord
+
+Use `delay` to asynchronously execute arbitrary methods on your ActiveRecord instance or classes.
+
+```ruby
+User.delay.delete_old_users('some', 'params')
+@user.delay.update_orders(1, 2, 3)
+```
