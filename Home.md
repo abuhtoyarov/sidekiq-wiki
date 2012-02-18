@@ -8,4 +8,5 @@ Read for more info:
 * [Heroku](wiki/Heroku)
 * [Internals](wiki/Internals)
 * [FAQ](wiki/FAQ)
-* [Extensions](wiki/Extensions)
+* [Delayed Extensions](wiki/Delayed-Extensions)
+* [Other Projects](wiki/Extensions)
