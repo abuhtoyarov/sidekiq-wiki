@@ -9,4 +9,4 @@ Read for more info:
 * [Internals](wiki/Internals)
 * [FAQ](wiki/FAQ)
 * [Delayed Extensions](wiki/Delayed-Extensions)
-* [Other Projects](wiki/Extensions)
+* [Other Projects](wiki/Other-Projects)
