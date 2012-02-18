@@ -73,7 +73,26 @@ If you have Airbrake configured for your Rails 3 application, sidekiq will use i
 
 ## Middleware
 
-Sidekiq has a similar notion of middleware to Rack: these are small bits of code that can implement functionality before or after each message is processed.  The Airbrake feature above is implemented as a simple middleware.  Writing your own middleware is easy; this is the middleware which ensures that ActiveRecord connections are closed after each message is processed:
+Sidekiq has a similar notion of middleware to Rack: these are small bits of code that can implement functionality.  Sidekiq breaks middleware into client-side and server-sider.  Client-side middleware runs around the pushing of the message to Redis and allows you to modify/stop the message before it gets pushed.
+
+Sidekiq provides a "UniqueJobs" client-side middleware that checks to ensure that there is not already a duplicate message enqueued for processing in the last 30 minutes.  If it does exist, it stops the message from going to Redis.
+
+```ruby
+class Sidekiq::Middleware::Client::UniqueJobs
+  HASH_KEY_EXPIRATION = 30 * 60
+  def call(msg, queue)
+    payload_hash = Digest::MD5.hexdigest(MultiJson.encode(msg))
+    Sidekiq.redis.with_connection do |redis|
+      return if redis.get(payload_hash)
+      redis.setex(payload_hash, HASH_KEY_EXPIRATION, 1)
+    end
+
+    yield
+  end
+end
+```
+
+Server-side middleware runs 'around' message processing.  The Airbrake feature above is implemented as a simple middleware.  Writing your own middleware is easy; this is the server-side middleware which ensures that ActiveRecord connections are closed after each message is processed:
 
 ```ruby
 class Sidekiq::Middleware::Server::ActiveRecord
