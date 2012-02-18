@@ -43,7 +43,7 @@ Note that ActiveRecord has a connection pool which needs to be properly configur
 
 ```yml
 production:
-  adapter: mysql
+  adapter: mysql2
   database: foo_production
   pool: 25
 ```
@@ -77,9 +77,6 @@ Sidekiq has a similar notion of middleware to Rack: these are small bits of code
 
 ```ruby
 class Sidekiq::Middleware::Server::ActiveRecord
-  def initialize(options=nil)
-  end
-
   def call(worker, msg, queue)
     yield
   ensure
@@ -93,8 +90,17 @@ Your middleware will be called with the worker instance which will process the m
 You then register your middleware as part of the chain:
 
 ```ruby
-Sidekiq::Middleware::Chain.register do
-  use AcmeCo::MyMiddleware, :foo => 1, :bar => 2
+class AcmeCo::MyMiddleware
+  def initialize(options=nil)
+    # options == { :foo => 1, :bar => 2 }
+  end
+  def call(worker, msg, queue)
+    yield
+  end
+end
+
+Sidekiq.server_middleware do |chain|
+  chain.add AcmeCo::MyMiddleware, :foo => 1, :bar => 2
 end
 ```
 
