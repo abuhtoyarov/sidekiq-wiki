@@ -1,6 +1,6 @@
 Sidekiq includes a similar feature to DelayedJob which allows you to make ActiveRecord method calls and ActionMailer deliveries asynchronous.
 
-== ActionMailer
+## ActionMailer
 
 Use `delay` to deliver your emails asynchronously.
 
@@ -8,7 +8,7 @@ Use `delay` to deliver your emails asynchronously.
 UserMailer.delay.welcome_email(@user)
 ```
 
-== ActiveRecord
+## ActiveRecord
 
 Use `delay` to asynchronously execute arbitrary methods on your ActiveRecord instance or classes.
 
