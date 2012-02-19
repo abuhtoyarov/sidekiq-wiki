@@ -1,4 +1,4 @@
-Sidekiq has a similar notion of middleware to Rack: these are small bits of code that can implement functionality.  Sidekiq breaks middleware into client-side and server-sider.  Client-side middleware runs around the pushing of the message to Redis and allows you to modify/stop the message before it gets pushed.
+Sidekiq has a similar notion of middleware to Rack: these are small bits of code that can implement functionality.  Sidekiq breaks middleware into client-side and server-side.  Client-side middleware runs around the pushing of the message to Redis and allows you to modify/stop the message before it gets pushed.
 
 Sidekiq provides a "UniqueJobs" client-side middleware that checks to ensure that there is not already a duplicate message enqueued for processing in the last 30 minutes.  If it does exist, it stops the message from going to Redis.
 
