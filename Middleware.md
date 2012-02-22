@@ -1,6 +1,6 @@
 Sidekiq has a similar notion of middleware to Rack: these are small bits of code that can implement functionality.  Sidekiq breaks middleware into client-side and server-side.  Client-side middleware runs around the pushing of the message to Redis and allows you to modify/stop the message before it gets pushed.
 
-Sidekiq provides a "UniqueJobs" client-side middleware that checks to ensure that there is not already a duplicate message enqueued for processing in the last 30 minutes.  If it does exist, it stops the message from going to Redis.
+Sidekiq provides a "UniqueJobs" client-side middleware that checks to ensure that there is not already a duplicate message enqueued and awaiting processing in the last 30 minutes.  If it does exist, it stops the message from going to Redis.
 
 ```ruby
 class Sidekiq::Middleware::Client::UniqueJobs
@@ -17,7 +17,7 @@ class Sidekiq::Middleware::Client::UniqueJobs
 end
 ```
 
-Server-side middleware runs 'around' message processing.  The Airbrake feature above is implemented as a simple middleware.  Writing your own middleware is easy; this is the server-side middleware which ensures that ActiveRecord connections are closed after each message is processed:
+Server-side middleware runs 'around' message processing.  The Airbrake feature is implemented as a simple middleware.  Writing your own middleware is easy; this is the server-side middleware which ensures that ActiveRecord connections are closed after each message is processed:
 
 ```ruby
 class Sidekiq::Middleware::Server::ActiveRecord
@@ -43,8 +43,10 @@ class AcmeCo::MyMiddleware
   end
 end
 
-Sidekiq.server_middleware do |chain|
-  chain.add AcmeCo::MyMiddleware, :foo => 1, :bar => 2
+Sidekiq.configure_server do |config|
+  config.server_middleware do |chain|
+    chain.add AcmeCo::MyMiddleware, :foo => 1, :bar => 2
+  end
 end
 ```
 
