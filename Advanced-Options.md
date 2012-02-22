@@ -8,16 +8,13 @@ By default, sidekiq assumes Redis is at localhost:6379.  This is fine for develo
 sidekiq -s redis://redis.example.com:7372/db -n mynamespace
 ```
 
-You can also configure the Redis connection programmatically by throwing this in `config/initializers/sidekiq.rb`:
+You'll need to configure the Sidekiq client to use the exact same settings by throwing this in `config/initializers/sidekiq.rb`:
 
     Sidekiq.configure_client do |config|
       config.redis = Sidekiq::RedisConnection.create(:url => 'redis://redis.example.com:7372/db', :namespace => 'mynamespace', :size => 1)
     end
-    Sidekiq.configure_server do |config|
-      config.redis = Sidekiq::RedisConnection.create(:url => 'redis://redis.example.com:7372/db', :namespace => 'mynamespace', :size => 25)
-    end
 
-Note that the Sidekiq client runs in your single-threaded Rails process (so it only needs one connection) whereas the server runs with many threads and therefore needs a size approximately equal to the concurrency setting (which defaults to 25).  The size defaults to the concurrency setting so technically you don't need `:size => 25` at all.
+Note that the Sidekiq client runs in your single-threaded Rails process so we need to tell it to only use one connection via `:size => 1`.
 
 ## Queues
 
