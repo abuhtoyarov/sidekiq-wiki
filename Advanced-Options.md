@@ -1,5 +1,9 @@
 sidekiq offers a few advanced options:
 
+## Capistrano
+
+Sidekiq integrates easily with Capistrano so that when you deploy your Rails app, Sidekiq will restart also.  You need to add `config/sidekiq.yml` with any custom Sidekiq configuration options and require 'sidekiq/capistrano' in your `config/deploy.rb` file.
+
 ## Location of Redis
 
 By default, sidekiq assumes Redis is at localhost:6379.  This is fine for development but for many deployments you'll need to point sidekiq to an external Redis server and an optional namespace:
