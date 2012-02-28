@@ -6,17 +6,21 @@ Sidekiq integrates easily with Capistrano so that when you deploy your Rails app
 
 ## Location of Redis
 
-By default, sidekiq assumes Redis is at localhost:6379.  This is fine for development but for many deployments you'll need to point sidekiq to an external Redis server and an optional namespace:
+By default, sidekiq assumes Redis is at localhost:6379.  This is fine for development but for many deployments you'll need to point sidekiq to an external Redis server and an optional namespace by throwing this in `config/initializers/sidekiq.rb`
 
+```ruby
+Sidekiq.configure_server do |config|
+  config.redis = Sidekiq::RedisConnection.create(:url => 'redis://redis.example.com:7372/db', :namespace => 'mynamespace', :size => 25)
+end
 ```
-sidekiq -s redis://redis.example.com:7372/db -n mynamespace
+
+You'll need to configure the Sidekiq client to use the exact same settings:
+
+```ruby
+Sidekiq.configure_client do |config|
+  config.redis = Sidekiq::RedisConnection.create(:url => 'redis://redis.example.com:7372/db', :namespace => 'mynamespace', :size => 1)
+end
 ```
-
-You'll need to configure the Sidekiq client to use the exact same settings by throwing this in `config/initializers/sidekiq.rb`:
-
-    Sidekiq.configure_client do |config|
-      config.redis = Sidekiq::RedisConnection.create(:url => 'redis://redis.example.com:7372/db', :namespace => 'mynamespace', :size => 1)
-    end
 
 Note that the Sidekiq client runs in your single-threaded Rails process so we need to tell it to only use one connection via `:size => 1`.
 
