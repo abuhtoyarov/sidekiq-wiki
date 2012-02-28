@@ -12,5 +12,8 @@ Essentially all three perform the same task, asynchronous message processing, bu
 
 My initial performance testing shows about 160,000 msg/min with a no-op worker and 25 threads on Ruby 1.9.3.  JRuby 1.6.6 does about 200,000 msg/min with the same setup.
 
-
 The sidekiq client API can push about 500,000 msg/min.
+
+## How does Sidekiq compare to girl_friday?
+
+girl_friday uses the same underlying design as Sidekiq, threads and actors, but girl_friday is designed to run as a set of threads inside your Rails process.  Sidekiq is a more traditional message processor; it runs as a separate long-running process, independent from Rails.
