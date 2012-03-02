@@ -8,6 +8,7 @@ Read for more info:
 * [Heroku](wiki/Heroku)
 * [Internals](wiki/Internals)
 * [Middleware](wiki/Middleware)
+* [Logging](wiki/Logging)
 * [FAQ](wiki/FAQ)
 * [Delayed Extensions](wiki/Delayed-Extensions)
 * [Other Projects](wiki/Other-Projects)
