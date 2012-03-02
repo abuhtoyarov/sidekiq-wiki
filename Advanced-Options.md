@@ -10,7 +10,7 @@ By default, sidekiq assumes Redis is at localhost:6379.  This is fine for develo
 
 ```ruby
 Sidekiq.configure_server do |config|
-  config.redis = Sidekiq::RedisConnection.create(:url => 'redis://redis.example.com:7372/db', :namespace => 'mynamespace', :size => 25)
+  config.redis = { :url => 'redis://redis.example.com:7372/db', :namespace => 'mynamespace', :size => 25 }
 end
 ```
 
@@ -18,7 +18,7 @@ You'll need to configure the Sidekiq client to use the exact same settings:
 
 ```ruby
 Sidekiq.configure_client do |config|
-  config.redis = Sidekiq::RedisConnection.create(:url => 'redis://redis.example.com:7372/db', :namespace => 'mynamespace', :size => 1)
+  config.redis = { :url => 'redis://redis.example.com:7372/db', :namespace => 'mynamespace', :size => 1 }
 end
 ```
 
