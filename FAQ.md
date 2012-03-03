@@ -17,3 +17,7 @@ The sidekiq client API can push about 500,000 msg/min.
 ## How does Sidekiq compare to girl_friday?
 
 girl_friday uses the same underlying design as Sidekiq, threads and actors, but girl_friday is designed to run as a set of threads inside your Rails process.  Sidekiq is a more traditional message processor; it runs as a separate long-running process, independent from your Rails process.
+
+## How can I schedule jobs to run in the future?
+
+I don't feel scheduling is something to build into Sidekiq core but I've written [a basic example](/mperham/sidekiq/blob/master/examples/scheduling.rb) of how I would use the `whenever` gem to kick off jobs in Sidekiq.
