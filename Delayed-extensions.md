@@ -16,3 +16,5 @@ Use `delay` to asynchronously execute arbitrary methods on your ActiveRecord ins
 User.delay.delete_old_users('some', 'params')
 @user.delay.update_orders(1, 2, 3)
 ```
+
+The delayed extensions only work on JRuby 1.7+.
