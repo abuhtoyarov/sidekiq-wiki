@@ -10,6 +10,7 @@ Read for more info:
 * [Middleware](wiki/Middleware)
 * [Monitoring](wiki/Monitoring)
 * [Logging](wiki/Logging)
+* [Signals](wiki/Signals)
 * [FAQ](wiki/FAQ)
 * [Delayed Extensions](wiki/Delayed-Extensions)
 * [Other Projects](wiki/Other-Projects)
