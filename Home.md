@@ -4,6 +4,7 @@ Read for more info:
 
 * [Getting Started](wiki/Getting-Started)
 * [Advanced Options](wiki/Advanced-Options)
+* [Error Handling](wiki/Error-Handling)
 * [Resque Compatibility](wiki/Resque-Compatibility)
 * [Heroku](wiki/Heroku)
 * [Internals](wiki/Internals)
