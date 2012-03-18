@@ -13,4 +13,3 @@ Read for more info:
 * [Signals](wiki/Signals)
 * [FAQ](wiki/FAQ)
 * [Delayed Extensions](wiki/Delayed-Extensions)
-* [Other Projects](wiki/Other-Projects)
