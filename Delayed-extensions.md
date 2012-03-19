@@ -1,5 +1,7 @@
 Sidekiq includes a similar feature to DelayedJob which allows you to make ActiveRecord method calls and ActionMailer deliveries asynchronous.
 
+**The delayed extensions only work on Ruby 1.9.3 and JRuby 1.7+.**
+
 ## ActionMailer
 
 Use `delay` to deliver your emails asynchronously.
@@ -16,5 +18,3 @@ Use `delay` to asynchronously execute arbitrary methods on your ActiveRecord ins
 User.delay.delete_old_users('some', 'params')
 @user.delay.update_orders(1, 2, 3)
 ```
-
-The delayed extensions only work on JRuby 1.7+.
