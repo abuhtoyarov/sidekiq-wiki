@@ -24,3 +24,9 @@ end
 require 'sidekiq/web'
 run Sidekiq::Web
 ```
+
+***
+
+If you do everything right, you should see this in your browser:
+
+![Web UI](https://github.com/mperham/sidekiq/raw/master/examples/web-ui.png)
