@@ -73,3 +73,13 @@ By default, Sidekiq's server middleware includes the following:
 * **UniqueJobs** - removes the message fingerprint from Redis so an identical message can be processed
 * **RetryJobs** - puts the message in the retry queue if it raises an exception
 * **ActiveRecord** - closes active connections associated with the worker thread
+
+If you need to remove a middleware for some reason, you can do this in your configuration:
+
+```ruby
+Sidekiq.configure_server do |config|
+  config.server_middleware do |chain|
+    chain.remove Sidekiq::Middleware::Server::UniqueJobs
+  end
+end
+```
