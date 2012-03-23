@@ -26,6 +26,10 @@ sidekiq:
 
 Not a huge change but one that should make writing workers easier and more intuitive.
 
+## Performance
+
+resque and delayed_job use the same inefficient, single-threaded process design.  Sidekiq will use dramatically less resources so your processing farm might need 1 machine rather than 10.
+
 ## Monitoring
 
 Sidekiq emits the same metrics as resque for monitoring purposes.  You can actually use resque-web to monitor Sidekiq, just make sure you use the exact same Redis configuration as Resque, including the namespace.
