@@ -16,9 +16,9 @@ Then, create a new file to hold the simple proxy class that will ensure devise m
 ```ruby
 # lib/devise_backgrounder.rb
 
+# Mailer proxy to send devise emails in the background
 class DeviseBackgrounder
 
-  # Hacky redirect to send devise emails in the background
   def self.confirmation_instructions(record)
     new(:confirmation_instructions, record)
   end
