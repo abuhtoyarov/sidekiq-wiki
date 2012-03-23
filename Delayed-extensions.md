@@ -10,6 +10,8 @@ Use `delay` to deliver your emails asynchronously.
 UserMailer.delay.welcome_email(@user)
 ```
 
+You can also easily extend the devise gem to [send emails using sidekiq](devise).
+
 ## ActiveRecord
 
 Use `delay` to asynchronously execute arbitrary methods on your ActiveRecord instance or classes.
