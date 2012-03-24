@@ -1,0 +1,9 @@
+Have a great success story in rolling out Sidekiq?  Add it here!
+
+Andre Arko, @indirect, [Plex](http://plexapp.com):
+
+> we replaced 12-15 EC2 medium instances running 4 delayed_job processes each with a single EC2 medium instance running 4 sidekiq workers with 25 concurrency each. The final tally is something like $2500 less per month in EC2 costs.
+
+Frederick Bjork, @fbjork, [Banjo](http://ban.jo):
+
+> we went from around 160 dynos down to 10 now.
