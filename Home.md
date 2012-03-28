@@ -14,3 +14,4 @@ Read for more info:
 * [Signals](wiki/Signals)
 * [FAQ](wiki/FAQ)
 * [Delayed Extensions](wiki/Delayed-Extensions)
+* [Testimonials](wiki/Testimonials) - Sidekiq success stories!
