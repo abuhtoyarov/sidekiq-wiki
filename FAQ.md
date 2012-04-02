@@ -10,9 +10,7 @@ Essentially all three perform the same task, asynchronous message processing, bu
 
 ## What kind of performance can I expect to see with sidekiq?
 
-My initial performance testing shows about 160,000 msg/min with a no-op worker and 25 threads on Ruby 1.9.3.  JRuby 1.6.6 does about 200,000 msg/min with the same setup.
-
-The sidekiq client API can push about 500,000 msg/min.
+Performance is too variable to give a simple answer.  The Sidekiq client API can push 100,000 messages/minute on Ruby 1.9.3.  Server-side performance will be dominated by your worker code.
 
 ## How does Sidekiq compare to girl_friday?
 
