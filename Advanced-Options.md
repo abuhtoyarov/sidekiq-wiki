@@ -26,20 +26,18 @@ Note that the Sidekiq client runs in your single-threaded Rails process so we ne
 
 ## Queues
 
-By default, sidekiq uses a single queue called "default" in Redis.  If you want to use multiple queues, you can pass them to sidekiq with an optional weight argument:
+By default, sidekiq uses a single queue called "default" in Redis.  If you want to use multiple queues, you can pass them to sidekiq in order of importance:
 
 ```
-sidekiq -q default,1 -q critical,2
+sidekiq -q critical -q default
 ```
-
-A weight of 2 means that queue will be checked twice as often as a queue of weight 1.
 
 Your workers can use a custom queue just by declaring it:
 
 ```ruby
 class ImportantWorker
   include Sidekiq::Worker
-  queue :critical
+  sidekiq_options :queue => :critical
 
   def perform(*important_args)
     puts "Doing critical work"
