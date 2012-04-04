@@ -6,7 +6,7 @@ Read for more info:
 * [Advanced Options](wiki/Advanced-Options)
 * [Error Handling](wiki/Error-Handling)
 * [Resque Compatibility](wiki/Resque-Compatibility)
-* [Heroku](wiki/Heroku)
+* [Deployment](wiki/Deployment)
 * [Internals](wiki/Internals)
 * [Middleware](wiki/Middleware)
 * [Monitoring](wiki/Monitoring)
