@@ -7,23 +7,22 @@ I try to make Sidekiq compatible with Resque where possible and appropriate; thi
 Sidekiq does require a slightly different worker API because your worker must be threadsafe.  Asking for a class method to be threadsafe is a hilarious joke to most software developers:
 
 resque:
-
-    class MyWorker
-      def self.perform(name, count)
-        # do something
-      end
-    end
-
+```ruby
+class MyWorker
+  def self.perform(name, count)
+    # do something
+  end
+end
+```
 sidekiq:
-
-    class MyWorker
-      include Sidekiq::Worker
-
-      def perform(name, count)
-        # do something
-      end
-    end
-
+```ruby
+class MyWorker
+  include Sidekiq::Worker
+  def perform(name, count)
+    # do something
+  end
+end
+```
 Not a huge change but one that should make writing workers easier and more intuitive.
 
 ## Client API
