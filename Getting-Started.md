@@ -31,7 +31,7 @@ HardWorker.perform_async('bob', 5)
 sidekiq
 ```
 
-That's it.  You do not need to turn on thread-safe mode.  You probably should tune your ActiveRecord pool size if your workers are using ActiveRecord.  See [Advanced Options](wiki/Advanced-Options) for more detail.
+That's it.  You do not need to turn on thread-safe mode.  You probably should tune your ActiveRecord pool size if your workers are using ActiveRecord.  See [Advanced Options](Advanced-Options) for more detail.
 
 ## non-Rails
 
