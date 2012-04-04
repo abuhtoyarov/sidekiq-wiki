@@ -24,9 +24,8 @@ I don't feel scheduling is something to build into Sidekiq core but I've written
 
 Back at Carbon Five I worked on [improving Resque to use threads instead of forking](http://blog.carbonfive.com/2011/09/16/improving-resques-memory-efficiency/). That project was the basis for Sidekiq. I would suggest using Sidekiq over that fork of Resque for a few reasons:
 
-* MT Resque's last commmit was 7 months ago as of this writing. Sidekiq's last commit was 40 minutes ago. I'm not going to work on MT Resque; I'm focusing on Sidekiq. MT Resque was a one-off & will not receive my support.
+* MT Resque was a one-off for a Carbon Five client and is not supported.  There are a number of bugs that were not solved, e.g. the web UI's display of worker threads, because they were not important to the client.
 * Sidekiq was built from the ground up to use threads via Celluloid.
-* Since Sidekiq uses Celluloid, and Celluloid hopes to support the other Ruby implementations (Rubinius & JRuby) that have a real threading model, Sidekiq will inherit that support.
 * Sidekiq has [middleware](/mperham/sidekiq/wiki/Middleware), which lets you do cool things in the job lifespan. Resque doesn't support middleware like this natively.
 
-In short, I've moved on, and I hope you move on with me.
+In short, MT Resque: a quick hack to save one client a lot of money, Sidekiq: the well designed solution for the same problem.
