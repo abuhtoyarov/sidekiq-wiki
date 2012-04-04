@@ -1,8 +1,8 @@
-# Capistrano
+## Capistrano
 
 Sidekiq has a built-in recipe for Capistrano support so that Sidekiq is updated and restarted when you deploy your Rails application.  Just require `sidekiq/capistrano` in your `config/deploy.rb`.
 
-# Heroku
+## Heroku
 Using sidekiq with Heroku is simple, you need to use the new Cedar stack and add a `Procfile` to your Rails app to start a sidekiq worker process:
 
     web: bundle exec unicorn ...
