@@ -26,6 +26,22 @@ sidekiq:
 
 Not a huge change but one that should make writing workers easier and more intuitive.
 
+## Client API
+
+Sidekiq has an identical API for pushing jobs onto the queue so you can simply search and replace in your project:
+
+resque
+```ruby
+Resque.enqueue(MyWorker, 1, 'bob')
+```
+
+sidekiq
+```ruby
+Sidekiq::Client.enqueue(MyWorker, 1, 'bob')
+# equivalent to:
+MyWorker.perform_async(1, 'bob')
+```
+
 ## Performance
 
 resque and delayed_job use the same inefficient, single-threaded process design.  Sidekiq will use dramatically less resources so your processing farm might need 1 machine rather than 10.
