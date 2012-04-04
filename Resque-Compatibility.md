@@ -31,14 +31,14 @@ Sidekiq has an identical API for pushing jobs onto the queue so you can simply s
 
 resque
 ```ruby
-Resque.enqueue(MyWorker, 1, 'bob')
+Resque.enqueue(MyWorker, 'bob', 1)
 ```
 
 sidekiq
 ```ruby
-Sidekiq::Client.enqueue(MyWorker, 1, 'bob')
+Sidekiq::Client.enqueue(MyWorker, 'bob', 1)
 # equivalent to:
-MyWorker.perform_async(1, 'bob')
+MyWorker.perform_async('bob', 1)
 ```
 
 ## Performance
