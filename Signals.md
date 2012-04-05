@@ -27,13 +27,13 @@ Sidekiq ships with a control executable for shutting it down.
 The Capistrano integration does this:
 
     # start of deploy
-    # sends USR1
+    # quiet sends USR1
     sidekiqctl quiet [pidfile]
     # ... deploy happens ...
-    # sends TERM with a hard deadline to kill -9
+    # stop sends TERM with a hard deadline to kill -9
     sidekiqctl stop [pidfile] [sidekiq_timeout]
 
-Alternatively you can do the same thing with a single `stop` command:
+Alternatively you can do the same thing with a single `stop` command but you'll want to give your worker time to finish their current jobs.
 
     sidekiqctl stop [pidfile] 60
 
