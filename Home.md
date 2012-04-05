@@ -4,6 +4,7 @@ Read for more info:
 
 * [Getting Started](wiki/Getting-Started)
 * [Advanced Options](wiki/Advanced-Options)
+* [Delayed Extensions](wiki/Delayed-Extensions)
 * [Error Handling](wiki/Error-Handling)
 * [Resque Compatibility](wiki/Resque-Compatibility)
 * [Deployment](wiki/Deployment)
@@ -13,5 +14,4 @@ Read for more info:
 * [Logging](wiki/Logging)
 * [Signals](wiki/Signals)
 * [FAQ](wiki/FAQ)
-* [Delayed Extensions](wiki/Delayed-Extensions)
-* [Testimonials](wiki/Testimonials) - Sidekiq success stories!
+* [Testimonials](wiki/Testimonials) - Sidekiq success stories, add yours!
