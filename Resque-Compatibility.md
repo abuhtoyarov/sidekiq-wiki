@@ -33,12 +33,14 @@ Not a huge change but one that should make writing workers easier and more intui
 
 Sidekiq has an identical API for pushing jobs onto the queue so you can simply search and replace in your project:
 
-resque
+resque:
+
 ```ruby
 Resque.enqueue(MyWorker, 'bob', 1)
 ```
 
-sidekiq
+sidekiq:
+
 ```ruby
 Sidekiq::Client.enqueue(MyWorker, 'bob', 1)
 # equivalent to:
