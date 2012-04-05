@@ -22,7 +22,7 @@ set :sidekiq_timeout, 15
 
 Sidekiq ships with a control executable for shutting it down.
 
-    sidekiqctl [quiet|stop|shutdown] [path-to-pidfile] [timeout]
+    sidekiqctl [quiet|stop] [path-to-pidfile] [timeout]
 
 The Capistrano integration does this:
 
@@ -33,8 +33,8 @@ The Capistrano integration does this:
     # sends TERM with a hard deadline to kill -9
     sidekiqctl stop [pidfile] [sidekiq_timeout]
 
-Alternatively you can do the same thing with a single `shutdown` command:
+Alternatively you can do the same thing with a single `stop` command:
 
-    sidekiqctl shutdown [pidfile] 60
+    sidekiqctl stop [pidfile] 60
 
-This sends TERM, waits up to 60 seconds and then will `kill -9` the Sidekiq process if it still has not exited.
+This sends TERM, waits up to 60 seconds and then will `kill -9` the Sidekiq process if it has not exited by then.
