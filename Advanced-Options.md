@@ -6,7 +6,7 @@ By default, sidekiq assumes Redis is at localhost:6379.  This is fine for develo
 
 ```ruby
 Sidekiq.configure_server do |config|
-  config.redis = { :url => 'redis://redis.example.com:7372/12', :namespace => 'mynamespace', :size => 25 }
+  config.redis = { :url => 'redis://redis.example.com:7372/12', :namespace => 'mynamespace' }
 end
 ```
 
