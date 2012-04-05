@@ -7,6 +7,7 @@ I try to make Sidekiq compatible with Resque where possible and appropriate; thi
 Sidekiq does require a slightly different worker API because your worker must be threadsafe.  Asking for a class method to be threadsafe is a hilarious joke to most software developers:
 
 resque:
+
 ```ruby
 class MyWorker
   def self.perform(name, count)
@@ -14,7 +15,9 @@ class MyWorker
   end
 end
 ```
+
 sidekiq:
+
 ```ruby
 class MyWorker
   include Sidekiq::Worker
@@ -23,6 +26,7 @@ class MyWorker
   end
 end
 ```
+
 Not a huge change but one that should make writing workers easier and more intuitive.
 
 ## Client API
