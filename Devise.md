@@ -47,7 +47,7 @@ end
 That's it! Boot your app, and devise will send mail in the background. I had some trouble with my tests where the DeviseBackgrounder would choke on mocks, so I also added this line to my `spec_helper.rb`.
 
 ```ruby
-Devise.mailer = DeviseNotifier
+Devise.mailer = Devise::Mailer
 ```
 
 That removes the backgrounding proxy during tests, and made everything work again for me.
