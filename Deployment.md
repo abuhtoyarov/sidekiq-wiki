@@ -4,6 +4,11 @@
 
 Sidekiq integrates easily with Capistrano so that when you deploy your Rails app, Sidekiq will restart also.  You need to add [`config/sidekiq.yml`](/mperham/sidekiq/blob/master/examples/config.yml) with any custom Sidekiq configuration options and `require 'sidekiq/capistrano'` in your `config/deploy.rb` file.
 
+By default, one Sidekiq process will be started on each app server.  I prefer this because it spreads out the workload and avoids machine specialization.  If you want to limit Sidekiq to a set of machines, you can define a custom Capistrano role and tell the Sidekiq recipe to use it:
+
+    set :sidekiq_role, :sidekiq
+    role :sidekiq, 'worker-1.acmecorp.com', 'worker-2.acmecorp.com'
+
 ## Heroku
 Using sidekiq with Heroku is simple, you need to use the new Cedar stack and add a `Procfile` to your Rails app to start a sidekiq worker process:
 
