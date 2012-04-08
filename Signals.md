@@ -13,6 +13,7 @@ TERM signals that Sidekiq should shut down within the `-t` timeout option.  Any 
 The capistrano integration sends USR1 at the very start of the deploy and sends TERM at the end of the deploy in order to give the maximum amount of time for Sidekiq workers to finish their work.  Since a Capistrano deploy might take 60 seconds or more, often the timeout defaults are fine because all the workers have finished their current job by the time TERM is signalled.
 
 The Sidekiq TERM timeout is set in `config/sidekiq.yml` or with the `-t` parameter.  Sidekiq will do its best to exit by this timeout when it receives TERM.
+
 ```
 :timeout: 30
 ```
