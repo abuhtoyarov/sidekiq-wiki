@@ -1,6 +1,8 @@
+Sidekiq is multithreaded so your Workers must be thread-safe.
+
 ## Threadsafe libraries
 
-Sidekiq is multithreaded so your Workers must be thread-safe.  Most popular Rubygems are thread-safe in my experience.  A few exceptions to this rule:
+Most popular Rubygems are thread-safe in my experience.  A few exceptions to this rule:
 
 * Many mongo drivers/ODMs
 * right_aws
