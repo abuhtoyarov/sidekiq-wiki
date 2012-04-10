@@ -10,7 +10,7 @@ Sidekiq.configure_server do |config|
 end
 ```
 
-You'll need to configure the Sidekiq client to use the exact same settings:
+Next, you need to configure the Sidekiq client, which is similar. If you're using the client with a single-threaded Rails (or other ruby) process, add a size of 1, which will provide one Redis connection for the client:
 
 ```ruby
 Sidekiq.configure_client do |config|
@@ -18,7 +18,7 @@ Sidekiq.configure_client do |config|
 end
 ```
 
-Note that the Sidekiq client runs in your single-threaded Rails process so we need to tell it to only use one connection via `:size => 1`.
+If you're running a multi-threaded Rails/ruby process, the default size is (Sidekiq.options[:concurrency] + 2), which is a good default. You can lower this if you need to, but setting it too low will cause the client threads to fight over too few connections.
 
 ## Queues
 
