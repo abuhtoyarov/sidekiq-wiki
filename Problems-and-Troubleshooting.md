@@ -1,6 +1,6 @@
 Sidekiq is multithreaded so your Workers must be thread-safe.
 
-## Threadsafe libraries
+## Thread-safe libraries
 
 Most popular Rubygems are thread-safe in my experience.  A few exceptions to this rule:
 
