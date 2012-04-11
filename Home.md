@@ -14,4 +14,5 @@ Read for more info:
 * [Logging](wiki/Logging)
 * [Signals](wiki/Signals)
 * [FAQ](wiki/FAQ)
+* [Testing](wiki/Testing)
 * [Testimonials](wiki/Testimonials) - Sidekiq success stories, add yours!
