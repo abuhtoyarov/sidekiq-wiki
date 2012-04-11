@@ -83,3 +83,13 @@ Sidekiq.configure_server do |config|
   end
 end
 ```
+
+To remove **UniqueJobs**, you will also need to remove it from the client:
+
+```ruby
+Sidekiq.configure_client do |config|
+  config.client_middleware do |chain|
+    chain.remove Sidekiq::Middleware::Client::UniqueJobs
+  end
+end
+```
