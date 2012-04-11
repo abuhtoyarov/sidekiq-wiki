@@ -1,4 +1,4 @@
-Sidekiq provides a simple testing API similar to ActionMailer.  Require it in your {test,spec}_helper.rb:
+Sidekiq provides a simple testing API similar to ActionMailer.  Instead of pushing jobs to Redis, it pushes them into a `jobs` array which you can access.  Require it in your {test,spec}_helper.rb:
 
 ```ruby
 require 'sidekiq/testing'
