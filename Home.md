@@ -15,4 +15,5 @@ Read for more info:
 * [Signals](wiki/Signals)
 * [FAQ](wiki/FAQ)
 * [Testing](wiki/Testing)
+* [Problems and Troubleshooting](wiki/Problems-and-Troubleshooting)
 * [Testimonials](wiki/Testimonials) - Sidekiq success stories, add yours!
