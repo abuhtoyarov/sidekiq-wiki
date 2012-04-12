@@ -1,3 +1,5 @@
+# Threading
+
 Sidekiq is multithreaded so your Workers must be thread-safe.
 
 ## Thread-safe libraries
@@ -13,3 +15,25 @@ Most popular Rubygems are thread-safe in my experience.  A few exceptions to thi
 Well-factored code is typically thread-safe without any changes.  Always prefer instance variables and methods to class variables and methods, for instance.
 
 Any other tips or notes?  Please add it to this page.
+
+# Forking
+
+When using Passenger or Unicorn, you should configure the Sidekiq client within a block that runs after the child process is forked.
+
+```ruby
+# config/unicorn.rb
+after_fork do |server, worker|
+  Sidekiq.configure_client do |config|
+    config.redis = { :size => 1 }
+  end
+end
+```
+
+```ruby
+# config/initializers/sidekiq.rb
+PhusionPassenger.on_event(:starting_worker_process) do |forked|
+  Sidekiq.configure_client do |config|
+    config.redis = { :size => 1 }
+  end if forked
+end
+```
