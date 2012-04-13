@@ -1,4 +1,4 @@
-Sidekiq is a multi-threaded system which means you have a lot of things happening concurrently.  To make debugging in that type of environment, Sidekiq uses a custom logger which outputs additional information:
+Sidekiq is a multi-threaded system which means you have a lot of things happening concurrently.  To make for easier debugging in that type of environment, Sidekiq uses a custom logger which outputs additional information:
 
     UTC Timestamp------- PID-- ThreadID----- LLvl  YourKlass- MessageID----
     2012-03-02T19:40:45Z 32515 TID-oveahmcxw INFO: HardWorker MSG-oveaivtrg start
@@ -8,7 +8,11 @@ Sidekiq is a multi-threaded system which means you have a lot of things happenin
 
 All timestamps are in UTC.  Timezones suck.
 
-If you have an error and need to examine the logs, you can use grep/ack to focus on the events in a particular thread or particular message.
+If you have an error and need to examine the logs, you can use awk/grep/ack to focus on the events in a particular thread or particular message.
+
+Example - Display all log messages for the `HardWorker` class:
+
+`awk '{ if ($5 == "HardWorker") print $0 }' sidekiq.log`
 
 # Log File
 
