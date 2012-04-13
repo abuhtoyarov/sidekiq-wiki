@@ -12,10 +12,8 @@ If you have an error and need to examine the logs, you can use grep/ack to focus
 
 # Log File
 
-To log to a file rather than STDOUT add something like this:
+To log to a file rather than STDOUT, just redirect STDOUT on the command line:
 
-```ruby
-Sidekiq::Util.logger = Logger.new(File.join(Rails.root, "/log/sidekiq.log"))
-Sidekiq::Util.logger.level = Logger::INFO
-Sidekiq::Util.logger.formatter = Sidekiq::Util::Pretty.new
+```
+bundle exec sidekiq ... >> log/sidekiq.log 2>&1
 ```
