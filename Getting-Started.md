@@ -8,7 +8,13 @@ Sidekiq makes every effort to make usage with Rails 3 applications as simple as 
 gem 'sidekiq'
 ```
 
-2) Add a worker in `app/workers` to process messages asynchronously:
+2) Create and add `app/workers` to your rails `autoload_paths` in `application.rb`:
+
+```ruby
+config.autoload_paths += %W(#{config.root}/app/workers)
+```
+
+3) Add a worker in `app/workers` to process messages asynchronously:
 
 ```ruby
 class HardWorker
@@ -19,13 +25,13 @@ class HardWorker
 end
 ```
 
-3) Send a message to be processed asynchronously:
+4) Send a message to be processed asynchronously:
 
 ```ruby
 HardWorker.perform_async('bob', 5)
 ```
 
-4) Start sidekiq from the root of your Rails application so the message will be processed:
+5) Start sidekiq from the root of your Rails application so the message will be processed:
 
 ```
 sidekiq
