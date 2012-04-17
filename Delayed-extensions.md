@@ -1,6 +1,6 @@
 Sidekiq includes a similar feature to DelayedJob which allows you to make ActiveRecord method calls and ActionMailer deliveries asynchronous.
 
-**The delayed extensions only work on Ruby 1.9.3 and JRuby 1.7+.**  Issue #84 claims that it will work with `YAML::ENGINE.yamler = 'psych'`.  YMMV.
+The delayed extensions might only work on Ruby 1.9.3 and JRuby 1.7+.  Issue #84 claims that it will work with `YAML::ENGINE.yamler = 'psych'`.  YMMV.
 
 ## ActionMailer
 
