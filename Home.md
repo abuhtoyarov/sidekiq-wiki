@@ -1,5 +1,7 @@
 sidekiq provides simple and efficient message processing for Ruby applications.  It aims to be compatible with Resque where possible to leverage existing code and monitoring tools.
 
+It is very efficient because it is multi-threaded.  Instead of using 20 processes, you just have one process with 20 threads.
+
 Read for more info:
 
 * [Getting Started](wiki/Getting-Started)
