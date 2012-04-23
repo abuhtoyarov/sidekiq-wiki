@@ -7,3 +7,7 @@ Andre Arko, @indirect, [Plex](http://plexapp.com):
 Fredrik Bjork, @fbjork, [Banjo](http://ban.jo):
 
 > we went from around 160 dynos down to 10 now.
+
+Mooktakim Ahmed, @mooktakim, [tweet-a-lot.com](http://tweet-a-lot.com):
+
+> We process all twitter stream posts incredibly fast using only a couple of Sidekiq workers.
