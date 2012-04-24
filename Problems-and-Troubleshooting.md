@@ -9,6 +9,7 @@ Most popular Rubygems are thread-safe in my experience.  A few exceptions to thi
 * Many mongo drivers/ODMs
 * right_aws
 * aws-sdk
+* aws-s3 (For S3 and other AWS work, use [Fog](https://github.com/fog/fog) instead, it is substantially better and under active development. There is a [guide to using S3 with Fog](https://github.com/fog/fog/blob/master/docs/storage/index.markdown) available, and it has been tested to be thread safe).
 
 ## Writing thread-safe code
 
