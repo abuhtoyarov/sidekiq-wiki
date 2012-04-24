@@ -62,7 +62,6 @@ By default, Sidekiq's server middleware includes the following:
       Sidekiq::Middleware::Chain.new do |m|
         m.add Sidekiq::Middleware::Server::ExceptionHandler
         m.add Sidekiq::Middleware::Server::Logging
-        m.add Sidekiq::Middleware::Server::UniqueJobs
         m.add Sidekiq::Middleware::Server::RetryJobs
         m.add Sidekiq::Middleware::Server::ActiveRecord
       end
@@ -70,7 +69,6 @@ By default, Sidekiq's server middleware includes the following:
 
 * **ExceptionHandler** - integrates with Airbrake and other popular exception notification services so you are notified if your workers raise an exception.
 * **Logging** - logs the start and finish of message processing
-* **UniqueJobs** - removes the message fingerprint from Redis so an identical message can be processed
 * **RetryJobs** - puts the message in the retry queue if it raises an exception
 * **ActiveRecord** - closes active connections associated with the worker thread
 
@@ -79,17 +77,23 @@ If you need to remove a middleware for some reason, you can do this in your conf
 ```ruby
 Sidekiq.configure_server do |config|
   config.server_middleware do |chain|
-    chain.remove Sidekiq::Middleware::Server::UniqueJobs
+    chain.remove Sidekiq::Middleware::Server::RetryJobs
   end
 end
 ```
 
-To remove **UniqueJobs**, you will also need to remove it from the client:
+**UniqueJobs is no longer a default middleware**, so you will need to add it to the middleware chain if you intend to use it. You will need to add it to both the server and the client:
 
 ```ruby
+Sidekiq.configure_server do |config|
+  config.server_middleware do |chain|
+    chain.add Sidekiq::Middleware::Server::UniqueJobs
+  end
+end
+
 Sidekiq.configure_client do |config|
   config.client_middleware do |chain|
-    chain.remove Sidekiq::Middleware::Client::UniqueJobs
+    chain.add Sidekiq::Middleware::Client::UniqueJobs
   end
 end
 ```
