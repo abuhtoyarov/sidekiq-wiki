@@ -11,6 +11,17 @@ Add the following to your `config/routes.rb`:
   mount Sidekiq::Web => '/sidekiq'
 ```
 
+In a production application you'll likely want to protect access to this information. You can use the constraints feature of routing to accomplish this:
+
+```ruby
+constraint = lambda { |request| request.env["warden"].authenticate? and request.env['warden'].user.admin? }
+constraints constraint do
+  mount Sidekiq::Web => '/sidekiq'
+end
+```
+
+The above example uses Devise and checks a `User` model instance that responds to `admin?`.
+
 # Standalone
 
 Here's an example `config.ru` for booting Sidekiq::Web in your choice of Rack server:
