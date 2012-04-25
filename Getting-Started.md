@@ -33,6 +33,6 @@ sidekiq
 
 That's it.  You do not need to turn on thread-safe mode.  You probably should tune your ActiveRecord pool size if your workers are using ActiveRecord.  See [Advanced Options](Advanced-Options) for more detail.
 
-## non-Rails
+## Plain Ruby
 
 There are some non-Rails examples in `examples/`. `por.rb` is a "Plain Old Ruby" example, and `sinkiq.rb` is a Sinatra integration.
