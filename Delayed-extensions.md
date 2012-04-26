@@ -23,4 +23,11 @@ User.delay.delete_old_users('some', 'params')
 
 The `psych` engine is the only supported YAML engine.  This is the default engine in Ruby 1.9.  If you see a YAML dump/load stack trace, make sure `syck` is not listed.
 
-Objects which contain Procs cannot be loaded by Psych.  This can happen with ActiveRecord models that use the Paperclip gem.
+Objects which contain Procs cannot be loaded by Psych.  This can happen with ActiveRecord models that use the Paperclip gem.  IMO this is a Ruby bug.
+
+```ruby
+o = Object.new
+o.instance_variable_set :@foo, Proc.new { 'hello world' }
+yml = YAML.dump(o) # works!
+YAML.load(yml) # BOOM
+```
