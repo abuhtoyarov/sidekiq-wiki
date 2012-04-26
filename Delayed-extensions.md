@@ -1,7 +1,5 @@
 Sidekiq includes a similar feature to DelayedJob which allows you to make ActiveRecord method calls and ActionMailer deliveries asynchronous.
 
-The delayed extensions might only work on Ruby 1.9.3 and JRuby 1.7+.  Issue #84 claims that it will work with `YAML::ENGINE.yamler = 'psych'`.  YMMV.
-
 ## ActionMailer
 
 Use `delay` to deliver your emails asynchronously.
@@ -20,3 +18,9 @@ Use `delay` to asynchronously execute arbitrary methods on your ActiveRecord ins
 User.delay.delete_old_users('some', 'params')
 @user.delay.update_orders(1, 2, 3)
 ```
+
+## Troubleshooting
+
+The `psych` engine is the only supported YAML engine.  This is the default engine in Ruby 1.9.  If you see a YAML dump/load stack trace, make sure `syck` is not listed.
+
+Objects which contain Procs cannot be loaded by Psych.  This can happen with ActiveRecord models that use the Paperclip gem.
