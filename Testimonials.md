@@ -11,3 +11,7 @@ Fredrik Bjork, @fbjork, [Banjo](http://ban.jo):
 Mooktakim Ahmed, @mooktakim, [tweet-a-lot.com](http://tweet-a-lot.com):
 
 > We process all twitter stream posts incredibly fast using only a couple of Sidekiq workers.
+
+Mustafa Turan, @mustafaturan, [dakick.com](http://dakick.com):
+
+> We process all event recommendation mailings with sidekiq. We processed all the job with 1/4 time with same number of resque workers and with 1/10 of CPU requirements. Thanks sidekiq!
