@@ -76,7 +76,3 @@ end
 ```
 
 This ensures that even if you have lots of Processors, you'll only have 10 connections open to Redis.
-
-## Airbrake
-
-If you have Airbrake configured for your Rails 3 application, sidekiq will use it to send any exceptions caught during processing.  The message will also be sent as part of the context for easier debugging.
