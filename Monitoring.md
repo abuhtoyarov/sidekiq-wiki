@@ -20,7 +20,21 @@ constraints constraint do
 end
 ```
 
-The above example uses Devise and checks a `User` model instance that responds to `admin?`.
+The above example uses Devise and checks a `User` model instance that responds to `admin?`.  Here's an example using Authlogic:
+
+```ruby
+# lib/admin_constraint.rb
+class AdminConstraint
+  def matches?(request)
+    return false unless request.cookies['user_credentials'].present?
+    user = User.find_by_persistence_token(request.cookies['user_credentials'].split(':')[0])
+    user && user.admin?
+  end
+end
+
+# config/routes.rb
+mount Sidekiq::Web => '/sidekiq', :constraints => AdminConstraint.new
+```
 
 # Standalone
 
