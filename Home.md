@@ -2,6 +2,9 @@ sidekiq provides simple and efficient message processing for Ruby applications. 
 
 It is very efficient because it is multi-threaded.  Instead of using 20 processes, you just have one process with 20 threads.
 
+Sidekick uses redis.
+
+
 Read for more info:
 
 * [Getting Started](wiki/Getting-Started)
