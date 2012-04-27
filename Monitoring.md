@@ -11,6 +11,9 @@ Add the following to your `config/routes.rb`:
   mount Sidekiq::Web => '/sidekiq'
 ```
 
+
+### Security
+
 In a production application you'll likely want to protect access to this information. You can use the constraints feature of routing to accomplish this:
 
 ```ruby
