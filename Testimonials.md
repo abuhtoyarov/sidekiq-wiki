@@ -8,6 +8,10 @@ Fredrik Bjork, @fbjork, [Banjo](http://ban.jo):
 
 > we went from around 160 dynos down to 10 now.
 
+Jacob Gillespie, @jacobwg, [Check a Film](http://checkafilm.com):
+
+> We load move release and review information in real-time for any movie using Sidekiq - it's really fast.
+
 Mooktakim Ahmed, @mooktakim, [tweet-a-lot.com](http://tweet-a-lot.com):
 
 > We process all twitter stream posts incredibly fast using only a couple of Sidekiq workers.
