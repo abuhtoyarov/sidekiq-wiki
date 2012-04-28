@@ -10,7 +10,7 @@ Fredrik Bjork, @fbjork, [Banjo](http://ban.jo):
 
 Jacob Gillespie, @jacobwg, [Check a Film](http://checkafilm.com):
 
-> We load move release and review information in real-time for any movie using Sidekiq - it's really fast.
+> We load movie release and review information in real-time for any movie using Sidekiq - it's really fast.
 
 Mooktakim Ahmed, @mooktakim, [tweet-a-lot.com](http://tweet-a-lot.com):
 
