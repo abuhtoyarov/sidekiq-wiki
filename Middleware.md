@@ -7,7 +7,7 @@ Sidekiq provides a "UniqueJobs" client-side middleware that checks to ensure tha
 ```ruby
 class Sidekiq::Middleware::Client::UniqueJobs
   HASH_KEY_EXPIRATION = 30 * 60
-  def call(msg, queue)
+  def call(worker_class, msg, queue)
     payload_hash = Digest::MD5.hexdigest(MultiJson.encode(msg))
     Sidekiq.redis do |redis|
       return if redis.get(payload_hash)
