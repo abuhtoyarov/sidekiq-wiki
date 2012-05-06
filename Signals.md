@@ -37,4 +37,4 @@ Alternatively you can do the same thing with a single `stop` command but you'll 
 
     sidekiqctl stop [pidfile] 60
 
-This sends TERM, waits up to 60 seconds and then will `kill -9` the Sidekiq process if it has not exited by then.  Keep in mind the deadline timeout is the amount of time `sidekiqctl` will wait before running `kill -9` on the Sidekiq process.  It's different from Sidekiq's timeout and should be set longer so Sidekiq is not killed before it has a change to exit normally.
+This sends TERM, waits up to 60 seconds and then will `kill -9` the Sidekiq process if it has not exited by then.  Keep in mind the deadline timeout is the amount of time `sidekiqctl` will wait before running `kill -9` on the Sidekiq process.  It's different from Sidekiq's timeout and should be set longer so Sidekiq is not killed before it has a chance to exit normally.
