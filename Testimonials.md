@@ -19,3 +19,7 @@ Mooktakim Ahmed, @mooktakim, [tweet-a-lot.com](http://tweet-a-lot.com):
 Mustafa Turan, @mustafaturan, [dakick.com](http://dakick.com):
 
 > We process all event recommendation mailings with sidekiq. We processed all the job with 1/4 time with same number of resque workers and with 1/10 of CPU requirements. Thanks sidekiq!
+
+Kevin Menard, @nirvdrum, [Mogotest](http://mogotest.com):
+
+> We perform a lot of work as we test Web sites, including lots of I/O wait on external services and some rigorous calculations during data analysis.  We segment logical "test runs" (what our customers see) into many subtasks to run in parallel.  With Sidekiq we can process 3.5x - 5x as many jobs per EC2 c1.medium than we could with Resque.  Plus with a long-lived process, we benefit from JITing on the JVM over the length of a deploy, speeding up our calculations.  The switch was a big win all around.
