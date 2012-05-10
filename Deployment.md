@@ -2,7 +2,7 @@
 
 ## Capistrano
 
-Sidekiq integrates easily with Capistrano so that when you deploy your Rails app, Sidekiq will restart also.  You need to add [`config/sidekiq.yml`](/mperham/sidekiq/blob/master/examples/config.yml) with any custom Sidekiq configuration options and `require 'sidekiq/capistrano'` in your `config/deploy.rb` file.
+Sidekiq integrates easily with Capistrano so that when you deploy your Rails app, Sidekiq will restart also.  Add `require 'sidekiq/capistrano'` to your `config/deploy.rb` file and if you have custom Sidekiq configuration options put them in [`config/sidekiq.yml`](/mperham/sidekiq/blob/master/examples/config.yml).
 
 By default, one Sidekiq process will be started on each app server.  I prefer this because it spreads out the workload and avoids machine specialization.  If you want to limit Sidekiq to a set of machines, you can define a custom Capistrano role and tell the Sidekiq recipe to use it:
 
