@@ -1,4 +1,29 @@
-If you use the [devise](https://github.com/plataformatec/devise) gem to manage authentication, you may have noticed that it's not easy to make devise send emails using sidekiq's delay helper. Here's how you can easily reroute devise mail through sidekiq without any monkeypatching.
+If you use the [devise](https://github.com/plataformatec/devise) gem to manage authentication, you may have noticed that it's not easy to make devise send emails using sidekiq's delay helper. Here are two options on how you can easily reroute devise mail through sidekiq without any monkeypatching.
+
+## Use `devise-async`
+
+Add the gem to your Gemfile
+
+```ruby
+# Gemfile
+gem "devise-async"
+```
+
+Configure Devise to use the proxy mailer.
+
+```ruby
+# config/initializers/devise.rb
+config.mailer = "DeviseAsync::Proxy"
+```
+
+And finally tell DeviseAsync to use Sidekiq to enqueue the emails.
+
+```ruby
+# config/initializers/devise_async.rb
+DeviseAsync.backend = :sidekiq
+```
+
+## Do it yourself
 
 First, configure Devise to use the new proxy class we are about to create instead of the real devise mailer.
 
