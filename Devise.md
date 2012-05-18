@@ -13,14 +13,14 @@ Configure Devise to use the proxy mailer.
 
 ```ruby
 # config/initializers/devise.rb
-config.mailer = "DeviseAsync::Proxy"
+config.mailer = "Devise::Async::Proxy"
 ```
 
 And finally tell DeviseAsync to use Sidekiq to enqueue the emails.
 
 ```ruby
 # config/initializers/devise_async.rb
-DeviseAsync.backend = :sidekiq
+Devise::Async.backend = :sidekiq
 ```
 
 ## Do it yourself
