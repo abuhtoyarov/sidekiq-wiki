@@ -34,4 +34,4 @@ In short, MT Resque: a quick hack to save one client a lot of money, Sidekiq: th
 
 Not really.  Redis provides me with an efficient set of data structures to build functionality on top of.  I'd need to abstract those structures to an API, write adapters for each system, test on various versions and then document functional and performance limitations of each system.  Just so some small percentage of my user base can avoid Redis.
 
-If you want a queueing system that uses X, use a queuing system that uses X!  Sidekiq's mantra is **simple and efficient**.  Redis is both.  Abstracting storage is neither.
+If you want a queueing system that uses X, use a queuing system that uses X!  Sidekiq's mantra is **simple and efficient**.  Redis is both.  Abstracting data storage is neither.
