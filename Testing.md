@@ -32,6 +32,14 @@ HardWorker.drain
 assert_equal 0, HardWorker.jobs.size
 ```
 
+If you would like to remove jobs from the queue without actually performing them:
+
+```ruby
+HardWorker.perform_async(1, 2)
+HardWorker.jobs.clear
+assert_equal 0, HardWorker.jobs.size
+```
+
 ### Testing Workers Directly
 
 To test your worker directly, just treat it like a ruby object. Easy!
