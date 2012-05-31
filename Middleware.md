@@ -73,6 +73,7 @@ By default, Sidekiq's server middleware includes the following:
 * **RetryJobs** - puts the message in the retry queue if it raises an exception
 * **ActiveRecord** - closes active connections associated with the worker thread
 * **Timeout** - force timeout job execution after N seconds 
+
 If you need to remove a middleware for some reason, you can do this in your configuration:
 
 ```ruby
