@@ -4,6 +4,12 @@ Sidekiq comes with a Sinatra application that can display the current state of a
 
 Add `slim` and `sinatra` (and `sprockets` if you are on Rails 3.0) to your Gemfile
 
+```ruby
+gem 'slim'
+# if you require 'sinatra' you get the DSL extended to Object
+gem 'sinatra', :require => nil
+```
+
 Add the following to your `config/routes.rb`:
 
 ```ruby
