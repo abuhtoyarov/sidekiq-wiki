@@ -2,7 +2,7 @@ Sidekiq includes a similar feature to DelayedJob which allows you to make Active
 
 ## ActionMailer
 
-Use `delay` to deliver your emails asynchronously.
+Use `delay` to deliver your emails asynchronously.  Use `delay_for(interval)` to deliver the email at some point in the future.
 
 ```ruby
 UserMailer.delay.welcome_email(@user)
@@ -13,18 +13,19 @@ You can also easily extend the devise gem to [send emails using sidekiq](devise)
 
 ## ActiveRecord
 
-Use `delay` to asynchronously execute arbitrary methods on your ActiveRecord instance or classes.
+Use `delay` or `delay_for(interval)` to asynchronously execute arbitrary methods on your ActiveRecord instance or classes.
 
 ```ruby
 User.delay.delete_old_users('some', 'params')
 @user.delay.update_orders(1, 2, 3)
+User.delay_for(2.weeks).whatever
 ```
 
 ## Troubleshooting
 
 The `psych` engine is the only supported YAML engine.  This is the default engine in Ruby 1.9.  If you see a YAML dump/load stack trace, make sure `syck` is not listed.
 
-Objects which contain Procs cannot be loaded by Psych.  This can happen with ActiveRecord models that use the Paperclip gem.  IMO this is a Ruby bug.
+Objects which contain Procs can be dumped but cannot be loaded by Psych.  This can happen with ActiveRecord models that use the Paperclip gem.  IMO this is a Ruby bug.
 
 ```ruby
 o = Object.new
