@@ -6,6 +6,7 @@ Use `delay` to deliver your emails asynchronously.
 
 ```ruby
 UserMailer.delay.welcome_email(@user)
+UserMailer.delay_for(5.days).find_more_friends_email(@user)
 ```
 
 You can also easily extend the devise gem to [send emails using sidekiq](devise).
