@@ -21,6 +21,8 @@ User.delay.delete_old_users('some', 'params')
 User.delay_for(2.weeks).whatever
 ```
 
+I strongly recommend avoid delaying methods on instances.  This stores object state in Redis and which can get out of date, causing stale data problems.
+
 ## Troubleshooting
 
 The `psych` engine is the only supported YAML engine.  This is the default engine in Ruby 1.9.  If you see a YAML dump/load stack trace, make sure `syck` is not listed.
