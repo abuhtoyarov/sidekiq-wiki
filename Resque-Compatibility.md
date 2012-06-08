@@ -55,7 +55,7 @@ resque and delayed_job use the same inefficient, single-threaded process design.
 
 Sidekiq emits the same metrics as Resque for monitoring purposes.  You can actually use resque-web to monitor Sidekiq, just make sure you use the exact same Redis configuration as Resque, including the namespace (which is `resque`).
 
-You can set Sidekiq to use the Resque namespace via the `config_client` and `config_server` blocks:
+You can set Sidekiq to use the Resque namespace via the `configure_server` and `configure_client` blocks:
 
 ```ruby
 Sidekiq.configure_server do |config|
