@@ -38,3 +38,9 @@ PhusionPassenger.on_event(:starting_worker_process) do |forked|
   end if forked
 end
 ```
+
+# Actor Problems
+
+__attempted to call a dead actor__
+
+Actors most often die due to Ruby's small Fiber stack size.  One cause is parsing large JSON message payloads.  See issue #233 for more detail.
