@@ -44,4 +44,4 @@ end
 
 __attempted to call a dead actor__
 
-Actors most often die due to Ruby's small Fiber stack size.  One cause is parsing large JSON message payloads.  See issue #233 for more detail.
+Actors most often die due to Ruby's small Fiber stack size.  One cause is parsing large JSON message payloads.  See [issue #233](https://github.com/mperham/sidekiq/issues/233) for more detail.
