@@ -40,6 +40,10 @@ PhusionPassenger.on_event(:starting_worker_process) do |forked|
 end
 ```
 
+# ActiveRecord
+
+Take care to avoid unsafe code related to the ActiveRecord database connection or connection pool.  Calls like ```verify_active_connections!``` manipulate the ConnectionPool in a thread-unsafe way.  Avoid these calls from inside of your jobs' ```perform``` method.   
+
 # Actor Problems
 
 __attempted to call a dead actor__
