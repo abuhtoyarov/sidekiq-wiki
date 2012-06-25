@@ -23,6 +23,21 @@ User.delay_for(2.weeks).whatever
 
 I strongly recommend avoid delaying methods on instances.  This stores object state in Redis and which can get out of date, causing stale data problems.
 
+## Sidekiq::Worker
+
+User perform_at(time, *args) to schedule worker job execution at some point in the future.
+
+```ruby
+class OffersGeneratorWorker
+  include Sidekiq::Worker
+  def perform(quote)
+    ...
+  end
+end
+
+OffersGeneratorWorker.perform_at(1.hour, Quote.find_by_id(1))
+```
+
 ## Troubleshooting
 
 The `psych` engine is the only supported YAML engine.  This is the default engine in Ruby 1.9.  If you see a YAML dump/load stack trace, make sure `syck` is not listed.
