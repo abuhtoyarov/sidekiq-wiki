@@ -25,7 +25,7 @@ I strongly recommend avoid delaying methods on instances.  This stores object st
 
 ## Sidekiq::Worker
 
-User perform_at(time, *args) to schedule worker job execution at some point in the future.
+Use perform_at(time, *args) to schedule worker job execution at some point in the future.
 
 ```ruby
 class OffersGeneratorWorker
