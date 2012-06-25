@@ -27,4 +27,4 @@ def perform(card_charge_id)
 end
 ```
 
-What happens when the email fails to render due to a bug?  Will the `void_transaction` method handle the case where a charge has already been refunded?  You can use a database transaction to ensure data changes are rolled back if there is an error or you can write your code to be resilient in the face of errors.
+What happens when the email fails to render due to a bug?  Will the `void_transaction` method handle the case where a charge has already been refunded?  You can use a database transaction to ensure data changes are rolled back if there is an error or you can write your code to be resilient in the face of errors.  Just remember that Sidekiq will deliver your message **at least** once.
