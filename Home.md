@@ -6,6 +6,7 @@ Read for more info:
 
 * [Getting Started](wiki/Getting-Started)
 * [Advanced Options](wiki/Advanced-Options)
+* [Best Practices](wiki/Best-Practices)
 * [Delayed Extensions](wiki/Delayed-Extensions)
 * [Error Handling](wiki/Error-Handling)
 * [Resque Compatibility](wiki/Resque-Compatibility)
