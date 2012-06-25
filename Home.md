@@ -10,6 +10,7 @@ Read for more info:
 * [Error Handling](wiki/Error-Handling)
 * [Resque Compatibility](wiki/Resque-Compatibility)
 * [Deployment](wiki/Deployment)
+* [Scheduled Jobs](wiki/Scheduled-Jobs)
 * [Internals](wiki/Internals)
 * [Middleware](wiki/Middleware)
 * [Monitoring](wiki/Monitoring)
