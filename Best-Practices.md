@@ -1,6 +1,6 @@
 Follow these rules to improve your Sidekiq experience:
 
-1. Make your messages small and simple
+## 1. Make your messages small and simple
 
 Sidekiq persists the arguments to `perform_async` to Redis.  I see a lot of people do this:
 
@@ -15,7 +15,7 @@ What you are doing here is serializing the entire Quote object.  What if your qu
 SomeWorker.perform_async(quote_id)
 ```
 
-2. Make your jobs idempotent and transactional
+## 2. Make your jobs idempotent and transactional
 
 `Idempotency` means that your worker will safely process the same message twice.  For instance, with the error retry functionality, your message might be half-processed, throw an error, and then be re-processed over and over until it successfully completes.  Let's say you have a worker which voids a credit card transaction and emails the user to let them know the charge has been refunded:
 
