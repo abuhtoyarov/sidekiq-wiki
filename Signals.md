@@ -1,8 +1,8 @@
 Sidekiq responds to several signals.
 
-# INFO
+# TTIN
 
-Sidekiq will respond to SIGINFO by printing backtraces for all threads in the process.  This is useful for debugging if you have a Sidekiq process that appears to be dead or stuck.
+Sidekiq will respond to SIGTTIN by printing backtraces for all threads in the process.  This is useful for debugging if you have a Sidekiq process that appears to be dead or stuck.
 
 # USR1
 
