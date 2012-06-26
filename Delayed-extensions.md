@@ -35,7 +35,7 @@ class OffersGeneratorWorker
   end
 end
 
-OffersGeneratorWorker.perform_at(1.hour, Quote.find_by_id(1))
+OffersGeneratorWorker.perform_at(1.hour, quote.id)
 ```
 
 ## Troubleshooting
