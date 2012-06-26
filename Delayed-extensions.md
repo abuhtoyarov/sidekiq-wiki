@@ -30,7 +30,7 @@ Use perform_at(time, *args) to schedule worker job execution at some point in th
 ```ruby
 class OffersGeneratorWorker
   include Sidekiq::Worker
-  def perform(quote)
+  def perform(quote_id)
     ...
   end
 end
