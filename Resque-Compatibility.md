@@ -73,3 +73,7 @@ Don't forget to provide the `:url` if you're using a custom Redis url (see [Adva
 ## Plugins
 
 Sidekiq does not support Resque's callback-based plugins.  It provides a middleware API for registering your own plugins to execute code before/after a message is processed.
+
+## Limitations
+
+Jobs enqueued with the resque client API will not be automatically retried if they fail.  Please migrate your code to use the Sidekiq API to automatically pick up this feature.
