@@ -58,3 +58,13 @@ require 'sidekiq/testing/inline'
 ```
 
 Jobs will then be executed immediately when they are placed on the queue.
+
+### Testing ActiveMailer delay and delay_for methods
+
+You can access jobs by Sidekiq::Extensions::DelayedMailer
+
+```ruby
+assert_equal 0, Sidekiq::Extensions::DelayedMailer.jobs.size
+MyMailer.delay.send_welcome_email('foo@example.com')
+assert_equal 1, Sidekiq::Extensions::DelayedMailer.jobs.size
+```
