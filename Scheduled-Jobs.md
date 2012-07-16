@@ -14,5 +14,7 @@ For recurring tasks, I recommend using the `clockwork` or `whenever` gems which 
 Sidekiq checks for scheduled jobs every 15 seconds by default.  You can adjust this interval:
 
 ```ruby
-Sidekiq.options[:poll_interval] = 1
+Sidekiq.configure_server do |config|
+  config.poll_interval = 15
+end
 ```
