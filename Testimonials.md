@@ -1,5 +1,11 @@
 Have a great success story in rolling out Sidekiq?  Add it here!
 
+Chetan Muneshwar @chetanMM [BetterLabs](http://www.betterlabs.net)
+> we replaced Cron based backup Rsync scripts to Sidekiq with clockwork scheduler.
+> we attempted Sidekiq with standalone ruby and its worked.
+> [Sidekiq_Ruby_Standalone ](git://github.com/chetu/sidekiq_ruby_standalone.git) (dirty sample code)   
+> its perfect for background.
+
 Andre Arko, @indirect, [Plex](http://plexapp.com):
 
 > we replaced 12-15 EC2 medium instances running 4 delayed_job processes each with a single EC2 medium instance running 4 sidekiq workers with 25 concurrency each. The final tally is something like $2500 less per month in EC2 costs.
