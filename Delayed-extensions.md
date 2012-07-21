@@ -5,8 +5,8 @@ Sidekiq includes a similar feature to DelayedJob which allows you to make Active
 Use `delay` to deliver your emails asynchronously.  Use `delay_for(interval)` to deliver the email at some point in the future.
 
 ```ruby
-UserMailer.delay.welcome_email(@user)
-UserMailer.delay_for(5.days).find_more_friends_email(@user)
+UserMailer.delay.welcome_email(@user.id)
+UserMailer.delay_for(5.days).find_more_friends_email(@user.id)
 ```
 
 You can also easily extend the devise gem to [send emails using sidekiq](devise).
