@@ -1,24 +1,5 @@
 Sidekiq has a similar notion of middleware to Rack: these are small bits of code that can implement functionality.  Sidekiq breaks middleware into client-side and server-side.  Client-side middleware runs around the pushing of the message to Redis and allows you to modify/stop the message before it gets pushed.
 
-# Examples
-
-Sidekiq provides a "UniqueJobs" client-side middleware that checks to ensure that there is not already a duplicate message enqueued and awaiting processing in the last 30 minutes.  If it does exist, it stops the message from going to Redis.
-
-```ruby
-class Sidekiq::Middleware::Client::UniqueJobs
-  HASH_KEY_EXPIRATION = 30 * 60
-  def call(worker_class, msg, queue)
-    payload_hash = Digest::MD5.hexdigest(MultiJson.encode(msg))
-    Sidekiq.redis do |redis|
-      return if redis.get(payload_hash)
-      redis.setex(payload_hash, HASH_KEY_EXPIRATION, 1)
-    end
-
-    yield
-  end
-end
-```
-
 Server-side middleware runs 'around' message processing.  The error notification feature is implemented as a simple middleware.  Writing your own middleware is easy; this is the server-side middleware which ensures that ActiveRecord connections are closed after each message is processed:
 
 ```ruby
@@ -80,24 +61,6 @@ If you need to remove a middleware for some reason, you can do this in your conf
 Sidekiq.configure_server do |config|
   config.server_middleware do |chain|
     chain.remove Sidekiq::Middleware::Server::RetryJobs
-  end
-end
-```
-
-**UniqueJobs is no longer a default middleware**, so you will need to add it to the middleware chain if you intend to use it. You will need to add it to both the server and the client:
-
-```ruby
-Sidekiq.configure_server do |config|
-  require 'sidekiq/middleware/server/unique_jobs'
-  config.server_middleware do |chain|
-    chain.add Sidekiq::Middleware::Server::UniqueJobs
-  end
-end
-
-Sidekiq.configure_client do |config|
-  require 'sidekiq/middleware/client/unique_jobs'
-  config.client_middleware do |chain|
-    chain.add Sidekiq::Middleware::Client::UniqueJobs
   end
 end
 ```
