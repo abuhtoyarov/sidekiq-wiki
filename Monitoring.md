@@ -42,6 +42,7 @@ class AdminConstraint
 end
 
 # config/routes.rb
+require "admin_constraint"
 mount Sidekiq::Web => '/sidekiq', :constraints => AdminConstraint.new
 ```
 
