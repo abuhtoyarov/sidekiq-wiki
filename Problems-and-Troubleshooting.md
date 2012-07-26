@@ -12,6 +12,7 @@ Most popular Rubygems are thread-safe in my experience.  A few exceptions to thi
 * aws-s3 (For S3 and other AWS work, use [Fog](https://github.com/fog/fog) instead, it is substantially better and under active development (aws-s3 is old and hasn't been updated in years). There is a [guide to using S3 with Fog](https://github.com/fog/fog/blob/master/docs/storage/index.markdown) available, and it has been tested to be thread safe).
 * cocaine (used by paperclip)
 * graylog
+* newrelic_rpm (please contact support@newrelic.com and tell them you'd like support for threaded Ruby!)
 
 ## Writing thread-safe code
 
@@ -44,6 +45,25 @@ end
 # ActiveRecord
 
 Take care to avoid unsafe code related to the ActiveRecord database connection or connection pool.  Calls like ```verify_active_connections!``` manipulate the ConnectionPool in a thread-unsafe way.  Avoid these calls from inside of your jobs' ```perform``` method.  See [issue #267](https://github.com/mperham/sidekiq/issues/267) for an example.
+
+Sidekiq is so fast that it is quite easy to get transactional race conditions where a job will try to access a database record that has not committed yet.  The clean solution is to use `after_commit`:
+
+```ruby
+class User < ActiveRecord::Base
+  after_commit :greet, :on => :create
+
+  def greet
+    UserMailer.delay.send_welcome_email(self.id)
+  end
+```
+
+If you aren't using ActiveRecord models, use a scheduled perform to run after you can be sure the transaction has committed:
+
+```ruby
+MyWorker.perform_in(5.seconds, 1, 2, 3)
+```
+
+Either way, Sidekiq's retry mechanism's got your back.  The first time might fail with RecordNotFound but the retry will succeed.
 
 # Actor Problems
 
