@@ -55,6 +55,7 @@ class User < ActiveRecord::Base
   def greet
     UserMailer.delay.send_welcome_email(self.id)
   end
+end
 ```
 
 If you aren't using ActiveRecord models, use a scheduled perform to run after you can be sure the transaction has committed:
