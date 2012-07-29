@@ -8,7 +8,7 @@ Most popular Rubygems are thread-safe in my experience.  A few exceptions to thi
 
 * Many mongo drivers/ODMs
 * right_aws
-* aws-sdk
+* aws-sdk (According to a somewhat old post in the discussion group, this gem is thread-safe with the exception of the use of autoload.  More details [here](https://forums.aws.amazon.com/thread.jspa?messageID=290781&#290781).  Explicitly calling AWS.eager_autoload! during initialization should allow it to be used with Sidekiq)
 * aws-s3 (For S3 and other AWS work, use [Fog](https://github.com/fog/fog) instead, it is substantially better and under active development (aws-s3 is old and hasn't been updated in years). There is a [guide to using S3 with Fog](https://github.com/fog/fog/blob/master/docs/storage/index.markdown) available, and it has been tested to be thread safe).
 * cocaine (used by paperclip)
 * graylog
