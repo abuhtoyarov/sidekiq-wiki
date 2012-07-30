@@ -10,11 +10,14 @@ Also see the Devise Wiki Page to this topic: [How To: Send devise emails in back
 gem "devise-async"
 ```
 
-Configure Devise to use the proxy mailer.
+Include `Devise::Async::Model` to your Devise model when using Devise >= 2.1.1
 
 ```ruby
-# config/initializers/devise.rb
-config.mailer = "Devise::Async::Proxy"
+class User < ActiveRecord::Base
+  devise :database_authenticatable, :confirmable # etc ...
+
+  include Devise::Async::Model # should be below call to `devise`
+end
 ```
 
 And finally tell DeviseAsync to use Sidekiq to enqueue the emails.
