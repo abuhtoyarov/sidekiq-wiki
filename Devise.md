@@ -2,7 +2,8 @@ If you use the [devise](https://github.com/plataformatec/devise) gem to manage a
 
 ## Use `devise-async`
 
-Add the gem to your Gemfile
+Add the gem [devise-async](https://github.com/mhfs/devise-async/) to your Gemfile.  
+Also see the Devise Wiki Page to this topic: [How To: Send devise emails in background (Resque, Sidekiq and Delayed::Job)](https://github.com/plataformatec/devise/wiki/How-To:-Send-devise-emails-in-background-(Resque,-Sidekiq-and-Delayed::Job))
 
 ```ruby
 # Gemfile
