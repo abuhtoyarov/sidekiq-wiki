@@ -39,3 +39,11 @@ If you want a queueing system that uses X, use a queuing system that uses X!  Si
 ## Why am I seeing a lot of "Can't find ModelName with ID=12345" errors with Sidekiq?
 
 Your client is creating the Model instance within a transaction and pushing a job to Sidekiq.  Sidekiq is trying to execute your job before the transaction has actually committed.  Use Rails's `after_commit :on => :create` hook or move the job creation outside of the transaction block.
+
+## How can I process a certain queue in serial?
+
+You can't, by design.  Sidekiq is designed for asynchronous processing of jobs that can be completed in isolation and independent of each other.  Jobs will be popped off of Redis in the order in which they were pushed but there's no guarantee that Job #1 will execute fully before Job #2 is started.
+
+If you need serial execution, you should look into other systems which give those types of guarantees.
+
+Note you can create a Sidekiq process dedicated to processing a queue with a single worker.  This will give you serial execution but it's a hack.
