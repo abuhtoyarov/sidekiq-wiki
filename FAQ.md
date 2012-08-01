@@ -35,3 +35,7 @@ In short, MT Resque: a quick hack to save one client a lot of money, Sidekiq: th
 Not really.  Redis provides me with an efficient set of data structures to build functionality on top of.  I'd need to abstract those structures to an API, write adapters for each system, test on various versions and then document functional and performance limitations of each system.  Just so some small percentage of my user base can avoid Redis.
 
 If you want a queueing system that uses X, use a queuing system that uses X!  Sidekiq's mantra is **simple and efficient**.  Redis is both.  Abstracting data storage is neither.
+
+## Why am I seeing a lot of "Can't find ModelName with ID=12345" errors with Sidekiq?
+
+Your client is creating the Model instance within a transaction and pushing a job to Sidekiq.  Sidekiq is trying to execute your job before the transaction has actually committed.  Use Rails's `after_commit :on => :create` hook or move the job creation outside of the transaction block.
