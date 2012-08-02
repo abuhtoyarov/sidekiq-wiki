@@ -46,6 +46,8 @@ end
 
 Take care to avoid unsafe code related to the ActiveRecord database connection or connection pool.  Calls like ```verify_active_connections!``` manipulate the ConnectionPool in a thread-unsafe way.  Avoid these calls from inside of your jobs' ```perform``` method.  See [issue #267](https://github.com/mperham/sidekiq/issues/267) for an example.
 
+## "Cannot find ModelName with ID=12345"
+
 Sidekiq is so fast that it is quite easy to get transactional race conditions where a job will try to access a database record that has not committed yet.  The clean solution is to use `after_commit`:
 
 ```ruby
@@ -65,9 +67,3 @@ MyWorker.perform_in(5.seconds, 1, 2, 3)
 ```
 
 Either way, Sidekiq's retry mechanism's got your back.  The first time might fail with RecordNotFound but the retry will succeed.
-
-# Actor Problems
-
-__attempted to call a dead actor__
-
-Actors most often die due to Ruby's small Fiber stack size.  One cause is parsing large JSON message payloads.  See [issue #233](https://github.com/mperham/sidekiq/issues/233) for more detail.
