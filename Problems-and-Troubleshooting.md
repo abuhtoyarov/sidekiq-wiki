@@ -16,7 +16,7 @@ Most popular Rubygems are thread-safe in my experience.  A few exceptions to thi
 
 ## Writing thread-safe code
 
-Well-factored code is typically thread-safe without any changes.  Always prefer instance variables and methods to class variables and methods, for instance.
+Well-factored code is typically thread-safe without any changes.  Always prefer instance variables and methods to class variables and methods, for instance. Also remember that Ruby's `require` statement is not atomic, so you should require any files your threads will need before your worker starts up, as explained in [this Stack Overflow answer](http://stackoverflow.com/questions/2837912/is-autoload-thread-safe-in-ruby-1-9#answer-6555010).
 
 Any other tips or notes?  Please add it to this page.
 
