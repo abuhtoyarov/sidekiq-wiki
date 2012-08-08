@@ -13,6 +13,7 @@ Most popular Rubygems are thread-safe in my experience.  A few exceptions to thi
 * cocaine (used by paperclip)
 * graylog
 * newrelic_rpm (please contact support@newrelic.com and tell them you'd like support for threaded Ruby!)
+* pg (the postgres driver, make sure `PG.threadsafe?` returns true)
 
 ## Writing thread-safe code
 
