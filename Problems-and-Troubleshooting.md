@@ -16,7 +16,7 @@ Most popular Rubygems are thread-safe in my experience.  A few exceptions to thi
 Some gems can be troublesome:
 
 * pg (the postgres driver, make sure `PG.threadsafe?` returns true)
-* RMagick (see [#338](../issues/338))
+* RMagick (see [#338](../issues/338), try mini_magick instead)
 
 ## Writing thread-safe code
 
