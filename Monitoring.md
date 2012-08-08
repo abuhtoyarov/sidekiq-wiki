@@ -66,3 +66,9 @@ run Sidekiq::Web
 If you do everything right, you should see this in your browser:
 
 ![Web UI](https://github.com/mperham/sidekiq/raw/master/examples/web-ui.png)
+
+# Nagios
+
+Here is a nagios check that validates that a queue depth is within given range. This is a shell script that uses redis-cli and does not have any dependency on ruby.
+
+[check_sidekiq_queue](https://github.com/wanelo/nagios-checks/blob/master/check_sidekiq_queue)
