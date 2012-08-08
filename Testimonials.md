@@ -23,3 +23,7 @@ Mustafa Turan, @mustafaturan, [dakick.com](http://dakick.com):
 Kevin Menard, @nirvdrum, [Mogotest](http://mogotest.com):
 
 > We perform a lot of work as we test Web sites, including lots of I/O wait on external services and some rigorous calculations during data analysis.  We segment logical "test runs" (what our customers see) into many subtasks to run in parallel.  With Sidekiq we can process 3.5x - 5x as many jobs per EC2 c1.medium than we could with Resque.  Plus with a long-lived process, we benefit from JITing on the JVM over the length of a deploy, speeding up our calculations.  The switch was a big win all around.
+
+Geoff Wright, @geoffw8, [weartolook](http://weartolook.com)
+
+> We run a lot of jobs: image fetching and processing, mail sending, product classification on lots of different fronts and checking if a product is still available. We had jobs running via Resque on our main app server, we could run ~10 workers before things started affecting the web experience. We have just set up a second, dedicated job server running Sidekiq (32GB RAM, 3.2 Quad-core i7) and I'm yet to find our upper limit. I am currently running 200 jobs, the load average is just over 1 and I'm using around 6.5GB RAM.
