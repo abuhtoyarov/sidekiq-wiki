@@ -69,6 +69,6 @@ If you do everything right, you should see this in your browser:
 
 # Nagios
 
-Here is a nagios check that validates that a queue depth is within given range. This is a shell script that uses redis-cli and does not have any dependency on ruby.
+Below is a collection of nagios checks that includes [check_sidekiq_queue](https://github.com/wanelo/nagios-checks/blob/master/check_sidekiq_queue) script, which validates that a given queue depth is within a particular range. It's a simple shell script that uses redis-cli command line tool, and does not have any dependency on ruby.
 
-[check_sidekiq_queue](https://github.com/wanelo/nagios-checks/blob/master/check_sidekiq_queue)
+[https://github.com/wanelo/nagios-checks](https://github.com/wanelo/nagios-checks)
