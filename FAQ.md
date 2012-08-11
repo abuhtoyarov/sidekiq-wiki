@@ -20,6 +20,8 @@ girl_friday uses the same underlying design as Sidekiq, threads and actors, but 
 
 I don't feel scheduling is something to build into Sidekiq core but I've written [a basic example](/mperham/sidekiq/blob/master/examples/scheduling.rb) of how I would use the `whenever` gem to kick off jobs in Sidekiq.  [sidekiq-scheduler](https://github.com/yabawock/sidekiq-scheduler) is another project which wraps Sidekiq and allows scheduling jobs at arbitrary times in the future.
 
+Update: Sidekiq 2.0 added scheduled jobs. https://github.com/mperham/sidekiq/wiki/Scheduled-Jobs
+
 ## Why Sidekiq over Multi-threaded Resque?
 
 Back at Carbon Five I worked on [improving Resque to use threads instead of forking](http://blog.carbonfive.com/2011/09/16/improving-resques-memory-efficiency/). That project was the basis for Sidekiq. I would suggest using Sidekiq over that fork of Resque for a few reasons:
