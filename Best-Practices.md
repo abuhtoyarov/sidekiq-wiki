@@ -28,3 +28,7 @@ end
 ```
 
 What happens when the email fails to render due to a bug?  Will the `void_transaction` method handle the case where a charge has already been refunded?  You can use a database transaction to ensure data changes are rolled back if there is an error or you can write your code to be resilient in the face of errors.  Just remember that Sidekiq will deliver your job **at least** once.
+
+## 3. Embrace Concurrency
+
+Sidekiq is designed for parallel execution so design your jobs so you can run in lots of them parallel.  Sidekiq has basic features for tuning concurrency (e.g. targeting a sidekiq process at a queue with a defined number of workers) but your system architecture is much simpler if you don't have such specialization.
