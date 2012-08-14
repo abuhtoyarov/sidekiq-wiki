@@ -45,7 +45,7 @@ By default, Sidekiq's server middleware includes the following:
         m.add Sidekiq::Middleware::Server::Logging
         m.add Sidekiq::Middleware::Server::RetryJobs
         m.add Sidekiq::Middleware::Server::ActiveRecord
-        m.add Middleware::Server::Timeout
+        m.add Sidekiq::Middleware::Server::Timeout
       end
     end
 
