@@ -41,7 +41,7 @@ By default, Sidekiq's server middleware includes the following:
 
     def self.default_middleware
       Sidekiq::Middleware::Chain.new do |m|
-        m.add Sidekiq::Middleware::Server::ExceptionHandler
+        m.add Sidekiq::ExceptionHandler
         m.add Sidekiq::Middleware::Server::Logging
         m.add Sidekiq::Middleware::Server::RetryJobs
         m.add Sidekiq::Middleware::Server::ActiveRecord
