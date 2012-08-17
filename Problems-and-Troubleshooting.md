@@ -71,3 +71,15 @@ MyWorker.perform_in(5.seconds, 1, 2, 3)
 ```
 
 Either way, Sidekiq's retry mechanism's got your back.  The first time might fail with RecordNotFound but the retry will succeed.
+
+# Heroku + Redis To Go
+
+## "ERR max number of clients reached"
+
+You've hit the max number of Redis connections allowed by your plan: https://addons.heroku.com/redistogo
+
+Limit the number of redis connections per process in config/sidekiq.yml. For example, setting concurrency to 25 allows Sidekiq to work with the Nano plan.
+
+```yml
+:concurrency:  25
+```
