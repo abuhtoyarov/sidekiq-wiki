@@ -81,5 +81,5 @@ You've hit the max number of Redis connections allowed by your plan: https://add
 Limit the number of redis connections per process in config/sidekiq.yml. For example, setting concurrency to 25 allows Sidekiq to work with the Nano plan.
 
 ```yml
-:concurrency:  25
+:concurrency:  10
 ```
