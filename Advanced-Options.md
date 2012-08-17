@@ -58,6 +58,12 @@ production:
   pool: 25
 ```
 
+If you're running on [Heroku](http://heroku.com), you can't rely on the `config/database.yml` because it is overwritten during slug compilation. Instead you need to _hack_ your `DATABASE_URL` environment variable:
+
+```bash
+heroku config -s | awk '/^DATABASE_URL=/{print $0 "?pool=25"}' | xargs heroku config:add
+```
+
 ## Connection Pooling
 
 sidekiq includes the [connection_pool gem](/mperham/connection_pool) which your Workers can use.  With a connection pool, you can share a limited number of I/O connections among a larger number of threads.  
