@@ -78,8 +78,10 @@ Either way, Sidekiq's retry mechanism's got your back.  The first time might fai
 
 You've hit the max number of Redis connections allowed by your plan: https://addons.heroku.com/redistogo
 
-Limit the number of redis connections per process in config/sidekiq.yml. For example, setting concurrency to 10 allows Sidekiq to work with the Nano plan.
+Limit the number of redis connections per process in config/sidekiq.yml. For example, if you're on Redis To Go's free Nano plan and want to use the Sidekiq web client, you'll have to set the concurrency all the way down to 1.
 
 ```yml
-:concurrency:  10
+:concurrency:  1
 ```
+
+See #117 for a discussion on the topic.
