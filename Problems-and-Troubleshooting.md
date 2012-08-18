@@ -17,6 +17,7 @@ Some gems can be troublesome:
 
 * pg (the postgres driver, make sure `PG.threadsafe?` returns true)
 * RMagick (see [#338](../issues/338), try mini_magick instead)
+* oj JSON parser (see [#354](../issues/354) or related oj issue https://github.com/ohler55/oj/issues/33)
 
 ## Writing thread-safe code
 
