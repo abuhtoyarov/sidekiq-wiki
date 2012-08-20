@@ -27,3 +27,7 @@ Kevin Menard, @nirvdrum, [Mogotest](http://mogotest.com):
 Geoff Wright, @geoffw8, [weartolook](http://weartolook.com)
 
 > We run a lot of jobs: image fetching and processing, mail sending, product classification on lots of different fronts and checking if a product is still available. We had jobs running via Resque on our main app server, we could run ~10 workers before things started affecting the web experience. We have just set up a second, dedicated job server running Sidekiq (32GB RAM, 3.2 Quad-core i7) and I'm yet to find our upper limit. I am currently running 200 jobs, the load average is just over 1 and I'm using around 6.5GB RAM.
+
+Avishai Weiss, @apartable, [Apartable](http://apartable.com)
+
+> We run several background jobs to process images, update stats and the like. Prior to Sidekiq, I was using Resque, and very quickly hit a wall, but migrating to Sidekiq helped reduce the load on the utility machine tremendously. So far so good!
