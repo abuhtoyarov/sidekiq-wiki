@@ -27,7 +27,7 @@ Any other tips or notes?  Please add it to this page.
 
 # Forking
 
-When using Passenger or Unicorn, you should configure the Sidekiq client within a block that runs after the child process is forked.
+When using Passenger or Unicorn, you should configure the Sidekiq client within a block that runs after the child process is forked. If you use custom connection arguments like namespace for the server you must adjust the below code snippets to fit your setup:
 
 ```ruby
 # config/unicorn.rb
