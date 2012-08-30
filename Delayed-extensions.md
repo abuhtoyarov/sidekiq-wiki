@@ -23,9 +23,17 @@ User.delay_for(2.weeks).whatever
 
 I strongly recommend avoid delaying methods on instances.  This stores object state in Redis and which can get out of date, causing stale data problems.
 
+## Class Methods
+
+Any class method can be delayed:
+
+```ruby
+MyClass.delay.some_method(1, 'bob', true)
+```
+
 ## Sidekiq::Worker
 
-Use perform_at(time, *args) to schedule worker job execution at some point in the future.
+Use perform_in(time, *args) to schedule worker job execution at some point in the future.
 
 ```ruby
 class OffersGeneratorWorker
@@ -35,7 +43,7 @@ class OffersGeneratorWorker
   end
 end
 
-OffersGeneratorWorker.perform_at(1.hour, quote.id)
+OffersGeneratorWorker.perform_in(1.hour, quote.id)
 ```
 
 ## Troubleshooting
