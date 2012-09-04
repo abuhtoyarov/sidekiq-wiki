@@ -22,6 +22,10 @@ Add the following to your `config/routes.rb`:
 
 In a production application you'll likely want to protect access to this information. You can use the constraints feature of routing to accomplish this:
 
+#### Devise
+
+Checks a `User` model instance that responds to `admin?`
+
 ```ruby
 constraint = lambda { |request| request.env["warden"].authenticate? and request.env['warden'].user.admin? }
 constraints constraint do
@@ -29,7 +33,7 @@ constraints constraint do
 end
 ```
 
-The above example uses Devise and checks a `User` model instance that responds to `admin?`.  Here's an example using Authlogic:
+#### Authlogic
 
 ```ruby
 # lib/admin_constraint.rb
@@ -45,6 +49,26 @@ end
 require "admin_constraint"
 mount Sidekiq::Web => '/sidekiq', :constraints => AdminConstraint.new
 ```
+
+#### Restful Authenication
+
+Checks a `User` model instance that responds to `admin?`
+
+```
+# lib/admin_constraint.rb
+class AdminConstraint
+  def matches?(request)
+    return false unless request.session[:user_id]
+    user = User.find request.session[:user_id]
+    user && user.admin?
+  end
+end
+
+# config/routes.rb
+require "admin_constraint"
+mount Sidekiq::Web => '/sidekiq', :constraints => AdminConstraint.new
+```
+
 
 # Standalone
 
