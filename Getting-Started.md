@@ -25,6 +25,16 @@ end
 HardWorker.perform_async('bob', 5)
 ```
 
+You can also send messages by calling the `delayed` method on an instance variable or class method:
+
+```ruby
+# instance variable
+@user.delayed.do_some_stuff(20)
+
+# or class method
+or User.delayed.do_some_stuff(@user.id, 20)
+```
+
 4) Start sidekiq from the root of your Rails application so the message will be processed:
 
 ```
