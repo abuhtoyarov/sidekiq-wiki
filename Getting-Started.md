@@ -19,7 +19,13 @@ class HardWorker
 end
 ```
 
-3) Send a message to be processed asynchronously:
+3) If using Redis-To-Go, add an initializer (e.g. 'config/initializers/redistogo.rb') to configure its URL:
+
+```
+ENV["REDISTOGO_URL"] = 'redis://username:password@domain.com:port/'
+```
+
+4) Send a message to be processed asynchronously:
 
 ```ruby
 HardWorker.perform_async('bob', 5)
@@ -31,7 +37,7 @@ You can also send messages by calling the `delay` method on a class method:
 User.delay.do_some_stuff(current_user.id, 20)
 ```
 
-4) Start sidekiq from the root of your Rails application so the message will be processed:
+5) Start sidekiq from the root of your Rails application so the message will be processed:
 
 ```
 sidekiq
