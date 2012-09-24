@@ -5,7 +5,8 @@ Sidekiq comes with a Sinatra application that can display the current state of a
 Add `slim` and `sinatra` (and `sprockets` if you are on Rails 3.0) to your Gemfile
 
 ```ruby
-gem 'slim'
+# Latest slim(1.3.1) currently not compatible 
+gem 'slim', '<= 1.3.0'
 # if you require 'sinatra' you get the DSL extended to Object
 gem 'sinatra', :require => nil
 ```
