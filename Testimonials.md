@@ -31,3 +31,7 @@ Geoff Wright, @geoffw8, [weartolook](http://weartolook.com)
 Avishai Weiss, @apartable, [Apartable](http://apartable.com)
 
 > We run several background jobs to process images, update stats and the like. Prior to Sidekiq, I was using Resque, and very quickly hit a wall, but migrating to Sidekiq helped reduce the load on the utility machine tremendously. So far so good!
+
+David Celis, @davidcelis, [goodbre.ws](https://goodbre.ws/about)
+
+> Went from having only two resque workers processing jobs to being able to have 25 workers in one process with a much lower memory footprint.
