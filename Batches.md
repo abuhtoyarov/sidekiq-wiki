@@ -1,0 +1,59 @@
+Batches are Sidekiq's term for a collection of jobs which can be monitored as a group.
+
+**This feature is only available in Sidekiq Pro**
+
+## Overview
+
+At The Clymb, we upload a lot of Excel spreadsheets to load data into our database.  These spreadsheets might have hundreds of rows, each row requiring a few seconds of processing.  I don't want to process the file synchronously (the web browser will time out after 60 seconds) and I don't want to spin off the upload as a single Sidekiq job (there's no performance benefit to serial execution).  Instead I want to break up the Excel spreadsheet into one job per row and get the benefit of parallelism to massively speed up the data load time.  But how do I know when the entire thing is done?  How do I track the progress?
+
+This is what **batches** allow you to do!
+
+```ruby
+batch = Sidekiq::Batch.new
+batch.notify(:email, :to => 'me@example.org')
+batch.jobs do
+  rows.each { |row| RowWorker.perform_async(row) }
+end
+puts "Just started Batch #{batch.bid}"
+```
+
+Here we've created a new Batch, told it to notify us via email when it's complete and then filled it with jobs to perform.  The `bid`, or Batch ID, is the unique identifier for a Batch.
+
+## Setup
+
+You must have the batch middleware installed for Batches to work:
+
+```ruby
+Sidekiq.configure_client do |config|
+  config.client_middleware do |chain|
+    chain.add Sidekiq::Middleware::Client::Batch
+  end
+end
+Sidekiq.configure_server do |config|
+  config.server_middleware do |chain|
+    chain.add Sidekiq::Middleware::Server::Batch
+  end
+end
+```
+
+## Status
+
+To fetch the status for a Batch programmatically, you use `Sidekiq::Batch::Status`:
+
+```ruby
+status = Sidekiq::Batch::Status.new(bid)
+status.total # jobs in the batch => 98
+status.failures # failed jobs so far => 5
+status.pending # jobs which have not succeeded yet => 17
+status.created_at # => 2012-09-04 21:15:05 -0700
+status.complete? # if all jobs have executed at least once => false
+status.join # blocks until the batch is considered complete, note that some jobs might have failed
+```
+
+## Notifications
+
+Sidekiq can notify you when a Batch is complete.  See [Notifications](Notifications) for more detail.
+
+## Monitoring
+
+The Sidekiq Web UI has an overview for Batches which gives you the current status of all Batches in the system along with a Batch details page which shows any errors associated with jobs in the Batch.
