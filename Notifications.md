@@ -1,0 +1,80 @@
+**This feature is only available in Sidekiq Pro**
+
+Sidekiq will optionally send notifications when a Batch is complete.  **A batch is complete when all of its jobs have executed once.**  If a batch has five jobs and four finish successfully and one raises an error, that batch is considered complete, even though that one job might be retried for the next few days.
+
+```ruby
+batch = Sidekiq::Batch.new
+batch.notify(:campfire)
+batch.notify(:email, :to => 'bob@example.org')
+batch.notify(:webhook, :url => 'https://acmecorp.com/batch/done')
+batch.jobs do
+  # you can mix and match workers as necessary
+  10.times do |idx|
+    IndexWorker.perform_async(idx)
+  end
+  SomeClass.delay.some_method
+end
+```
+
+This will ping Campfire, send an email to bob@example.org and POST a JSON payload to a URL.
+
+# Configuration
+
+Global notification configuration can be done in an initializer:
+
+```ruby
+Sidekiq.options[:web] = 'https://example.org/sidekiq' # optional location of Sidekiq-Web for linking to batch status
+Sidekiq.options[:notifications][:campfire] = { 
+  :subdomain => 'acmecorp', 
+  :roomid => 111111,
+  :token => '417',
+}
+Sidekiq.options[:notifications][:webhook] = { 
+  :url => 'https://default/url', 
+  :username => 'mike', # optional, for Basic Auth support
+  :password => 'xyzzy',
+}
+Sidekiq.options[:notifications][:email] = { 
+  :to => 'you@example.com',
+  :via => :smtp,
+  :via_options => {
+    :address        => 'smtp.yourserver.com',
+    :port           => '25',
+    :user_name      => 'user',
+    :password       => 'password',
+    :authentication => :plain, # :plain, :login, :cram_md5, no auth by default
+    :domain         => "localhost.localdomain" # the HELO domain provided by the client to the server
+  }
+}  
+```
+
+Sidekiq uses [Pony](https://github.com/benprew/pony) to send emails.  The options hash above is passed directly to the `Pony.mail` method so any configuration options for Pony can easily be changed.  See the Pony documentation for further details.
+
+# Job-Specific Configuration
+
+```ruby
+batch.notify(:campfire)
+batch.notify(:email, :to => 'bob@example.org')
+```
+
+If you want to override the global configuration, just pass the same options into the `Batch#notify` method.  Sidekiq will merge the options so they override any global defaults.
+
+# Pub/Sub
+
+The result of every batch and batch job is sent to the `batch-#{bid}` channel in Redis.  If you want to follow the progress of a batch **in real-time**, your code can subscribe to that channel and update the user.  Sidekiq sends three messages:
+
+ * `+` - a job succeeded
+ * `-` - a job failed (and might be retried)
+ * `!` - the batch is considered complete now (all jobs have executed)
+
+```ruby
+# NB: this is a blocking, infinite loop.
+Sidekiq.redis do |conn|
+  conn.psubscribe("batch-*") do |on|
+    on.pmessage do |pattern, channel, msg|
+      # channel = 'batch-123456789'
+      # msg = '-', '+' or '!'
+    end
+  end
+end
+```
