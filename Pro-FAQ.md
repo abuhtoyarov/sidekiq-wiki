@@ -1,0 +1,17 @@
+## Do I have to buy Sidekiq Pro?
+
+- Do you need any of the features in Sidekiq Pro?
+- Do you find LGPL license terms unacceptable?
+- Do you need or want to ensure excellent support for Sidekiq in the future?
+
+If you answered No to all three questions then plain old Sidekiq is free and a perfect fit for you!  Please use it and enjoy it.
+
+## How many licenses do I need to buy?
+
+Every organization that runs Sidekiq Pro for their own benefit must purchase a license.
+
+- GitHub runs *.github.com.  They need one license for their entire site.
+- GitHub sells GitHub Enterprise to various customers.  They need one license **per customer** because the product is installed and run locally by the customer.
+- Pivotal Labs builds websites on behalf of customers.  They need one license **per customer** because the customer is the one getting the benefit of Sidekiq.
+
+Volume discounts are available.
