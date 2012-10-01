@@ -21,3 +21,9 @@ Read for more info:
 * [Testing](wiki/Testing)
 * [Problems and Troubleshooting](wiki/Problems-and-Troubleshooting)
 * [Testimonials](wiki/Testimonials) - Sidekiq success stories, add yours!
+
+## Sidekiq Pro
+
+* [Batches](wiki/Batches)
+* [Notifications](wiki/Notifications)
+* [Metrics](wiki/Metrics)
