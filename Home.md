@@ -27,3 +27,4 @@ Read for more info:
 * [Batches](wiki/Batches)
 * [Notifications](wiki/Notifications)
 * [Metrics](wiki/Metrics)
+* [Pro FAQ](wiki/Pro-FAQ)
