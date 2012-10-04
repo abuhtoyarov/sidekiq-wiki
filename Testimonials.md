@@ -6,7 +6,7 @@ Andre Arko, @indirect, [Plex](http://plexapp.com):
 
 James Hu, @axsuul, [Jellibug](http://jellibug.com):
 
-> we process *tens* of *millions* of jobs everyday just on the data we get from social media providers like Twitter and Instagram. Sidekiq allows us to do it all on one VPS.
+> we process **millions** of jobs everyday just on the data we get from social media providers like Twitter and Instagram. Sidekiq allows us to do it all on one VPS.
 
 Fredrik Bjork, @fbjork, [Banjo](http://ban.jo):
 
