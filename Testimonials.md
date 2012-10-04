@@ -4,6 +4,10 @@ Andre Arko, @indirect, [Plex](http://plexapp.com):
 
 > we replaced 12-15 EC2 medium instances running 4 delayed_job processes each with a single EC2 medium instance running 4 sidekiq workers with 25 concurrency each. The final tally is something like $2500 less per month in EC2 costs.
 
+James Hu, @axsuul, [Jellibug](http://jellibug.com):
+
+> we process *tens* of *millions* of jobs everyday just on the data we get from social media providers like Twitter and Instagram. Sidekiq allows us to do it all on one VPS.
+
 Fredrik Bjork, @fbjork, [Banjo](http://ban.jo):
 
 > we went from around 160 dynos down to 10 now.
