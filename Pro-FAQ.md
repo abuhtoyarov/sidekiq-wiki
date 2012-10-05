@@ -18,4 +18,4 @@ Volume discounts are available.
 
 ## What is the buying process?
 
-Click the Buy Now button and put in your info.  Your payment can take up to 2-3 business days to clear.  Once cleared, I'll generate your download URL and email it to you.
+Click the [Buy Now](http://sidekiq.org/pro) button and put in your info.  Your payment can take up to 2-3 business days to clear.  Once cleared, I'll generate your download URL and email it to you.
