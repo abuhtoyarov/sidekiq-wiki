@@ -15,3 +15,7 @@ Every organization that runs Sidekiq Pro for their own benefit must purchase a l
 - Pivotal Labs builds websites on behalf of customers.  They need one license **per customer** because the customer is the one getting the benefit of Sidekiq.
 
 Volume discounts are available.
+
+## What is the buying process?
+
+Click the Buy Now button and put in your info.  Your payment can take up to 2-3 business days to clear.  Once cleared, I'll generate your download URL and email it to you.
