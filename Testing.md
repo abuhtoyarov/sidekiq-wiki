@@ -57,7 +57,7 @@ As of version 1.2.0 you can run Sidekiq workers inline in your tests by requirin
 require 'sidekiq/testing/inline'
 ```
 
-Jobs will then be executed immediately when they are placed on the queue.
+Jobs will then be executed immediately when they are placed on the queue.  **Inline testing is mutually exclusive with `sidekiq/testing`.**  Your test suite should use one or the other.
 
 ### Testing ActiveMailer delay and delay_for methods
 
