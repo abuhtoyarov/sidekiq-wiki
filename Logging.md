@@ -21,3 +21,11 @@ To log to a file rather than STDOUT, just redirect STDOUT on the command line:
 ```
 bundle exec sidekiq ... >> log/sidekiq.log 2>&1
 ```
+
+# Syslog
+
+Redirect Sidekiq's output to the `logger` UNIX command to send it to syslog with a 'sidekiq' tag.
+
+```
+bundle exec sidekiq 2>&1 | logger -t sidekiq
+```
