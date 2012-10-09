@@ -20,6 +20,8 @@ end
 
 If you're running a multi-threaded Rails/ruby process for the client, the default size is (Sidekiq.options[:concurrency] + 2), which is a good default. You can lower this if you need to, but setting it too low will cause the client threads to fight over too few connections.
 
+Alternatively, you could set the namespace by defining `:namespace` option in [`config/sidekiq.yml`](/mperham/sidekiq/blob/master/examples/config.yml). Please see [Deployment](https://github.com/mperham/sidekiq/wiki/Deployment) for more information.
+
 ## Queues
 
 By default, sidekiq uses a single queue called "default" in Redis.  If you want to use multiple queues, you can pass them to sidekiq with an optional weight.  A queue with a weight of 2 will be checked twice as often as a queue with a weight of 1:
