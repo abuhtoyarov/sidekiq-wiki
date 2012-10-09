@@ -39,3 +39,7 @@ Avishai Weiss, @apartable, [Apartable](http://apartable.com)
 David Celis, @davidcelis, [goodbre.ws](https://goodbre.ws/about)
 
 > Went from having only two resque workers processing jobs to being able to have 25 workers in one process with a much lower memory footprint.
+
+Vito Botta, @vitobotta, [onapp.com](http://onapp.com)
+
+> If you were here and were a hot blonde I'd kiss you :D At OnApp we process asynchronously tons of jobs concerning data from all the clouds managed by our clients, plus CDN data, and a lot more. Simply switching from Resque to Sidekiq has made everything so much lighter and faster. Thanks!
