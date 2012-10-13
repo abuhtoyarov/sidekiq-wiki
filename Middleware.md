@@ -82,7 +82,3 @@ Sidekiq.configure_server do |config|
   end
 end
 ```
-
-# Additional Middleware
-
-Additional middleware are provided as separated gem, see [sidekiq-middleware](https://github.com/krasnoukhov/sidekiq-middleware) for more details.
