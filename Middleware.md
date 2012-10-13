@@ -38,6 +38,11 @@ I'd suggest putting this code in `config/initializers/sidekiq.rb` in your Rails 
 **Remember that the workers running in the Sidekiq server can themselves push new jobs to Sidekiq, thus acting as clients.**  You must configure your client middleware within the `configure_server` block in that case:
 
 ```ruby
+Sidekiq.configure_client do |config|
+  config.client_middleware do |chain|
+    chain.add AcmeCo::MyClientMiddleware
+  end
+end
 Sidekiq.configure_server do |config|
   config.client_middleware do |chain|
     chain.add AcmeCo::MyClientMiddleware
