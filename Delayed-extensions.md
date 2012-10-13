@@ -31,21 +31,6 @@ Any class method can be delayed:
 MyClass.delay.some_method(1, 'bob', true)
 ```
 
-## Sidekiq::Worker
-
-Use perform_in(time, *args) to schedule worker job execution at some point in the future.
-
-```ruby
-class OffersGeneratorWorker
-  include Sidekiq::Worker
-  def perform(quote_id)
-    ...
-  end
-end
-
-OffersGeneratorWorker.perform_in(1.hour, quote.id)
-```
-
 ## Troubleshooting
 
 The `psych` engine is the only supported YAML engine.  This is the default engine in Ruby 1.9.  If you see a YAML dump/load stack trace, make sure `syck` is not listed.
