@@ -21,6 +21,7 @@ Read for more info:
 * [Testing](wiki/Testing)
 * [Problems and Troubleshooting](wiki/Problems-and-Troubleshooting)
 * [Testimonials](wiki/Testimonials) - Sidekiq success stories, add yours!
+* [Related Projects](wiki/Related-Projects) - 3rd party add-ons for Sidekiq
 
 ## Sidekiq Pro
 
