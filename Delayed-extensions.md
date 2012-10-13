@@ -33,7 +33,7 @@ MyClass.delay.some_method(1, 'bob', true)
 
 ## Troubleshooting
 
-The `psych` engine is the only supported YAML engine.  This is the default engine in Ruby 1.9.  If you see a YAML dump/load stack trace, make sure `syck` is not listed.
+The delay extensions use YAML to dump the entire object instance to Redis.  The `psych` engine is the only supported YAML engine; this is the default engine in Ruby 1.9.  If you see a YAML dump/load stack trace, make sure `syck` is not listed.
 
 Objects which contain Procs can be dumped but cannot be loaded by Psych.  This can happen with ActiveRecord models that use the Paperclip gem.  IMO this is a Ruby bug.
 
