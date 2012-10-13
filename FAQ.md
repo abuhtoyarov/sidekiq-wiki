@@ -10,7 +10,7 @@ Essentially all three perform the same task, asynchronous message processing, bu
 
 ## What kind of performance can I expect to see with sidekiq?
 
-Performance is too variable to give a simple answer.  The Sidekiq client API can push 100,000 messages/minute on Ruby 1.9.3.  Server-side performance will be dominated by your worker code.
+Performance is too variable to give a simple answer.  Most server-side work is dominated by I/O time and Sidekiq shines when lots of I/O is present.  You should see an order of magnitude improvement or more with one Sidekiq process vs one Resque or Delayed::Job process.
 
 ## How does Sidekiq compare to girl_friday?
 
