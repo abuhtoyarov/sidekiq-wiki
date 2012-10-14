@@ -69,6 +69,27 @@ require "admin_constraint"
 mount Sidekiq::Web => '/sidekiq', :constraints => AdminConstraint.new
 ```
 
+#### Custom External Authentication
+
+```ruby
+class AuthConstraint
+  def self.admin?(request)
+    return false unless (cookie = request.cookies['auth'])
+
+    Rails.cache.fetch(cookie['user'], :expires_in => 1.minute) do
+      auth_data = JSON.parse(Base64.decode64(cookie['data']))
+      response = HTTParty.post(Auth.validate_url, :query => auth_data)
+
+      response.code == 200 && JSON.parse(response.body)['roles'].to_a.include?('Admin')
+    end
+  end
+end
+
+# config/routes.rb
+constraints lambda {|request| AuthConstraint.admin?(request) } do
+  mount Sidekiq::Web => '/admin/sidekiq'
+end
+```
 
 # Standalone
 
