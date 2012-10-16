@@ -2,6 +2,8 @@ sidekiq offers a few advanced options:
 
 ## Location of Redis
 
+### via Sidekiq options
+
 By default, sidekiq assumes Redis is at localhost:6379.  This is fine for development but for many deployments you'll need to point sidekiq to an external Redis server and an optional namespace by throwing this in `config/initializers/sidekiq.rb`
 
 ```ruby
@@ -21,6 +23,13 @@ end
 If you're running a multi-threaded Rails/ruby process for the client, the default size is (Sidekiq.options[:concurrency] + 2), which is a good default. You can lower this if you need to, but setting it too low will cause the client threads to fight over too few connections.
 
 Alternatively, you could set the namespace by defining `:namespace` option in [`config/sidekiq.yml`](/mperham/sidekiq/blob/master/examples/config.yml). Please see [Deployment](https://github.com/mperham/sidekiq/wiki/Deployment) for more information.
+
+### via ENV variable
+
+You can also set the Redis url using environment variables. All providers on Heroku are supported. RedisToGo can be used with the `REDISTOGO_URL` env var. All others must be set using the `REDIS_PROVIDER` env var. Take RedisGreen: `REDIS_PROVIDER=REDISGREEN_URL` and Sidekiq will use the `REDISGREEN_URL` when connecting to Redis.
+
+One may also use the generic `REDIS_URL` which may be set to your own private Redis server.
+
 
 ## Queues
 
