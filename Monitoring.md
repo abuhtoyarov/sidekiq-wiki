@@ -50,7 +50,7 @@ require "admin_constraint"
 mount Sidekiq::Web => '/sidekiq', :constraints => AdminConstraint.new
 ```
 
-#### Restful Authenication
+#### Restful Authentication
 
 Checks a `User` model instance that responds to `admin?`
 
