@@ -24,6 +24,8 @@ If you're running a multi-threaded Rails/ruby process for the client, the defaul
 
 Alternatively, you could set the namespace by defining `:namespace` option in [`config/sidekiq.yml`](/mperham/sidekiq/blob/master/examples/config.yml). Please see [Deployment](https://github.com/mperham/sidekiq/wiki/Deployment) for more information.
 
+**Note:** Each server you wish to have in the cluster will need BOTH settings configured (client and server) to correctly work.
+
 ### via ENV variable
 
 You can also set the Redis url using environment variables. All providers on Heroku are supported. RedisToGo can be used with the `REDISTOGO_URL` env var. All others must be set using the `REDIS_PROVIDER` env var. Take RedisGreen: `REDIS_PROVIDER=REDISGREEN_URL` and Sidekiq will use the `REDISGREEN_URL` when connecting to Redis.
