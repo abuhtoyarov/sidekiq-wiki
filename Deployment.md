@@ -14,7 +14,7 @@ By default, one Sidekiq process will be started on each app server.  I prefer th
     role :sidekiq, 'worker-1.acmecorp.com', 'worker-2.acmecorp.com'
 
 ## Heroku
-Using sidekiq with Heroku is simple, you need to use the new Cedar stack and add a `Procfile` to your Rails app to start a sidekiq worker process:
+Using sidekiq with Heroku is simple, you need to use the (default) Cedar stack and add a `Procfile` to your Rails app to start a sidekiq worker process:
 
     web: bundle exec unicorn ...
     worker: bundle exec sidekiq ...
