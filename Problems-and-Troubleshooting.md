@@ -67,6 +67,8 @@ class User < ActiveRecord::Base
 end
 ```
 
+Note: `after_commit` will not be invoked in your tests if you have `use_transactional_fixtures` enabled.
+
 If you aren't using ActiveRecord models, use a scheduled perform to run after you can be sure the transaction has committed:
 
 ```ruby
