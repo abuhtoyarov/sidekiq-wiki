@@ -4,6 +4,7 @@ Sidekiq provides a low-level Ruby API to manage the contents of Sidekiq's queues
 
 ```ruby
 queue = Sidekiq::Queue.new
+puts queue.size
 queue.each do |job|
   job.delete if job.klass == 'MyBadWorker' && job.args[0] == 'bad arg'
 end
