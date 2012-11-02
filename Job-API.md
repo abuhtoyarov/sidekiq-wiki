@@ -1,4 +1,4 @@
-Sidekiq provides a low-level Ruby API to manage the contents of Sidekiq's queues within Redis.  Let's say you have a bug that caused 1000s of jobs to be created - you can use this API to prune the contents via rails console or a simple rake task.
+Sidekiq provides a low-level Ruby API to manage the contents of Sidekiq's queues within Redis.  Let's say you have a bug that caused 1000s of jobs to be created - you can use this API to prune the contents via rails console or a simple rake task.  See `sidekiq/api` for the code.
 
 ## Queues
 
