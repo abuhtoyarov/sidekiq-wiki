@@ -22,10 +22,13 @@ Here we've created a new Batch, told it to notify us via email when it's complet
 You can dynamically add jobs to a batch from within an executing job:
 
 ```ruby
-def perform(...)
-  b = Sidekiq::Batch.new(bid)
-  b.jobs do
-    # add more jobs
+class SomeWorker
+  include Sidekiq::Worker
+  def perform(...)
+    b = Sidekiq::Batch.new(bid)
+    b.jobs do
+      # add more jobs
+    end
   end
 end
 ```
