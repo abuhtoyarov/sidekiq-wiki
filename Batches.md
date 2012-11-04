@@ -19,6 +19,19 @@ puts "Just started Batch #{batch.bid}"
 
 Here we've created a new Batch, told it to notify us via email when it's complete and then filled it with jobs to perform.  The `bid`, or Batch ID, is the unique identifier for a Batch.
 
+You can dynamically add jobs to a batch from within an executing job:
+
+```ruby
+def perform(...)
+  b = Sidekiq::Batch.new(bid)
+  b.jobs do
+    # add more jobs
+  end
+end
+```
+
+`bid` is a method on Sidekiq::Worker that gives access to the Batch ID associated to the job.
+
 ## Setup
 
 You must have the batch middleware installed for Batches to work:
