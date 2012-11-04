@@ -1,30 +1,27 @@
 sidekiq offers a few advanced options:
 
-## Location of Redis
+## Setting the Location of your Redis server
 
-### via Sidekiq options
+### using Sidekiq's configure blocks
 
-By default, sidekiq assumes Redis is at localhost:6379.  This is fine for development but for many deployments you'll need to point sidekiq to an external Redis server and an optional namespace by throwing this in `config/initializers/sidekiq.rb`
+By default, Sidekiq assumes Redis is located at `localhost:6379`. This is fine for development but for many production deployments you will probably need to point Sidekiq to an external Redis server. It is important to note that to configure the location of Redis, you must define *both* the `Sidekiq.configure_server` and `Sidekiq.configure_client` blocks. To do this throw the following code into `config/initializers/sidekiq.rb`. 
 
 ```ruby
 Sidekiq.configure_server do |config|
   config.redis = { :url => 'redis://redis.example.com:7372/12', :namespace => 'mynamespace' }
 end
-```
 
-Next, you need to configure the Sidekiq client, which is similar. If you're using the client with a single-threaded Rails (or other ruby) process, add a size of 1, which will provide one Redis connection for the client:
-
-```ruby
 Sidekiq.configure_client do |config|
-  config.redis = { :url => 'redis://redis.example.com:7372/12', :namespace => 'mynamespace', :size => 1 }
+  config.redis = { :url => 'redis://redis.example.com:7372/12', :namespace => 'mynamespace' }
 end
 ```
 
-If you're running a multi-threaded Rails/ruby process for the client, the default size is (Sidekiq.options[:concurrency] + 2), which is a good default. You can lower this if you need to, but setting it too low will cause the client threads to fight over too few connections.
+**NOTE:** the 'namespace' parameter is optional, but recommended.
+
+If you're running a multi-threaded Rails/ruby process for the client, the default size is `Sidekiq.options[:concurrency] + 2`, which is a good default. You may set this lower by adding something like `:size => 1` to the client `config.redis` hash, but please note that setting it too low will cause the client threads to fight over too few connections.
 
 Alternatively, you could set the namespace by defining `:namespace` option in [`config/sidekiq.yml`](/mperham/sidekiq/blob/master/examples/config.yml). Please see [Deployment](https://github.com/mperham/sidekiq/wiki/Deployment) for more information.
 
-**Note:** Each server you wish to have in the cluster will need BOTH settings configured (client and server) to correctly work.
 
 ### via ENV variable
 
