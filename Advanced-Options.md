@@ -62,7 +62,7 @@ sidekiq -c 100
 
 Note that ActiveRecord has a connection pool which needs to be properly configured in `config/database.yml` to work well with heavy concurrency.  Set the `pool` setting to something close or equal to the number of Processors:
 
-```yaml
+```yml
 production:
   adapter: mysql2
   database: foo_production
