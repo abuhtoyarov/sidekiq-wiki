@@ -92,3 +92,9 @@ See [#117](https://github.com/mperham/sidekiq/issues/117) for a discussion on th
 # Why does the Sidekiq Web UI look terrible / not render correctly in production but works fine in development?
 
 Sidekiq Web wants to serve CSS/JS assets out of the gem.  Your production web server is not forwarding CSS/JS requests to your app so Sidekiq Web can serve them but instead returning a 404 if they aren't found on the filesystem.
+
+# The workers are not starting
+
+If you are migrating from Resque make sure there the Redis database does not contain any old tasks. You can clear **all** data with ```redis-cli FLUSHALL```.
+
+Another common problem is that you might have defined a namspace in ```Sidekiq.configure_server``` but not in ```Sidekiq.configure_client``` or named it something else. Also make sure to configure both! 
