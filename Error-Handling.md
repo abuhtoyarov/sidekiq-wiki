@@ -16,3 +16,15 @@ class NonRetryableWorker
   end
 end
 ```
+
+Alternatively, you can specify the number of retries for a particular worker:
+
+```ruby
+class NonRetryableWorker
+  include Sidekiq::Worker
+  sidekiq_options :retry => 5 # Only five retries and then we're outta here!
+
+  def perform(...)
+  end
+end
+```
