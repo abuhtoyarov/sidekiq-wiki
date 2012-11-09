@@ -59,3 +59,7 @@ module AcmeCorp
     config.eager_load_paths += ["#{config.root}/app/frobbers"]
   end
 end
+```
+
+## Does sidekiq work on jruby?
+[Yes.](https://github.com/mperham/sidekiq/issues/513)
