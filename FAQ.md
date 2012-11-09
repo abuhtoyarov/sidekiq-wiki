@@ -60,6 +60,3 @@ module AcmeCorp
   end
 end
 ```
-
-## Does sidekiq work on jruby?
-[Yes.](https://github.com/mperham/sidekiq/issues/513)
