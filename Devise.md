@@ -14,9 +14,7 @@ Include `Devise::Async::Model` to your Devise model when using Devise >= 2.1.1
 
 ```ruby
 class User < ActiveRecord::Base
-  devise :database_authenticatable, :confirmable # etc ...
-
-  include Devise::Async::Model # should be below call to `devise`
+  devise :database_authenticatable, :confirmable, :async # etc ...
 end
 ```
 
