@@ -53,7 +53,7 @@ end
 
 ## Why don't CSS/JS/IMG assets load properly when I go to Sidekiq's Web UI?
 
-This is almost always a web server configuration issue.  Your web server config probably has special rules for serving those static assets which does not forward the request to Rails if the asset does not exist on the filesystem, causing a 404 response instead.  For example:
+This is almost always a web server configuration issue.  Your web server config probably has special rules for serving those static assets which don't forward the request to Rails if the asset does not exist on the filesystem, causing a 404 response instead.  For example:
 
 ```
 location ~ /assets/  {
@@ -61,7 +61,7 @@ location ~ /assets/  {
 }
 ```
 
-This will search the filesystem for any uri that matches `/assets/`, which is fine for your Rails assets like `/assets/application.css` that live in `{Rails.root}/public/assets` but it also matches requests for Sidekiq's assets `/sidekiq/assets/`.  But Sidekiq's assets live in the .gem file so a filesystem check will fail.  The fix is simple:
+This will search the filesystem for any uri that matches `/assets/`, which is fine for your Rails assets like `/assets/application.css` that live in `{Rails.root}/public/assets` but it also matches requests for Sidekiq's assets `/sidekiq/assets/`.  Since Sidekiq's assets live in the .gem file, a filesystem check will fail and return a 404.  The fix is simple:
 
 ```
 location ~ ^/assets/  {
