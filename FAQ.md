@@ -20,16 +20,6 @@ girl_friday uses the same underlying design as Sidekiq, threads and actors, but 
 
 Sidekiq 2.0 added scheduled jobs. See [Scheduled Jobs](Scheduled-Jobs).
 
-## Why Sidekiq over Multi-threaded Resque?
-
-Back at Carbon Five I worked on [improving Resque to use threads instead of forking](http://blog.carbonfive.com/2011/09/16/improving-resques-memory-efficiency/). That project was the basis for Sidekiq. I would suggest using Sidekiq over that fork of Resque for a few reasons:
-
-* MT Resque was a one-off for a Carbon Five client and is not supported.  There are a number of bugs that were not solved, e.g. the web UI's display of worker threads, because they were not important to the client.
-* Sidekiq was built from the ground up to use threads via Celluloid.
-* Sidekiq has [middleware](/mperham/sidekiq/wiki/Middleware), which lets you do cool things in the job lifespan. Resque doesn't support middleware like this natively.
-
-In short, MT Resque: a quick hack to save one client a lot of money, Sidekiq: the well designed solution for the same problem.
-
 ## Wouldn't it be awesome if Sidekiq supported {MongoDB, postgresql, mysql, ...} for persistence?
 
 Not really.  Redis provides me with an efficient set of data structures to build functionality on top of.  I'd need to abstract those structures to an API, write adapters for each system, test on various versions and then document functional and performance limitations of each system.  Just so some small percentage of my user base can avoid Redis.  Sidekiq uses **all** of the data structures Redis provides: lists, sorted sets, hashes.
@@ -60,3 +50,23 @@ module AcmeCorp
   end
 end
 ```
+
+## Why don't CSS/JS/IMG assets load properly when I go to Sidekiq's Web UI?
+
+This is almost always a web server configuration issue.  Your web server config probably has special rules for serving those static assets which does not forward the request to Rails if the asset does not exist on the filesystem, causing a 404 response instead.  For example:
+
+```
+location ~ /assets/  {
+  try_files $uri;
+}
+```
+
+This will search the filesystem for any uri that matches `/assets/`, which is fine for your Rails assets like `/assets/application.css` that live in `{Rails.root}/public/assets` but it also matches requests for Sidekiq's assets `/sidekiq/assets/`.  But Sidekiq's assets live in the .gem file so a filesystem check will fail.  The fix is simple:
+
+```
+location ~ ^/assets/  {
+  try_files $uri;
+}
+```
+
+Use `^` to limit the scope of the match to top-level assets only.
