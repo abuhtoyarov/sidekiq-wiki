@@ -2,30 +2,32 @@ Sidekiq includes a similar feature to DelayedJob which allows you to make Active
 
 ## ActionMailer
 
-Use `delay` to deliver your emails asynchronously.  Use `delay_for(interval)` to deliver the email at some point in the future.
+Use `delay` to deliver your emails asynchronously.  Use `delay_for(interval)` or `delay_until(time)` to deliver the email at some point in the future.
 
 ```ruby
 UserMailer.delay.welcome_email(@user.id)
 UserMailer.delay_for(5.days).find_more_friends_email(@user.id)
+UserMailer.delay_until(5.days.from_now).find_more_friends_email(@user.id)
 ```
 
 You can also easily extend the devise gem to [send emails using sidekiq](devise).
 
 ## ActiveRecord
 
-Use `delay` or `delay_for(interval)` to asynchronously execute arbitrary methods on your ActiveRecord instance or classes.
+Use `delay`, `delay_for(interval)`, or `delay_until(time)` to asynchronously execute arbitrary methods on your ActiveRecord instance or classes.
 
 ```ruby
 User.delay.delete_old_users('some', 'params')
 @user.delay.update_orders(1, 2, 3)
 User.delay_for(2.weeks).whatever
+User.delay_until(2.weeks.from_now).whatever
 ```
 
 I strongly recommend avoid delaying methods on instances.  This stores object state in Redis and which can get out of date, causing stale data problems.
 
 ## Class Methods
 
-Any class method can be delayed:
+Any class method can be delayed via the same methods as above:
 
 ```ruby
 MyClass.delay.some_method(1, 'bob', true)
