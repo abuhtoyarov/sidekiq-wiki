@@ -53,6 +53,8 @@ end
 
 ## Why don't CSS/JS/IMG assets load properly when I go to Sidekiq's Web UI?
 
+### Issue with Static Asset Serving
+
 This is almost always a web server configuration issue.  Your web server config probably has special rules for serving those static assets which don't forward the request to Rails if the asset does not exist on the filesystem, causing a 404 response instead.  For example:
 
 ```
@@ -70,3 +72,16 @@ location ~ ^/assets/  {
 ```
 
 Use `^` to limit the scope of the match to top-level assets only.
+
+### Issue with X-SendFile
+
+Sidekiq's web UI assets are served out of the gem using X-SendFile.  Since your gem installation is typically located outside of your deployed project root and some web servers do not serve files outside of the project root by default for security reasons, you may need to tweak your web server configuration.
+
+For example, in Apache you would need something like the following:
+
+```
+XSendFile on
+XSendFilePath /mnt/my_project-production/shared/bundle/jruby/1.9/gems/sidekiq-2.5.3/web/assets/javascripts/vendor/
+```
+
+NB: the asset paths will changed with each gem upgrade, so you'll need to remember to update your server configuration whenever you update your Sidekiq installation or use a tool that can automate the process for you.
