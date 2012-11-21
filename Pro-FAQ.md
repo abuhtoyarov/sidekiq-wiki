@@ -22,8 +22,6 @@ Every organization that runs Sidekiq Pro for their own benefit must purchase a l
 - GitHub sells GitHub Enterprise to various customers.  They need one license **per customer** because the product is installed and run locally by the customer.
 - Pivotal Labs builds websites on behalf of customers.  They need one license **per customer** because the customer is the one getting the benefit of Sidekiq.
 
-Volume discounts are available.
-
 ## What is the buying process?
 
 Click the [Buy Now](http://sidekiq.org/pro) button and put in your info.  Your payment can take up to 2-3 business days to clear.  Once cleared, I'll generate your download URL and email it to you.
