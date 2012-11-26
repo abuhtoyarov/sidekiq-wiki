@@ -85,3 +85,12 @@ XSendFilePath /mnt/my_project-production/shared/bundle/jruby/1.9/gems/sidekiq-2.
 ```
 
 NB: the asset paths will changed with each gem upgrade, so you'll need to remember to update your server configuration whenever you update your Sidekiq installation or use a tool that can automate the process for you.
+
+### X-SendFile on Heroku
+
+If you are having issues with CSS/Images loading on the Sidekiq Web UI and you deploy your app to Heroku you will need to update the following in your production.rb environment config file.
+
+```
+config.action_dispatch.x_sendfile_header = 'X-Accel-Redirect'
+```
+Heroku uses Nginx to server up static assets so it needs this specific x_sendfile_header to serve the Sidekiq assets correctly.
