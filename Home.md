@@ -13,6 +13,7 @@ Read for more info:
 * [Deployment](wiki/Deployment)
 * [Scheduled Jobs](wiki/Scheduled-Jobs)
 * [Internals](wiki/Internals)
+* [API](wiki/API)
 * [Middleware](wiki/Middleware)
 * [Monitoring](wiki/Monitoring)
 * [Logging](wiki/Logging)
