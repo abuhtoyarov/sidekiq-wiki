@@ -1,0 +1,90 @@
+
+Sidekiq has an internal API allowing one to access information about the individual queues and jobs.
+
+## Queue
+
+```ruby
+  Sidekiq::Queue.new("default")
+  Sidekiq::Queue.new("mailer")
+```
+
+Gets the number of jobs within a queue.
+
+```ruby
+  Sidekiq::Queue.new("default").size # => 4
+```
+
+Deletes all Jobs in a Queue, by removing the queue.
+
+```ruby
+  Sidekiq::Queue.new("default").clear
+```
+
+Deletes jobs within the queue `mailer` with a `jid` of `'abcdef1234567890'`
+
+```ruby
+queue = Sidekiq::Queue.new("mailer")
+queue.each do |job|
+  job.klass # => 'MyWorker'
+  job.args # => [1, 2, 3]
+  job.delete if job.jid == 'abcdef1234567890'
+end
+```
+
+## Named Queues
+
+### Scheduled
+
+Selects the `schedule` named queue
+
+```ruby
+Sidekiq::ScheduledSet.new
+```
+
+Clear the queue
+
+```ruby
+Sidekiq::ScheduledSet.new.clear
+```
+
+Allows enumeration of scheduled jobs within Sidekiq.
+Based on this, you can search/filter for jobs.  Here's an
+example where I'm selecting all jobs of a certain type
+and deleting them from the retry queue.
+
+```ruby
+r = Sidekiq::ScheduledSet.new
+r.select do |retri|
+  retri.klass == 'Sidekiq::Extensions::DelayedClass' &&
+  retri.args[0] == 'User' &&
+  retri.args[1] == 'setup_new_subscriber'
+end.map(&:delete)
+```
+
+### Retries
+
+Selects the `retry` named queue
+
+```ruby
+Sidekiq::RetrySet.new
+```
+
+Clear the queue
+
+```ruby
+Sidekiq::RetrySet.new.clear
+```
+
+Allows enumeration of retries within Sidekiq.
+Based on this, you can search/filter for jobs.  Here's an
+example where I'm selecting all jobs of a certain type
+and deleting them from the retry queue.
+
+```ruby
+  r = Sidekiq::RetrySet.new
+  r.select do |retri|
+    retri.klass == 'Sidekiq::Extensions::DelayedClass' &&
+    retri.args[0] == 'User' &&
+    retri.args[1] == 'setup_new_subscriber'
+  end.map(&:delete)
+```
