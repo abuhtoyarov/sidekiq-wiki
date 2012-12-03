@@ -13,6 +13,19 @@ By default, one Sidekiq process will be started on each app server.  I prefer th
     set :sidekiq_role, :sidekiq
     role :sidekiq, 'worker-1.acmecorp.com', 'worker-2.acmecorp.com'
 
+### Configuration options
+
+Sidekiq's Capistrano integration can be configured with these configuration options:
+
+```ruby
+set :sidekiq_cmd, "#{bundle_cmd} exec sidekiq"
+set :sidekiqctl_cmd, "#{bundle_cmd} exec sidekiqctl"
+set :sidekiq_timeout, 10
+set :sidekiq_role, :app
+set :sidekiq_pid, "#{current_path}/tmp/pids/sidekiq.pid"
+set :sidekiq_processes, 1
+````
+
 ## Heroku
 Using sidekiq with Heroku is simple, you need to use the (default) Cedar stack and add a `Procfile` to your Rails app to start a sidekiq worker process:
 
