@@ -1,5 +1,34 @@
-
 Sidekiq has an internal API allowing one to access information about the individual queues and jobs.
+
+## Stats
+
+```Ruby
+stats = Sidekiq::Stats.new
+```
+
+Gets the number of jobs that have been processed.
+
+```Ruby
+stats.processed # => 100
+```
+
+Gets the number of jobs that have failed.
+
+```Ruby
+stats.failed # => 3
+```
+
+Get the queues with name and number enqueued.
+
+```Ruby
+stats.queues # => { "default" => 1001, "email" => 50 }
+```
+
+Gets the number of jobs enqueued in all queues (does NOT include retries and scheduled jobs).
+
+```Ruby
+stats.enqueued # => 5 
+```
 
 ## Queue
 
