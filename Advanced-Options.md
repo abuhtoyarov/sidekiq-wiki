@@ -17,11 +17,9 @@ Sidekiq.configure_client do |config|
 end
 ```
 
-**NOTE:** the 'namespace' parameter is optional, but recommended.
+**NOTE:** The `:namespace` parameter is optional, but recommended. Alternatively, you could set namespace by defining `:namespace` option in [`config/sidekiq.yml`](/mperham/sidekiq/blob/master/examples/config.yml). Please see [Deployment](https://github.com/mperham/sidekiq/wiki/Deployment) for more information.
 
-If you're running a multi-threaded Rails/ruby process for the client, the default size is `Sidekiq.options[:concurrency] + 2`, which is a good default. You may set this lower by adding something like `:size => 1` to the client `config.redis` hash, but please note that setting it too low will cause the client threads to fight over too few connections.
-
-Alternatively, you could set the namespace by defining `:namespace` option in [`config/sidekiq.yml`](/mperham/sidekiq/blob/master/examples/config.yml). Please see [Deployment](https://github.com/mperham/sidekiq/wiki/Deployment) for more information.
+If you're running a multi-threaded Rails/ruby process for the client, the default `:size` is `Sidekiq.options[:concurrency] + 2`, which is a good default. You may set this lower by adding something like `:size => 1` to the client `config.redis` hash, but please note that setting it too low will cause the client threads to fight over too few connections.
 
 
 ### via ENV variable
