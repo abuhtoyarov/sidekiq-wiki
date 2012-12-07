@@ -25,3 +25,5 @@ Every organization that runs Sidekiq Pro for their own benefit must purchase a l
 ## What is the buying process?
 
 Click the [Buy Now](http://sidekiq.org/pro) button and put in your info.  Your license will be associated with the email address you use.  Your payment can take up to 2-3 business days to clear.  Once cleared, I'll generate your download URL and email it to you.
+
+If you need an invoice for accounting purposes, just email me (mperham @ gmail.com) and include any information you need to appear on the invoice.
