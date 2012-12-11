@@ -46,6 +46,9 @@ Sidekiq.configure_client do |config|
   end
 end
 Sidekiq.configure_server do |config|
+  config.client_middleware do |chain|
+    chain.add Sidekiq::Middleware::Client::Batch
+  end
   config.server_middleware do |chain|
     chain.add Sidekiq::Middleware::Server::Batch
   end
