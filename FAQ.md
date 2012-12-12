@@ -75,7 +75,7 @@ Use `^` to limit the scope of the match to top-level assets only.
 
 ### Issue with X-SendFile
 
-Sidekiq's web UI assets are served out of the gem using X-SendFile.  Since your gem installation is typically located outside of your deployed project root and some web servers do not serve files outside of the project root by default for security reasons, you may need to tweak your web server configuration.
+Rack uses the X-SendFile header to serve Sidekiq's web UI assets out of the gem.  Since your gem installation is typically located outside of your deployed project root and some web servers do not serve files outside of the project root by default for security reasons, you may need to tweak your web server configuration.
 
 For example, in Apache you would need something like the following:
 
