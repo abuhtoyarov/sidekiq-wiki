@@ -97,4 +97,8 @@ Sidekiq Web wants to serve CSS/JS assets out of the gem.  Your production web se
 
 If you are migrating from Resque make sure there the Redis database does not contain any old tasks. You can clear **all** data with ```redis-cli FLUSHALL```.
 
-Another common problem is that you might have defined a namspace in ```Sidekiq.configure_server``` but not in ```Sidekiq.configure_client``` or named it something else. Also make sure to configure both! 
+Another common problem is that you might have defined a namspace in ```Sidekiq.configure_server``` but not in ```Sidekiq.configure_client``` or named it something else. Also make sure to configure both!
+
+# Too many connections to MongoDB
+
+If you are using [Mongoid](http://mongoid.org/) you'll also want to use the [kiqstand](https://github.com/mongoid/kiqstand) middleware to properly disconnect workers so your connections aren't overloaded.
