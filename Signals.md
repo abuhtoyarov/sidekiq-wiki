@@ -8,6 +8,10 @@ Sidekiq will respond to SIGTTIN by printing backtraces for all threads in the pr
 
 USR1 tells Sidekiq it will be shutting down at some point in the near future.  It will stop accepting new work but continue working on current messages.
 
+# USR2
+
+Sidekiq will reopen its log file for `logrotate`
+
 # TERM
 
 TERM signals that Sidekiq should shut down within the `-t` timeout option.  Any workers that do not finish within the timeout are forcefully terminated and their messages are lost.  The timeout defaults to 8 seconds since all Heroku processes must exit within 10 seconds.
