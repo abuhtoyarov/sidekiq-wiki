@@ -16,10 +16,20 @@ Example - Display all log messages for the `HardWorker` class:
 
 # Log File
 
-To log to a file rather than STDOUT, just redirect STDOUT on the command line:
+To log to a file rather than STDOUT, specify a log file `-L` on the CLI:
 
 ```
-bundle exec sidekiq ... >> log/sidekiq.log 2>&1
+bundle exec sidekiq ... -L log/sidekiq.log
+```
+
+Or use the `logfile:` option in the config.yml:
+
+```
+---
+:verbose: false
+:pidfile: ./tmp/pids/sidekiq.pid
+:logfile: ./log/sidekiq.log
+:concurrency:  25
 ```
 
 # Syslog
