@@ -33,6 +33,15 @@ constraints constraint do
 end
 ```
 
+Allow any authenticated `User`
+
+```ruby
+constraint = lambda { |request| request.env['warden'].authenticate!({ scope: :user }) }
+constraints constraint do
+  mount Sidekiq::Web => '/sidekiq'
+end
+```
+
 #### Authlogic
 
 ```ruby
