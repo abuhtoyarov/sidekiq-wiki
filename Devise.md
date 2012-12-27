@@ -25,6 +25,8 @@ And finally tell DeviseAsync to use Sidekiq to enqueue the emails.
 Devise::Async.backend = :sidekiq
 ```
 
+Note: devise-async enqueues to the `mailer` queue by default, so don't forget to tell your workers to process this queue or configure devise-async to use a different queue.
+
 ## Do it yourself
 
 First, configure Devise to use the new proxy class we are about to create instead of the real devise mailer.
