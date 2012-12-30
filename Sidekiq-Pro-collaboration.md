@@ -1,4 +1,4 @@
-Collaboration is difficult because of Pro's closed source, commercial nature but I do want to keep as much of the OSS ethos as possible available to customers.
+Collaboration is difficult because of Pro's closed source, commercial nature but I do want to keep as much of the OSS ethos as possible available to customers who want to fix it themselves.
 
 ## Legal
 
