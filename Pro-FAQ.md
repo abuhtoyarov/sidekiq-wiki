@@ -31,4 +31,4 @@ If you need an invoice for accounting purposes, just email me (mperham @ gmail.c
 
 ## What if I find a bug?
 
-Open a Sidekiq issue.  If you want to submit a bugfix/PR, please follow the [Pro Collaboration] process.
+Open a Sidekiq issue.  If you want to submit a bugfix/PR, please follow the [[Pro Collaboration]] process.
