@@ -30,3 +30,4 @@ Read for more info:
 * [Notifications](wiki/Notifications)
 * [Metrics](wiki/Metrics)
 * [Pro FAQ](wiki/Pro-FAQ)
+* [[Sidekiq Pro collaboration]]
