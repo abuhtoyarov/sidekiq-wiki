@@ -7,6 +7,7 @@ batch = Sidekiq::Batch.new
 batch.notify(:campfire)
 batch.notify(:email, :to => 'bob@example.org')
 batch.notify(:webhook, :url => 'https://acmecorp.com/batch/done')
+batch.notify(:callback, :target => 'SomeClass#batch_complete')
 batch.jobs do
   # you can mix and match workers as necessary
   10.times do |idx|
@@ -16,7 +17,7 @@ batch.jobs do
 end
 ```
 
-This will ping Campfire, send an email to bob@example.org and POST a JSON payload to a URL.
+This will ping Campfire, send an email to bob@example.org, POST a JSON payload to a URL and call a callback method in-process when a batch is complete.
 
 # Configuration
 
