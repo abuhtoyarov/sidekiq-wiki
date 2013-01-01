@@ -9,7 +9,9 @@ In order to unambiguously own and sell Sidekiq Pro, I must have the copyright as
 If you wish access to the Sidekiq Pro repository so you can send a PR, just open a new Sidekiq issue and include the following info:
 
 1. the email address that bought the Pro license, a max of one Pro collaborator per license
-1. the following statement "I assign copyright to any future Sidekiq Pro work by myself to Mike Perham"
+1. the following statement "I assign all rights, including copyright, to any future Sidekiq Pro work by myself to Mike Perham"
+
+You should be granted access to the private repo soon after.
 
 ## Notes
 
