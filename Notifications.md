@@ -7,7 +7,6 @@ batch = Sidekiq::Batch.new
 batch.notify(:campfire)
 batch.notify(:email, :to => 'bob@example.org')
 batch.notify(:webhook, :url => 'https://acmecorp.com/batch/done')
-batch.notify(:callback, :target => 'SomeClass#batch_complete')
 batch.jobs do
   # you can mix and match workers as necessary
   10.times do |idx|
@@ -59,6 +58,26 @@ batch.notify(:email, :to => 'bob@example.org')
 ```
 
 If you want to override the global configuration, just pass the same options into the `Batch#notify` method.  Sidekiq will merge the options so they override any global defaults.
+
+# Lifecycle Events
+
+Batches have two lifecycle events you can trigger code with `batch.on(event, klass)`:
+
+1. success - when all jobs in the batch have completed **successfully**.  If a job fails continually, it's possible this event will never fire.
+1. complete - when all jobs in the batch have run once, successful or not.
+
+```ruby
+class SomeClass
+  def on_complete(status)
+    puts "Uh oh, batch has failures" if status.failures == 0
+  end
+  def on_success(status)
+    puts "Yay!"
+  end
+end
+batch = Sidekiq::Batch.new
+batch.on(:success, SomeClass)
+```
 
 # Pub/Sub
 
