@@ -79,6 +79,8 @@ batch = Sidekiq::Batch.new
 batch.on(:success, SomeClass)
 ```
 
+See [[Batches]] for details on the Sidekiq::Batch::Status API.
+
 # Pub/Sub
 
 The result of every batch and batch job is sent to the `batch-#{bid}` channel in Redis.  If you want to follow the progress of a batch **in real-time**, your code can subscribe to that channel and update the user.  Sidekiq sends three messages:
