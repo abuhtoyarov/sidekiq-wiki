@@ -16,7 +16,7 @@ batch.jobs do
 end
 ```
 
-This will ping Campfire, send an email to bob@example.org, POST a JSON payload to a URL and call a callback method in-process when a batch is complete.
+This will ping Campfire, send an email to bob@example.org and POST a JSON payload to a URL when a batch is complete.
 
 # Configuration
 
