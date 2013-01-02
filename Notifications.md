@@ -69,7 +69,7 @@ Batches have two lifecycle events you can trigger code with `batch.on(event, kla
 ```ruby
 class SomeClass
   def on_complete(status)
-    puts "Uh oh, batch has failures" if status.failures == 0
+    puts "Uh oh, batch has failures" unless status.failures == 0
   end
   def on_success(status)
     puts "Yay!"
