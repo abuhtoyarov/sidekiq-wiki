@@ -97,10 +97,10 @@ Sidekiq.redis do |conn|
       # channel = 'batch-123456789'
       # msg = '-', '+' or '!'
       if msg == "!"
+        conn.punsubscribe
         # a batch has completed, do something with it.
         bid = channel.match(/batch-(.+)/)[1]
         finalize_batch(bid)
-        conn.punsubscribe
       end
     end
   end
