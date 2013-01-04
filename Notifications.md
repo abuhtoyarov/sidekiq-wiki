@@ -61,22 +61,22 @@ If you want to override the global configuration, just pass the same options int
 
 # Lifecycle Events
 
-Batches have two lifecycle events you can trigger code with `batch.on(event, klass)`:
+Batches have two lifecycle events you can trigger code with `batch.on(event, klass, options={})`:
 
 1. success - when all jobs in the batch have completed **successfully**.  If a job fails continually, it's possible this event will never fire.
 1. complete - when all jobs in the batch have run once, successful or not.
 
 ```ruby
 class SomeClass
-  def on_complete(status)
-    puts "Uh oh, batch has failures" unless status.failures == 0
+  def on_complete(status, options)
+    puts "Uh oh, batch has failures" if status.failures != 0
   end
-  def on_success(status)
-    puts "Yay!"
+  def on_success(status, options)
+    puts "#{options['uid']}'s batch succeeded.  Kudos!"
   end
 end
 batch = Sidekiq::Batch.new
-batch.on(:success, SomeClass)
+batch.on(:success, SomeClass, :uid => current_user.id)
 ```
 
 See [[Batches]] for details on the Sidekiq::Batch::Status API.
