@@ -96,6 +96,12 @@ Sidekiq.redis do |conn|
     on.pmessage do |pattern, channel, msg|
       # channel = 'batch-123456789'
       # msg = '-', '+' or '!'
+      if msg == "!"
+        # a batch has completed, do something with it.
+        bid = channel.match(/batch-(.+)/)[1]
+        finalize_batch(bid)
+        conn.punsubscribe
+      end
     end
   end
 end
