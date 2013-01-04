@@ -39,7 +39,7 @@ Get history of failed/processed stats:
 ```Ruby
 s = Sidekiq::Stats::History.new(2) # Indicates how many days of data you want starting from today (UTC)
 s.failed # => { "2012-12-05" => 120, "2012-12-04" => 234 }
-s.process # => { "2012-12-05" => 1010, "2012-12-04" => 1500 }
+s.processed # => { "2012-12-05" => 1010, "2012-12-04" => 1500 }
 ```
 
 Start from a different date:
@@ -47,7 +47,7 @@ Start from a different date:
 ```Ruby
 s = Sidekiq::Stats::History.new( 3, Date.parse("2012-12-3") )
 s.failed # => { "2012-12-03" => 10, "2012-12-02" => 24, "2012-12-01" => 4 }
-s.process # => { "2012-12-03" => 124, "2012-12-02" => 345, "2012-12-01" => 355 }
+s.processed # => { "2012-12-03" => 124, "2012-12-02" => 345, "2012-12-01" => 355 }
 ```
 
 ## Queue
