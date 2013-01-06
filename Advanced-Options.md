@@ -67,7 +67,33 @@ production:
   pool: 25
 ```
 
-If you're running on [Heroku](http://heroku.com), you can't rely on the `config/database.yml` because it is overwritten during slug compilation. Instead you need to _hack_ your `DATABASE_URL` environment variable:
+### Heroku
+
+If you're running on [Heroku](http://heroku.com), you can't rely on the `config/database.yml` as that platform relies on the `DATABASE_URL` environment variable to determine the database connection configuration. Heroku overwrites the `database.yml` during slug compilation so that it reads from `DATABASE_URL`. 
+
+#### Rails 3.2 and newer
+
+As of Rails 3.2, `ActiveRecord`'s initialization code will _prefer_ a `DATABASE_URL` over the `database.yml` file. (See [Issue #503](https://github.com/mperham/sidekiq/issues/503#issuecomment-11862427) for more a more complete explanation.) You can set a custom connection pool size for the Sidekiq server process via:
+
+```ruby
+Sidekiq.configure_server do |config|
+  config.redis = { url: 'redis://redis.example.com:7372/12', namespace: 'mynamespace' }
+
+  database_url = ENV['DATABASE_URL']
+  if(database_url)
+    ENV['DATABASE_URL'] = "#{database_url}?pool=25"
+    ActiveRecord::Base.establish_connection
+  end
+
+end
+
+```
+
+When we detect a `DATABASE_URL` environment variable we tack the new pool size onto it (this __only__ effect the current process's environment variable. Then we force `ActiveRecord::Base` to re-establish a new connection with the database using the new pool size.
+
+#### Rails 3.1 and older
+
+If you're running an older (before 3.2) version of Rails you'll need to _hack_ your `DATABASE_URL` environment variable so that the pool size is properly set when Heroku generates the new `database.yml` file:
 
 ```bash
 heroku config -s | awk '/^DATABASE_URL=/{print $0 "?pool=25"}' | xargs heroku config:add
