@@ -29,5 +29,6 @@ Read for more info:
 * [Batches](wiki/Batches)
 * [Notifications](wiki/Notifications)
 * [Metrics](wiki/Metrics)
+* [Reliable Queueing](wiki/Reliable-Queueing)
 * [Pro FAQ](wiki/Pro-FAQ)
 * [[Sidekiq Pro collaboration]]
