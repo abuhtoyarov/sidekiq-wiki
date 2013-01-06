@@ -28,4 +28,14 @@ INFO: ReliableFetch activated
 INFO: Starting processing, hit Ctrl-C to stop
 ```
 
+## Caveats
+
+A Sidekiq process with reliable queueing can only fetch from one queue.  If your system uses multiple queues, you'll need to dedicate multiple processes for the queues.
+
+```
+sidekiq -e production -i 0 -q critical
+sidekiq -e production -i 1 -q default
+sidekiq -e production -i 2 -q bulk
+```
+
 Enjoy your newfound reliability!
