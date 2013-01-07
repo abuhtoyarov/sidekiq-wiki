@@ -43,3 +43,7 @@ David Celis, @davidcelis, [goodbre.ws](https://goodbre.ws/about)
 Vito Botta, @vitobotta, [onapp.com](http://onapp.com)
 
 > If you were here and were a hot blonde I'd kiss you :D At OnApp we process asynchronously tons of jobs concerning data from all the clouds managed by our clients, plus CDN data, and a lot more. Simply switching from Resque to Sidekiq has made everything so much lighter and faster. Thanks!
+
+Glenn Goodrich, @ruprict, [kyck.com](http://kyck.com)
+
+> We had 4 Resque queues with multiple workers on heroku and Sidekiq allowed us to shave those by half. After the switch, a bunch of other issues seem to have mysteriously disappeared. Yay!
