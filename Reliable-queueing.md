@@ -11,7 +11,7 @@ sidekiq -e production -i 1
 sidekiq -e production -i 2
 ```
 
-**Require the alternative fetch strategy:**
+**Require the reliable fetch code:**
 ```
 Sidekiq.configure_server do |config|
   require 'sidekiq/reliable_fetch'
