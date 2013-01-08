@@ -15,6 +15,7 @@ Some gems can be troublesome:
 
 * pg (the postgres driver, make sure `PG::Connection.isthreadsafe` returns true)
 * RMagick (see [#338](../issues/338), try mini_magick instead)
+* therubyracer, versions before 0.11 can cause Sidekiq to hang
 
 ## Writing thread-safe code
 
