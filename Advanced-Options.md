@@ -50,6 +50,26 @@ class ImportantWorker
 end
 ```
 
+## Workers
+
+Sidekiq offers a number of options for worker behavior.
+
+  - queue : use a named queue for this Worker, default 'default'
+  - retry : enable the RetryJobs middleware for this Worker, default *true*
+  - timeout : timeout the perform method after N seconds, default *nil*
+  - backtrace : whether to save any error backtrace in the retry payload to display in web UI,
+                can be true, false or an integer number of lines to save, default *false*
+
+```
+class HardWorker
+  include Sidekiq::Worker
+  sidekiq_options :queue => :crawler, :timeout => 60, :retry => false, :backtrace => true
+  
+def perform(name, count)
+  end
+end
+```
+
 ## Concurrency
 
 You can tune the amount of concurrency in your sidekiq process.  By default, sidekiq creates 25 Processors.  If you have a lot of I/O heavy processing, why not try 100?
