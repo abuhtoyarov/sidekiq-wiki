@@ -65,7 +65,7 @@ class HardWorker
   include Sidekiq::Worker
   sidekiq_options :queue => :crawler, :timeout => 60, :retry => false, :backtrace => true
   
-def perform(name, count)
+  def perform(name, count)
   end
 end
 ```
