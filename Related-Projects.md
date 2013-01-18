@@ -8,6 +8,9 @@ A number of gems provide additional Sidekiq functionality:
 * [**Sidekiq Middleware**](https://github.com/krasnoukhov/sidekiq-middleware): Unique jobs for Sidekiq
 * [**Sideki Unique Jobs**](https://github.com/form26/sidekiq-unique-jobs): Unique jobs for Sidekiq
 
+### Queue limits
+* [**Sidekiq Limit Fetch**](https://github.com/brainopia/sidekiq-limit_fetch): Restrict number of workers which are able to run specified queues simultaneously. Pause queues and resize queue distribution dynamically.
+
 ### Failures
 * [**Sidekiq Failures**](https://github.com/mhfs/sidekiq-failures): Keeps track of Sidekiq failed jobs and adds a tab to the Web UI to let you browse them. Makes use of Sidekiq's custom tabs and middleware chain.
 
