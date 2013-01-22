@@ -31,4 +31,4 @@ end
 
 ## Process Crashes
 
-If the Sidekiq process segfaults or crashes the Ruby VM, any messages that were being processed are lost.  See Sidekiq Pro's [[reliable queueing]] feature.
+If the Sidekiq process segfaults or crashes the Ruby VM, any messages that were being processed are lost.  Sidekiq Pro offers an alternative [[reliable queueing]] feature which can recover from process crashes.
