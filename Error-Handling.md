@@ -1,4 +1,4 @@
-I hate to say it but some of your workers will crash when processing messages.  It's true.
+I hate to say it but some of your workers will raise exceptions when processing messages.  It's true.
 
 Sidekiq provides two critical features to handle this unfortunate eventuality:
 
