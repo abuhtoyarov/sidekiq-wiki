@@ -28,3 +28,7 @@ class NonRetryableWorker
   end
 end
 ```
+
+## Process Crashes
+
+If the Sidekiq process segfaults or crashes the Ruby VM, any messages that were being processed are lost.  See Sidekiq Pro's [[reliable queueing]] feature.
