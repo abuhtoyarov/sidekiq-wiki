@@ -68,3 +68,12 @@ assert_equal 0, Sidekiq::Extensions::DelayedMailer.jobs.size
 MyMailer.delay.send_welcome_email('foo@example.com')
 assert_equal 1, Sidekiq::Extensions::DelayedMailer.jobs.size
 ```
+
+### Custom RSpec Matchers
+
+Here are [some RSpec matchers](https://github.com/subelsky/subelsky_power_tools/blob/master/lib/subelsky_power_tools/sidekiq_assertions.rb) you can use to streamline rspec tests:
+
+```ruby
+MyWorker.should have_queued_job(2)
+Collector.should have_queued_job_at(Time.new(2012,1,23,14,00),2)
+```
