@@ -37,6 +37,12 @@ By default, sidekiq uses a single queue called "default" in Redis.  If you want 
 sidekiq -q critical,2 -q default
 ```
 
+If you want queues always processed in a specific order, just declare them in order without weights:
+
+```
+sidekiq -q critical -q default -q low
+```
+
 You can specify a queue to use for a given worker just by declaring it:
 
 ```ruby
