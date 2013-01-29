@@ -6,6 +6,10 @@ Sidekiq Pro is an extension which adds a few nice features to Sidekiq.  Sidekiq 
 
 Nope, but if you like Sidekiq I think you'll like Sidekiq Pro.
 
+## Can I get a discount?  Do you ever put Pro on sale?
+
+I'm sure you're awesome but I prefer to keep things fair and simple: everyone pays the same price always.  No discounts, no sales.
+
 ## Do I have to buy Sidekiq Pro?
 
 - Do you need any of the features in Sidekiq Pro?
