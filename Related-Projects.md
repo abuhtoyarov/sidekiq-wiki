@@ -6,7 +6,7 @@ A number of gems provide additional Sidekiq functionality:
 
 ### Unique Jobs
 * [**Sidekiq Middleware**](https://github.com/krasnoukhov/sidekiq-middleware): Unique jobs for Sidekiq
-* [**Sideki Unique Jobs**](https://github.com/form26/sidekiq-unique-jobs): Unique jobs for Sidekiq
+* [**Sidekiq Unique Jobs**](https://github.com/form26/sidekiq-unique-jobs): Unique jobs for Sidekiq
 
 ### Queue limits
 * [**Sidekiq Limit Fetch**](https://github.com/brainopia/sidekiq-limit_fetch): Restrict number of workers which are able to run specified queues simultaneously. You can pause queues and resize queue distribution dynamically. Also tracks number of active workers per queue. Supports global mode (multiple sidekiq processes). There is an additional blocking queue mode.
