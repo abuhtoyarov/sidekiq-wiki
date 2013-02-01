@@ -42,6 +42,14 @@ constraints constraint do
 end
 ```
 
+Short version
+
+```ruby
+authenticate :user do
+  mount Sidekiq::Web => '/sidekiq'
+end
+```
+
 #### Authlogic
 
 ```ruby
