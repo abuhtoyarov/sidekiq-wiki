@@ -4,9 +4,17 @@
 
 Sidekiq integrates easily with Capistrano so that when you deploy your Rails app, Sidekiq will restart also.  Add `require 'sidekiq/capistrano'` to your `config/deploy.rb` file and if you have custom Sidekiq configuration options put them in [`config/sidekiq.yml`](/mperham/sidekiq/blob/master/examples/config.yml).
 
-If your deployment scenario uses `capistrano/ext/multistage` for multi-tenants setup, it is a good practice to isolate Redis processes by namespacing with option `:namespace` in [`config/sidekiq.yml`](/mperham/sidekiq/blob/master/examples/config.yml).
+Note the config YAML may have an environment-specific section which overrides any global values:
 
-    :namespace: sidekiq_<%= stage %>
+```
+---
+:concurrency: 5
+:pidfile: tmp/pids/sidekiq.pid
+staging:
+  :concurrency: 10
+production:
+  :concurrency: 50
+```
 
 By default, one Sidekiq process will be started on each app server.  I prefer this because it spreads out the workload and avoids machine specialization.  If you want to limit Sidekiq to a set of machines, you can define a custom Capistrano role and tell the Sidekiq recipe to use it:
 
