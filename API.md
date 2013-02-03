@@ -137,3 +137,17 @@ and deleting them from the retry queue.
     retri.args[1] == 'setup_new_subscriber'
   end.map(&:delete)
 ```
+
+### Workers
+
+Retrieve data about the current set of busy workers.
+
+```ruby
+workers = Sidekiq::Workers.new
+workers.size #  => Integer
+workers.each do |name, work|
+  # name is a unique identifier per Processor instance
+  # work is a Hash which looks like:
+  # { 'queue' => name, 'run_at' => timestamp, 'payload' => msg }
+end
+```
