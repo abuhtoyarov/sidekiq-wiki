@@ -33,6 +33,16 @@ Any class method can be delayed via the same methods as above:
 MyClass.delay.some_method(1, 'bob', true)
 ```
 
+## Advanced Options
+
+You can tune the worker options used with a `.delay` call by passing in options:
+
+```ruby
+MyClass.delay(:retry => false, :timeout => 10).some_method(1, 2, 3)
+MyClass.delay_for(10.minutes, :retry => false, :timeout => 10).some_method(1, 2, 3)
+```
+
+
 ## Troubleshooting
 
 The delay extensions use YAML to dump the entire object instance to Redis.  The `psych` engine is the only supported YAML engine; this is the default engine in Ruby 1.9.  If you see a YAML dump/load stack trace, make sure `syck` is not listed.
