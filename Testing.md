@@ -1,4 +1,4 @@
-As of version 1.2.0, Sidekiq provides a few options for testing your workers.
+Sidekiq provides a few options for testing your workers.
 
 ### Testing Worker Queueing
 
@@ -22,7 +22,7 @@ HardWorker.perform_async(1, 2)
 assert_equal 1, HardWorker.jobs.size
 ```
 
-As of version 1.2.0, you can execute all queued jobs by draining the queue:
+You can execute all queued jobs by draining the queue:
 
 ```ruby
 HardWorker.perform_async(1, 2)
@@ -51,7 +51,7 @@ work.perform(1, 2)
 
 ### Testing Workers Inline
 
-As of version 1.2.0 you can run Sidekiq workers inline in your tests by requiring the `sidekiq/testing/inline`file in your `{test,spec}_helper.rb`:
+You can run Sidekiq workers inline in your tests by requiring the `sidekiq/testing/inline`file in your `{test,spec}_helper.rb`:
 
 ```ruby
 require 'sidekiq/testing/inline'
