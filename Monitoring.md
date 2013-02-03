@@ -123,6 +123,15 @@ require 'sidekiq/web'
 run Sidekiq::Web
 ```
 
+You can mount sidekiq to existing Rack (Sinatra) application as well:
+
+```ruby
+require 'your_app'
+
+require 'sidekiq/web'
+run Rack::URLMap.new('/' => Sinatra::Application, '/sidekiq' => Sidekiq::Web)
+```
+
 ***
 
 If you do everything right, you should see this in your browser:
