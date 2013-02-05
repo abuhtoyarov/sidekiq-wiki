@@ -25,5 +25,7 @@ A number of gems provide additional Sidekiq functionality:
 
 ### Task status
 * [**Sidekiq-Status**](https://github.com/utgarda/sidekiq-status): Resque-Status-like functionality for sidekiq, allow you to track job status.
+* [**sidekiq_status**](https://github.com/cryo28/sidekiq_status): Yet another rewrite from scratch of resque_status for sidekiq.
+
 
 **Add yours here!**
