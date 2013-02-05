@@ -17,7 +17,7 @@ Sidekiq.configure_client do |config|
 end
 ```
 
-**NOTE:** The `:namespace` parameter is optional, but recommended. Alternatively, you could set namespace by defining `:namespace` option in [`config/sidekiq.yml`](/mperham/sidekiq/blob/master/examples/config.yml). Please see [Deployment](https://github.com/mperham/sidekiq/wiki/Deployment) for more information.
+**NOTE:** The `:namespace` parameter is optional, but recommended. Alternatively, you could set client's namespace by defining `:namespace` option in [`config/sidekiq.yml`](/mperham/sidekiq/blob/master/examples/config.yml). Please see [Deployment](https://github.com/mperham/sidekiq/wiki/Deployment) for more information.
 
 ### via ENV variable
 
