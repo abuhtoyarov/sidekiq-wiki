@@ -94,3 +94,13 @@ If you are having issues with CSS/Images loading on the Sidekiq Web UI and you d
 config.action_dispatch.x_sendfile_header = 'X-Accel-Redirect'
 ```
 Heroku uses Nginx to server up static assets so it needs this specific x_sendfile_header to serve the Sidekiq assets correctly.
+
+## How do I push a job to Sidekiq without Ruby?
+
+If you are integrating two different systems, you might want to kick off a job without the benefit of the Sidekiq client API.  The Sidekiq message format is quite simple and stable: it's just a Hash in JSON format.  Here's the bare bones way to do it in Ruby; you can translate to the language of your choice.  Remember to adjust or remove the namespace as necessary.
+
+```ruby
+redis = Redis.new(:url => 'redis://hostname:port/db')
+msg = { 'class' => 'MyWorker', 'args' => [1, 2, 3], 'retry' => true }
+redis.lpush("namespace:queue:default", JSON.dump(msg))
+```
