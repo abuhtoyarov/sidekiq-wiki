@@ -130,16 +130,16 @@ example where I'm selecting all jobs of a certain type
 and deleting them from the retry queue.
 
 ```ruby
-  query = Sidekiq::RetrySet.new
-  query.select do |job|
-    job.klass == 'Sidekiq::Extensions::DelayedClass' &&
-      # For Sidekiq::Extensions (e.g., Foo.delay.bar(*args)),
-      # the context is serialized to YAML, and must
-      # be deserialized to get to the original args
-      ((klass, method, args) = YAML.load(job.args[0])) &&
-      klass == User &&
-      method == :setup_new_subscriber
-  end.map(&:delete)
+query = Sidekiq::RetrySet.new
+query.select do |job|
+  job.klass == 'Sidekiq::Extensions::DelayedClass' &&
+    # For Sidekiq::Extensions (e.g., Foo.delay.bar(*args)),
+    # the context is serialized to YAML, and must
+    # be deserialized to get to the original args
+    ((klass, method, args) = YAML.load(job.args[0])) &&
+    klass == User &&
+    method == :setup_new_subscriber
+end.map(&:delete)
 ```
 
 ### Workers
