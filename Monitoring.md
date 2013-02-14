@@ -161,3 +161,9 @@ run Sidekiq::Web
 Below is a collection of nagios checks that includes [check_sidekiq_queue](https://github.com/wanelo/nagios-checks/blob/master/check_sidekiq_queue) script, which validates that a given queue depth is within a particular range. It's a simple shell script that uses redis-cli command line tool, and does not have any dependency on ruby.
 
 [https://github.com/wanelo/nagios-checks](https://github.com/wanelo/nagios-checks)
+
+# Scout
+
+![scout sidekiq plugin](https://dl.dropbox.com/u/468982/plugin_urls/sidekiq.gif)
+
+The [Sidekiq Monitor plugin](https://scoutapp.com/plugin_urls/7111-sidekiq-monitor) for [Scout](http://scoutapp.com), a hosted server monitoring service, reports key metrics like enqueued, processed, and failed jobs. Triggers can be configured to alert when the metrics reach specified thresholds. A Scout account is required to use the plugin.
