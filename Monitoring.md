@@ -167,3 +167,14 @@ Below is a collection of nagios checks that includes [check_sidekiq_queue](https
 ![scout sidekiq plugin](https://dl.dropbox.com/u/468982/plugin_urls/sidekiq.gif)
 
 The [Sidekiq Monitor plugin](https://scoutapp.com/plugin_urls/7111-sidekiq-monitor) for [Scout](http://scoutapp.com), a hosted server monitoring service, reports key metrics like enqueued, processed, and failed jobs. Triggers can be configured to alert when the metrics reach specified thresholds. A Scout account is required to use the plugin.
+
+# Monitoring Queue Backlog
+
+At The Clymb, we use a simple HTTP endpoint with Pingdom to check the size of our Sidekiq 'default' queue backlog.  Put this in `config/routes.rb`:
+
+```ruby
+  require 'sidekiq/api'
+  match "queue-status" => proc { [200, {"Content-Type" => "text/plain"}, [Sidekiq::Queue.new.size < 100 ? "OK" : "UHOH" }]] }
+```
+
+Now when you hit http://yourrailsapp.com/queue-status, the body of the response will be either 'OK' or 'UHOH'.  We have a Pingdom check every minute which fires off an email if the response == 'UHOH'.
