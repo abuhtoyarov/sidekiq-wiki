@@ -10,6 +10,7 @@ A number of gems provide additional Sidekiq functionality:
 
 ### Queue limits
 * [**Sidekiq Limit Fetch**](https://github.com/brainopia/sidekiq-limit_fetch): Restrict number of workers which are able to run specified queues simultaneously. You can pause queues and resize queue distribution dynamically. Also tracks number of active workers per queue. Supports global mode (multiple sidekiq processes). There is an additional blocking queue mode.
+* [**Sidekiq Throttler**](https://github.com/gevans/sidekiq-throttler): Sidekiq::Throttler is a middleware for Sidekiq that adds the ability to rate limit job execution on a per-worker basis.
 
 ### Failures
 * [**Sidekiq Failures**](https://github.com/mhfs/sidekiq-failures): Keeps track of Sidekiq failed jobs and adds a tab to the Web UI to let you browse them. Makes use of Sidekiq's custom tabs and middleware chain.
