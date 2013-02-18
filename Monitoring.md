@@ -174,7 +174,7 @@ At The Clymb, we use a simple HTTP endpoint with Pingdom to check the size of ou
 
 ```ruby
   require 'sidekiq/api'
-  match "queue-status" => proc { [200, {"Content-Type" => "text/plain"}, [Sidekiq::Queue.new.size < 100 ? "OK" : "UHOH" }]] }
+  match "queue-status" => proc { [200, {"Content-Type" => "text/plain"}, [Sidekiq::Queue.new.size < 100 ? "OK" : "UHOH" ]] }
 ```
 
 Now when you hit http://yourrailsapp.com/queue-status, the body of the response will be either 'OK' or 'UHOH'.  We have a Pingdom check every minute which fires off an email if the response == 'UHOH'.
