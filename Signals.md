@@ -4,6 +4,10 @@ Sidekiq responds to several signals.
 
 Sidekiq will respond to SIGTTIN by printing backtraces for all threads in the process.  This is useful for debugging if you have a Sidekiq process that appears to be dead or stuck.
 
+```
+kill -TTIN [worker_pid]
+```
+
 # USR1
 
 USR1 tells Sidekiq it will be shutting down at some point in the near future.  It will stop accepting new work but continue working on current messages.
