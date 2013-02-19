@@ -43,3 +43,7 @@ Using sidekiq with Heroku is simple, you need to use the (default) Cedar stack a
 Sidekiq will automatically configure itself to use Redis-to-Go so you don't need to customize the Redis server location.
 
 See [this page](http://devcenter.heroku.com/articles/procfile) for more details about Procfiles, Foreman and Heroku.
+
+## Ubuntu
+
+I've included the [Upstart config](https://github.com/mperham/sidekiq/tree/master/examples/upstart) The Clymb uses to manage our Sidekiq instances on our app servers.  These files go in `/etc/init` and will automatically startup Sidekiq when the machine is booted and can be very simply managed with `[start | stop | restart ] workers`.
