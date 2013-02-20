@@ -48,7 +48,7 @@ Sidekiq.options[:notifications][:email] = {
 }  
 ```
 
-Sidekiq uses [Pony](https://github.com/benprew/pony) to send emails.  The options hash above is passed directly to the `Pony.mail` method so any configuration options for Pony can easily be changed.  See the Pony documentation for further details.
+Sidekiq uses [Pony](https://github.com/benprew/pony) to send emails.  The options hash above is passed directly to the `Pony.mail` method so any configuration options for Pony can easily be changed.  See the Pony documentation for further details.  You must add Pony to your Gemfile manually for email notification to work.
 
 # Job-Specific Configuration
 
