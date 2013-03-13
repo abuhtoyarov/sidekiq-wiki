@@ -84,7 +84,7 @@ end
 
 ### Scheduled
 
-Selects the `schedule` named queue
+The scheduled sorted set holds all scheduled jobs in chronologically-sorted order.
 
 ```ruby
 Sidekiq::ScheduledSet.new
@@ -105,14 +105,18 @@ and deleting them from the retry queue.
 r = Sidekiq::ScheduledSet.new
 r.select do |retri|
   retri.klass == 'Sidekiq::Extensions::DelayedClass' &&
-  retri.args[0] == 'User' &&
-  retri.args[1] == 'setup_new_subscriber'
+    # For Sidekiq::Extensions (e.g., Foo.delay.bar(*args)),
+    # the context is serialized to YAML, and must
+    # be deserialized to get to the original args
+    ((klass, method, args) = YAML.load(retri.args[0])) &&
+    klass == User &&
+    method == :setup_new_subscriber
 end.map(&:delete)
 ```
 
 ### Retries
 
-Selects the `retry` named queue
+The retry sorted set holds all jobs to be retried in chronologically sorted order.
 
 ```ruby
 Sidekiq::RetrySet.new
