@@ -38,4 +38,22 @@ sidekiq -e production -i 1 -q default
 sidekiq -e production -i 2 -q bulk
 ```
 
+The indexes specified for the queues need only be unique within the scope of the workers on a single machine that access the same queue. For example, this is a valid configuration:
+
+Worker Machine A
+
+```
+sidekiq -e production -i 0 -q critical
+sidekiq -e production -i 0 -q default
+```
+
+Worker Machine B
+
+``` 
+sidekiq -e production -i 0 -q default
+sidekiq -e production -i 1 -q default
+```
+
+As long as the combination of (worker machine, queue, index) is unique, you're ok.
+
 Enjoy your newfound reliability!
