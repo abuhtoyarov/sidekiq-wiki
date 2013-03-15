@@ -8,7 +8,7 @@ Similar to the `ActionMailer` testing API, instead of pushing jobs to Redis, Sid
 require 'sidekiq/testing'
 ```
 
-Then assert that jobs where pushed on to the queue:
+Then assert that jobs were pushed on to the queue:
 
 ```ruby
 expect {
