@@ -59,7 +59,7 @@ require 'sidekiq/testing/inline'
 
 Jobs will then be executed immediately when they are placed on the queue.  **Inline testing is mutually exclusive with `sidekiq/testing`.**  Your test suite should use one or the other.
 
-### Testing ActiveMailer delay and delay_for methods
+### Testing ActionMailer delay and delay_for methods
 
 You can access jobs by Sidekiq::Extensions::DelayedMailer
 
