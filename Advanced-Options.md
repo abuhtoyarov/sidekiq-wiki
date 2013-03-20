@@ -132,7 +132,7 @@ class HardWorker
 
   REDIS_POOL = ConnectionPool.new(:size => 10, :timeout => 3) { Redis.new }
   def perform(args)
-    REDIS_POOL.with_connection do |redis|
+    REDIS_POOL.with do |redis|
       redis.lsize(:foo)
     end
   end
