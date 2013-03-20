@@ -38,6 +38,8 @@ If you need serial execution, you should look into other systems which give thos
 
 Note you can create a Sidekiq process dedicated to processing a queue with a single worker.  This will give you serial execution but it's a hack.
 
+Also note you can you use third-party extensions for sidekiq to achieve that goal.
+
 ## Why doesn't Sidekiq autoload my Rails application code?
 
 Rails has two features which are relevant here: eager loading and autoloading.  Autoloading is only active in development mode and is **not** thread-safe so Sidekiq disables it and uses eager loading only.  Eager loading loads your code only once when starting the server - it does not reload your code between jobs.  If you have code located outside of the standard Rails directories (e.g. app/models, app/controllers, etc), Sidekiq will not see it unless you add the path to `eager_load_paths` in your Rails application configuration:
