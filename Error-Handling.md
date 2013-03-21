@@ -37,7 +37,7 @@ class BadHire
   include Sidekiq::Worker
   
   def perform(*args)
-    raise 'or I don't work'
+    raise "or I don't work"
   end
 
   # Uses the exception_notification gem to send the error notification
