@@ -77,3 +77,13 @@ Here are [some RSpec matchers](https://github.com/subelsky/subelsky_power_tools/
 MyWorker.should have_queued_job(2)
 Collector.should have_queued_job_at(Time.new(2012,1,23,14,00),2)
 ```
+
+There is also [rspec-sidekiq](https://github.com/philostler/rspec-sidekiq) which contains a collection of matchers for testing job queues and attributes
+```ruby
+expect(AwesomeJob).to be_processed_in :download
+expect(AwesomeJob).to be_retryable true
+expect(AwesomeJob).to be_retryable 5
+expect(AwesomeJob).to be_unique
+expect(AwesomeJob).to have_enqueued_job("Awesome", true)
+expect(AwesomeJob).to have_enqueued_jobs(1) # same as expect(AwesomeJob).to have(1).jobs
+```
