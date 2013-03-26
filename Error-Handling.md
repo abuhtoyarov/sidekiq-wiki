@@ -21,7 +21,7 @@ end
 Alternatively, you can specify the number of retries for a particular worker:
 
 ```ruby
-class NonRetryableWorker
+class LessRetryableWorker
   include Sidekiq::Worker
   sidekiq_options :retry => 5 # Only five retries and then we're outta here!
 
