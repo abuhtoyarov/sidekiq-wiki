@@ -4,6 +4,8 @@
 
 I recommend running 1 or more Sidekiqs per app server in your production cluster.  At The Clymb, we run two Sidekiqs on each of our three app servers, for six total processes.  With default concurrency of 25, this gives us 150 worker threads.  All six processes talk to the same master Redis server and we just use the default queue to keep things as simple as possible.
 
+Running a separate utility instance or using multiple, prioritized queues adds complexity where it is not needed for us.
+
 ## Capistrano
 
 Sidekiq integrates easily with Capistrano so that when you deploy your Rails app, Sidekiq will restart also.  Add `require 'sidekiq/capistrano'` to your `config/deploy.rb` file and if you have custom Sidekiq configuration options put them in [`config/sidekiq.yml`](/mperham/sidekiq/blob/master/examples/config.yml).
