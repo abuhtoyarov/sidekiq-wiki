@@ -19,12 +19,6 @@ Sidekiq makes every effort to make usage with Rails 3 applications as simple as 
   end
   ```
 
-3. If using Redis-To-Go, add an initializer (e.g. 'config/initializers/redistogo.rb') to configure its URL:
-
-  ```
-  ENV["REDISTOGO_URL"] = 'redis://username:password@domain.com:port/'
-  ```
-
 4. Send a message to be processed asynchronously:
 
   ```ruby
