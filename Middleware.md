@@ -59,7 +59,6 @@ By default, Sidekiq's server middleware includes the following:
 
     def self.default_middleware
       Sidekiq::Middleware::Chain.new do |m|
-        m.add Sidekiq::ExceptionHandler
         m.add Sidekiq::Middleware::Server::Logging
         m.add Sidekiq::Middleware::Server::RetryJobs
         m.add Sidekiq::Middleware::Server::ActiveRecord
@@ -67,7 +66,6 @@ By default, Sidekiq's server middleware includes the following:
       end
     end
 
-* **ExceptionHandler** - integrates with Airbrake and other popular exception notification services so you are notified if your workers raise an exception.
 * **Logging** - logs the start and finish of message processing
 * **RetryJobs** - puts the message in the retry queue if it raises an exception
 * **ActiveRecord** - closes active connections associated with the worker thread
