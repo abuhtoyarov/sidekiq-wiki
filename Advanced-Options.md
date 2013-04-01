@@ -57,7 +57,8 @@ end
 Sidekiq offers a number of options for worker behavior.
 
   - queue : use a named queue for this Worker, default 'default'
-  - retry : enable the RetryJobs middleware for this Worker, default *true*
+  - retry : enable the RetryJobs middleware for this Worker, default *true*. Alternatively, you can specify
+            the max. number of times a job is retried (ie. :retry => 3)
   - timeout : timeout the perform method after N seconds, default *nil*
   - backtrace : whether to save any error backtrace in the retry payload to display in web UI,
                 can be true, false or an integer number of lines to save, default *false*
