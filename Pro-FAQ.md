@@ -8,15 +8,7 @@ Nope, but if you like Sidekiq I think you'll like Sidekiq Pro.
 
 ## Can I get a discount?  Do you ever put Pro on sale?
 
-I'm sure you're awesome but I prefer to keep things fair and simple: everyone pays the same price always.  No discounts, no sales.
-
-## Do I have to buy Sidekiq Pro?
-
-- Do you need any of the features in Sidekiq Pro?
-- Do you find LGPL license terms unacceptable?
-- Do you need or want to ensure excellent support for Sidekiq in the future?
-
-If you answered No to all three questions then plain old Sidekiq is free and a perfect fit for you!  Please use it and enjoy it.
+I'm sure you're awesome but I prefer to keep things fair and simple: everyone pays the same price always.  No discounts, no payment plans.
 
 ## How many licenses do I need to buy?
 
@@ -31,7 +23,6 @@ Every organization that runs Sidekiq Pro for their own benefit must purchase a l
 Click the [Buy Now](http://sidekiq.org/pro) button and put in your info.  Your license will be associated with the email address you use.  Your payment can take up to 2-3 business days to clear.  Once cleared, I'll generate your download URL and email it to you.
 
 If you need an invoice for accounting purposes, just email me (mperham @ gmail.com) and include any information you need to appear on the invoice.
-
 
 ## What if I find a bug?
 
