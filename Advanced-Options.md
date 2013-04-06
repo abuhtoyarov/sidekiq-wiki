@@ -94,6 +94,8 @@ production:
 
 If you're running on [Heroku](http://heroku.com), you can't rely on the `config/database.yml` as that platform relies on the `DATABASE_URL` environment variable to determine the database connection configuration. Heroku overwrites the `database.yml` during slug compilation so that it reads from `DATABASE_URL`. 
 
+See [Heroku Concurrency and DB Connections](https://devcenter.heroku.com/articles/concurrency-and-database-connections) for Active Record connection pool configuration on Heroku.
+
 #### Rails 3.2 and newer
 
 As of Rails 3.2, `ActiveRecord`'s initialization code will _prefer_ a `DATABASE_URL` over the `database.yml` file. (See [Issue #503](https://github.com/mperham/sidekiq/issues/503#issuecomment-11862427) for more a more complete explanation.) You can set a custom connection pool size for the Sidekiq server process via:
