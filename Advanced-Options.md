@@ -114,7 +114,7 @@ end
 
 ```
 
-When we detect a `DATABASE_URL` environment variable we tack the new pool size onto it (this __only__ effect the current process's environment variable. Then we force `ActiveRecord::Base` to re-establish a new connection with the database using the new pool size.
+When we detect a `DATABASE_URL` environment variable we tack the new pool size onto it (this __only__ affects the current process's environment variable). Then we force `ActiveRecord::Base` to re-establish a new connection with the database using the new pool size.
 
 #### Rails 3.1 and older
 
