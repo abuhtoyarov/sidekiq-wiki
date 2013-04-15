@@ -1,5 +1,3 @@
-sidekiq offers a few advanced options:
-
 ## Setting the Location of your Redis server
 
 ### using Sidekiq's configure blocks
