@@ -23,6 +23,7 @@ A number of gems provide additional Sidekiq functionality:
 
 ### Execution ordering
 * [**Batsir**](https://github.com/jwkoelewijn/batsir): Batsir is an execution platform for stage based filter queue execution. It is based on the Pipes and Filters patterns, and makes it possible to create multiples Pipes and Filters (called Stages) that can be invoked asynchronously using so called inbound Acceptors. Acceptors are started automatically and will send a payload into the filter chain, after which the (possibly) transformed message will be processed by the so called outbound Notifiers. Notifiers can be used to asynchronously send a message to another stage, as long as corresponding inbound Acceptors have been configured.
+* [**SidekiqPipeline**](https://github.com/dinedal/sidekiq_pipeline): Very simple (< 40 LOC) pipeline process for Sidekiq, allows one to define a set of jobs and their params to be run, runs them in order. Retries maintain pipeline state, so previous stages of the pipeline are not re-run when a failure occurs.
 
 ### Task status
 * [**Sidekiq-Status**](https://github.com/utgarda/sidekiq-status): Resque-Status-like functionality for sidekiq, allow you to track job status.
