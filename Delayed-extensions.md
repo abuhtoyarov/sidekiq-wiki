@@ -38,8 +38,8 @@ MyClass.delay.some_method(1, 'bob', true)
 You can tune the worker options used with a `.delay` call by passing in options:
 
 ```ruby
-MyClass.delay(:retry => false, :timeout => 10).some_method(1, 2, 3)
-MyClass.delay_for(10.minutes, :retry => false, :timeout => 10).some_method(1, 2, 3)
+MyClass.delay(:retry => false).some_method(1, 2, 3)
+MyClass.delay_for(10.minutes, :retry => false).some_method(1, 2, 3)
 ```
 
 
