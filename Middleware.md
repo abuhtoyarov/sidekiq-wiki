@@ -62,14 +62,12 @@ By default, Sidekiq's server middleware includes the following:
         m.add Sidekiq::Middleware::Server::Logging
         m.add Sidekiq::Middleware::Server::RetryJobs
         m.add Sidekiq::Middleware::Server::ActiveRecord
-        m.add Sidekiq::Middleware::Server::Timeout
       end
     end
 
 * **Logging** - logs the start and finish of message processing
 * **RetryJobs** - puts the message in the retry queue if it raises an exception
 * **ActiveRecord** - closes active connections associated with the worker thread
-* **Timeout** - force timeout job execution after N seconds 
 
 If you need to remove a middleware for some reason, you can do this in your configuration:
 
