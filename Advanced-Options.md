@@ -18,9 +18,9 @@ end
 
 ### via ENV variable
 
-You can also set the Redis url using environment variables. RedisToGo can be used with the `REDISTOGO_URL` env var _(REDIS_TO_GO is supported for legacy reasons. New Heroku addons will not be supported)_. All others must be set using the `REDIS_PROVIDER` env var. Take RedisGreen: `REDIS_PROVIDER=REDISGREEN_URL` and Sidekiq will use the `REDISGREEN_URL` when connecting to Redis.
+You can also set the Redis url using environment variables. RedisToGo can be used with the `REDISTOGO_URL` env var _(REDIS_TO_GO is supported for legacy reasons)_. All others must be set using the `REDIS_PROVIDER` env var. Take RedisGreen: `REDIS_PROVIDER=REDISGREEN_URL` and Sidekiq will use the `REDISGREEN_URL` when connecting to Redis.
 
-One may also use the generic `REDIS_URL` which may be set to your own private Redis server.
+You may also use the generic `REDIS_URL` which may be set to your own private Redis server.
 
 
 ## Queues
@@ -57,14 +57,13 @@ Sidekiq offers a number of options for worker behavior.
   - queue : use a named queue for this Worker, default 'default'
   - retry : enable the RetryJobs middleware for this Worker, default *true*. Alternatively, you can specify
             the max. number of times a job is retried (ie. :retry => 3)
-  - timeout : timeout the perform method after N seconds, default *nil*
   - backtrace : whether to save any error backtrace in the retry payload to display in web UI,
                 can be true, false or an integer number of lines to save, default *false*
 
 ```
 class HardWorker
   include Sidekiq::Worker
-  sidekiq_options :queue => :crawler, :timeout => 60, :retry => false, :backtrace => true
+  sidekiq_options :queue => :crawler, :retry => false, :backtrace => true
   
   def perform(name, count)
   end
@@ -109,7 +108,6 @@ Sidekiq.configure_server do |config|
   end
 
 end
-
 ```
 
 When we detect a `DATABASE_URL` environment variable we tack the new pool size onto it (this __only__ affects the current process's environment variable). Then we force `ActiveRecord::Base` to re-establish a new connection with the database using the new pool size.
@@ -130,13 +128,13 @@ sidekiq includes the [connection_pool gem](/mperham/connection_pool) which your 
 class HardWorker
   include Sidekiq::Worker
 
-  REDIS_POOL = ConnectionPool.new(:size => 10, :timeout => 3) { Redis.new }
+  MEMCACHED_POOL = ConnectionPool.new(:size => 10, :timeout => 3) { Dalli::Client.new }
   def perform(args)
-    REDIS_POOL.with do |redis|
-      redis.lsize(:foo)
+    MEMCACHED_POOL.with do |dalli|
+      dalli.set('foo', 'bar')
     end
   end
 end
 ```
 
-This ensures that even if you have lots of Processors, you'll only have 10 connections open to Redis.
+This ensures that even if you have lots of Processors, you'll only have 10 connections open to memcached.
