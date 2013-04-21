@@ -23,30 +23,6 @@ Well-factored code is typically thread-safe without any changes.  Always prefer 
 
 Any other tips or notes?  Please add it to this page.
 
-# Forking
-
-When using Passenger or Unicorn, you should configure the Sidekiq client within a block that runs after the child process is forked. If you use custom connection arguments like namespace for the server you must adjust the below code snippets to fit your setup:
-
-```ruby
-# config/unicorn.rb
-after_fork do |server, worker|
-  Sidekiq.configure_client do |config|
-    config.redis = { :size => 1 }
-  end
-end
-```
-
-```ruby
-# config/initializers/sidekiq.rb
-if defined?(PhusionPassenger)
-  PhusionPassenger.on_event(:starting_worker_process) do |forked|
-    Sidekiq.configure_client do |config|
-      config.redis = { :size => 1 }
-    end if forked
-  end
-end
-```
-
 # ActiveRecord
 
 Take care to avoid unsafe code related to the ActiveRecord database connection or connection pool.  Calls like ```verify_active_connections!``` manipulate the ConnectionPool in a thread-unsafe way.  Avoid these calls from inside of your jobs' ```perform``` method.  See [issue #267](https://github.com/mperham/sidekiq/issues/267) for an example.
@@ -97,7 +73,7 @@ Sidekiq Web wants to serve CSS/JS assets out of the gem.  Your production web se
 
 If you are migrating from Resque make sure there the Redis database does not contain any old tasks. You can clear **all** data with ```redis-cli FLUSHALL```.
 
-Another common problem is that you might have defined a namspace in ```Sidekiq.configure_server``` but not in ```Sidekiq.configure_client``` or named it something else. Also make sure to configure both!
+Another common problem is that you might have defined a namspace in `Sidekiq.configure_server` but not in `Sidekiq.configure_client` or named it something else. Also make sure to configure both!
 
 # Too many connections to MongoDB
 
