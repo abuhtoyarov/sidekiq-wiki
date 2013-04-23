@@ -28,6 +28,15 @@ INFO: ReliableFetch activated
 INFO: Starting processing, hit Ctrl-C to stop
 ```
 
+## Heroku
+
+On Heroku, use $PS and some bash trickery to set the worker index:
+
+```
+# PS will be set to worker.1, worker.2, etc for each worker process
+sidekiq -i ${PS#worker.}
+```
+
 ## Caveats
 
 A Sidekiq process with reliable queueing can only fetch from one queue.  If your system uses multiple queues, you'll need to dedicate multiple processes for the queues.
