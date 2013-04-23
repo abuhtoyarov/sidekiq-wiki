@@ -63,6 +63,6 @@ sidekiq -e production -i 0 -q default
 sidekiq -e production -i 1 -q default
 ```
 
-As long as the combination of (worker machine, queue, index) is unique, you're ok.
+As long as the combination of (hostname, queue, index) is unique, you're ok.
 
 Enjoy your newfound reliability!
