@@ -29,6 +29,9 @@ A number of gems provide additional Sidekiq functionality:
 * [**Sidekiq-Status**](https://github.com/utgarda/sidekiq-status): Resque-Status-like functionality for sidekiq, allow you to track job status.
 * [**sidekiq_status**](https://github.com/cryo28/sidekiq_status): Yet another rewrite from scratch of resque_status for sidekiq.
 
+### Ruby
+* [**Rubykiq**](https://github.com/karlfreeman/rubykiq): Sidekiq agnostic enqueuing using Redis.
+
 ### Non-Ruby
 * [**Coffeekiq**](https://github.com/nerdyglasses/coffeekiq): Basic node.js Library that enqueues jobs to Sidekiq.
 
