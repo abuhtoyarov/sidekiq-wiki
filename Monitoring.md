@@ -20,7 +20,7 @@ Add the following to your `config/routes.rb`:
 
 ### Security
 
-In a production application you'll likely want to protect access to this information. You can use the constraints feature of routing to accomplish this:
+In a production application you'll likely want to protect access to this information. You can use the constraints feature of routing (in the _config/routes.rb_ file) to accomplish this:
 
 #### Devise
 
