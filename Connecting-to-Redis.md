@@ -4,7 +4,7 @@ In most cases, connecting Sidekiq to Redis is straightforward.  There are severa
 
 ## Server-side
 
-You can manually create Sidekiq's Redis connection pool if you want to completely control the Redis connection.
+The Sidekiq server is what is started when you run `bundle exec sidekiq`.  You can manually create Sidekiq's Redis connection pool if you want to completely control the Redis connection.
 
 ```ruby
 Sidekiq.configure_server do |config|
@@ -17,6 +17,8 @@ end
 Ideally the pool is large enough to have a connection for every worker thread.  The server's connection pool should **never** be lower than 3.
 
 ## Client-side
+
+The Sidekiq client runs within your Rails or Sinatra app server process and pushes jobs onto Redis.
 
 ### Forking App Server
 
@@ -39,7 +41,7 @@ If you are using a threaded app server like Puma or Rainbows, you can create the
 
 config/initializers/sidekiq.rb
 ```ruby
-request_thread_count = ... # number of threads handling requests
+request_thread_count = Puma.cli_config.options["max_threads"]
 Sidekiq.configure_client do |config|
   config.redis = ConnectionPool.new(:size => request_thread_count, :timeout => 1) do
     MyRedisWrapper.new(...)
