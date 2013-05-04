@@ -102,3 +102,10 @@ redis = Redis.new(:url => 'redis://hostname:port/db')
 msg = { 'class' => 'MyWorker', 'args' => [1, 2, 3], 'retry' => true }
 redis.lpush("namespace:queue:default", JSON.dump(msg))
 ```
+
+## How can I tell when a job has finished?
+
+You have two options:
+
+1. Use a status plugin to poll for the status of a given job, see the [Related Projects] page.
+2. Sidekiq Pro's Batch feature can use Redis pub/sub to inform a listener when a job is complete.  You could have a websocket write data to the browser as jobs complete in real-time.
