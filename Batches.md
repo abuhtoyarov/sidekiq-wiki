@@ -35,10 +35,6 @@ end
 
 `bid` is a method on Sidekiq::Worker that gives access to the Batch ID associated to the job.
 
-## Setup
-
-Sidekiq Pro automatically adds the Batch middleware.  You don't have to do anything.
-
 ## Status
 
 To fetch the status for a Batch programmatically, you use `Sidekiq::Batch::Status`:
@@ -65,4 +61,20 @@ The Sidekiq Web UI has an overview for Batches which gives you the current statu
 require 'sidekiq/web'
 require 'sidekiq/batch/web'
 mount Sidekiq::Web => '/sidekiq'
+```
+
+## Polling
+
+You can poll for the status of a batch (perhaps to show a progress bar as the batch is processed) using the built-in Rack endpoint.  Add it to your application's `config.ru`:
+
+    require 'sidekiq/rack/batch_status'
+    use Sidekiq::Rack::BatchStatus
+    run Myapp::Application
+
+Then you can query the server to get a JSON blob of data about a batch by passing the BID.  For example:
+
+   http://localhost:3000/batch_status/bc7f822afbb40747.json
+
+```
+{"complete":true,"bid":"bc7f822afbb40747","total":10,"pending":0,"description":null,"failures":0,"created_at":1367700200.1111438,"fail_info":[]}
 ```
