@@ -108,4 +108,4 @@ redis.lpush("namespace:queue:default", JSON.dump(msg))
 You have two options:
 
 1. Use a status plugin to poll for the status of a given job, see the [Related Projects] page.
-2. Sidekiq Pro's Batch feature can use Redis pub/sub to inform a listener when a job is complete.  You could have a websocket write data to the browser as jobs complete in real-time.
+2. [Sidekiq Pro](http://sidekiq.org/pro)'s [[Batches]] feature can use Redis pub/sub to inform a listener when one or more jobs are complete.  You could have a websocket write data to the browser as jobs complete in real-time.
