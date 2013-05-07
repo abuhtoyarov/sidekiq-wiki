@@ -95,7 +95,7 @@ See [Heroku Concurrency and DB Connections](https://devcenter.heroku.com/article
 
 #### Rails 3.2 and newer
 
-As of Rails 3.2, `ActiveRecord`'s initialization code will _prefer_ a `DATABASE_URL` over the `database.yml` file. (See [Issue #503](https://github.com/mperham/sidekiq/issues/503#issuecomment-11862427) for more a more complete explanation.) You can set a custom connection pool size for the Sidekiq server process via:
+As of Rails 3.2, `ActiveRecord`'s initialization code will _prefer_ a `DATABASE_URL` over the `database.yml` file. (See [Issue #503](https://github.com/mperham/sidekiq/issues/503#issuecomment-11862427) for a more complete explanation.) You can set a custom connection pool size for the Sidekiq server process via:
 
 ```ruby
 Sidekiq.configure_server do |config|
