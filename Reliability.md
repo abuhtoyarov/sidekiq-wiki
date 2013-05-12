@@ -1,6 +1,6 @@
-**This feature is available in Sidekiq Pro 0.9.0**
+## Server
 
-Sidekiq uses BRPOP to pop a message off the queue in Redis.  This is very efficient and simple but it has one drawback: the message is now gone from Redis.  If Sidekiq crashes while processing that message, it is gone forever.  This is not a problem for many but some businesses need absolute reliability when processing messages.
+Sidekiq uses BRPOP to pop a message off the queue in Redis.  This is very efficient and simple but it has one drawback: the message is now removed from Redis.  If Sidekiq crashes while processing that message, it is lost forever.  This is not a problem for many but some businesses need absolute reliability when processing messages.
 
 Sidekiq Pro offers an alternative strategy for message processing using Redis' [RPOPLPUSH](http://redis.io/commands/rpoplpush) command which ensures that a crash will not result in lost messages.  To enable "reliable fetch" you must tag each process on a machine with a unique index and require the strategy:
 
@@ -28,7 +28,7 @@ INFO: ReliableFetch activated
 INFO: Starting processing, hit Ctrl-C to stop
 ```
 
-## Heroku
+### Heroku
 
 On Heroku, use $PS and some bash trickery to set the worker index:
 
@@ -37,7 +37,7 @@ On Heroku, use $PS and some bash trickery to set the worker index:
 sidekiq -i ${PS#worker.}
 ```
 
-## Caveats
+### Caveats
 
 A Sidekiq process with reliable queueing can only fetch from one queue.  If your system uses multiple queues, you'll need to dedicate multiple processes for the queues.
 
@@ -65,4 +65,17 @@ sidekiq -e production -i 1 -q default
 
 As long as the combination of (hostname, queue, index) is unique, you're ok.
 
-Enjoy your newfound reliability!
+## Client
+
+When the Sidekiq client pushes a job to Redis, it just assumes the network call will work.  There's no error handling so any exception will trickle up into your app and cause a 500 error.  The Sidekiq Pro client offers additional reliability by locally enqueueing the job for delivery once the network connection is successfully re-established.
+
+There are a few limitations:
+
+* the local queue is non-persistent so if the client process is restarted, the jobs are lost.
+* the local queue doesn't work with Batches so any Redis network issues when creating a batch will still cause an exception and fail.
+
+You can activate "reliable push" in your sidekiq initializer:
+
+```ruby
+require 'sidekiq/pro/reliable_push'
+```
