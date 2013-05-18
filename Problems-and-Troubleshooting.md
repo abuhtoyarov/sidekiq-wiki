@@ -69,6 +69,16 @@ See [#117](https://github.com/mperham/sidekiq/issues/117) for a discussion on th
 
 Sidekiq Web wants to serve CSS/JS assets out of the gem.  Your production web server is not forwarding CSS/JS requests to your app so Sidekiq Web can serve them but instead returning a 404 if they aren't found on the filesystem.
 
+If you are using Rails 3.1 or 3.2 along with the asset pipeline, try putting the following into your config.ru file instead of specifying the route in routes.rb:
+
+```yml
+require 'sidekiq/web'
+
+run Rack::URLMap.new(
+    "/" => Rails.application,
+    "/sidekiq" => Sidekiq::Web
+)
+```
 # The workers are not starting
 
 If you are migrating from Resque make sure there the Redis database does not contain any old tasks. You can clear **all** data with ```redis-cli FLUSHALL```.
