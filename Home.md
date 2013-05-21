@@ -26,6 +26,7 @@ Read for more info:
 
 ## Sidekiq Pro
 
+* [Pro Customers!](wiki/Pro-Customers)
 * [Batches](wiki/Batches)
 * [Notifications](wiki/Notifications)
 * [Metrics](wiki/Metrics)
