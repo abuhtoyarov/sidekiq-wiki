@@ -1,5 +1,10 @@
 If you're a Sidekiq Pro customer, please spread the word and let the world know about your success with Sidekiq Pro.  I might edit your statement to keep the blurbs succinct but won't change the overall message or tone.
 
+> Notifications and batches take sidekiq to the next level. We use it to follow our jobs through a big workflow. You can do everything you want and keep things distributed, scalable.
+
+**Fabien G.**, [Copyrightly](http://www.copyright.ly)
+
+***
 
 > Migrating our legacy jobs to Sidekiq Pro is a breeze. With batches, we've been able to break some long running scripts (15 minutes+) that ran on a single machine down to just a few seconds parallelized across all our app servers. 
    
