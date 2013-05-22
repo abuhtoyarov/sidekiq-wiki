@@ -7,7 +7,12 @@ If you're a Sidekiq Pro customer, please spread the word and let the world know 
 
 ***
 
+> On almost every non-trivial project I've worked on we've had to roll our own batch tracking for background jobs. Having done this on a sidekiq project before pro was available, I was not looking forward to doing it again. Pro's batch jobs fit our use-case perfectly and saved us way more than the license cost in hours of work saved.
+
+**Lar Van Der Jagt**, [AppStack](http://appstack.com)
+
+***
+
 > This is a quote of text that you can use for your statement.
 
 **My Name**, [My Website](http://example.org)
-
