@@ -1,4 +1,4 @@
-Sidekiq has an internal API allowing one to access real-time information about workers, queues and jobs.  See `sidekiq/api` for RDoc.
+Sidekiq has a public API allowing access to real-time information about workers, queues and jobs.  See `sidekiq/api` for RDoc.
 
 ## Stats
 
