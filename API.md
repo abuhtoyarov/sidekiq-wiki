@@ -53,20 +53,20 @@ s.processed # => { "2012-12-03" => 124, "2012-12-02" => 345, "2012-12-01" => 355
 ## Queue
 
 ```ruby
-  Sidekiq::Queue.new("default")
+  Sidekiq::Queue.new # the default queue
   Sidekiq::Queue.new("mailer")
 ```
 
 Gets the number of jobs within a queue.
 
 ```ruby
-  Sidekiq::Queue.new("default").size # => 4
+  Sidekiq::Queue.new.size # => 4
 ```
 
 Deletes all Jobs in a Queue, by removing the queue.
 
 ```ruby
-  Sidekiq::Queue.new("default").clear
+  Sidekiq::Queue.new.clear
 ```
 
 Deletes jobs within the queue `mailer` with a `jid` of `'abcdef1234567890'`
