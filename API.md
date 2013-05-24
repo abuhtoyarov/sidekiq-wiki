@@ -1,4 +1,4 @@
-Sidekiq has an internal API allowing one to access real-time information about workers, queues and jobs.
+Sidekiq has an internal API allowing one to access real-time information about workers, queues and jobs.  See `sidekiq/api` for RDoc.
 
 ## Stats
 
@@ -78,6 +78,13 @@ queue.each do |job|
   job.args # => [1, 2, 3]
   job.delete if job.jid == 'abcdef1234567890'
 end
+```
+
+Calculate the latency (in seconds) of a queue (now - when the oldest job was enqueued):
+
+```ruby
+> Sidekiq::Queue.new.latency
+14.5
 ```
 
 ## Named Queues
