@@ -14,7 +14,7 @@ sidekiq -e production -i 2
 **Require the reliable fetch code:**
 ```ruby
 Sidekiq.configure_server do |config|
-  require 'sidekiq/reliable_fetch'
+  require 'sidekiq/pro/reliable_fetch'
 end
 ```
 
