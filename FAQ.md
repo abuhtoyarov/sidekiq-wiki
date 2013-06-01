@@ -112,4 +112,4 @@ You have two options:
 
 ## What happens to long-running jobs when Sidekiq restarts?
 
-By default, Sidekiq gives workers 8 seconds to shut down.  This is carefully chosen because Heroku gives a process 10 seconds to shutdown before killing it.  After 8 seconds, any remaining jobs still in progress are pushed back onto Redis so they can be immediately restarted when Sidekiq starts back up.  Remember that Sidekiq will run your jobs AT LEAST once so they need to be [idempotent](wiki/Best+Practices).  This is one example of how a job can be run twice.
+By default, Sidekiq gives workers 8 seconds to shut down.  This is carefully chosen because Heroku gives a process 10 seconds to shutdown before killing it.  After 8 seconds, any remaining jobs still in progress are pushed back onto Redis so they can be immediately restarted when Sidekiq starts back up.  Remember that Sidekiq will run your jobs AT LEAST once so they need to be [idempotent](wiki/Best-Practices).  This is one example of how a job can be run twice.
