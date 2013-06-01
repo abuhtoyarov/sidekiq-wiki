@@ -108,4 +108,8 @@ redis.lpush("namespace:queue:default", JSON.dump(msg))
 You have two options:
 
 1. Use a 3rd-party status plugin to poll for the status of a given job, see the [[Related Projects]] page.  Your page could just use AJAX to poll your server every 5 seconds for the status of a job.
-2. [Sidekiq Pro](http://sidekiq.org/pro)'s [[Batches]] feature can use Redis pub/sub to inform a listener when one or more jobs are complete.  You could have a websocket write data to the browser as jobs complete in real-time.  See [[Notifications]] for sample pub/sub listener code.  More simply, Sidekiq Pro also ships with a Rack endpoint to return the status of a batch as a JSON hash.  You can use JavaScript and AJAX to poll for the batch status every N seconds.
+2. [Sidekiq Pro](http://sidekiq.org/pro)'s [[Batches]] feature can use a number of different notifications to inform you when one or more jobs are complete.  See [[Notifications]] for examples.
+
+## What happens to long-running jobs when Sidekiq restarts?
+
+By default, Sidekiq gives workers 8 seconds to shut down.  This is carefully chosen because Heroku gives a process 10 seconds to shutdown before killing it.  After 8 seconds, any remaining jobs still in progress are pushed back onto Redis so they can be immediately restarted when Sidekiq starts back up.  Remember that Sidekiq will run your jobs AT LEAST once so they need to be [[idempotent]](wiki/Best+Practices).  This is one example of how a job can be run twice.
