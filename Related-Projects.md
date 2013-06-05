@@ -16,7 +16,7 @@ A number of gems provide additional Sidekiq functionality:
 * [**Sidekiq Failures**](https://github.com/mhfs/sidekiq-failures): Keeps track of Sidekiq failed jobs and adds a tab to the Web UI to let you browse them. Makes use of Sidekiq's custom tabs and middleware chain.
 
 ### Benchmark
-* [**sidekiq-benchmark**](https://github.com/kosmatov/sidekiq-benchmark): Adds benchmarking methods to Sidekiq workers, keeps metrics and adds tab to Web UI to let you browse them
+* [**Sidekiq-benchmark**](https://github.com/kosmatov/sidekiq-benchmark): Adds benchmarking methods to Sidekiq workers, keeps metrics and adds tab to Web UI to let you browse them
 
 ### Mongoid
 * [**Kiqstand** by Mongoid](https://github.com/mongoid/kiqstand): Kiqstand is a middleware for Sidekiq for use with Mongoid 3
