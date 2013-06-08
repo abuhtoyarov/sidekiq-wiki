@@ -65,7 +65,7 @@ Limit the number of redis connections per process in config/sidekiq.yml. For exa
 
 See [#117](https://github.com/mperham/sidekiq/issues/117) for a discussion on the topic.
 
-# Why does the Sidekiq Web UI look terrible / not render correctly in production but works fine in development?
+## Why does the Sidekiq Web UI look terrible / not render correctly in production but works fine in development?
 
 Sidekiq Web wants to serve CSS/JS assets out of the gem.  Your production web server is not forwarding CSS/JS requests to your app so Sidekiq Web can serve them but instead returning a 404 if they aren't found on the filesystem.
 
