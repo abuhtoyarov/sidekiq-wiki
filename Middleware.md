@@ -1,6 +1,10 @@
-Sidekiq has a similar notion of middleware to Rack: these are small bits of code that can implement functionality.  Sidekiq breaks middleware into client-side and server-side.  Client-side middleware runs around the pushing of the message to Redis and allows you to modify/stop the message before it gets pushed.
+Sidekiq has a similar notion of middleware to Rack: these are small bits of code that can implement functionality.  Sidekiq breaks middleware into client-side and server-side.
 
-Server-side middleware runs 'around' message processing.  The error notification feature is implemented as a simple middleware.  Writing your own middleware is easy; this is the server-side middleware which ensures that ActiveRecord connections are closed after each message is processed:
+Client-side middleware runs around the pushing of the message to Redis and allows you to modify/stop the message before it gets pushed. Client middleware may receive the class argument as a Class object *or* a String containing the name of the class.
+
+Server-side middleware runs 'around' message processing.  The error notification feature is implemented as a simple middleware.
+
+Writing your own middleware is easy; this is the server-side middleware which ensures that ActiveRecord connections are closed after each message is processed:
 
 ```ruby
 class Sidekiq::Middleware::Server::ActiveRecord
