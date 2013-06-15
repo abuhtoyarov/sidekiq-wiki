@@ -5,7 +5,7 @@ Sidekiq comes with a Sinatra application that can display the current state of a
 Add `slim` and `sinatra` (and `sprockets` if you are on Rails 3.0) to your Gemfile
 
 ```ruby
-gem 'slim', '>= 1.3.0'
+gem 'slim', '>= 1.1.0'
 # if you require 'sinatra' you get the DSL extended to Object
 gem 'sinatra', '>= 1.3.0', :require => nil
 ```
@@ -13,8 +13,8 @@ gem 'sinatra', '>= 1.3.0', :require => nil
 Add the following to your `config/routes.rb`:
 
 ```ruby
-  require 'sidekiq/web'
-  mount Sidekiq::Web => '/sidekiq'
+require 'sidekiq/web'
+mount Sidekiq::Web => '/sidekiq'
 ```
 
 
@@ -173,8 +173,19 @@ The [Sidekiq Monitor plugin](https://scoutapp.com/plugin_urls/7111-sidekiq-monit
 At The Clymb, we use a simple HTTP endpoint with Pingdom to check the size of our Sidekiq 'default' queue backlog.  Put this in `config/routes.rb`:
 
 ```ruby
-  require 'sidekiq/api'
-  match "queue-status" => proc { [200, {"Content-Type" => "text/plain"}, [Sidekiq::Queue.new.size < 100 ? "OK" : "UHOH" ]] }
+require 'sidekiq/api'
+match "queue-status" => proc { [200, {"Content-Type" => "text/plain"}, [Sidekiq::Queue.new.size < 100 ? "OK" : "UHOH" ]] }
 ```
 
-Now when you hit http://yourrailsapp.com/queue-status, the body of the response will be either 'OK' or 'UHOH'.  We have a Pingdom check every minute which fires off an email if the response == 'UHOH'.
+Now when you hit http://yourapp.com/queue-status, the body of the response will be either 'OK' or 'UHOH'.  We have a Pingdom check every minute which fires off an email if the response == 'UHOH'.
+
+# Monitoring Queue Latency
+
+If you throw a lot of jobs into the queue, you can get false positives when monitoring the queue backlog.  Instead, monitor the queue latency.  Queue latency is the different between when the oldest job was pushed onto the queue versus now.  This code will check that jobs don't take more than 30 seconds to process.  Put this in `config/routes.rb`:
+
+```ruby
+require 'sidekiq/api'
+match "queue-status" => proc { [200, {"Content-Type" => "text/plain"}, [Sidekiq::Queue.new.latency < 30 ? "OK" : "UHOH" ]] }
+```
+
+Now when you hit http://yourapp.com/queue-status, the body of the response will be either 'OK' or 'UHOH'. 
