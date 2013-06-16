@@ -15,7 +15,7 @@ What you are doing here is serializing the entire Quote object.  What if your qu
 SomeWorker.perform_async(quote_id)
 ```
 
-The arguments you pass to `perform_async` **must** be composed of simple JSON datatypes: string, integer, float, boolean, null, array and hash.  The Sidekiq client API uses `JSON.dump` to send the data to Redis.  The Sidekiq server uses `JSON.load` to convert the data back into Ruby types to pass to your perform method.  Don't pass symbols or complex Ruby objects (like Date or Time!) as those will not survive the dump/load round trip correctly.
+The arguments you pass to `perform_async` **must** be composed of simple JSON datatypes: string, integer, float, boolean, null, array and hash.  The Sidekiq client API uses `JSON.dump` to send the data to Redis.  The Sidekiq server pulls that JSON data from Redis and uses `JSON.load` to convert the data back into Ruby types to pass to your perform method.  Don't pass symbols or complex Ruby objects (like Date or Time!) as those will not survive the dump/load round trip correctly.
 
 ## 2. Make your workers idempotent and transactional
 
