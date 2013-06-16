@@ -15,6 +15,8 @@ What you are doing here is serializing the entire Quote object.  What if your qu
 SomeWorker.perform_async(quote_id)
 ```
 
+The data you pass to `perform_async` **must** be simple JSON datatypes: string, integer, float, boolean, null, array, hash.  The Sidekiq client API uses `JSON.dump` to send the data to Redis.  The Sidekiq server uses `JSON.load` to convert the data back into Ruby types to pass to your perform method.  Don't pass symbols or complex Ruby objects as those will not survive the dump/load round trip correctly.
+
 ## 2. Make your workers idempotent and transactional
 
 `Idempotency` means that your worker will safely process the same job twice.  For instance, with the error retry functionality, your job might be half-processed, throw an error, and then be re-processed over and over until it successfully completes.  Let's say you have a worker which voids a credit card transaction and emails the user to let them know the charge has been refunded:
