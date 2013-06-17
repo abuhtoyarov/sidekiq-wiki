@@ -10,6 +10,7 @@ Read for more info:
 * [Resque Compatibility](wiki/Resque-Compatibility)
 * [Deployment](wiki/Deployment)
 * [Scheduled Jobs](wiki/Scheduled-Jobs)
+* [Queueing Jobs](https://github.com/mperham/sidekiq/wiki/Queueing-Jobs)
 * [Internals](wiki/Internals)
 * [API](wiki/API)
 * [Middleware](wiki/Middleware)
