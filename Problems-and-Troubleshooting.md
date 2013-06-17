@@ -21,13 +21,17 @@ Some gems can be troublesome:
 
 Well-factored code is typically thread-safe without any changes.  Always prefer instance variables and methods to class variables and methods, for instance. Also remember that Ruby's `require` statement is not atomic, so you should require any files your threads will need before your worker starts up, as explained in [this Stack Overflow answer](http://stackoverflow.com/questions/2837912/is-autoload-thread-safe-in-ruby-1-9#answer-6555010).
 
-Any other tips or notes?  Please add it to this page.
+## Sidekiq locking up
 
-# ActiveRecord
+Use the TTIN signal to get a dump of stack traces from all Threads.
+
+Ruby 2.0 has proven to be more stable than Ruby 1.9 and solve lockups for several people.  Give it a shot if you are on Ruby 1.9.
+
+## ActiveRecord
 
 Take care to avoid unsafe code related to the ActiveRecord database connection or connection pool.  Calls like ```verify_active_connections!``` manipulate the ConnectionPool in a thread-unsafe way.  Avoid these calls from inside of your jobs' ```perform``` method.  See [issue #267](https://github.com/mperham/sidekiq/issues/267) for an example.
 
-## "Cannot find ModelName with ID=12345"
+### "Cannot find ModelName with ID=12345"
 
 Sidekiq is so fast that it is quite easy to get transactional race conditions where a job will try to access a database record that has not committed yet.  The clean solution is to use `after_commit`:
 
@@ -51,9 +55,9 @@ MyWorker.perform_in(5.seconds, 1, 2, 3)
 
 Either way, Sidekiq's retry mechanism's got your back.  The first time might fail with RecordNotFound but the retry will succeed.
 
-# Heroku + Redis To Go
+## Heroku + Redis To Go
 
-## "ERR max number of clients reached"
+### "ERR max number of clients reached"
 
 You've hit the max number of Redis connections allowed by your plan: https://addons.heroku.com/redistogo
 
@@ -79,12 +83,13 @@ run Rack::URLMap.new(
     "/sidekiq" => Sidekiq::Web
 )
 ```
-# The workers are not starting
 
-If you are migrating from Resque make sure there the Redis database does not contain any old tasks. You can clear **all** data with ```redis-cli FLUSHALL```.
+## The workers are not starting
 
-Another common problem is that you might have defined a namspace in `Sidekiq.configure_server` but not in `Sidekiq.configure_client` or named it something else. Also make sure to configure both!
+If you are migrating from Resque make sure there the Redis database does not contain any old tasks. You can clear **all** data with `redis-cli flushall`.
 
-# Too many connections to MongoDB
+Another common problem is that you might have defined a namespace in `Sidekiq.configure_server` but not in `Sidekiq.configure_client` or named it something else. Make sure you configure both!
+
+## Too many connections to MongoDB
 
 If you are using [Mongoid](http://mongoid.org/) you'll also want to use the [kiqstand](https://github.com/mongoid/kiqstand) middleware to properly disconnect workers so your connections aren't overloaded.
