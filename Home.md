@@ -3,18 +3,18 @@ Sidekiq is a full-featured background processing framework for Ruby.  It aims to
 Read for more info:
 
 * [Getting Started](wiki/Getting-Started)
-* [Advanced Options](wiki/Advanced-Options)
+* [The Basics](wiki/The-Basics)
 * [Best Practices](wiki/Best-Practices)
-* [Delayed Extensions](wiki/Delayed-Extensions)
 * [Error Handling](wiki/Error-Handling)
-* [Resque Compatibility](wiki/Resque-Compatibility)
-* [Deployment](wiki/Deployment)
+* [Advanced Options](wiki/Advanced-Options)
 * [Scheduled Jobs](wiki/Scheduled-Jobs)
-* [Queueing Jobs](https://github.com/mperham/sidekiq/wiki/Queueing-Jobs)
+* [Delayed Extensions](wiki/Delayed-Extensions)
+* [Deployment](wiki/Deployment)
+* [Monitoring](wiki/Monitoring)
 * [Internals](wiki/Internals)
 * [API](wiki/API)
 * [Middleware](wiki/Middleware)
-* [Monitoring](wiki/Monitoring)
+* [Resque Compatibility](wiki/Resque-Compatibility)
 * [Logging](wiki/Logging)
 * [Signals](wiki/Signals)
 * [FAQ](wiki/FAQ)
@@ -24,6 +24,8 @@ Read for more info:
 * [Related Projects](wiki/Related-Projects) - 3rd party add-ons for Sidekiq
 
 ## Sidekiq Pro
+
+Sidekiq's development is sponsored by sales of [Sidekiq Pro](http://sidekiq.org/pro).  If your company is using Sidekiq successfully, please consider upgrading to Sidekiq Pro to support high quality OSS.
 
 * [Pro Customers!](wiki/Pro-Customers)
 * [Batches](wiki/Batches)
