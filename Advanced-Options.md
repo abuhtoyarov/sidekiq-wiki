@@ -72,10 +72,10 @@ end
 
 ## Concurrency
 
-You can tune the amount of concurrency in your sidekiq process.  By default, sidekiq creates 25 Processors.  If you have a lot of I/O heavy processing, why not try 100?
+You can tune the amount of concurrency in your sidekiq process.  By default, sidekiq creates 25 Processors.  If you have a lot of I/O heavy processing, why not try 50?
 
 ```
-sidekiq -c 100
+sidekiq -c 50
 ```
 
 Note that ActiveRecord has a connection pool which needs to be properly configured in `config/database.yml` to work well with heavy concurrency.  Set the `pool` setting to something close or equal to the number of Processors:
@@ -102,11 +102,10 @@ Sidekiq.configure_server do |config|
   config.redis = { url: 'redis://redis.example.com:7372/12', namespace: 'mynamespace' }
 
   database_url = ENV['DATABASE_URL']
-  if(database_url)
+  if database_url
     ENV['DATABASE_URL'] = "#{database_url}?pool=25"
     ActiveRecord::Base.establish_connection
   end
-
 end
 ```
 
