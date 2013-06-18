@@ -181,7 +181,7 @@ Now when you hit http://yourapp.com/queue-status, the body of the response will 
 
 # Monitoring Queue Latency
 
-If you throw a lot of jobs into the queue, you can get false positives when monitoring the queue backlog.  Instead, monitor the queue latency.  Queue latency is the different between when the oldest job was pushed onto the queue versus now.  This code will check that jobs don't take more than 30 seconds to process.  Put this in `config/routes.rb`:
+If you throw a lot of jobs into the queue, you can get false positives when monitoring the queue backlog.  Instead, monitor the queue latency.  Queue latency is the difference between when the oldest job was pushed onto the queue versus the current time.  This code will check that jobs don't spend more than 30 seconds enqueued.  Put this in `config/routes.rb`:
 
 ```ruby
 require 'sidekiq/api'
