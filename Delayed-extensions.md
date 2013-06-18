@@ -33,6 +33,8 @@ Any class method can be delayed via the same methods as above:
 MyClass.delay.some_method(1, 'bob', true)
 ```
 
+Just remember to keep the method arguments simple, don't pass complex Ruby objects.
+
 ## Advanced Options
 
 You can tune the worker options used with a `.delay` call by passing in options:
