@@ -30,7 +30,7 @@ class LessRetryableWorker
 end
 ```
 
-Sending notices when all hope is gone and we won't retry any longer:
+After retrying enough times, Sidekiq will give up and discard the job.  Before it does that, it will call the `retries_exhausted` method on your Worker **if you've defined it**.
 
 ```ruby
 class BadHire
@@ -40,14 +40,11 @@ class BadHire
     raise "or I don't work"
   end
 
-  # Uses the exception_notification gem to send the error notification
   def retries_exhausted(*args)
-    error = "Had to fire this guy, he wouldn't work"
-    ExceptionNotifier::Notifier.background_exception_notification(Exception.new(error))
   end
 end
 ```
 
 ## Process Crashes
 
-If the Sidekiq process segfaults or crashes the Ruby VM, any messages that were being processed are lost.  [Sidekiq Pro](http://sidekiq.org/pro) offers an alternative [[reliable queueing]] feature which can recover from process crashes.
+If the Sidekiq process segfaults or crashes the Ruby VM, any messages that were being processed are lost.  [Sidekiq Pro](http://sidekiq.org/pro) offers a [[reliable queueing]] feature which can recover from process crashes.
