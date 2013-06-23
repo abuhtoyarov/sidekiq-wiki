@@ -24,29 +24,19 @@ In a production application you'll likely want to protect access to this informa
 
 #### Devise
 
-Checks a `User` model instance that responds to `admin?`
-
-```ruby
-constraint = lambda { |request| request.env["warden"].authenticate? and request.env['warden'].user.admin? }
-constraints constraint do
-  mount Sidekiq::Web => '/sidekiq'
-end
-```
-
 Allow any authenticated `User`
-
-```ruby
-constraint = lambda { |request| request.env['warden'].authenticate!({ scope: :user }) }
-constraints constraint do
-  mount Sidekiq::Web => '/sidekiq'
-end
-```
-
-Short version
 
 ```ruby
 authenticate :user do
   mount Sidekiq::Web => '/sidekiq'
+end
+```
+
+Same as above but also ensures that `User#admin?` returns true
+
+```ruby
+authenticate :user, lambda { |u| u.admin? } do
+  mount Sidekiq::Web, at: '/sidekiq'
 end
 ```
 
