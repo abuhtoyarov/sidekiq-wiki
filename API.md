@@ -157,11 +157,11 @@ end.map(&:delete)
 
 Programmatic access to the current active worker set.
 
-**WARNING**
+**WARNING:**
 
-> This is live data that can change every millisecond.
-> If you call #size => 5 and then expect #each to be
-> called 5 times, you're going to have a bad time.
+This is live data that can change every millisecond.
+If you call #size => 5 and then expect #each to be
+called 5 times, you're going to have a bad time.
 
 
 ```ruby
