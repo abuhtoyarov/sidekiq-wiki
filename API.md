@@ -153,7 +153,7 @@ query.select do |job|
 end.map(&:delete)
 ```
 
-### Workers
+## Workers
 
 Programmatic access to the current active worker set.
 
