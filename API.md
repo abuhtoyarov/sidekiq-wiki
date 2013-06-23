@@ -155,14 +155,22 @@ end.map(&:delete)
 
 ### Workers
 
-Retrieve data about the current set of busy workers.
+Programmatic access to the current active worker set.
+
+**WARNING**
+
+> This is live data that can change every millisecond.
+> If you call #size => 5 and then expect #each to be
+> called 5 times, you're going to have a bad time.
+
 
 ```ruby
 workers = Sidekiq::Workers.new
-workers.size #  => Integer
-workers.each do |name, work|
-  # name is a unique identifier per Processor instance
+workers.size => 2
+workers.each do |name, work, started_at|
+  # name is a unique identifier per worker
   # work is a Hash which looks like:
   # { 'queue' => name, 'run_at' => timestamp, 'payload' => msg }
+  # started_at is a String rep of the time when the worker started working on the job
 end
 ```
