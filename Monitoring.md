@@ -36,7 +36,7 @@ Same as above but also ensures that `User#admin?` returns true
 
 ```ruby
 authenticate :user, lambda { |u| u.admin? } do
-  mount Sidekiq::Web, at: '/sidekiq'
+  mount Sidekiq::Web => '/sidekiq'
 end
 ```
 
