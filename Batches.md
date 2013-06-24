@@ -10,6 +10,7 @@ This is what **batches** allow you to do!
 
 ```ruby
 batch = Sidekiq::Batch.new
+batch.description = "Batch description (this is optional)"
 batch.notify(:email, :to => 'me@example.org')
 batch.jobs do
   rows.each { |row| RowWorker.perform_async(row) }
