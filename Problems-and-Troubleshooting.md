@@ -93,3 +93,10 @@ Another common problem is that you might have defined a namespace in `Sidekiq.co
 ## Too many connections to MongoDB
 
 If you are using [Mongoid](http://mongoid.org/) you'll also want to use the [kiqstand](https://github.com/mongoid/kiqstand) middleware to properly disconnect workers so your connections aren't overloaded.
+
+## My Sidekiq process is crashing, what do I do?
+
+Only two things can cause a Ruby VM to crash: a VM bug or a native gem bug.  Sidekiq is pure Ruby and cannot crash the Ruby VM on its own.  You'll need to gather a core file for the crashed process and use GDB to inspect the state of the Ruby process when it crashed.  A couple of notes:
+
+* native gem bugs can cause crashes - **make sure you are running the latest version of all native gems so you have the latest fixes** (How does one identify all native gems in a Gemfile?)
+* every time the Sidekiq process crashes, any messages being processed are lost.  You can avoid this with Sidekiq Pro's reliable queueing feature.
