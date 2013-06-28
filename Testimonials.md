@@ -47,3 +47,7 @@ Vito Botta, @vitobotta, [onapp.com](http://onapp.com)
 Glenn Goodrich, @ruprict, [kyck.com](http://kyck.com)
 
 > We had 4 Resque queues with multiple workers on heroku and Sidekiq allowed us to shave those by half. After the switch, a bunch of other issues seem to have mysteriously disappeared. Yay!
+
+Marcelo Silveira, @mhfsilveira, [140Proof](http://140proof.com)
+
+>At the moment we switched from Resque to Sideiq, we had 7 busy m1.large boxes running 70 Resque workers. A single Sidekiq process with 25 threads was able to handle all of the load alone. We're now running 2 boxes with 1 process each, just for the sake of redundancy, and planning on reducing the instance type since they're using very few resources.
