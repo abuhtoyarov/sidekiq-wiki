@@ -118,4 +118,4 @@ By default, Sidekiq gives workers 8 seconds to shut down.  This is carefully cho
 
 Example: you have job which processes a large uploaded file on the filesystem but you have Sidekiq running on several machines.  How do you ensure that a file uploaded to "app-1.example.com" is processed by a Sidekiq on "app-1.example.com"?
 
-Easy, use machine-specific queues.  Start up Sidekiq with `-q \`hostname\` -q default` so Sidekiq will listen to a queue for the current machine.  In your worker, configure jobs to go to the machine-specific queue: `sidekiq_options queue: Socket.gethostname`.  Just make sure that `hostname` returns the same value as `Socket.gethostname`.
+Easy, use machine-specific queues.  Start up Sidekiq with `-q ``hostname`` -q default` so Sidekiq will listen to a queue for the current machine.  In your worker, configure jobs to go to the machine-specific queue: `sidekiq_options queue: Socket.gethostname`.  Just make sure that `hostname` returns the same value as `Socket.gethostname`.
