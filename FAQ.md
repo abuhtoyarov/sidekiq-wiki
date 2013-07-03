@@ -113,3 +113,9 @@ You have two options:
 ## What happens to long-running jobs when Sidekiq restarts?
 
 By default, Sidekiq gives workers 8 seconds to shut down.  This is carefully chosen because Heroku gives a process 10 seconds to shutdown before killing it.  After 8 seconds, any remaining jobs still in progress are pushed back onto Redis so they can be immediately restarted when Sidekiq starts back up.  Remember that Sidekiq will run your jobs AT LEAST once so they need to be [idempotent](Best-Practices).  This is one example of how a job can be run twice.
+
+## How do I ensure a job processes on a given machine?
+
+Example: you have job which processes a large uploaded file on the filesystem but you have Sidekiq running on several machines.  How do you ensure that a file uploaded to "app-1.example.com" is processed by a Sidekiq on "app-1.example.com"?
+
+Easy, use machine-specific queues.  Start up Sidekiq with `-q \`hostname\` -q default` so Sidekiq will listen to a queue for the current machine.  In your worker, configure jobs to go to the machine-specific queue: `sidekiq_options queue: Socket.gethostname`.  Just make sure that `hostname` returns the same value as `Socket.gethostname`.
