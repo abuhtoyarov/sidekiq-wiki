@@ -106,7 +106,7 @@ Sidekiq::ScheduledSet.new.clear
 Allows enumeration of scheduled jobs within Sidekiq.
 Based on this, you can search/filter for jobs.  Here's an
 example where I'm selecting all jobs of a certain type
-and deleting them from the retry queue.
+and deleting them from the scheduled queue.
 
 ```ruby
 r = Sidekiq::ScheduledSet.new
