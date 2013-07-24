@@ -8,13 +8,15 @@ Sidekiq is a multi-threaded system which means you have a lot of things happenin
 
 All timestamps are in UTC.  Timezones suck.
 
+## Finding items in the log
+
 If you have an error and need to examine the logs, you can use awk/grep/ack to focus on the events in a particular thread or particular message.
 
 Example - Display all log messages for the `HardWorker` class:
 
 `awk '{ if ($5 == "HardWorker") print $0 }' sidekiq.log`
 
-# Log File
+## Log File
 
 To log to a file rather than STDOUT, specify a log file `-L` on the CLI:
 
@@ -32,7 +34,7 @@ Or use the `logfile:` option in the config.yml:
 :concurrency:  25
 ```
 
-# Syslog
+## Syslog
 
 Redirect Sidekiq's output to the `logger` UNIX command to send it to syslog with a 'sidekiq' tag.
 
