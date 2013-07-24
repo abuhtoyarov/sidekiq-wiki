@@ -8,6 +8,21 @@ Sidekiq is a multi-threaded system which means you have a lot of things happenin
 
 All timestamps are in UTC.  Timezones suck.
 
+## Writing to the log
+
+`Sidekiq::Worker` provides `#logger` which returns `Sidekiq.logger`, which is short for `Sidekiq::Logging.logger`. So that gives you some more options:
+
+```
+class YourWorker
+  include Sidekiq::Worker
+  def perform
+    logger.info("Things are happening.")
+    Sidekiq.logger.info("Same thing ...")
+    Sidekiq::Logging.logger.info("... even more verbose")
+  end
+end
+```
+
 ## Finding items in the log
 
 If you have an error and need to examine the logs, you can use awk/grep/ack to focus on the events in a particular thread or particular message.
