@@ -30,11 +30,11 @@ INFO: Starting processing, hit Ctrl-C to stop
 
 ### Heroku
 
-On Heroku, use $PS and some bash trickery to set the worker index:
+On Heroku, use [$DYNO](https://devcenter.heroku.com/changelog-items/293) and some bash trickery to set the worker index:
 
 ```
-# PS will be set to worker.1, worker.2, etc for each worker process
-sidekiq -i ${PS#worker.}
+# DYNO will be set to worker.1, worker.2, etc for each worker process
+sidekiq -i ${DYNO#worker.}
 ```
 
 ### Caveats
