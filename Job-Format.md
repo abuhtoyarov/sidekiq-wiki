@@ -12,7 +12,7 @@ At bare minimum, a job requires three fields:
 }
 ```
 
-`args` is splatted onto the worker class's `perform` method.
+`args` is splatted into an instance of the worker class's `perform` method.
 
 # Worker Options
 
