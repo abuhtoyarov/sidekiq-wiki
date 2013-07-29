@@ -10,7 +10,7 @@ All timestamps are in UTC.  Timezones suck.
 
 ## Writing to the log
 
-`Sidekiq::Worker` provides `#logger` which returns `Sidekiq.logger`, which is short for `Sidekiq::Logging.logger`. So that gives you some more options:
+`Sidekiq::Worker` provides `#logger` which returns `Sidekiq.logger`. So that gives you some more options:
 
 ```
 class YourWorker
@@ -18,7 +18,6 @@ class YourWorker
   def perform
     logger.info("Things are happening.")
     Sidekiq.logger.info("Same thing ...")
-    Sidekiq::Logging.logger.info("... even more verbose")
   end
 end
 ```
