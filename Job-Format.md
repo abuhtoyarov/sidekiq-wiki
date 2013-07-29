@@ -1,4 +1,4 @@
-Sidekiq serializes jobs to Redis in [JSON format](http://json.org/).
+Sidekiq serializes jobs to Redis in [JSON format](http://json.org/).  Each Job is a simple Hash of data.
 
 # Job
 
