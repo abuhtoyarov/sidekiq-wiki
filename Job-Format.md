@@ -31,7 +31,7 @@ The `at` element stores when a job was scheduled to execute, in Unix epoch forma
 
 ```
 {
-  "at": 1234567890
+  "at": 1234567890.123
 }
 ```
 
@@ -39,11 +39,15 @@ The `at` element stores when a job was scheduled to execute, in Unix epoch forma
 
 Sidekiq's retry feature adds several elements to the job payload:
 
-* `retry_count` - number of times we've retried so far
-* `error_message` - the exception message
-* `error_class` - the exception class
-* `error_backtrace` - some or all of the exception's backtrace, optional, array of strings
-* `failed_at` - the first time the job failed
-* `retried_at` - the last time the job failed
+```
+{
+  "retry_count": 2, // number of times we've retried so far
+  "error_message": "wrong number of arguments (2 for 3)" // the exception message
+  "error_class": "ArgumentError" // the exception class
+  "error_backtrace": ["line 0", "line 1", ...] // some or all of the exception's backtrace, optional, array of strings
+  "failed_at": "2013-07-29 03:26:41 UTC" // the first time the job failed
+  "retried_at": "2013-07-29 03:26:56 UTC" // the last time the job failed
+}
+```
 
 The two times are stored as Strings in Ruby's default format `Time.now.utc.to_s`.
