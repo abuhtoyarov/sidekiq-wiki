@@ -37,7 +37,7 @@ The `at` element stores when a job was scheduled to execute, in Unix epoch forma
 
 # Retries
 
-Sidekiq's retry feature adds several elements to the job payload:
+Sidekiq's retry feature adds several elements to the job payload, necessary for documenting the error in the UI:
 
 ```
 {
