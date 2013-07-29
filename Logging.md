@@ -10,14 +10,15 @@ All timestamps are in UTC.  Timezones suck.
 
 ## Writing to the log
 
-`Sidekiq::Worker` provides `#logger` which returns `Sidekiq.logger`. So that gives you some more options:
+Workers can use `logger`.
 
 ```
 class YourWorker
   include Sidekiq::Worker
+
   def perform
-    logger.info("Things are happening.")
-    Sidekiq.logger.info("Same thing ...")
+    logger.info { "Things are happening." }
+    logger.debug { "Here's some info: #{hash.inspect}" }
   end
 end
 ```
