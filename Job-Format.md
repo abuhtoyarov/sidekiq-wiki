@@ -8,7 +8,7 @@ At bare minimum, a job requires three fields:
 {
   "class": "SomeWorker",
   "jid": <12-byte random number as 24 char hex string>,
-  "args": [1, "arg", true],
+  "args": [1, "arg", true]
 }
 ```
 
@@ -21,7 +21,7 @@ When a job is serialized, the options for the Worker are serialized as part of t
 ```
 {
   "queue": "default",
-  "retry": true,
+  "retry": true
 }
 ```
 
@@ -42,10 +42,10 @@ Sidekiq's retry feature adds several elements to the job payload:
 ```
 {
   "retry_count": 2, // number of times we've retried so far
-  "error_message": "wrong number of arguments (2 for 3)" // the exception message
-  "error_class": "ArgumentError" // the exception class
-  "error_backtrace": ["line 0", "line 1", ...] // some or all of the exception's backtrace, optional, array of strings
-  "failed_at": "2013-07-29 03:26:41 UTC" // the first time the job failed
+  "error_message": "wrong number of arguments (2 for 3)", // the exception message
+  "error_class": "ArgumentError", // the exception class
+  "error_backtrace": ["line 0", "line 1", ...], // some or all of the exception's backtrace, optional, array of strings
+  "failed_at": "2013-07-29 03:26:41 UTC", // the first time the job failed
   "retried_at": "2013-07-29 03:26:56 UTC" // the last time the job failed
 }
 ```
