@@ -84,6 +84,18 @@ run Rack::URLMap.new(
 )
 ```
 
+If you are using Nginx make sure to uncomment the line:
+
+```ruby
+config.action_dispatch.x_sendfile_header = 'X-Accel-Redirect'
+```
+
+and comment this one:
+
+```ruby
+# config.action_dispatch.x_sendfile_header = "X-Sendfile"
+```
+
 ## The workers are not starting
 
 If you are migrating from Resque make sure there the Redis database does not contain any old tasks. You can clear **all** data with `redis-cli flushall`.
