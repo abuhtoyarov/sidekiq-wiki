@@ -39,13 +39,20 @@ sidekiq -i ${DYNO#worker.}
 
 ### Caveats
 
-A Sidekiq process with reliable queueing can only fetch from one queue.  If your system uses multiple queues, you'll need to dedicate multiple processes for the queues.
+A Sidekiq process with reliable queueing does not support queue weights, only strict queue priority, when pulling jobs.
 
 ```
-sidekiq -e production -i 0 -q critical
-sidekiq -e production -i 1 -q default
-sidekiq -e production -i 2 -q bulk
+sidekiq -e production -i 0 -q critical -q default -q bulk
 ```
+
+Beware that strict prioritization can lead to starvation: `bulk` jobs will only be processed once the `critical` and `default` queues are empty.  You can switch priorities for different processes to ensure everyone gets processed:
+
+```
+sidekiq -e production -i 0 -q critical -q default -q bulk
+sidekiq -e production -i 1 -q bulk -q default -q critical
+```
+
+## Notes about index
 
 The indexes specified for the queues need only be unique within the scope of the workers on a single machine that access the same queue. For example, this is a valid configuration:
 
