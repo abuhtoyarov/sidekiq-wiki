@@ -30,7 +30,8 @@ Sidekiq's development is sponsored by sales of [Sidekiq Pro](http://sidekiq.org/
 * [Pro Customers!](wiki/Pro-Customers)
 * [Batches](wiki/Batches)
 * [Notifications](wiki/Notifications)
-* [Metrics](wiki/Metrics)
 * [Reliability](wiki/Reliability)
+* [Metrics](wiki/Metrics)
+* [API](wiki/Pro-API)
 * [Pro FAQ](wiki/Pro-FAQ)
 * [[Sidekiq Pro collaboration]]
