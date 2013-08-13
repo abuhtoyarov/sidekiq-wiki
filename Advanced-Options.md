@@ -22,6 +22,23 @@ You can also set the Redis url using environment variables. RedisToGo can be use
 
 You may also use the generic `REDIS_URL` which may be set to your own private Redis server.
 
+### Complete Control
+
+If you need complete control when creating the Redis connection, e.g. if you are using redis-failover or Redis Sentinel, you can provide Sidekiq with a pre-built connection pool:
+
+```ruby
+redis_conn = proc {
+  Redis.new # do anything you want here
+}
+Sidekiq.configure_client do |config|
+  config.redis = ConnectionPool.new(size: 5, &redis_conn)
+end
+Sidekiq.configure_server do |config|
+  config.redis = ConnectionPool.new(size: 25, &redis_conn)
+end
+```
+
+Note that constructing your own connection pool in `configure_client` can be error-prone: the **connection pool must be reset if the client process forks** (e.g. you use Unicorn or another forking app server).
 
 ## Queues
 
