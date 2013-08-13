@@ -1,4 +1,4 @@
-Sidekiq Pro 1.2+ adds a few API extensions which execute Lua directly in the Redis process for maximum performance:
+Sidekiq Pro 1.2+ adds a few API extensions which execute Lua scripts directly in the Redis process for maximum performance.  **Lua-based features are only available with Redis 2.6+**
 
 * `Sidekiq::Queue#delete_job` - takes a JID and deletes the corresponding job from the given queue, if it exists.  Returns the deleted job or nil.
 
