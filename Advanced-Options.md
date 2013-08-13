@@ -153,4 +153,4 @@ class HardWorker
 end
 ```
 
-This ensures that even if you have lots of Processors, you'll only have 10 connections open to memcached.
+This ensures that even if you have lots of concurrency, you'll only have 10 connections open to memcached per Sidekiq process.
