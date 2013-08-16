@@ -1,6 +1,6 @@
 Follow these rules to improve your Sidekiq experience:
 
-## 1. Make your jobs small and simple
+## 1. Make your jobs input is small and simple
 
 Sidekiq persists the arguments to `perform_async` to Redis.  I see a lot of people do this:
 
