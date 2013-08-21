@@ -69,6 +69,16 @@ class ImportantWorker
 end
 ```
 
+You can also configure queue weights and ordering in your [sidekiq config](https://github.com/mperham/sidekiq/blob/master/examples/config.yml):
+
+```
+...
+:queues:
+  - [often, 7]
+  - [default, 5]
+  - [seldom, 3]
+```
+
 ## Workers
 
 Sidekiq offers a number of options for worker behavior.
