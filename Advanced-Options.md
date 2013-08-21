@@ -15,6 +15,7 @@ end
 ```
 
 **NOTE:** The `:namespace` parameter is optional, but recommended.
+**NOTE:** Replace "7372" with the port you're using for Redis.
 
 ### via ENV variable
 
