@@ -8,6 +8,10 @@ A number of gems provide additional Sidekiq functionality:
 * [**Sidekiq Middleware**](https://github.com/krasnoukhov/sidekiq-middleware): Unique jobs for Sidekiq
 * [**Sidekiq Unique Jobs**](https://github.com/form26/sidekiq-unique-jobs): Unique jobs for Sidekiq
 
+### Recurring jobs
+* [**Sidetiq**](https://github.com/tobiassvn/sidetiq): Sidetiq provides a simple API for defining recurring workers for Sidekiq.
+* [**Sidekiq Cron**](https://github.com/ondrejbartas/sidekiq-cron): Schedule recurring jobs for sidekiq workers using cron notation * * * * *.
+
 ### Queue limits
 * [**Sidekiq Limit Fetch**](https://github.com/brainopia/sidekiq-limit_fetch): Restrict number of workers which are able to run specified queues simultaneously. You can pause queues and resize queue distribution dynamically. Also tracks number of active workers per queue. Supports global mode (multiple sidekiq processes). There is an additional blocking queue mode.
 * [**Sidekiq Throttler**](https://github.com/gevans/sidekiq-throttler): Sidekiq::Throttler is a middleware for Sidekiq that adds the ability to rate limit job execution on a per-worker basis.
