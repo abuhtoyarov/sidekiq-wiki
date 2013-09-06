@@ -34,7 +34,7 @@ On Heroku, use [$DYNO](https://devcenter.heroku.com/changelog-items/293) and som
 
 ```
 # DYNO will be set to worker.1, worker.2, etc for each worker process
-sidekiq -i ${DYNO#worker.}
+sidekiq -i ${DYNO:-1}
 ```
 
 ### Caveats
