@@ -106,3 +106,30 @@ Sidekiq.redis do |conn|
   end
 end
 ```
+
+# Example Webhook Payload
+
+When the webhook posts to the designated URL the following payload is sent as well.
+
+```ruby
+{
+  "is_complete" => true,
+  "bid" => "a96334571684a3d3",
+  "total" => 2,
+  "pending" => 0,
+  "description" => "Batch description ...",
+  "failures" => 0,
+  "created_at" => 1379023745.957226,
+  "fail_info" => nil,
+  "batch" => {
+    "is_complete" => true,
+    "bid" => "a96334571684a3d3",
+    "total" => 2,
+    "pending" => 0,
+    "description" => "Batch description ...",
+    "failures" => 0,
+    "created_at" => 1379023745.957226,
+    "fail_info" => nil
+  }
+}
+```
