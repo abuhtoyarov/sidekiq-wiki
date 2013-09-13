@@ -120,3 +120,11 @@ By default, Sidekiq gives workers 8 seconds to shut down.  This is carefully cho
 Example: you have job which processes a large uploaded file on the filesystem but you have Sidekiq running on several machines.  How do you ensure that a file uploaded to "app-1.example.com" is processed by a Sidekiq on "app-1.example.com"?
 
 Easy, use hostname-specific queues.  Start up Sidekiq with ``-q `hostname` -q default`` so Sidekiq will listen to a queue for the current hostname.  In your worker, configure jobs to go to the hostname-specific queue: `sidekiq_options :queue => Socket.gethostname`.  Just make sure that `hostname` returns the same value as `Socket.gethostname`.
+
+## How can I get Sidekiq workers to reload automatically when I change the source code?
+
+Using [foreman](https://github.com/ddollar/foreman) and the [rerun](https://github.com/alexch/rerun) gem, it's super easy, just add this to your Procfile:
+
+```
+worker: bundle exec rerun --background --dir app,db,lib --pattern '{**/*.rb}' -- bundle exec sidekiq --verbose
+```
