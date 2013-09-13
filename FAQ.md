@@ -123,8 +123,8 @@ Easy, use hostname-specific queues.  Start up Sidekiq with ``-q `hostname` -q de
 
 ## How can I get Sidekiq workers to reload automatically when I change the source code?
 
-Using [foreman](https://github.com/ddollar/foreman) and the [rerun](https://github.com/alexch/rerun) gem, it's super easy, just add this to your Procfile:
+It's super easy with the [rerun](https://github.com/alexch/rerun) gem:
 
 ```
-worker: bundle exec rerun --background --dir app,db,lib --pattern '{**/*.rb}' -- bundle exec sidekiq --verbose
+bundle exec rerun --background --dir app,db,lib --pattern '{**/*.rb}' -- bundle exec sidekiq --verbose
 ```
