@@ -1,6 +1,6 @@
 Sidekiq responds to several signals.
 
-# TTIN
+## TTIN
 
 Sidekiq will respond to SIGTTIN by printing backtraces for all threads in the process.  This is useful for debugging if you have a Sidekiq process that appears to be dead or stuck.
 
@@ -8,19 +8,19 @@ Sidekiq will respond to SIGTTIN by printing backtraces for all threads in the pr
 kill -TTIN [worker_pid]
 ```
 
-# USR1
+## USR1
 
 USR1 tells Sidekiq it will be shutting down at some point in the near future.  It will stop accepting new work but continue working on current messages.
 
-# USR2
+## USR2
 
 Sidekiq will reopen its log file for `logrotate`
 
-# TERM
+## TERM
 
-TERM signals that Sidekiq should shut down within the `-t` timeout option.  Any workers that do not finish within the timeout are forcefully terminated and their messages are lost.  The timeout defaults to 8 seconds since all Heroku processes must exit within 10 seconds.
+TERM signals that Sidekiq should shut down within the `-t` timeout option.  Any workers that do not finish within the timeout are forcefully terminated and their messages are pushed back to Redis to be executed again when Sidekiq starts up.  The timeout defaults to 8 seconds since all Heroku processes must exit within 10 seconds.
 
-# Capistrano
+## Capistrano
 
 The capistrano integration sends USR1 at the very start of the deploy and sends TERM at the end of the deploy in order to give the maximum amount of time for Sidekiq workers to finish their work.  Since a Capistrano deploy might take 60 seconds or more, often the timeout defaults are fine because all the workers have finished their current job by the time TERM is signalled.
 
