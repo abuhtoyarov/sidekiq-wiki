@@ -36,6 +36,22 @@ end
 
 `bid` is a method on Sidekiq::Worker that gives access to the Batch ID associated to the job.
 
+> Watch Out!
+
+The jobs method has a race condition: as it executes and sends jobs to Redis, Sidekiq will immediately start working on those jobs.  If Sidekiq finishes all outstanding jobs before the `jobs` method has created all of them, you can get premature complete/success notifications.  For instance:
+
+```
+b.jobs do
+  SomeWorker.perform_async(1)
+  sleep 1
+  # Now Sidekiq has finished all outstanding batch jobs
+  # and fires the complete message!
+  SomeWorker.perform_async(2)
+end
+```
+
+If you find your `jobs` method can't push jobs to Redis fast enough, you can use `Sidekiq::Client.push_bulk` to gather all necessary jobs and then push them all at once to Redis.
+
 ## Status
 
 To fetch the status for a Batch programmatically, you use `Sidekiq::Batch::Status`:
