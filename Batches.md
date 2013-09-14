@@ -40,7 +40,7 @@ end
 
 The `jobs` method has a race condition: as it executes and sends jobs to Redis, Sidekiq will immediately start working on those jobs.  If Sidekiq finishes all outstanding jobs before the `jobs` method has created all of them, you can get premature complete/success notifications.  For instance:
 
-```
+```ruby
 b.jobs do
   SomeWorker.perform_async(1)
   sleep 1
