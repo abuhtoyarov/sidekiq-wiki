@@ -7,7 +7,9 @@ MyWorker.perform_at(3.hours.from_now, 'mike', 1)
 
 This is useful for example if you want to send the user an email 5 days after they sign up.
 
-For recurring tasks, I recommend using the [clockwork](https://github.com/tomykaira/clockwork) or [whenever](https://github.com/javan/whenever) gems.
+### Recurring Jobs
+
+For recurring tasks, I recommend using the [clockwork](https://github.com/tomykaira/clockwork), [whenever](https://github.com/javan/whenever) or [sidetiq](https://github.com/tobiassvn/sidetiq) gems.
 
 ## Checking for New Jobs
 
