@@ -51,7 +51,7 @@ Sidekiq::Client also has `enqueue_in` for compatibility with `resque-scheduler`.
 
 ## Performance
 
-resque and delayed_job use the same inefficient, single-threaded process design.  Sidekiq will use dramatically less resources so your processing farm might need 1 machine rather than 10.
+resque and delayed_job use the same inefficient, single-threaded process design.  Sidekiq is typically an order of magnitude faster.
 
 ## Functionality
 
