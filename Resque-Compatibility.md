@@ -53,6 +53,10 @@ Sidekiq::Client also has `enqueue_in` for compatibility with `resque-scheduler`.
 
 resque and delayed_job use the same inefficient, single-threaded process design.  Sidekiq will use dramatically less resources so your processing farm might need 1 machine rather than 10.
 
+## Functionality
+
+Sidekiq includes a lot more functionality than Resque out of the box.  For example, Sidekiq includes most of the functionality in `resque-scheduler`, `resque-web`, `resque_mailer` and `resque-retry` in its gem with little if any custom configuration required.
+
 ## Monitoring
 
 Sidekiq emits the same metrics as Resque for monitoring purposes.  You can actually use resque-web to monitor Sidekiq, just make sure you use the exact same Redis configuration as Resque, including the namespace (which is `resque`).
