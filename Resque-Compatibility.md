@@ -78,7 +78,7 @@ Don't forget to provide the `:url` if you're using a custom Redis url (see [Adva
 
 ## Plugins
 
-Sidekiq does not support Resque's callback-based plugins.  It provides a middleware API for registering your own plugins to execute code before/after a message is processed.
+Sidekiq does not support Resque's callback-based plugins.  It provides a middleware API for registering your own hooks to execute code around the processing of a job.
 
 ## Limitations
 
