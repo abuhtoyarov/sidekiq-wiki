@@ -50,7 +50,7 @@ end
 
 After retrying so many times, Sidekiq will give up and discard the job.  Before it does that, it will call the `sidekiq_retries_exhausted` hook on your Worker **if you've defined it**. The hook receives the queued message as an argument. 
 
-Please note, defining `retries_exhausted` **as a method is deprecated** as of `2.13.0`. 
+Please note, defining `retries_exhausted` **as a method is deprecated** as of `2.13.0`. Use the callback hook as shown instead.
 
 ```ruby
 class FailingWorker
