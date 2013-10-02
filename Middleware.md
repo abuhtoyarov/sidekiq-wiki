@@ -1,6 +1,6 @@
 Sidekiq has a similar notion of middleware to Rack: these are small bits of code that can implement functionality.  Sidekiq breaks middleware into client-side and server-side.
 
-* Client-side middleware runs around the pushing of the job to Redis and allows you to modify/stop the job before it gets pushed. Client middleware may receive the class argument as a Class object *or* a String containing the name of the class.
+* Client-side middleware runs before the pushing of the job to Redis and allows you to modify/stop the job before it gets pushed. Client middleware may receive the class argument as a Class object *or* a String containing the name of the class.
 * Server-side middleware runs 'around' job processing.  Sidekiq's retry feature is implemented as a simple middleware.
 
 Writing your own middleware is easy; this is the server-side middleware which ensures that ActiveRecord connections are closed after each job is processed:
@@ -41,6 +41,15 @@ I'd suggest putting this code in `config/initializers/sidekiq.rb` in your Rails 
 **Remember that the workers running in the Sidekiq server can themselves push new jobs to Sidekiq, thus acting as clients.**  You must configure your client middleware within the `configure_server` block **also** in that case:
 
 ```ruby
+class AcmeCo::MyClientMiddleware
+  def call(worker_class, msg, queue)
+    # don't push the message if it's targeting
+    # a non-default queue.
+    return if queue != 'default'
+    yield
+  end
+end
+
 Sidekiq.configure_client do |config|
   config.client_middleware do |chain|
     chain.add AcmeCo::MyClientMiddleware
