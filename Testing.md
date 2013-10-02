@@ -16,7 +16,7 @@ Sidekiq::Testing.inline!
 Sidekiq::Testing.disable!
 ```
 
-Each of the above methods also accepts a block to execute within that context before reverting to the state present before method invocation.
+Each of the above methods also accepts a block.
 An example:
 
 ```ruby
