@@ -56,3 +56,12 @@ Redirect Sidekiq's output to the `logger` UNIX command to send it to syslog with
 ```
 bundle exec sidekiq 2>&1 | logger -t sidekiq
 ```
+
+## Turning Off Logging In The Test Environment
+
+Sidekiq's `logger=` defaults to a null Logger, so this is all you have to do:
+
+```ruby
+require 'sidekiq/testing'
+Sidekiq::Logging.logger = nil
+```
