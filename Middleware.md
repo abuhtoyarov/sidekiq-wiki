@@ -43,9 +43,8 @@ I'd suggest putting this code in `config/initializers/sidekiq.rb` in your Rails 
 ```ruby
 class AcmeCo::MyClientMiddleware
   def call(worker_class, msg, queue)
-    # don't push the message if it's targeting
-    # a non-default queue.
-    return if queue != 'default'
+    # return false/nil to stop the job from going to redis
+    return false if queue != 'default'
     yield
   end
 end
