@@ -1,11 +1,53 @@
 Sidekiq provides a few options for testing your workers.
 
-### Testing Worker Queueing
+### Setup
 
-Similar to the `ActionMailer` testing API, instead of pushing jobs to Redis, Sidekiq pushes them into a `jobs` array which you can access. Require the `sidekiq/testing` file in your `{test,spec}_helper.rb`:
+Sidekiq provides the following three testing modes:
+- A test fake that pushes all jobs into a `jobs` array
+- An inline mode that runs the job immediately instead of enqueuing it
+- The test harness can be disabled.  Jobs are pushed to redis.
+
+Sidekiq allows you to dynamically configure the testing harness with the following methods:
 
 ```ruby
 require 'sidekiq/testing'
+Sidekiq::Testing.fake!
+Sidekiq::Testing.inline!
+Sidekiq::Testing.disable!
+```
+
+Each of the above methods also accepts a block to execute within that context before reverting to the state present before method invocation.
+An example:
+
+```ruby
+require 'sidekiq/testing'
+Sidekiq::Testing.fake!
+
+# Some tests
+
+Sidekiq::Testing.inline! do
+  # Some other tests
+end
+
+# Here we're back to fake testing again.
+```
+
+To query the current state, use the following methods:
+
+```ruby
+Sidekiq::Testing.enabled?
+Sidekiq::Testing.disabled?
+Sidekiq::Testing.fake?
+Sidekiq::Testing.inline?
+```
+
+### Testing Worker Queueing (Fake)
+
+Similar to the `ActionMailer` testing API, instead of pushing jobs to Redis, Sidekiq pushes them into a `jobs` array which you can access. Require the `sidekiq/testing` file in your `{test,spec}_helper.rb` and set the mode:
+
+```ruby
+require 'sidekiq/testing'
+Sidekiq::Testing.fake!
 ```
 
 Then assert that jobs were pushed on to the queue:
@@ -51,13 +93,14 @@ work.perform(1, 2)
 
 ### Testing Workers Inline
 
-You can run Sidekiq workers inline in your tests by requiring the `sidekiq/testing/inline`file in your `{test,spec}_helper.rb`:
+You can run Sidekiq workers inline in your tests by requiring the `sidekiq/testing`file in your `{test,spec}_helper.rb` and setting the mode:
 
 ```ruby
-require 'sidekiq/testing/inline'
+require 'sidekiq/testing'
+Sidekiq::Testing.inline!
 ```
 
-Jobs will then be executed immediately when they are placed on the queue.  **Inline testing is mutually exclusive with `sidekiq/testing`.**  Your test suite should use one or the other.
+Jobs will then be executed immediately when they are placed on the queue.
 
 ### Testing ActionMailer delay and delay_for methods
 
