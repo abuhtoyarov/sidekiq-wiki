@@ -171,6 +171,8 @@ Now when you hit http://yourapp.com/queue-status, the body of the response will 
 
 # Monitoring Queue Latency
 
+## Using a custom end-point
+
 If you throw a lot of jobs into the queue, you can get false positives when monitoring the queue backlog.  Instead, monitor the queue latency.  Queue latency is the difference between when the oldest job was pushed onto the queue versus the current time.  This code will check that jobs don't spend more than 30 seconds enqueued.  Put this in `config/routes.rb`:
 
 ```ruby
@@ -178,4 +180,28 @@ require 'sidekiq/api'
 match "queue-status" => proc { [200, {"Content-Type" => "text/plain"}, [Sidekiq::Queue.new.latency < 30 ? "OK" : "UHOH" ]] }
 ```
 
-Now when you hit http://yourapp.com/queue-status, the body of the response will be either 'OK' or 'UHOH'. 
+Now when you hit http://yourapp.com/queue-status, the body of the response will be either 'OK' or 'UHOH'.
+
+## Using the built-in dashboard
+
+Sidekiq provides a JSON formatted dashboard at [/dashboard/stats](http://yourapp.com/admin/sidekiq/dashboard/stats). You get this :
+
+```json
+{
+  "sidekiq": {
+    "processed": "12345",
+    "failed": "56",
+    "busy": "25",
+    "enqueued": "178",
+    "scheduled": "0",
+    "retries": "0",
+    "default_latency": "12",
+  },
+  "redis": {
+    "connected_clients": "120",
+    "uptime_in_days": "35",
+    "used_memory_human": "602.31M",
+    "used_memory_peak_human": "1.01G"
+  }
+}
+```
