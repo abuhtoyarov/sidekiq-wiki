@@ -65,3 +65,25 @@ Sidekiq's `logger=` defaults to a null Logger, so this is all you have to do:
 require 'sidekiq/testing'
 Sidekiq::Logging.logger = nil
 ```
+
+## Customize Logger
+
+Log4r example
+
+    Sidekiq::Logging.logger = Log4r::Logger.new 'sidekiq'
+    Sidekiq::Logging.logger.level = Log4r::INFO
+
+To output do syslog, add:
+
+    Sidekiq::Logging.logger.outputters = Log4r::SyslogOutputter.new 'sidekiq', ident: 'worker-name'
+
+
+## Customize Logger Format
+
+Default format:
+
+     "#{time.utc.iso8601} #{Process.pid} TID-#{Thread.current.object_id.to_s(36)}#{context} #{severity}: #{message}\n" 
+
+Use your own formatter:
+
+    Sidekiq.logger.formatter = MyFormatter.new
