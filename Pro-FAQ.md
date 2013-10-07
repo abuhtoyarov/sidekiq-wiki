@@ -8,7 +8,7 @@ Nope, but if you like Sidekiq I think you'll like Sidekiq Pro.
 
 ## Can I get a discount?  Do you ever put Pro on sale?
 
-I'm sure you're awesome but I prefer to keep things fair and simple: everyone pays the same price always.  No discounts, no payment plans.
+I'm sure you're awesome but I prefer to keep things fair and simple: everyone pays the same price.  No discounts, no payment plans.
 
 ## How many licenses do I need to buy?
 
