@@ -112,7 +112,48 @@ MyMailer.delay.send_welcome_email('foo@example.com')
 assert_equal 1, Sidekiq::Extensions::DelayedMailer.jobs.size
 ```
 
-### Custom RSpec Matchers
+### RSpec
+
+#### Example Hooks
+
+This example looks for a `:sidekiq` tag in the example.
+If the `:sidekiq` tag isn't present and the example is tagged as an acceptance test, it defaults to inline testing.
+If the `:sidekiq` tag isn't present and the example is not an acceptance test, it defaults to fake testing.
+
+```ruby
+require 'sidekiq/testing'
+
+RSpec.configure do |config|
+  config.before(:each) do
+    # Clears out the jobs for tests using the fake testing
+    Sidekiq::Worker.clear_all
+
+    if example.metadata[:sidekiq] == :fake
+      Sidekiq::Testing.fake!
+    elsif example.metadata[:sidekiq] == :inline
+      Sidekiq::Testing.inline!
+    elsif example.metadata[:type] == :acceptance
+      Sidekiq::Testing.inline!
+    else
+      Sidekiq::Testing.fake!
+    end
+  end
+end
+```
+
+Usage:
+
+```ruby
+describe SomeClass, sidekiq: :fake do
+  # tests
+end
+
+describe SomeOtherClass, sidekiq: :inline do
+  # tests
+end
+```
+
+#### Custom Matchers
 
 Here are [some RSpec matchers](https://github.com/subelsky/subelsky_power_tools/blob/master/lib/subelsky_power_tools/sidekiq_assertions.rb) you can use to streamline rspec tests:
 
