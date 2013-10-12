@@ -57,7 +57,7 @@ class FailingWorker
   include Sidekiq::Worker
 
   sidekiq_retries_exhausted do |msg|
-    logger.warn "Failed #{msg['class']} with #{msg['args']}: #{msg['error_message']}"
+    Sidekiq.logger.warn "Failed #{msg['class']} with #{msg['args']}: #{msg['error_message']}"
   end
   
   def perform(*args)
