@@ -17,6 +17,7 @@ Some gems can be troublesome:
 * RMagick (see [#338](../issues/338), try mini_magick instead)
 * therubyracer, versions before 0.11 can cause Sidekiq to hang
 * libxml-ruby (see [#1174](../issues/1174))
+* ActiveResource - as of v4.0.0, ActiveResource uses a lot of global state. See [the issue](https://github.com/rails/activeresource/pull/61) for more details.
 
 ## Writing thread-safe code
 
