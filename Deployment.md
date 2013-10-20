@@ -38,7 +38,20 @@ set(:sidekiq_timeout) { 10 }
 set(:sidekiq_role) { :app }
 set(:sidekiq_pid) { "#{current_path}/tmp/pids/sidekiq.pid" }
 set(:sidekiq_processes) { 1 }
-````
+```
+
+### Capistrano V3
+
+Due to changes in capistrano version 3 it's not possible to set `:sidekiq_cmd` and `:sidekiqctl_cmd` using the example code above.  There is an [issue regarding commands with spaces](https://github.com/leehambley/sshkit/blob/master/EXAMPLES.md#run-a-command-without-it-being-command-mapped) being executed in the wrong directory.  The solution is to exclude those two `set` lines, use the defaults, and add the following two lines to `config/deploy.rb`:
+
+```ruby
+SSHKit.config.command_map[:sidekiq] = "bundle exec sidekiq"
+SSHKit.config.command_map[:sidekiqctl] = "bundle exec sidekiqctl"
+```
+
+Additionally, `:sidekiq_pid` must be relative to Rails.root and defaults to `tmp/sidekiq.pid`.
+
+For additional information see the [rake task and it's defaults](https://github.com/mperham/sidekiq/blob/master/lib/sidekiq/tasks/sidekiq.rake).
 
 ## Heroku
 Using sidekiq with Heroku is simple, you need to use the (default) Cedar stack and add a `Procfile` to your Rails app to start a sidekiq worker process:
