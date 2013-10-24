@@ -18,12 +18,12 @@ If you're a Sidekiq Pro customer, please spread the word and let the world know 
 
 ***
 
+> Sidekiq and Sidekiq Pro have been awesome for Staq. We're doing a punishing amount of work on Heroku with them and are able to use a very small number of dynos. The batch feature ends up being extremely useful - once we got it going for one worker, we wanted batches everywhere.
+
+**Mike Subelsky**, [staq.com](http://staq.com)
+
 > This is a quote of text that you can use for your statement.
 
 **My Name**, [My Website](http://example.org)
 
 ***
-
-> Sidekiq and Sidekiq Pro have been awesome for Staq. We're doing a punishing amount of work on Heroku with them and are able to use a very small number of dynos. The batch feature ends up being extremely useful - once we got it going for one worker, we wanted batches everywhere.
-
-**Mike Subelsky**, [staq.com](http://staq.com)
