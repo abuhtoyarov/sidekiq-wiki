@@ -18,4 +18,4 @@ queue.delete_by_class(MyWorker)
 
 To activate the Pro API, require it in your Sidekiq initializer.
 
-    `require 'sidekiq/pro/api`
+    require 'sidekiq/pro/api'
