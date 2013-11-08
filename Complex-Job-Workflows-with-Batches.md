@@ -15,7 +15,7 @@ end
 
 The problem is that it's **slow** because we're performing the work one...image...at...a...time.  Sidekiq allows you to **fan out** work very easily, to turn serial execution into parallel.  Instead of processing 10 images in a loop, you create a job for each image and have your Sidekiq workers process them in parallel. The resulting upload process will finish much quicker.
 
-``ruby
+```ruby
 class ProductImageUploader
   include Sidekiq::Worker
 
