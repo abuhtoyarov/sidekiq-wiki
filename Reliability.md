@@ -45,6 +45,32 @@ A Sidekiq process with reliable queueing does not support queue weights, only st
 sidekiq -e production -i 0 -q critical -q default -q bulk
 ```
 
+The algorithm for fetching work from queues is as follows:
+
+> Check Q1 without blocking
+>
+> Check Q2 without blocking
+>
+> ...
+>
+> Check Qn without blocking
+> 
+> Check Q1 with blocking, timeout of options[:timeout] or 1 second
+>
+> Check Q2 without blocking
+>
+> ...
+>
+> Check Qn without blocking
+> 
+> Check Q1 with blocking, timeout of options[:timeout] or 1 second
+>
+> Check Q2 without blocking
+>
+> ...
+>
+> Check Qn without blocking
+
 Beware that strict prioritization can lead to starvation: `bulk` jobs will only be processed once the `critical` and `default` queues are empty.  You can switch priorities for different processes to ensure everyone gets processed:
 
 ```
