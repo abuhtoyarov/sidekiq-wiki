@@ -8,8 +8,28 @@ Running a separate utility instance or using multiple, prioritized queues adds c
 
 ## Capistrano
 
-Sidekiq integrates easily with Capistrano so that when you deploy your Rails app, Sidekiq will restart also.  Add `require 'sidekiq/capistrano'` to your `config/deploy.rb` file and if you have custom Sidekiq configuration options put them in [`config/sidekiq.yml`](/mperham/sidekiq/blob/master/examples/config.yml).
+Sidekiq integrates easily with Capistrano so that when you deploy your Rails app, Sidekiq will restart also.
+For Capistrano `v2`, add `require 'sidekiq/capistrano'` to your `config/deploy.rb` file. For Capistrano `v3` add `require 'sidekiq/capistrano'` to your `Capfile` file.
 
+### Example Capistrano v3 Capfile
+```
+# Load DSL and Setup Up Stages
+require "capistrano/setup"
+
+# Includes default deployment tasks
+require "capistrano/deploy"
+
+# Includes tasks from other gems included in your Gemfile
+#
+# require "capistrano/rvm"
+require "sidekiq/capistrano"
+
+# Loads custom tasks from "lib/capistrano/tasks" if you have any defined.
+Dir.glob("lib/capistrano/tasks/*.cap").each { |r| import r }
+```
+
+## Sidekiq.yml
+If you have custom Sidekiq configuration options put them in [`config/sidekiq.yml`](/mperham/sidekiq/blob/master/examples/config.yml).
 Note the config YAML may have an environment-specific section which overrides any global values:
 
 ```
