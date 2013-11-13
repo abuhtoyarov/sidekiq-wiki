@@ -14,7 +14,7 @@ Sidekiq.configure_client do |config|
 end
 ```
 
-**NOTE:** The `:namespace` parameter is optional, but recommended.
+**NOTE:** The `:namespace` parameter is optional, but recommended if Sidekiq is sharing access to a Redis database
 
 **NOTE:** Replace "7372" with the port you're using for Redis.
 
