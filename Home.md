@@ -29,7 +29,7 @@ Sidekiq's development is sponsored by sales of [Sidekiq Pro](http://sidekiq.org/
 
 * [Pro Customers!](wiki/Pro-Customers)
 * [Batches](wiki/Batches)
-  - [Why Batches are awesome](wiki/BatchWorkflow)
+  - [Complex Workflows](wiki/Complex-Job-Workflows-with-Batches)
 * [Notifications](wiki/Notifications)
 * [Reliability](wiki/Reliability)
 * [Metrics](wiki/Metrics)
