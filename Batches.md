@@ -38,6 +38,12 @@ end
 
 ## Watch Out!
 
+### Expiry
+
+Batch data expires in Redis after 24 hours.  If the jobs in a batch take longer than 24 hours to process, the batch will not work properly.
+
+### Race Condition
+
 The `jobs` method has a race condition: as it executes and sends jobs to Redis, Sidekiq will immediately start working on those jobs.  If Sidekiq finishes all outstanding jobs before the `jobs` method has created all of them, you can get premature complete/success notifications.  For instance:
 
 ```ruby
