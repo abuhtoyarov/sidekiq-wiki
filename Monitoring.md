@@ -26,6 +26,7 @@ In a production application you'll likely want to protect access to this informa
 Allow any authenticated `User`
 
 ```ruby
+# config/routes.rb
 authenticate :user do
   mount Sidekiq::Web => '/sidekiq'
 end
@@ -34,6 +35,7 @@ end
 Same as above but also ensures that `User#admin?` returns true
 
 ```ruby
+# config/routes.rb
 authenticate :user, lambda { |u| u.admin? } do
   mount Sidekiq::Web => '/sidekiq'
 end
