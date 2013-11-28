@@ -39,8 +39,9 @@ sidekiq -i ${DYNO:-1}
 
 ### Caveats
 
-A Sidekiq process with reliable queueing does not support queue weights, only strict queue priority, when pulling jobs.
+Prior to sidekiq-pro 1.3.0, a Sidekiq process with reliable queueing did not support queue weights, only strict queue priority, when pulling jobs. Sidekiq-pro >= 1.3.0 supports queue weighting using weighted random choice.
 
+#### Strict queue ordering algorithm
 ```
 sidekiq -e production -i 0 -q critical -q default -q bulk
 ```
@@ -55,7 +56,7 @@ The algorithm for fetching work from queues is as follows:
 >
 > Check Qn without blocking
 > 
-> Check Q1 with blocking, timeout of options[:timeout] or 1 second
+> Check Q1 with blocking, timeout of options[:fetch_timeout] or 1 second (prior to 1.3.0, the timeout was options[:timeout])
 >
 > Check Q2 without blocking
 >
@@ -63,7 +64,7 @@ The algorithm for fetching work from queues is as follows:
 >
 > Check Qn without blocking
 > 
-> Check Q1 with blocking, timeout of options[:timeout] or 1 second
+> Check Q1 with blocking, timeout of options[:fetch_timeout] or 1 second (prior to 1.3.0, the timeout was options[:timeout])
 >
 > Check Q2 without blocking
 >
@@ -77,6 +78,14 @@ Beware that strict prioritization can lead to starvation: `bulk` jobs will only 
 sidekiq -e production -i 0 -q critical -q default -q bulk
 sidekiq -e production -i 1 -q bulk -q default -q critical
 ```
+
+#### Weighted queue ordering algorithm
+
+```
+sidekiq -e production -i 0 -q critical,3 -q default,1 -q bulk,2
+```
+
+When using weighted queues, sidekiq will randomly choose a queue to check, without blocking, using weighted random choice. For example, in the command given above, sidekiq will `sample` from the array `["critical", "critical", "critical", "default", "bulk", "bulk"]`
 
 ## Notes about index
 
