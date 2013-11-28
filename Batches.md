@@ -83,8 +83,7 @@ Sidekiq can notify you when a Batch is complete.  See [Notifications](Notificati
 The Sidekiq Web UI has an overview for Batches which gives you the current status of all Batches in the system along with a Batch details page which shows any errors associated with jobs in the Batch.  You just need to require it to include it in the standard Web UI:
 
 ```ruby
-require 'sidekiq/web'
-require 'sidekiq/batch/web'
+require 'sidekiq/pro/web'
 mount Sidekiq::Web => '/sidekiq'
 ```
 
