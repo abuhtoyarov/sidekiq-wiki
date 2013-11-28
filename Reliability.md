@@ -2,7 +2,7 @@
 
 Sidekiq uses BRPOP to pop a message off the queue in Redis.  This is very efficient and simple but it has one drawback: the message is now removed from Redis.  If Sidekiq crashes while processing that message, it is lost forever.  This is not a problem for many but some businesses need absolute reliability when processing messages.
 
-Sidekiq Pro offers an alternative strategy for message processing using Redis' [RPOPLPUSH](http://redis.io/commands/rpoplpush) command which ensures that a crash will not result in lost messages.  To enable "reliable fetch" you must tag each process on a machine with a unique index and require the strategy:
+Sidekiq Pro offers an alternative strategy for job processing using Redis' [RPOPLPUSH](http://redis.io/commands/rpoplpush) command which ensures that a crash will not result in lost jobs.  To enable "reliable fetch" you must tag each process on a machine with a unique index and require the strategy:
 
 **Start Sidekiq with a unique index for each process on the machine:**
 ```
@@ -39,7 +39,7 @@ sidekiq -i ${DYNO:-1}
 
 ### Caveats
 
-Prior to sidekiq-pro 1.3.0, a Sidekiq process with reliable queueing did not support queue weights, only strict queue priority, when pulling jobs. Sidekiq-pro >= 1.3.0 supports queue weighting using weighted random choice.
+As of 1.3.0, reliable queueing supports the same two fetch algorithms as normal queueing: strict priority and weighted random.
 
 #### Strict queue ordering algorithm
 ```
@@ -56,7 +56,7 @@ The algorithm for fetching work from queues is as follows:
 >
 > Check Qn without blocking
 > 
-> Check Q1 with blocking, timeout of options[:fetch_timeout] or 1 second (prior to 1.3.0, the timeout was options[:timeout])
+> Check Q1 with blocking, timeout of options[:fetch_timeout] or 1 second
 >
 > Check Q2 without blocking
 >
@@ -64,7 +64,7 @@ The algorithm for fetching work from queues is as follows:
 >
 > Check Qn without blocking
 > 
-> Check Q1 with blocking, timeout of options[:fetch_timeout] or 1 second (prior to 1.3.0, the timeout was options[:timeout])
+> Check Q1 with blocking, timeout of options[:fetch_timeout] or 1 second 
 >
 > Check Q2 without blocking
 >
@@ -79,13 +79,13 @@ sidekiq -e production -i 0 -q critical -q default -q bulk
 sidekiq -e production -i 1 -q bulk -q default -q critical
 ```
 
-#### Weighted queue ordering algorithm
+#### Weighted random algorithm
 
 ```
-sidekiq -e production -i 0 -q critical,3 -q default,1 -q bulk,2
+sidekiq -e production -i 0 -q critical,3 -q default,2 -q bulk,1
 ```
 
-When using weighted queues, sidekiq will randomly choose a queue to check, without blocking, using weighted random choice. For example, in the command given above, sidekiq will `sample` from the array `["critical", "critical", "critical", "default", "bulk", "bulk"]`
+When using weighted queues, sidekiq will randomly choose a queue to check, without blocking, using weighted random choice. For example, in the command given above, sidekiq will `sample` from the array `["critical", "critical", "critical", "default", "default", "bulk"]`
 
 ## Notes about index
 
