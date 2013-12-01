@@ -38,6 +38,7 @@ A number of gems provide additional Sidekiq functionality:
 
 ### Prioritization
 * [**Sidekiq Priority**](https://github.com/socialpandas/sidekiq-priority): Prioritize Sidekiq jobs within queues.
+* [**sidekiq-apriori**](https://github.com/enova/sidekiq-apriori): Sidekiq middleware to prioritize jobs using the facilities built into sidekiq. Additional hooks to simplify active record & worker classes.
 
 ### Ruby
 * [**Rubykiq**](https://github.com/karlfreeman/rubykiq): Sidekiq agnostic enqueuing using Redis.
