@@ -1,6 +1,6 @@
 Sidekiq comes with a Sinatra application that can display the current state of a Sidekiq installation.
 
-# Rails 3
+# Rails 3 and 4
 
 Add `sinatra` (and `sprockets` if you are on Rails 3.0) to your Gemfile
 
