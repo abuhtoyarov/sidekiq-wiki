@@ -33,6 +33,7 @@ Sidekiq's development is sponsored by sales of [Sidekiq Pro](http://sidekiq.org/
 * [Notifications](wiki/Notifications)
 * [Reliability](wiki/Reliability)
 * [Metrics](wiki/Metrics)
+* [UI Filtering](wiki/UI-Filtering)
 * [API](wiki/Pro-API)
 * [Pro FAQ](wiki/Pro-FAQ)
 * [[Sidekiq Pro collaboration]]
