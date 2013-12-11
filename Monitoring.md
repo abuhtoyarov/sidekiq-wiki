@@ -58,22 +58,6 @@ require "admin_constraint"
 mount Sidekiq::Web => '/sidekiq', :constraints => AdminConstraint.new
 ```
 
-#### Sorcery
-```ruby
-# lib/admin_constraint.rb
-class AdminConstraint
-  def self.matches?(request)
-    if request.session[:user_id]
-      @current_user = User.try(:find, request.session[:user_id])
-      !!@current_user.try(:admin?)
-    end
-  end
-end
-
-# config/routes.rb
-require 'admin_constraint'
-mount Sidekiq::Web => '/sidekiq', :constraints => AdminConstraint.new
-```
 #### Restful Authentication
 
 Checks a `User` model instance that responds to `admin?`
