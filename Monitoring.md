@@ -72,9 +72,7 @@ end
 
 # config/routes.rb
 require 'admin_constraint'
-constraints(AdminConstraint) do
-  mount Sidekiq::Web => '/sidekiq'
-end
+mount Sidekiq::Web => '/sidekiq', :constraints => AdminConstraint.new
 ```
 #### Restful Authentication
 
