@@ -15,8 +15,8 @@ I'm sure you're awesome but I prefer to keep things fair and simple: everyone pa
 Every organization that runs Sidekiq Pro for their own benefit must purchase a license.
 
 - GitHub runs *.github.com.  They need one license for their entire site.
-- GitHub sells GitHub Enterprise to various customers.  They need one Volume License because they sell a product / virtual appliance which embeds Sidekiq Pro and is installed and run locally by the customer.
-- Pivotal Labs builds websites on behalf of customers.  They need one license **per customer** because the customer is the one getting the benefit of Sidekiq.
+- GitHub sells GitHub Enterprise to various customers.  They need one Volume license because they sell a product / virtual appliance which embeds Sidekiq Pro and is installed and run locally by the customer.
+- Pivotal Labs builds websites on behalf of customers.  They need one standard license **per customer** because the customer is the one getting the benefit of Sidekiq.
 
 ## What is the buying process?
 
@@ -26,7 +26,7 @@ If you need an invoice for accounting purposes, just email me (mperham @ gmail.c
 
 ## Can I embed Sidekiq Pro in an appliance or product that I sell?
 
-Yes, with a Volume License.  This provides a license for each customer to use Sidekiq Pro as part of your product only.  The Volume license price is **$15,000**.  Volume licenses are billed via invoice, email me at mperham AT gmail.com if you want to buy.
+Yes, with a Volume license.  This provides a license for each customer to use Sidekiq Pro as part of your product only.  The Volume license price is **$15,000**.  Volume licenses are billed via invoice, email me at [mperham@gmail.com](mailto:mperham@gmail.com) if you want to buy.
 
 Your product must embed the Sidekiq Pro gem and not access the private Rubygems server when deployed.  Typically this is not a problem if you are using `bundle package`.
 
