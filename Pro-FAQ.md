@@ -28,7 +28,7 @@ If you need an invoice for accounting purposes, just email me (mperham @ gmail.c
 
 Yes, with a Embedded license.  This provides a license for each customer to use Sidekiq Pro as part of your product only.  The Embedded license price is **$15,000**.  Embedded licenses are billed via invoice, email me at [mperham@gmail.com](mailto:mperham@gmail.com) if you want to buy.
 
-Your product must embed the Sidekiq Pro gem and not access the private Rubygems server when deployed.  Typically this is not a problem if you are using `bundle package`.
+Your product must embed the Sidekiq Pro gem and not directly access the private Rubygems server when deployed.  Typically this is not a problem if you are using `bundle package`.
 
 ## What if I find a bug?
 
