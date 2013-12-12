@@ -10,7 +10,7 @@ kill -TTIN [worker_pid]
 
 ## USR1
 
-USR1 tells Sidekiq it will be shutting down at some point in the near future.  It will stop accepting new work but continue working on current messages.  Once all jobs are finished, the process will exit.  The process can linger forever with badly behaved workers, use USR1+TERM to guarantee shutdown within a time period.  Best practice is to send USR1 at the start of a deploy and TERM at the end of a deploy.
+USR1 tells Sidekiq it will be shutting down at some point in the near future.  It will stop accepting new work but continue working on current messages.  Use USR1+TERM to guarantee shutdown within a time period.  Best practice is to send USR1 at the start of a deploy and TERM at the end of a deploy.
 
 ## USR2
 
