@@ -40,7 +40,13 @@ end
 
 ### Expiry
 
-Batch data expires in Redis after 24 hours.  If the jobs in a batch take longer than 24 hours to process, the batch will not work properly.
+Batch data expires in Redis after 72 hours.  If the jobs in a batch take longer than 72 hours to process, you need to extend the expiration:
+
+```ruby
+batch.expires_in 2.weeks
+```
+
+You may extend batch expiration up to 30 days.
 
 ### Race Condition
 
