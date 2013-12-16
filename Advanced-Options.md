@@ -67,7 +67,7 @@ Note that constructing your own connection pool in `configure_client` can be err
 
 ## Queues
 
-By default, sidekiq uses a single queue called "default" in Redis.  If you want to use multiple queues, you can pass them to sidekiq with an optional weight.  A queue with a weight of 2 will be checked twice as often as a queue with a weight of 1:
+By default, sidekiq uses a single queue called "default" in Redis.  If you want to use multiple queues, you can either specify them as arguments to the `sidekiq` command, or set them in the Sidekiq configuration file. Each queue can be configured with an optional weight.  A queue with a weight of 2 will be checked twice as often as a queue with a weight of 1:
 
 ```
 sidekiq -q critical,2 -q default
@@ -100,6 +100,7 @@ You can also configure queue weights and ordering in your [sidekiq config](https
   - [often, 7]
   - [default, 5]
   - [seldom, 3]
+  - myotherqueue
 ```
 
 ## Workers
