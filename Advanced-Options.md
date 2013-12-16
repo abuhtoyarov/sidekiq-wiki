@@ -15,6 +15,12 @@ production:
   - [myqueue, 2]
 ```
 
+The Sidekiq server needs to be told where the configuration file is. To do so, pass the `--config/-C` option:
+
+```shell
+sidekiq --config ./config/sidekiq.yml
+```
+
 ## Setting the Location of your Redis server
 
 ### using Sidekiq's configure blocks
