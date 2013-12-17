@@ -23,6 +23,9 @@ A number of gems provide additional Sidekiq functionality:
 ### Mongoid
 * [**Kiqstand** by Mongoid](https://github.com/mongoid/kiqstand): Kiqstand is a middleware for Sidekiq for use with Mongoid 3
 
+### High Availability
+* [**Sidekiq Multi-Redis Client**](https://github.com/kevinzen/sidekiq-multi-redis-client): Allows you to specify two redis locations and have the client code 1) alternate sending jobs between the two redis instances, and 2) automatically failover to submitting jobs to the remaining instance in case one goes away.
+
 ### Heroku
 * [**Sidekiq Heroku Autoscaler**](https://github.com/JustinLove/autoscaler): Autoscale your Sidekiq workers on Heroku, even down to zero, if there are no jobs to process.
 
