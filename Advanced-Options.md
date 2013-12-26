@@ -113,7 +113,7 @@ Sidekiq offers a number of options for worker behavior.
   - backtrace : whether to save any error backtrace in the retry payload to display in web UI,
                 can be true, false or an integer number of lines to save, default *false*
 
-```
+```ruby
 class HardWorker
   include Sidekiq::Worker
   sidekiq_options :queue => :crawler, :retry => false, :backtrace => true
