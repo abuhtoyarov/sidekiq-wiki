@@ -14,8 +14,8 @@ I'm sure you're awesome but I prefer to keep things fair and simple: everyone pa
 
 Every organization that runs Sidekiq Pro for their own benefit must purchase a license.
 
-- GitHub runs *.github.com.  They need one standard license for their entire site.
-- GitHub sells GitHub Enterprise to various customers.  They need one Embedded license (see below) because they sell a product / virtual appliance which embeds Sidekiq Pro and is installed and run locally by the customer.
+- GitHub runs *.github.com.  They need only one standard license; this covers **all** servers running all their sites.
+- GitHub sells a GitHub Enterprise appliance to large customers.  They need an Embedded license (see below) because they sell a product / virtual appliance which embeds Sidekiq Pro and is installed and run locally by the customer.
 - Pivotal Labs builds websites on behalf of customers.  They need one standard license **per customer** because the customer is the one getting the benefit of Sidekiq.
 
 ## What is the buying process?
