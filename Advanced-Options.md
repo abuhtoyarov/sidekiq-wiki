@@ -43,7 +43,7 @@ end
 
 ### via ENV variable
 
-You can also set the Redis url using environment variables. RedisToGo can be used with the `REDISTOGO_URL` env var _(REDIS_TO_GO is supported for legacy reasons)_. All others must be set using the `REDIS_PROVIDER` env var. Take RedisGreen: `REDIS_PROVIDER=REDISGREEN_URL` and Sidekiq will use the `REDISGREEN_URL` when connecting to Redis.
+You can also set the Redis url using environment variables. RedisToGo can be used with the `REDISTOGO_URL` env var _(`REDIS_TO_GO` is supported for legacy reasons)_. All others must be set using the `REDIS_PROVIDER` env var. Take RedisGreen: `REDIS_PROVIDER=REDISGREEN_URL` and Sidekiq will use the `REDISGREEN_URL` when connecting to Redis.
 
 You may also use the generic `REDIS_URL` which may be set to your own private Redis server.
 
