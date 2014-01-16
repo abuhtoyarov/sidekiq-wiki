@@ -12,11 +12,16 @@ I'm sure you're awesome but I prefer to keep things fair and simple: everyone pa
 
 ## How many licenses do I need to buy?
 
-Every organization that runs Sidekiq Pro for their own benefit must purchase a license.  Here's some examples:
+Every organization that runs Sidekiq Pro for their own benefit must purchase a license.  I offer two licensing schemes:
 
-- GitHub runs \*.github.com.  They need only one $750 Organization license; this covers **all** servers running all their own sites.
-- GitHub sells a GitHub Enterprise appliance to large customers.  GitHub needs **either** (1) an Embedded license (see below), or (2) a Organization license for each customer.  Because GitHub sells a product / virtual appliance which is installed and run locally by the customer, each customer must be licensed to run Sidekiq Pro.
-- Pivotal Labs builds websites on behalf of customers.  Each customer needs an Organization license because the customer is the one getting the benefit of Sidekiq Pro.
+ * Organization license ($750) - allows use on all servers and all sites run by one company/organization.
+ * Embedded license ($15,000) - allows a company/organization to embed and redistribute Sidekiq Pro within their products/appliances to an unlimited number of customers.
+
+Here's some examples:
+
+- GitHub runs \*.github.com.  They need only one Organization license; this covers **all** servers running all their own sites.
+- GitHub sells a GitHub Enterprise appliance to large customers.  GitHub needs **either** (1) an Embedded license, or (2) a Organization license **for each customer**.  Because GitHub sells a product / virtual appliance which is installed and run locally by the customer, each customer must be licensed to run Sidekiq Pro.
+- Pivotal Labs builds websites on behalf of their customers.  Each customer needs an Organization license because the customer is the one getting the benefit of Sidekiq Pro.
 
 ## What is the buying process?
 
