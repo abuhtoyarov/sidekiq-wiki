@@ -41,7 +41,7 @@ The Embedded license changes this paragraph to read:
 
 > You may redistribute the Software as part of Your own products.
 
-Your product must embed the Sidekiq Pro gem and not directly access the private Rubygems server when deployed.  Typically this is not a problem if you are using `bundle package`.  Email mperham AT gmail.com if you have further licensing questions.
+Your product must embed the Sidekiq Pro gem and not directly access the private Rubygems server when deployed.  Typically this is not a problem if you are using `bundle package`.  Email [mperham@gmail.com](mailto:mperham@gmail.com) if you have further licensing questions.
 
 ## What if I find a bug?
 
