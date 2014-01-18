@@ -40,7 +40,7 @@ Rails has two features which are relevant here: eager loading and autoloading.  
 # in config/application.rb
 module AcmeCorp
   class Application < Rails::Application
-    config.eager_load_paths += ["#{config.root}/app/frobbers"]
+    config.eager_load_paths += ["#{config.root}/lib/workers"]
   end
 end
 ```
