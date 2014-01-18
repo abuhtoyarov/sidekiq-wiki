@@ -49,7 +49,7 @@ end
 
 ### Issue with Static Asset Serving
 
-This is almost always a web server configuration issue.  Your web server config probably has special rules for serving those static assets which don't forward the request to Rails if the asset does not exist on the filesystem, causing a 404 response instead.  For example:
+This is **always** a web server configuration issue.  Your web server config probably has special rules for serving those static assets which don't forward the request to Rails if the asset does not exist on the filesystem, causing a 404 response instead.  For example:
 
 ```
 location ~ /assets/  {
