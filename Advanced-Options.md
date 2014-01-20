@@ -17,7 +17,7 @@ production:
 
 The Sidekiq server needs to be told where the configuration file is. To do so, pass the `--config/-C` option:
 
-```shell
+```
 sidekiq --config ./config/sidekiq.yml
 ```
 
