@@ -46,3 +46,9 @@ Your product must embed the Sidekiq Pro gem and not directly access the private 
 ## What if I find a bug?
 
 Open a Sidekiq issue.  If you want to submit a bugfix/PR, please follow the [[Sidekiq Pro Collaboration]] process.
+
+## I can't fetch the gem!  Is something broken?
+
+If you are getting "could not fetch spec" or other rubygem errors, it's possible you are trying to use an SSLv2 connection; this protocol was cracked over a decade ago and is considered insecure.  While I'd prefer to offer compatibility to make the problem go away, unfortunately my server does not have the ability to turn on SSLv2.
+
+You'll need to either ensure you are using recent packages which allow modern SSL versions (TLSv1.0 or greater) or use `http` instead.
