@@ -49,8 +49,27 @@ Open a Sidekiq issue.  If you want to submit a bugfix/PR, please follow the [[Si
 
 ## I can't fetch the gem!  Is something broken?
 
-If you are getting "could not fetch spec" or other rubygem errors, it's possible you are trying to use an SSLv2 connection; this protocol was cracked over a decade ago and is considered insecure.  While I'd prefer to offer compatibility to make the problem go away, unfortunately my server does not have the ability to turn on SSLv2.
+If you are getting "could not fetch spec" or other rubygem errors, I believe the problem is that your Ruby binary is using an older version of OpenSSL which does not have the necessary cert to verify my server's certificate.
 
-If you have a Ruby install which has this problem send me this output, it will help me debug the situation: `ruby -v -e "require 'openssl';puts OpenSSL::VERSION"`
+I was able to reproduce the problem with Homebrew's `wget` on OS X by running:
 
-You'll need to either ensure you are using recent packages which allow modern SSL versions (TLSv1.0 or greater) or use `http` instead.
+```
+wget https://www.mikeperham.com/
+<doesn't work>
+brew uninstall openssl
+brew update
+brew upgrade wget
+wget https://www.mikeperham.com/
+<works!>
+```
+
+If you have a Ruby install which has this problem you are likely using a binary which is linked against an old OpenSSL library.  You can test your own ruby with this command:
+
+```
+$ ruby -rnet/http -e 'puts Net::HTTP.get(URI("https://www.mikeperham.com/"))' | head -1
+<!DOCTYPE html>
+```
+
+It's likely you'll need to reinstall your Ruby to pick up the new Homebrew OpenSSL version.  Make sure you are using the latest version of your Ruby version manager to ensure you get the best outcome.
+
+**The alternative is to use http.**
