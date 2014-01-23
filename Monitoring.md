@@ -130,6 +130,41 @@ If you do everything right, you should see this in your browser:
 
 ![Web UI](https://github.com/mperham/sidekiq/raw/master/examples/web-ui.png)
 
+# Standalone with GitHub OAuth
+
+This configuration will allow access only to members of your GitHub organization. Start by [creating a new OAuth application](https://github.com/settings/applications/new). You will also need to create a secure session cookie:
+
+```bash
+openssl rand -base64 48
+```
+
+```ruby
+require 'sinatra_auth_github'
+
+module Sidekiq
+  class Web
+    use Rack::Session::Cookie, secret: ENV['RACK_SESSION_COOKIE']
+
+    set :github_options, {
+      :scopes    => "user",
+      :client_id => ENV['GITHUB_KEY'],
+      :secret    => ENV['GITHUB_SECRET']
+    }
+
+    register Sinatra::Auth::Github
+
+    before do
+      authenticate!
+      github_organization_authenticate!(ENV['GITHUB_ORG'])
+    end
+
+    get '/logout' do
+      logout!
+    end
+  end
+end
+```
+
 # Standalone with Basic Auth
 
 ```ruby
