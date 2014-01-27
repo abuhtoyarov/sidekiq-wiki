@@ -171,5 +171,5 @@ expect(AwesomeJob).to be_retryable true
 expect(AwesomeJob).to be_retryable 5
 expect(AwesomeJob).to be_unique
 expect(AwesomeJob).to have_enqueued_job("Awesome", true)
-expect(AwesomeJob).to have_enqueued_jobs(1) # same as expect(AwesomeJob).to have(1).jobs
+expect(Object.method :is_a?).to be_delayed(Object).until 1.hour.from_now
 ```
