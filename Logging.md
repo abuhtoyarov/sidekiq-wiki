@@ -73,7 +73,7 @@ Log4r example
     Sidekiq::Logging.logger = Log4r::Logger.new 'sidekiq'
     Sidekiq::Logging.logger.level = Log4r::INFO
 
-To output do syslog, add:
+To output to syslog, add:
 
     Sidekiq::Logging.logger.outputters = Log4r::SyslogOutputter.new 'sidekiq', ident: 'worker-name'
 
