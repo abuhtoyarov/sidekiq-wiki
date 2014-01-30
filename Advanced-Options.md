@@ -1,6 +1,6 @@
 ## The Sidekiq Configuration File
 
-The Sidekiq configuration file is a YAML file that Sidekiq server uses to configure itself. It is only necessary create the file if you need to set advanced options, such as concurrency pool size, named queues, PID file location, etc. For Rails apps, the configuration file should be saved to config/sidekiq.yml. Here is an example configuration file:
+The Sidekiq configuration file is a YAML file that Sidekiq server uses to configure itself. It is only necessary to create the file if you need to set advanced options, such as concurrency pool size, named queues, PID file location, etc. For Rails apps, the configuration file should be saved to config/sidekiq.yml. Here is an example configuration file:
 
 ```yaml
 ---
