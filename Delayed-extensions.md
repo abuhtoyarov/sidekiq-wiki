@@ -23,7 +23,7 @@ User.delay_for(2.weeks).whatever
 User.delay_until(2.weeks.from_now).whatever
 ```
 
-I strongly recommend avoiding delaying methods on instances.  This stores object state in Redis and which can get out of date, causing stale data problems.
+I strongly recommend avoiding delaying methods on instances.  This stores object state in Redis which can get out of date, causing stale data problems.
 
 ## Class Methods
 
