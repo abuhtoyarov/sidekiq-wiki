@@ -30,7 +30,7 @@ If you need serial execution, you should look into other systems which give thos
 
 Note you can create a Sidekiq process dedicated to processing a queue with a single worker.  This will give you serial execution but it's a hack.
 
-Also note you can you use third-party extensions for sidekiq to achieve that goal.
+Also note you can use third-party extensions for sidekiq to achieve that goal.
 
 ## Why doesn't Sidekiq autoload my Rails application code?
 
