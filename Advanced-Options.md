@@ -1,24 +1,24 @@
 ## The Sidekiq Configuration File
 
-The Sidekiq configuration file is a YAML file that Sidekiq server uses to configure itself. It is only necessary to create the file if you need to set advanced options, such as concurrency pool size, named queues, PID file location, etc. For Rails apps, the configuration file should be saved to config/sidekiq.yml. Here is an example configuration file:
+The Sidekiq configuration file is a YAML file that Sidekiq server uses to configure itself, by default located at `config/sidekiq.yml`. It is only necessary to create the file if you need to set advanced options, such as concurrency pool size, named queues, PID file location, etc.  Here is an example configuration file:
 
 ```yaml
 ---
 :concurrency: 5
 :pidfile: tmp/pids/sidekiq.pid
 staging:
-  :concurrency: 5
-production:
   :concurrency: 10
+production:
+  :concurrency: 20
 :queues:
   - default
   - [myqueue, 2]
 ```
 
-The Sidekiq server needs to be told where the configuration file is. To do so, pass the `--config/-C` option:
+Note the use of environment-specific subsections.  These values will override top-level values.  If you don't use the default location, use the `-C` flag to tell Sidekiq where the file is:
 
 ```
-sidekiq --config ./config/sidekiq.yml
+sidekiq -C config/myapp_sidekiq.yml
 ```
 
 ## Setting the Location of your Redis server
