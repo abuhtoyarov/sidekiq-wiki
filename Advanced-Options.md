@@ -25,7 +25,7 @@ sidekiq -C config/myapp_sidekiq.yml
 
 ### using Sidekiq's configure blocks
 
-By default, Sidekiq assumes Redis is located at `localhost:6379`. This is fine for development but for many production deployments you will probably need to point Sidekiq to an external Redis server. It is important to note that to configure the location of Redis, you must define *both* the `Sidekiq.configure_server` and `Sidekiq.configure_client` blocks. To do this throw the following code into `config/initializers/sidekiq.rb`. 
+By default, Sidekiq assumes Redis is located at `localhost:6379`. This is fine for development but for many production deployments you will probably need to point Sidekiq to an external Redis server. It is important to note that to configure the location of Redis, you must define *both* the `Sidekiq.configure_server` and `Sidekiq.configure_client` blocks. To do this throw the following code into `config/initializers/sidekiq.rb`.  
 
 ```ruby
 Sidekiq.configure_server do |config|
@@ -36,6 +36,7 @@ Sidekiq.configure_client do |config|
   config.redis = { :url => 'redis://redis.example.com:7372/12', :namespace => 'mynamespace' }
 end
 ```
+**NOTE:** The configuration hash *must* have symbolized keys. 
 
 **NOTE:** The `:namespace` parameter is optional, but recommended if Sidekiq is sharing access to a Redis database.
 
