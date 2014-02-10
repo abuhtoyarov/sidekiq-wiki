@@ -2,7 +2,6 @@ I try to make Sidekiq compatible with Resque where possible and appropriate; thi
 
 * Sidekiq uses the exact same message format as Resque in redis so it can process the exact same messages.
 * Because of this, the Resque client API can push messages onto Redis for Sidekiq to process.
-* Sidekiq exposes the exact same metrics so the resque-web interface can be used to monitor Sidekiq.  I do strongly recommend using [sidekiq-web](Monitoring) though since there are differences in how Sidekiq and resque treat failures.
 
 Sidekiq does require a slightly different worker API because your worker must be threadsafe.  Asking for a class method to be threadsafe is a hilarious joke to most software developers:
 
@@ -56,25 +55,6 @@ resque and delayed_job use the same inefficient, single-threaded process design.
 ## Functionality
 
 Sidekiq includes a lot more functionality than Resque out of the box.  For example, Sidekiq includes most of the functionality in `resque-scheduler`, `resque-web`, `resque_mailer` and `resque-retry` in its gem with little if any custom configuration required.
-
-## Monitoring
-
-Sidekiq emits the same metrics as Resque for monitoring purposes.  You can actually use resque-web to monitor Sidekiq, just make sure you use the exact same Redis configuration as Resque, including the namespace (which is `resque`).
-
-You can set Sidekiq to use the Resque namespace via the `configure_server` and `configure_client` blocks:
-
-```ruby
-Sidekiq.configure_server do |config|
-  config.redis = { :namespace => 'resque' }
-end
-```
-```ruby
-Sidekiq.configure_client do |config|
-  config.redis = { :namespace => 'resque' }
-end
-```
-
-Don't forget to provide the `:url` if you're using a custom Redis url (see [Advanced Options](Advanced-Options) for more detail).
 
 ## Plugins
 
