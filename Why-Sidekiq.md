@@ -8,7 +8,7 @@ Additionally you'll find that Sidekiq's Redis datastore can deliver thousands of
 
 ## Simplicity
 
-Sidekiq's design ethos is the same as Rails's: convention over configuration and as developer friendly as possible.
+Sidekiq's design ethos is the same as Rails's: convention over configuration and as developer friendly as possible.  It requires no configuration at all to work well out of the box.
 
 ## Support
 
@@ -16,12 +16,10 @@ Open source libraries come and go.  Maintainers can run out of steam when consta
 
 ## Features, features, features
 
-Sidekiq comes with a big set of well-integrated features necessary for real-world production systems:
+Sidekiq comes with a big set of well-integrated features necessary for real-world production systems, including:
 
 * Error retry with exponential back-off
-* Management UI (in 13 languages!)
+* Management UI (localized in 13 languages!)
 * Programmatic API
 * Scheduled Jobs
 * Middleware Extensions
-
-Sidekiq is not for everybody but I hope it is a 90% solution appropriate for almost everybody.
