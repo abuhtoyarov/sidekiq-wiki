@@ -90,7 +90,9 @@ The Sidekiq Web UI has an overview for Batches which gives you the current statu
 
 ```ruby
 require 'sidekiq/web'
-require 'sidekiq/pro/web'
+# require 'sidekiq/pro/web' 
+# no longer(?) works, use batch web instead:
+require 'sidekiq/batch/web'
 mount Sidekiq::Web => '/sidekiq'
 ```
 
