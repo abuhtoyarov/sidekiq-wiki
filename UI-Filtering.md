@@ -8,4 +8,4 @@ Just type any substring that can be found in the job data: the worker class, a s
 
 **Note: you must be running Redis 2.8.  The filter box does not show at all if an earlier version is detected.**
 
-Just add `require 'sidekiq/pro/web'` wherever you require 'sidekiq/web'.
+Just add `require 'sidekiq/pro/web'` to load the Filtering extension wherever you `require 'sidekiq/web'`.
