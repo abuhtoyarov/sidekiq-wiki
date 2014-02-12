@@ -1,6 +1,4 @@
-**This feature is only available in Sidekiq Pro**
-
-Sidekiq will optionally send notifications when a Batch is complete.  **A batch is complete when all of its jobs have executed once.**  If a batch has five jobs and four finish successfully and one raises an error, that batch is considered complete, even though that one job might be retried for the next few days.
+Sidekiq can optionally send notifications when a Batch is complete.  **A batch is complete when all of its jobs have executed once.**  If a batch has five jobs and four finish successfully and one raises an error, that batch is considered complete, even though that one job might be retried for the next few days.
 
 ```ruby
 batch = Sidekiq::Batch.new
