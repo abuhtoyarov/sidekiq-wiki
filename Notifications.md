@@ -61,7 +61,7 @@ If you want to override the global configuration, just pass the same options int
 
 Batches have two lifecycle events you can trigger code with `batch.on(event, klass, options={})`:
 
-1. success - when all jobs in the batch have completed **successfully**.  If a job fails continually, it's possible this event will never fire.
+1. success - when all jobs in the batch have completed **successfully**.
 1. complete - when all jobs in the batch have run once, successful or not.
 
 ```ruby
@@ -77,7 +77,9 @@ batch = Sidekiq::Batch.new
 batch.on(:success, SomeClass, :uid => current_user.id)
 ```
 
-See [[Batches]] for details on the Sidekiq::Batch::Status API.
+Regarding success, if a job fails continually it's possible the success event will never fire.  Another caveat: the batch data can expire in Redis **before** all jobs are successful, meaning callbacks will not be fired.  By default batch data expires after 72 hours; this is one case where extending batch expiration may be necessary.
+
+See [[Batches]] for details on the Sidekiq::Batch::Status object passed into those callbacks.
 
 # Pub/Sub
 
