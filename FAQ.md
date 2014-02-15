@@ -104,7 +104,8 @@ redis.lpush("namespace:queue:default", JSON.dump(msg))
 
 You have two options:
 
-1. Use a 3rd-party status plugin to poll for the status of a given job, see the [[Related Projects]] page.  Your page could just use AJAX to poll your server every 5 seconds for the status of a job.
+1. Use a 3rd-party plugin to track the status of a given job; see the [[Related Projects]] page. If you want to surface the status of a job in your app's UI, have your page poll the server every few seconds, and then leverage the functionality of one of these plugins to send the status back via JSON.
+ 
 2. [Sidekiq Pro](http://sidekiq.org/pro)'s [[Batches]] feature can use a number of different notifications to inform you when one or more jobs are complete.  See [[Notifications]] for examples.
 
 ## What happens to long-running jobs when Sidekiq restarts?
