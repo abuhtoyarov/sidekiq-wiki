@@ -39,6 +39,7 @@ A number of gems provide additional Sidekiq functionality:
 
 ### Monitoring
 * [**Sidekiq Monitor**](https://github.com/socialpandas/sidekiq_monitor): Advanced monitoring for Sidekiq that lets you filter, search, and sort jobs by many attributes, view error backtraces, set job completion metadata, and more.
+* [**Sidekiq Spy**](https://github.com/tiredpixel/sidekiq-spy): Sidekiq monitoring in the console. A bit like Sidekiq::Web. But without the web.
 
 ### Prioritization
 * [**Sidekiq Priority**](https://github.com/socialpandas/sidekiq-priority): Prioritize Sidekiq jobs within queues.
