@@ -57,6 +57,12 @@ MyWorker.perform_in(5.seconds, 1, 2, 3)
 
 Either way, Sidekiq's retry mechanism's got your back.  The first time might fail with RecordNotFound but the retry will succeed.
 
+### Job status polling works in development, not in production
+
+If you poll your model periodically (say, from an ajax request) to determine when your background job has completed, and your background completes in less than a second, you may run into an issue where your job polling logic works in development mode but sporadically in production.
+
+This may be caused by rails' use of `Rails.cache`. By default, `Model.cache_key` is only precise to the second. Updates that start and finish during the same second may cause your status polling to return a stale record. In databases that support sub-second time values (such as postgres), set `config.active_record.cache_timestamp_format = :nsec` in `config/application.rb` to increase the cache precision and avoid stale records.
+
 ## Heroku + Redis To Go
 
 ### "ERR max number of clients reached"
