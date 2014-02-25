@@ -121,6 +121,10 @@ Only two things can cause a Ruby VM to crash: a VM bug or a native gem bug.  Sid
 * native gem bugs can cause crashes - **make sure you are running the latest version of all native gems so you have the latest fixes**
 * every time the Sidekiq process crashes, any messages being processed are lost.  You can avoid this with Sidekiq Pro's reliable queueing feature.
 
+## Sidekiq tries to use a connection from a child process without reconnecting
+
+Since 2.9.0, sidekiq assumes you don't touch redis until the app is booted and forked. Therefore, you'll get `Redis::InheritedError` if you try to use redis' connection from an initializer.
+
 ### Detecting Native Gems
 
 Gems using native libraries can be detected through a Gemfile.lock file.
