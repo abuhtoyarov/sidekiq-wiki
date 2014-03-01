@@ -1,17 +1,37 @@
 I hate to say it but some of your workers will raise exceptions when processing jobs.  It's true.
 
-Sidekiq provides three critical features to handle this unfortunate eventuality:
+## Error Handlers
 
-1. **Exception notification** - Sidekiq integrates with these notification services: [Airbrake](http://airbrake.io), [Errplane](https://errplane.com/), [Exceptional](http://www.exceptional.io/), [Exceptiontrap](https://exceptiontrap.com/), [ExceptionNotifier](http://smartinez87.github.com/exception_notification/) (the exception_notification gem now), and [Honeybadger](http://honeybadger.io).  When a worker raises an error, the error and job contents will be sent to the service so that you can be notified and fix the bug. You can also add your own custom integrations, like this one for [NewRelic](https://gist.github.com/kmayer/6486818).
-2. **Automatic retry** - Sidekiq will retry failures with an exponential backoff using the formula `retry_count**4 + 15` (i.e. 15, 16, 31, 96, 271, ... seconds).  It will perform 25 retries over approximately 4.5 days.  Assuming you deploy a bug fix within that time, the job will get retried and successfully processed.  After 25 times, Sidekiq will drop the job assuming that it will never be successfully processed. 
-3. **Web UI** - The Sidekiq Web UI has a "Retries" tab which lists all failed jobs and allows you to run them, inspect them or delete them.
+Gems can attach to Sidekiq's global error handlers so they will be informed any time there is an error inside Sidekiq.  Error services like Airbrake, BugSnag, Honeybadger, Rollbar, Sentry, etc should all provide integration automatically by simply including their gem within your application's Gemfile.
+
+You can create your own error handler by simply providing something with responds to `call(exception, context_hash)`:
+
+```ruby
+Sidekiq.configure_server do |config|
+  config.error_handlers << Proc.new {|ex,ctx_hash| MyErrorService.notify(ex, ctx_hash) }
+end
+```
+
+## Automatic job retry
+
+Sidekiq will retry failures with an exponential backoff using the formula `retry_count**4 + 15` (i.e. 15, 16, 31, 96, 271, ... seconds).  It will perform 25 retries over approximately 21 days.  Assuming you deploy a bug fix within that time, the job will get retried and successfully processed.  After 25 times, Sidekiq will move that job to the Dead Job queue, assuming that it will need manual intervention to work.
+
+## Web UI
+
+The Sidekiq Web UI has a "Retries" and "Dead" tab which lists failed jobs and allows you to run them, inspect them or delete them.
+
+## Dead Job Queue
+
+Sidekiq 3.0 introduces this feature, a queue for jobs which have failed all their retries.  Sidekiq will not retry those jobs, you must manually retry them via the UI.  The dead job queue is limited to 10,000 jobs or 6 months so it doesn't grow infinitely.  **Only jobs configured with 0 or greater retries will go to the Dead Job Queue.**
+
+## Configuration
 
 You can specify the number of retries for a particular worker if 25 is too many:
 
 ```ruby
 class LessRetryableWorker
   include Sidekiq::Worker
-  sidekiq_options :retry => 5 # Only five retries and then we're outta here!
+  sidekiq_options :retry => 5 # Only five retries and then to the Dead Job Queue
 
   def perform(...)
   end
@@ -23,7 +43,7 @@ You can disable retry support for a particular worker:
 ```ruby
 class NonRetryableWorker
   include Sidekiq::Worker
-  sidekiq_options :retry => false
+  sidekiq_options :retry => false # job will be discarded immediately if failed
 
   def perform(...)
   end
@@ -48,9 +68,7 @@ class WorkerWithCustomRetry
 end
 ```
 
-After retrying so many times, Sidekiq will give up and discard the job.  Before it does that, it will call the `sidekiq_retries_exhausted` hook on your Worker **if you've defined it**. The hook receives the queued message as an argument. 
-
-Please note, defining `retries_exhausted` **as a method is deprecated** as of `2.13.0`. Use the callback hook as shown instead.
+After retrying so many times, Sidekiq will call the `sidekiq_retries_exhausted` hook on your Worker **if you've defined it**. The hook receives the queued message as an argument. 
 
 ```ruby
 class FailingWorker
