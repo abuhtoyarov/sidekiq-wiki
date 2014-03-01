@@ -1,5 +1,7 @@
 I hate to say it but some of your workers will raise exceptions when processing jobs.  It's true.
 
+Sidekiq has a number of features to handle errors of all types.  Note this page covers Sidekiq 3.0.
+
 ## Error Handlers
 
 Gems can attach to Sidekiq's global error handlers so they will be informed any time there is an error inside Sidekiq.  Error services like Airbrake, BugSnag, Honeybadger, Rollbar, Sentry, etc should all provide integration automatically by including their gem within your application's Gemfile.
