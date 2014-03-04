@@ -107,3 +107,12 @@ Then you can query the server to get a JSON blob of data about a batch by passin
 ```
 {"complete":true,"bid":"bc7f822afbb40747","total":10,"pending":0,"description":null,"failures":0,"created_at":1367700200.1111438,"fail_info":[]}
 ```
+
+## Testing
+
+Batches require server-side middleware to function properly and as such, don't work in the test environment.  If you want to test your batch callbacks, you'll need to fire the callbacks manually.
+
+```ruby
+MyCallbackClass.new.on_success(Sidekiq::Batch::Status.new(bid), options)
+```
+
