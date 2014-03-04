@@ -110,9 +110,16 @@ Then you can query the server to get a JSON blob of data about a batch by passin
 
 ## Testing
 
-Batches require server-side middleware to function properly and as such, don't work in the test environment.  If you want to test your batch callbacks, you'll need to fire the callbacks manually.
+Batches require server-side middleware to function properly and as such, don't work in the test environment.  If you are using inline testing and want to test your batch callbacks, you'll need to fire the callbacks manually.
 
 ```ruby
-MyCallbackClass.new.on_success(Sidekiq::Batch::Status.new(bid), options)
+options = { 'user_id' => 123 }
+batch = Sidekiq::Batch.new
+batch.on(:success, MyCallbackClass, options)
+batch.jobs do
+  # define your work
+end
+# fire callback manually
+MyCallbackClass.new.on_success(batch.status, options)
 ```
 
