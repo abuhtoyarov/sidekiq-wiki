@@ -106,7 +106,7 @@ Jobs will then be executed immediately when they are placed on the queue.
 
 Sidekiq batches will not be updated as part of running jobs inline. Batch callbacks can be called manually after the jobs have run:
 
-```
+```ruby
 Sidekiq::Batch::Lifecycle.new(bid).complete!
 ```
 
