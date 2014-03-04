@@ -12,6 +12,8 @@ Essentially all three perform the same task, asynchronous message processing, bu
 
 Performance is too variable to give a simple answer.  Most server-side work is dominated by I/O time and Sidekiq shines when lots of I/O is present.  You should see an order of magnitude improvement or more with one Sidekiq process vs one Resque or Delayed::Job process.
 
+The largest customers I'm aware of are processing 150,000 jobs/min with Sidekiq.
+
 ## Wouldn't it be awesome if Sidekiq supported {MongoDB, postgresql, mysql, ...} for persistence?
 
 Not really.  Redis provides me with an efficient set of data structures to build functionality on top of.  I'd need to abstract those structures to an API, write adapters for each system, test on various versions and then document functional and performance limitations of each system.  Just so some small percentage of my user base can avoid Redis.  Sidekiq uses **all** of the data structures Redis provides: lists, sorted sets, hashes.
