@@ -102,6 +102,14 @@ Sidekiq::Testing.inline!
 
 Jobs will then be executed immediately when they are placed on the queue.
 
+#### Inline testing with Batches
+
+Sidekiq batches will not be updated as part of running jobs inline. Batch callbacks can be called manually after the jobs have run:
+
+```
+Sidekiq::Batch::Lifecycle.new(bid).complete!
+```
+
 ### Testing ActionMailer delay and delay_for methods
 
 You can access jobs by Sidekiq::Extensions::DelayedMailer
