@@ -221,7 +221,7 @@ Now when you hit http://yourapp.com/queue-status, the body of the response will 
 
 ## Using the built-in dashboard
 
-Sidekiq provides a JSON formatted dashboard at [http://yourapp.com/admin/sidekiq/dashboard/stats](http://yourapp.com/admin/sidekiq/dashboard/stats). You get this :
+Sidekiq provides a JSON formatted dashboard at [http://yourapp.com/sidekiq/dashboard/stats](http://yourapp.com/admin/sidekiq/dashboard/stats). You get this :
 
 ```json
 {
