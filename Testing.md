@@ -82,6 +82,22 @@ HardWorker.jobs.clear
 assert_equal 0, HardWorker.jobs.size
 ```
 
+To clear all workers' jobs:
+
+```ruby
+Sidekiq::Worker.clear_all
+```
+
+This can be useful to make sure jobs don't linger between tests:
+
+```ruby
+RSpec.configure do |config|
+  config.before(:each) do
+    Sidekiq::Worker.clear_all
+  end
+end
+```
+
 ### Testing Workers Directly
 
 To test your worker directly, just treat it like a ruby object. Easy!
