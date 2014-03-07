@@ -50,9 +50,11 @@ class ImageUploader
     product.mark_visible!
   end
 
-  def upload(product, image_ids)
+  # Kick off this entire workflow by calling something like:
+  # ImageUploader.upload(product, product.images.map(&:id))
+  def self.upload(product, image_ids)
     batch = Sidekiq::Batch.new
-    batch.on(:success, class, 'pid' => product.id)
+    batch.on(:success, self.class.name, 'pid' => product.id)
     batch.jobs do
       ids.each do |image_id|
         class.perform_async(image_id)
