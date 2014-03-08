@@ -12,7 +12,7 @@ I'm sure you're awesome but I prefer to keep things fair and simple: everyone pa
 
 ## How many licenses do I need to buy?
 
-Every organization that runs Sidekiq Pro for their own benefit must purchase a license.  I offer two licensing schemes:
+Every organization that runs Sidekiq Pro for their own benefit must purchase a license.  Licenses are **not** transferrable to another company.  I offer two licensing schemes:
 
  * Organization license ($750/yr) - allows use on all servers and all sites run by one company/organization.
  * Embedded license ($15,000/yr) - allows a company/organization to embed and redistribute Sidekiq Pro within their products/appliances to an unlimited number of customers.
@@ -25,9 +25,9 @@ Here's some examples:
 
 ## What is the buying process?
 
-Click the [Buy Now](http://sidekiq.org/pro) button and put in your info.  Your license will be associated with the email address you use.  Your payment can take up to 2-3 business days to clear.  Once cleared, I'll generate your download URL and email it to you.
+Click the [Buy Now](http://sidekiq.org/pro) button and put in your info.  Your license will be associated with the email address you use.  I'll generate your download URL and email it to you within 24 hours.
 
-If you need an invoice for accounting purposes, just email me (mperham @ gmail.com) and include any information you need to appear on the invoice.
+You'll receive a confirmation email upon purchase which can be used as an invoice/receipt.
 
 ## Can I embed Sidekiq Pro in an appliance or product that I sell?
 
