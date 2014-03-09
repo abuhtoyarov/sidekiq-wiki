@@ -15,7 +15,7 @@ I'm sure you're awesome but I prefer to keep things fair and simple: everyone pa
 Every organization that runs Sidekiq Pro for their own benefit must purchase a license.  Licenses are **not** transferrable to another company.  I offer two licensing schemes:
 
  * Organization license ($750/yr) - allows use on all servers and all sites run by one company/organization.
- * Embedded license ($15,000/yr) - allows a company/organization to embed and redistribute Sidekiq Pro within their products/appliances to an unlimited number of customers.
+ * Appliance license ($7,500/yr) - allows a company/organization to embed and redistribute Sidekiq Pro within their products/appliances to an unlimited number of customers.
 
 Here's some examples:
 
@@ -31,7 +31,7 @@ You'll receive a confirmation email upon purchase which can be used as an invoic
 
 ## Can I embed Sidekiq Pro in an appliance or product that I sell?
 
-Yes, with an Embedded license.  This provides a license for all of your customers to use Sidekiq Pro as part of your product only.  The Embedded license price is **$15,000/yr**.
+Yes, with an Appliance license.  This provides a license for all of your customers to use Sidekiq Pro as part of your product only.  The Embedded license price is **$7,500/yr**.
 
 Section 4, paragraph 2 of the COMM-LICENSE says:
 
