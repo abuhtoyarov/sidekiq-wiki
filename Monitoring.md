@@ -204,7 +204,7 @@ require 'sidekiq/api'
 match "queue-status" => proc { [200, {"Content-Type" => "text/plain"}, [Sidekiq::Queue.new.size < 100 ? "OK" : "UHOH" ]] }
 ```
 
-Now when you hit http://yourapp.com/queue-status, the body of the response will be either 'OK' or 'UHOH'.  We have a Pingdom check every minute which fires off an email if the response == 'UHOH'.
+Now when you hit http://example.com/queue-status, the body of the response will be either 'OK' or 'UHOH'.  We have a Pingdom check every minute which fires off an email if the response == 'UHOH'.
 
 # Monitoring Queue Latency
 
@@ -217,11 +217,11 @@ require 'sidekiq/api'
 match "queue-status" => proc { [200, {"Content-Type" => "text/plain"}, [Sidekiq::Queue.new.latency < 30 ? "OK" : "UHOH" ]] }
 ```
 
-Now when you hit http://yourapp.com/queue-status, the body of the response will be either 'OK' or 'UHOH'.
+Now when you hit http://example.com/queue-status, the body of the response will be either 'OK' or 'UHOH'.
 
 ## Using the built-in dashboard
 
-Sidekiq provides a JSON formatted dashboard at [http://yourapp.com/sidekiq/dashboard/stats](http://yourapp.com/sidekiq/dashboard/stats). You get this :
+Sidekiq provides a JSON formatted dashboard at [http://example.com/sidekiq/dashboard/stats](http://example.com/sidekiq/dashboard/stats). You get this :
 
 ```json
 {
