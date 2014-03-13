@@ -129,7 +129,7 @@ bundle exec ruby -e 'puts Gem.loaded_specs.values.select{ |i| !i.extensions.empt
 
 ## Sidekiq tries to use a connection from a child process without reconnecting
 
-Since 2.9.0, sidekiq assumes you don't touch redis until the app is booted and forked. Therefore, you'll get `Redis::InheritedError` if you try to use redis' connection from an initializer.
+Since 2.9.0, Sidekiq assumes you don't touch redis until the app is booted and forked. Therefore, you'll get `Redis::InheritedError` if your code or a gem uses the Sidekiq client API before the app server has forked.  For example: enqueuing a job upon app startup.
 
 ## Jobs are mysteriously disappearing or failing without anything in the logs!
 
