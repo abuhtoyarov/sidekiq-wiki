@@ -21,7 +21,7 @@ Some gems can be troublesome:
 
 ## Writing thread-safe code
 
-Well-factored code is typically thread-safe without any changes.  Always prefer instance variables and methods to class variables and methods, for instance. Also remember that Ruby's `require` statement is not atomic, so you should require any files your threads will need before your worker starts up, as explained in [this Stack Overflow answer](http://stackoverflow.com/questions/2837912/is-autoload-thread-safe-in-ruby-1-9#answer-6555010).
+Well-factored code is typically thread-safe without any changes.  Always prefer instance variables and methods to class variables and methods.  Require all necessary classes on startup so you aren't requiring code while executing jobs: Ruby's `require` statement is not atomic, as explained in [this Stack Overflow answer](http://stackoverflow.com/questions/2837912/is-autoload-thread-safe-in-ruby-1-9#answer-6555010).
 
 ## Sidekiq locking up
 
@@ -63,11 +63,11 @@ If you poll your model periodically (say, from an ajax request) to determine whe
 
 This may be caused by rails' use of `Rails.cache`. By default, `Model.cache_key` is only precise to the second. Updates that start and finish during the same second may cause your status polling to return a stale record. In databases that support sub-second time values (such as postgres), set `config.active_record.cache_timestamp_format = :nsec` in `config/application.rb` to increase the cache precision and avoid stale records.
 
-## Heroku + Redis To Go
+## Heroku
 
 ### "ERR max number of clients reached"
 
-You've hit the max number of Redis connections allowed by your plan: https://addons.heroku.com/redistogo
+You've hit the max number of Redis connections allowed by your plan.
 
 Limit the number of redis connections per process in config/sidekiq.yml. For example, if you're on Redis To Go's free Nano plan and want to use the Sidekiq web client, you'll have to set the concurrency down to 3.
 
