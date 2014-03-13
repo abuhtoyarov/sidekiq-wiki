@@ -132,3 +132,7 @@ Gems using native libraries can be detected through a Gemfile.lock file.
 ```
 bundle exec ruby -e 'puts Gem.loaded_specs.values.select{ |i| !i.extensions.empty? }.map{ |i| i.name }'
 ```
+
+## Jobs are mysteriously disappearing or failing without anything in the logs!
+
+Often this is due to an old, left-over Sidekiq process that is still running.  Make sure old processes are killed.
