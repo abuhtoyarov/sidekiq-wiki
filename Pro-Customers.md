@@ -22,7 +22,7 @@ If you're a Sidekiq Pro customer, please spread the word and let the world know 
 
 **Mike Subelsky**, [staq.com](http://staq.com)
 
-> This is a quote of text that you can use for your statement.
+> Our whole infrastructure is built around Sidekiq Pro. It's really flexible, reliable code and we're really enjoying using it!
 
 **My Name**, [My Website](http://example.org)
 
