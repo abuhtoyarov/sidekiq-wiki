@@ -30,7 +30,9 @@ INFO: Starting processing, hit Ctrl-C to stop
 
 ### Heroku
 
-On Heroku, use [$DYNO](https://devcenter.heroku.com/changelog-items/293) and some bash trickery to set the worker index:
+Because Heroku does offer static hostnames, reliable fetch does not work well at this time. See issue #1573.
+
+If you still want to try it, you can use [$DYNO](https://devcenter.heroku.com/changelog-items/293) and some bash trickery to set the worker index:
 
 ```
 # DYNO will be set to worker.1, worker.2, etc for each worker process
