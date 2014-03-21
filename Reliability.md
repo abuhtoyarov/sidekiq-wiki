@@ -1,6 +1,11 @@
+There are two aspects of reliability with Sidekiq and Redis: 
+
+1. pushing jobs to Redis with the client
+2. fetching jobs from Redis with the server
+
 ## Server
 
-Sidekiq uses BRPOP to pop a message off the queue in Redis.  This is very efficient and simple but it has one drawback: the message is now removed from Redis.  If Sidekiq crashes while processing that message, it is lost forever.  This is not a problem for many but some businesses need absolute reliability when processing messages.
+Sidekiq uses BRPOP to pop a job off the queue in Redis.  This is very efficient and simple but it has one drawback: the job is now removed from Redis.  If Sidekiq crashes while processing that job, it is lost forever.  This is not a problem for many but some businesses need absolute reliability when processing jobs.
 
 Sidekiq Pro offers an alternative strategy for job processing using Redis' [RPOPLPUSH](http://redis.io/commands/rpoplpush) command which ensures that a crash will not result in lost jobs.  To enable "reliable fetch" you must tag each process on a machine with a unique index and require the strategy:
 
@@ -14,6 +19,7 @@ sidekiq -e production -i 2
 **Require the reliable fetch code:**
 ```ruby
 Sidekiq.configure_server do |config|
+  # This needs to be within the configure_server block
   require 'sidekiq/pro/reliable_fetch'
 end
 ```
@@ -30,49 +36,21 @@ INFO: Starting processing, hit Ctrl-C to stop
 
 ### Heroku
 
-Because Heroku does offer static hostnames, reliable fetch does not work well at this time. See issue [#1573](https://github.com/mperham/sidekiq/issues/1573).
-
-If you still want to try it, you can use [$DYNO](https://devcenter.heroku.com/changelog-items/293) and some bash trickery to set the worker index in your Procfile:
+Use [$DYNO](https://devcenter.heroku.com/changelog-items/293) and some bash trickery to set a unique index for each worker process in your Procfile:
 
 ```
 # DYNO will be set to worker.1, worker.2, etc for each worker process
-sidekiq -i ${DYNO:-1}
+worker: bundle exec sidekiq -e production -i ${DYNO:-1}
 ```
 
 ### Caveats
 
-As of 1.3.0, reliable queueing supports the same two fetch algorithms as normal queueing: strict priority and weighted random.
+Reliable fetch supports the same two fetch algorithms as normal queueing: strict priority and weighted random.
 
 #### Strict queue ordering algorithm
 ```
 sidekiq -e production -i 0 -q critical -q default -q bulk
 ```
-
-The algorithm for fetching work from queues is as follows:
-
-> Check Q1 without blocking
->
-> Check Q2 without blocking
->
-> ...
->
-> Check Qn without blocking
-> 
-> Check Q1 with blocking, timeout of options[:fetch_timeout] or 1 second
->
-> Check Q2 without blocking
->
-> ...
->
-> Check Qn without blocking
-> 
-> Check Q1 with blocking, timeout of options[:fetch_timeout] or 1 second 
->
-> Check Q2 without blocking
->
-> ...
->
-> Check Qn without blocking
 
 Beware that strict prioritization can lead to starvation: `bulk` jobs will only be processed once the `critical` and `default` queues are empty.  You can switch priorities for different processes to ensure everyone gets processed:
 
@@ -89,26 +67,6 @@ sidekiq -e production -i 0 -q critical,3 -q default,2 -q bulk,1
 
 When using weighted queues, sidekiq will randomly choose a queue to check, without blocking, using weighted random choice. For example, in the command given above, sidekiq will `sample` from the array `["critical", "critical", "critical", "default", "default", "bulk"]`
 
-## Notes about index
-
-The indexes specified for the queues need only be unique within the scope of the workers on a single machine that access the same queue. For example, this is a valid configuration:
-
-Worker Machine A
-
-```
-sidekiq -e production -i 0 -q critical
-sidekiq -e production -i 0 -q default
-```
-
-Worker Machine B
-
-``` 
-sidekiq -e production -i 0 -q default
-sidekiq -e production -i 1 -q default
-```
-
-As long as the combination of (hostname, queue, index) is unique, you're ok.
-
 ## Client
 
 When the Sidekiq client pushes a job to Redis, it just assumes the network call will work.  There's no error handling so any exception will trickle up into your app and cause a 500 error.  The Sidekiq Pro client offers additional reliability by locally enqueueing the job for delivery once the network connection is successfully re-established.
@@ -121,5 +79,7 @@ There are a few limitations:
 You can activate "reliable push" in your sidekiq initializer:
 
 ```ruby
+# This should not go in a Sidekiq.configure_{client,server} block
+# since it should always be activated no matter which environment.
 require 'sidekiq/pro/reliable_push'
 ```
