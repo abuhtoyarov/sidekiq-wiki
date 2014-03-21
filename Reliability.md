@@ -43,9 +43,9 @@ Use [$DYNO](https://devcenter.heroku.com/changelog-items/293) and some bash tric
 worker: bundle exec sidekiq -e production -i ${DYNO:-1}
 ```
 
-### Caveats
+### Fetch algorithms
 
-Reliable fetch supports the same two fetch algorithms as normal queueing: strict priority and weighted random.
+Reliable fetch supports the same two fetch algorithms as Sidekiq's basic fetch: strict priority and weighted random.
 
 #### Strict queue ordering algorithm
 ```
