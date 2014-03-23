@@ -2,6 +2,13 @@ I hate to say it but some of your workers will raise exceptions when processing 
 
 Sidekiq has a number of features to handle errors of all types.  Note this page covers Sidekiq 3.0.
 
+## Best Practices
+
+1. Use an error service - Honeybadger, Airbrake, Rollbar, BugSnag, Sentry, etc.  They're all similar in feature sets and pricing **but pick one and use it**.  All should have Sidekiq support built-in.  The error service will send you an email every time there is an exception in your code.
+2. Sidekiq's built-in retry mechanism will catch those exceptions and retry your jobs regularly.  The error service will notify you of the exception.  You fix the bug and Sidekiq will retry your job successfully.
+3. If you don't fix the bug within 25 retries (about 21 days), Sidekiq will stop retrying and move your job to the Dead Job Queue.  You can retry the job manually anytime within the next 6 months using the Web UI.
+4. After 6 months, Sidekiq will discard the job.
+
 ## Error Handlers
 
 Gems can attach to Sidekiq's global error handlers so they will be informed any time there is an error inside Sidekiq.  Error services like Airbrake, BugSnag, Honeybadger, Rollbar, Sentry, etc should all provide integration automatically by including their gem within your application's Gemfile.
