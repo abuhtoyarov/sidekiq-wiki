@@ -11,7 +11,7 @@ Sidekiq has a number of features to handle errors of all types.  Note this page 
 
 ## Error Handlers
 
-Gems can attach to Sidekiq's global error handlers so they will be informed any time there is an error inside Sidekiq.  Error services like Airbrake, BugSnag, Honeybadger, Rollbar, Sentry, etc should all provide integration automatically by including their gem within your application's Gemfile.
+Gems can attach to Sidekiq's global error handlers so they will be informed any time there is an error inside Sidekiq.  Error services should all provide integration automatically by including their gem within your application's Gemfile.
 
 You can create your own error handler by providing something with responds to `call(exception, context_hash)`:
 
