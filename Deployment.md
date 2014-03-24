@@ -6,59 +6,10 @@ Running a separate utility instance or using multiple, prioritized queues adds c
 
 ## Capistrano
 
-Sidekiq integrates easily with Capistrano so that when you deploy your Rails app, Sidekiq will restart also.
-For Capistrano `v2`, add `require 'sidekiq/capistrano'` to your `config/deploy.rb` file. For Capistrano `v3` add `require 'sidekiq/capistrano'` to your `Capfile` file.
-
-### Example Capistrano v3 Capfile
-```
-# Load DSL and Setup Up Stages
-require "capistrano/setup"
-
-# Includes default deployment tasks
-require "capistrano/deploy"
-
-# Includes tasks from other gems included in your Gemfile
-#
-# require "capistrano/rvm"
-require "sidekiq/capistrano"
-
-# Loads custom tasks from "lib/capistrano/tasks" if you have any defined.
-Dir.glob("lib/capistrano/tasks/*.cap").each { |r| import r }
-```
-
-## Sidekiq.yml
-If you have custom Sidekiq configuration options put them in [`config/sidekiq.yml`](/mperham/sidekiq/blob/master/examples/config.yml).
-Note the config YAML may have an environment-specific section which overrides any global values:
-
-```
----
-:concurrency: 5
-:pidfile: tmp/pids/sidekiq.pid
-staging:
-  :concurrency: 10
-production:
-  :concurrency: 50
-```
-
-By default, one Sidekiq process will be started on each app server.  I prefer this because it spreads out the workload and avoids machine specialization.  If you want to limit Sidekiq to a set of machines, you can define a custom Capistrano role and tell the Sidekiq recipe to use it:
-
-    set :sidekiq_role, :sidekiq
-    role :sidekiq, 'worker-1.acmecorp.com', 'worker-2.acmecorp.com'
-
-### Configuration options
-
-Sidekiq's Capistrano integration can be configured with these configuration options:
-
-```ruby
-set(:sidekiq_cmd) { "#{bundle_cmd} exec sidekiq" }
-set(:sidekiqctl_cmd) { "#{bundle_cmd} exec sidekiqctl" }
-set(:sidekiq_timeout) { 10 }
-set(:sidekiq_role) { :app }
-set(:sidekiq_pid) { "#{current_path}/tmp/pids/sidekiq.pid" }
-set(:sidekiq_processes) { 1 }
-```
+Use the `capistrano-sidekiq` gem.  Integrated support has been removed.
 
 ## Heroku
+
 Using sidekiq with Heroku is simple, you need to use the (default) Cedar stack and add a `Procfile` to your Rails app to start a sidekiq worker process:
 
     web: bundle exec unicorn ...
