@@ -20,7 +20,7 @@ Every organization that runs Sidekiq Pro for their own benefit must purchase a l
 Here's some examples:
 
 - GitHub runs \*.github.com.  They need only one Organization license; this covers **all** servers running all their own sites.
-- GitHub sells a GitHub Enterprise appliance to large customers.  GitHub needs **either** (1) an Embedded license, or (2) a Organization license **for each customer**.  Because GitHub sells a product / virtual appliance which is installed and run locally by the customer, each customer must be licensed to run Sidekiq Pro.
+- GitHub sells a GitHub Enterprise appliance to large customers.  GitHub needs **either** (1) an Appliance license, or (2) a Organization license **for each customer**.  Because GitHub sells a product / virtual appliance which is installed and run locally by the customer, each customer must be licensed to run Sidekiq Pro.
 - Pivotal Labs builds websites on behalf of their customers.  Each customer needs an Organization license because the customer is the one getting the benefit of Sidekiq Pro.
 
 ## What is the buying process?
