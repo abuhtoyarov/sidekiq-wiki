@@ -17,8 +17,8 @@ class YourWorker
   include Sidekiq::Worker
 
   def perform
-    logger.info { "Things are happening." }
-    logger.debug { "Here's some info: #{hash.inspect}" }
+    logger.info "Things are happening."
+    logger.debug "Here's some info: #{hash.inspect}"
   end
 end
 ```
