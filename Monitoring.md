@@ -182,12 +182,6 @@ map '/sidekiq' do
 
   run Sidekiq::Web
 end
-
-require 'sidekiq/api'
-# Use a Pingdom check to verify this is "OK" every minute.
-map '/status/sidekiq' do
-  run lambda { |env| [200, {"Content-Type" => "text/plain"}, [Sidekiq::Queue.new('critical').latency < 30 ? "OK" : "UHOH" ]] }
-end
 ```
 
 # Nagios
