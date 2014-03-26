@@ -217,7 +217,7 @@ require 'sidekiq/api'
 match "queue-latency" => proc { [200, {"Content-Type" => "text/plain"}, [Sidekiq::Queue.new.latency < 30 ? "OK" : "UHOH" ]] }
 ```
 
-Now when you hit http://example.com/queue-status, the body of the response will be either 'OK' or 'UHOH'.
+Now when you hit http://example.com/queue-latency, the body of the response will be either 'OK' or 'UHOH'.
 
 ## Using the built-in dashboard
 
