@@ -168,6 +168,7 @@ end
 # Standalone with Basic Auth
 
 ```ruby
+# this code goes in your config.ru
 require 'sidekiq'
 
 Sidekiq.configure_client do |config|
