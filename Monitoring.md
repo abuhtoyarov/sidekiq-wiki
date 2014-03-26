@@ -175,12 +175,19 @@ Sidekiq.configure_client do |config|
 end
 
 require 'sidekiq/web'
+map '/sidekiq' do
+  use Rack::Auth::Basic, "Protected Area" do |username, password|
+    username == 'sidekiq' && password == 'sidekiq'
+  end
 
-Sidekiq::Web.use Rack::Auth::Basic do |username, password|
-  username == 'some_user' && password == 'some_pass'
-end 
+  run Sidekiq::Web
+end
 
-run Sidekiq::Web
+require 'sidekiq/api'
+# Use a Pingdom check to verify this is "OK" every minute.
+map '/status/sidekiq' do
+  run lambda { |env| [200, {"Content-Type" => "text/plain"}, [Sidekiq::Queue.new('critical').latency < 30 ? "OK" : "UHOH" ]] }
+end
 ```
 
 # Nagios
