@@ -88,7 +88,7 @@ Sidekiq Pro contains extensions for the Sidekiq Web UI, including an overview fo
 
 ```ruby
 require 'sidekiq/web'
-require 'sidekiq/pro/web' 
+require 'sidekiq/batch/web' 
 mount Sidekiq::Web => '/sidekiq'
 ```
 
@@ -122,4 +122,3 @@ end
 # fire callback manually
 MyCallbackClass.new.on_success(batch.status, options)
 ```
-
