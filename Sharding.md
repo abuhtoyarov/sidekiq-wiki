@@ -1,3 +1,5 @@
+**Available in Sidekiq 3.0+**
+
 Sidekiq has a scalability limit: normally it can only use a single Redis server.  This usually isn't a problem: Redis is really fast and on good hardware you can pump 5-10,000 jobs/sec through Redis before you'll start to hit the ceiling.  For people who want to go beyond that limit you have two choices:
 
 * Break your application into smaller applications.  You can use one Redis server per application.
