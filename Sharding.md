@@ -5,7 +5,7 @@ Sidekiq has a scalability limit: normally it can only use a single Redis server.
 
 ## How to Shard
 
-The latter option is reasonably simple with the Sidekiq::Client API updates in Sidekiq 3.0:
+The latter option is reasonably simple with the Sidekiq::Client updates in Sidekiq 3.0:
 
 ```ruby
 REDIS_A = ConnectionPool.new { Redis.new(...) }
@@ -14,7 +14,7 @@ REDIS_B = ConnectionPool.new { Redis.new(...) }
 # Create a job in the default redis instance
 SomeWorker.perform_async
 
-# Push a job to REDIS_A using the low-level API
+# Push a job to REDIS_A using the low-level Client API
 client = Sidekiq::Client.new(REDIS_A)
 client.push(...)
 
@@ -28,9 +28,9 @@ end
 
 Sharding comes with some serious limitations:
 
-1. The API does not support sharding, it only works with the default Redis connection in `Sidekiq.redis`
+1. The Sidekiq API does not support sharding, it only works with the default global Redis connection in `Sidekiq.redis`
 1. The Web UI has the same restriction.  You need to start a different process for each shard you want to monitor with the Web UI.
-1. You need to spin up Sidekiq processes to execute jobs from each Redis instance.  A Sidekiq process always only talks to a single Redis instance.
+1. You need to spin up Sidekiq processes to execute jobs from each Redis instance.  A Sidekiq process always only executes jobs from a single Redis instance.
 1. Sharding greatly increases the complexity of your system.  It's just harder to mentally track which jobs are going where and thus makes debugging harder.
 
 I don't recommend sharding unless all other options are unavailable.
