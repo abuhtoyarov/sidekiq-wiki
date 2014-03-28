@@ -32,7 +32,7 @@ stats.enqueued # => 5
 
 ## Stats History
 
-_Note: All dates are UTC and history stats are cleared after 6 months_
+All dates are UTC and history stats are cleared after 5 years.
 
 Get history of failed/processed stats:
 
