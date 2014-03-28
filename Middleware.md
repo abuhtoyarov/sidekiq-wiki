@@ -17,8 +17,6 @@ end
 
 Your middleware will be called with the worker instance which will process the job along with the full Hash which represents the job to process and the name of the queue it was pulled from.
 
-You then register your middleware as part of the chain:
-
 ```ruby
 class AcmeCo::MyMiddleware
   def initialize(options=nil)
@@ -28,7 +26,11 @@ class AcmeCo::MyMiddleware
     yield
   end
 end
+```
 
+You then register your middleware as part of the chain:
+
+```ruby
 Sidekiq.configure_server do |config|
   config.server_middleware do |chain|
     chain.add AcmeCo::MyMiddleware, :foo => 1, :bar => 2
@@ -38,11 +40,11 @@ end
 
 I'd suggest putting this code in `config/initializers/sidekiq.rb` in your Rails app.
 
-**Remember that the workers running in the Sidekiq server can themselves push new jobs to Sidekiq, thus acting as clients.**  You must configure your client middleware within the `configure_server` block **also** in that case:
+**Remember that the jobs running in the Sidekiq server can themselves push new jobs to Sidekiq, thus acting as clients.**  You must configure your client middleware within the `configure_server` block **also** in that case:
 
 ```ruby
 class AcmeCo::MyClientMiddleware
-  def call(worker_class, msg, queue)
+  def call(worker_class, msg, queue, redis_pool)
     # return false/nil to stop the job from going to redis
     return false if queue != 'default'
     yield
@@ -64,17 +66,21 @@ Sidekiq.configure_server do |config|
 end
 ```
 
+As of Sidekiq 3.0, client-side middleware takes a fourth option, redis_pool, which is a connection pool for the Redis instance where this job is going.
+
 # Default Middleware
 
 By default, Sidekiq's server middleware includes the following:
 
-    def self.default_middleware
-      Sidekiq::Middleware::Chain.new do |m|
-        m.add Sidekiq::Middleware::Server::Logging
-        m.add Sidekiq::Middleware::Server::RetryJobs
-        m.add Sidekiq::Middleware::Server::ActiveRecord
-      end
-    end
+```ruby
+def self.default_middleware
+  Sidekiq::Middleware::Chain.new do |m|
+    m.add Sidekiq::Middleware::Server::Logging
+    m.add Sidekiq::Middleware::Server::RetryJobs
+    m.add Sidekiq::Middleware::Server::ActiveRecord
+  end
+end
+```
 
 * **Logging** - logs the start and finish of message processing
 * **RetryJobs** - puts the message in the retry queue if it raises an exception
