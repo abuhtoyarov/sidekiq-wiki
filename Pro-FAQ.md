@@ -10,6 +10,10 @@ Nope, but if you like Sidekiq I think you'll like Sidekiq Pro.
 
 I'm sure you're awesome but I prefer to keep things fair and simple: everyone pays the same price.  No discounts, no payment plans.
 
+## What happens if my subscription lapses?
+
+You lose access to the gem server.  You won't get any more updates or bug fixes and 'bundle install' won't work anymore.  You retain the right to run the version you have.
+
 ## How many licenses do I need to buy?
 
 Every organization that runs Sidekiq Pro for their own benefit must purchase a license.  Licenses are **not** transferrable to another company.  I offer two licensing schemes:
