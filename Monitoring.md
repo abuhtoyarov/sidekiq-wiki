@@ -124,6 +124,19 @@ require 'sidekiq/web'
 run Rack::URLMap.new('/' => Sinatra::Application, '/sidekiq' => Sidekiq::Web)
 ```
 
+Or if you want to use Sidekiq::Web with Rakefiles:
+
+```ruby
+task :monitor do
+  require 'sidekiq/web'
+  app = Sidekiq::Web
+  app.set :environment, :production
+  app.set :bind, '0.0.0.0'
+  app.set :port, 9494
+  app.run!
+end
+```
+
 ***
 
 If you do everything right, you should see this in your browser:
