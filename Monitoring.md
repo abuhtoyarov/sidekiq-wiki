@@ -128,6 +128,7 @@ Or if you want to use Sidekiq::Web with Rakefiles:
 
 ```ruby
 task :monitor do
+  # optional: Process.daemon (and take care of Process.pid to kill process later on)
   require 'sidekiq/web'
   app = Sidekiq::Web
   app.set :environment, :production
