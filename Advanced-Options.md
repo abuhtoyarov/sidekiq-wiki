@@ -51,7 +51,7 @@ Set the `REDIS_PROVIDER` env var to the key of the env var containing the redis 
 
 You may also use the generic `REDIS_URL` which may be set to your own private Redis server.
 
-RedisToGo can be used with the default `REDISTOGO_URL` env var (`REDISTOGO_URL` is supported for legacy reasons, the `REDIS_PROVIDER` and `REDIS_URL` vars are recommended).
+RedisToGo can be used with the default `REDISTOGO_URL` env var in Sidekiq 2.x and earlier (`REDISTOGO_URL` is supported for legacy reasons, the `REDIS_PROVIDER` and `REDIS_URL` vars are recommended).
 
 ### Complete Control
 
