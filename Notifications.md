@@ -21,29 +21,35 @@ This will ping Campfire, send an email to bob@example.org and POST a JSON payloa
 Global notification configuration can be done in an initializer:
 
 ```ruby
-Sidekiq.options[:web] = 'https://example.org/sidekiq' # optional location of Sidekiq-Web for linking to batch status
-Sidekiq.options[:notifications][:campfire] = { 
-  :subdomain => 'acmecorp', 
-  :roomid => 111111,
-  :token => '417',
-}
-Sidekiq.options[:notifications][:webhook] = { 
-  :url => 'https://default/url', 
-  :username => 'mike', # optional, for Basic Auth support
-  :password => 'xyzzy',
-}
-Sidekiq.options[:notifications][:email] = { 
-  :to => 'you@example.com',
-  :via => :smtp,
-  :via_options => {
-    :address        => 'smtp.yourserver.com',
-    :port           => '25',
-    :user_name      => 'user',
-    :password       => 'password',
-    :authentication => :plain, # :plain, :login, :cram_md5, no auth by default
-    :domain         => "localhost.localdomain" # the HELO domain provided by the client to the server
+Sidekiq.configure_server do |config|
+  config.options[:web] = 'https://example.org/sidekiq' # optional location of Sidekiq-Web for linking to batch status
+  config.options[:notifications][:campfire] = { 
+    :subdomain => 'acmecorp', 
+    :roomid => 111111,
+    :token => '417',
   }
-}  
+  config.options[:notifications][:hipchat] = { 
+    :roomid => 111111,
+    :token => '0a01238109238102380123',
+  }
+  config.options[:notifications][:webhook] = { 
+    :url => 'https://default/url', 
+    :username => 'mike', # optional, for Basic Auth support
+    :password => 'xyzzy',
+  }
+  config.options[:notifications][:email] = { 
+    :to => 'you@example.com',
+    :via => :smtp,
+    :via_options => {
+      :address        => 'smtp.yourserver.com',
+      :port           => '25',
+      :user_name      => 'user',
+      :password       => 'password',
+      :authentication => :plain, # :plain, :login, :cram_md5, no auth by default
+      :domain         => "localhost.localdomain" # the HELO domain provided by the client to the server
+    }
+  }
+end  
 ```
 
 Sidekiq uses [Pony](https://github.com/benprew/pony) to send emails.  The options hash above is passed directly to the `Pony.mail` method so any configuration options for Pony can easily be changed.  See the Pony documentation for further details. **You must add Pony to your Gemfile manually for email notification to work.**
