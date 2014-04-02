@@ -1,5 +1,13 @@
 Sidekiq has a public API allowing access to real-time information about workers, queues and jobs.  See `sidekiq/api` for RDoc.
 
+### Usage changes in 3.0
+
+Beginning with version 3.0, the API has to be loaded separately.
+
+```Ruby
+require 'sidekiq/api'
+```
+
 ## Stats
 
 ```Ruby
