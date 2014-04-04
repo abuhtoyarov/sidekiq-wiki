@@ -15,7 +15,9 @@ Using sidekiq with Heroku is simple, you need to use the (default) Cedar stack a
     web: bundle exec unicorn ...
     worker: bundle exec sidekiq ...
 
-Sidekiq will automatically configure itself to use Redis-to-Go so you don't need to customize the Redis server location.
+Before version 3.0 Sidekiq will automatically configure itself to use Redis-to-Go so you don't need to customize the Redis server location.
+Starting from 3.0 version the built-in support for Redis-to-Go is removed, you'll need to set 
+`heroku config:set REDIS_PROVIDER=REDISTOGO_URL` env variable for it to work.
 
 See [this page](http://devcenter.heroku.com/articles/procfile) for more details about Procfiles, Foreman and Heroku.
 
