@@ -1,42 +1,25 @@
-A number of gems provide additional Sidekiq functionality:
+A number of gems provide additional Sidekiq functionality: (in alphabetical order)
 
 ### Async Email & File Processing
 * [**Devise Async**](https://github.com/mhfs/devise-async): Send Devise's emails in background. Supports Resque, Sidekiq and Delayed::Job
 * [**Carrierwave Backgrounder**](https://github.com/lardawge/carrierwave_backgrounder): Offload CarrierWave's image processing and storage to a background process using Delayed Job, Resque, Sidekiq, Qu, Queue Classic or Girl Friday
 * [**Ryespy**](https://github.com/tiredpixel/ryespy): IMAP, FTP, Amazon S3, Google Cloud Storage, Rackspace Cloud Files listener.
 
-### Unique Jobs
-* [**Sidekiq Middleware**](https://github.com/krasnoukhov/sidekiq-middleware): Unique jobs for Sidekiq
-* [**Sidekiq Unique Jobs**](https://github.com/form26/sidekiq-unique-jobs): Unique jobs for Sidekiq
-
-### Recurring jobs
-* [**Sidetiq**](https://github.com/tobiassvn/sidetiq): Sidetiq provides a simple API for defining recurring workers for Sidekiq.
-* [**Sidekiq Cron**](https://github.com/ondrejbartas/sidekiq-cron): Schedule recurring jobs for sidekiq workers using cron notation * * * * *.
-
-### Queue limits
-* [**Sidekiq Limit Fetch**](https://github.com/brainopia/sidekiq-limit_fetch): Restrict number of workers which are able to run specified queues simultaneously. You can pause queues and resize queue distribution dynamically. Also tracks number of active workers per queue. Supports global mode (multiple sidekiq processes). There is an additional blocking queue mode.
-* [**Sidekiq Throttler**](https://github.com/gevans/sidekiq-throttler): Sidekiq::Throttler is a middleware for Sidekiq that adds the ability to rate limit job execution on a per-worker basis.
-* [**sidekiq-rate-limiter**](https://github.com/enova/sidekiq-rate-limiter): Redis backed, per worker rate limits for job processing.
-
 ### Benchmark
 * [**Sidekiq Benchmark**](https://github.com/kosmatov/sidekiq-benchmark): Adds benchmarking methods to Sidekiq workers, keeps metrics and adds tab to Web UI to let you browse them
-
-### Mongoid
-* [**Kiqstand** by Mongoid](https://github.com/mongoid/kiqstand): Kiqstand is a middleware for Sidekiq for use with Mongoid 3
-
-### High Availability
-* [**Sidekiq Multi-Redis Client**](https://github.com/kevinzen/sidekiq-multi-redis-client): Allows you to specify two redis locations and have the client code 1) alternate sending jobs between the two redis instances, and 2) automatically failover to submitting jobs to the remaining instance in case one goes away.
-
-### Heroku
-* [**Sidekiq Heroku Autoscaler**](https://github.com/JustinLove/autoscaler): Autoscale your Sidekiq workers on Heroku, even down to zero, if there are no jobs to process.
 
 ### Execution ordering
 * [**Batsir**](https://github.com/jwkoelewijn/batsir): Batsir is an execution platform for stage based filter queue execution. It is based on the Pipes and Filters patterns, and makes it possible to create multiples Pipes and Filters (called Stages) that can be invoked asynchronously using so called inbound Acceptors. Acceptors are started automatically and will send a payload into the filter chain, after which the (possibly) transformed message will be processed by the so called outbound Notifiers. Notifiers can be used to asynchronously send a message to another stage, as long as corresponding inbound Acceptors have been configured.
 * [**Sidekiq Superworker**](https://github.com/socialpandas/sidekiq-superworker): Chain together Sidekiq workers in parallel, serial, and batch configurations using an expressive DSL.
 
-### Task status
-* [**Sidekiq-Status**](https://github.com/utgarda/sidekiq-status): Resque-Status-like functionality for sidekiq, allow you to track job status.
-* [**sidekiq_status**](https://github.com/cryo28/sidekiq_status): Yet another rewrite from scratch of resque_status for sidekiq.
+### Heroku
+* [**Sidekiq Heroku Autoscaler**](https://github.com/JustinLove/autoscaler): Autoscale your Sidekiq workers on Heroku, even down to zero, if there are no jobs to process.
+
+### High Availability
+* [**Sidekiq Multi-Redis Client**](https://github.com/kevinzen/sidekiq-multi-redis-client): Allows you to specify two redis locations and have the client code 1) alternate sending jobs between the two redis instances, and 2) automatically failover to submitting jobs to the remaining instance in case one goes away.
+
+### Mongoid
+* [**Kiqstand** by Mongoid](https://github.com/mongoid/kiqstand): Kiqstand is a middleware for Sidekiq for use with Mongoid 3
 
 ### Monitoring
 * [**Sidekiq Monitor**](https://github.com/socialpandas/sidekiq_monitor): Advanced monitoring for Sidekiq that lets you filter, search, and sort jobs by many attributes, view error backtraces, set job completion metadata, and more.
@@ -46,10 +29,27 @@ A number of gems provide additional Sidekiq functionality:
 * [**Sidekiq Priority**](https://github.com/socialpandas/sidekiq-priority): Prioritize Sidekiq jobs within queues.
 * [**sidekiq-apriori**](https://github.com/enova/sidekiq-apriori): Sidekiq middleware to prioritize jobs using the facilities built into sidekiq. Additional hooks to simplify active record & worker classes.
 
+### Queue limits
+* [**Sidekiq Limit Fetch**](https://github.com/brainopia/sidekiq-limit_fetch): Restrict number of workers which are able to run specified queues simultaneously. You can pause queues and resize queue distribution dynamically. Also tracks number of active workers per queue. Supports global mode (multiple sidekiq processes). There is an additional blocking queue mode.
+* [**Sidekiq Throttler**](https://github.com/gevans/sidekiq-throttler): Sidekiq::Throttler is a middleware for Sidekiq that adds the ability to rate limit job execution on a per-worker basis.
+* [**sidekiq-rate-limiter**](https://github.com/enova/sidekiq-rate-limiter): Redis backed, per worker rate limits for job processing.
+
+### Recurring jobs
+* [**Sidetiq**](https://github.com/tobiassvn/sidetiq): Sidetiq provides a simple API for defining recurring workers for Sidekiq.
+* [**Sidekiq Cron**](https://github.com/ondrejbartas/sidekiq-cron): Schedule recurring jobs for sidekiq workers using cron notation * * * * *.
+
 ### Ruby
 * [**Rubykiq**](https://github.com/karlfreeman/rubykiq): Sidekiq agnostic enqueuing using Redis.
 
 ### Non-Ruby
 * [**Coffeekiq**](https://github.com/nerdyglasses/coffeekiq): Basic node.js Library that enqueues jobs to Sidekiq.
+
+### Task status
+* [**Sidekiq-Status**](https://github.com/utgarda/sidekiq-status): Resque-Status-like functionality for sidekiq, allow you to track job status.
+* [**sidekiq_status**](https://github.com/cryo28/sidekiq_status): Yet another rewrite from scratch of resque_status for sidekiq.
+
+### Unique Jobs
+* [**Sidekiq Middleware**](https://github.com/krasnoukhov/sidekiq-middleware): Unique jobs for Sidekiq
+* [**Sidekiq Unique Jobs**](https://github.com/form26/sidekiq-unique-jobs): Unique jobs for Sidekiq
 
 **Add yours here!**
