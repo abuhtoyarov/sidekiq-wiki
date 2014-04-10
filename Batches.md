@@ -87,8 +87,7 @@ Sidekiq can notify you when a Batch is complete.  See [Notifications](Notificati
 Sidekiq Pro contains extensions for the Sidekiq Web UI, including an overview for Batches which shows the current status of all Batches along with a Batch details page listing any errors associated with jobs in the Batch.  Require the Pro extension where you require the standard Web UI:
 
 ```ruby
-require 'sidekiq/web'
-require 'sidekiq/batch/web' 
+require 'sidekiq/pro/web'
 mount Sidekiq::Web => '/sidekiq'
 ```
 
