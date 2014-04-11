@@ -1,6 +1,6 @@
-Sidekiq makes every effort to make usage with Rails 3 applications as simple as possible.  sidekiq does not support Rails 2.x.
+Sidekiq makes every effort to make usage with modern Rails (3.0+) applications as simple as possible.
 
-## Rails 3.x
+## Rails
 
 1. Add sidekiq to your Gemfile:
 
