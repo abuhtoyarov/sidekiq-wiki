@@ -170,7 +170,7 @@ called 5 times, you're going to have a bad time.
 
 ```ruby
 workers = Sidekiq::Workers.new
-workers.size => 2
+workers.size # => 2
 workers.each do |name, work, started_at|
   # name is a unique identifier per worker
   # work is a Hash which looks like:
