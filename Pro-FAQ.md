@@ -14,9 +14,13 @@ I'm sure you're awesome but I prefer to keep things fair and simple: everyone pa
 
 You lose access to the gem server.  You won't get any more updates or bug fixes and 'bundle install' won't work anymore.  You retain the right to run the version you have.
 
+## Can you transfer a license?
+
+Licenses are **not** transferrable to another company.  I will transfer the license from a user-specific email to a group email address (e.g. johnsmith@example.com -> tech@example.com) but only for **the same domain**.  It is strongly recommended that you buy the license using a group email address so the license is not attached to any one employee's email address.
+
 ## How many licenses do I need to buy?
 
-Every organization that runs Sidekiq Pro for their own benefit must purchase a license.  Licenses are **not** transferrable to another company.  I offer two licensing schemes:
+Every organization that runs Sidekiq Pro for their own benefit must purchase a license.  I offer two licensing schemes:
 
  * Organization license ($750/yr) - allows use on all servers and all sites run by one company/organization.
  * Appliance license ($7,500/yr) - allows a company/organization to embed and redistribute Sidekiq Pro within their products/appliances to an unlimited number of customers.
