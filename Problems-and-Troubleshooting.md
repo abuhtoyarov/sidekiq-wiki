@@ -1,3 +1,12 @@
+# Help!
+
+Read below for tips.  If you still need help, you can:
+
+* Email sidekiq@librelist.org with your question.
+* Open a GitHub issue.
+
+You **should not** email any Sidekiq commmitter privately.  Please respect our time and efforts by sticking to one of the two above.
+
 # Threading
 
 Sidekiq is multithreaded so your Workers must be thread-safe.
@@ -119,7 +128,7 @@ If you are using [Mongoid](http://mongoid.org/) you'll also want to use the [kiq
 Only two things can cause a Ruby VM to crash: a VM bug or a native gem bug.  Sidekiq is pure Ruby and cannot crash the Ruby VM on its own.  You'll need to gather a core file for the crashed process and use GDB to inspect the state of the Ruby process when it crashed.  A couple of notes:
 
 * native gem bugs can cause crashes - **make sure you are running the latest version of all native gems so you have the latest fixes**
-* every time the Sidekiq process crashes, any messages being processed are lost.  You can avoid this with Sidekiq Pro's reliable queueing feature.
+* every time the Sidekiq process crashes, any messages being processed are lost.  You can avoid this with Sidekiq Pro's reliable fetch feature.
 
 You can get a list of all native gems in your app with this command:
 
