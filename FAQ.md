@@ -102,6 +102,12 @@ msg = { 'class' => 'MyWorker', 'args' => [1, 2, 3], 'jid' => SecureRandom.hex(12
 redis.lpush("namespace:queue:default", JSON.dump(msg))
 ```
 
+To get the queue to show up under the "Queues" tab and the "Enqueued" count to be correct, you must also add the queue name to the `queues` set:
+
+```ruby
+redis.sadd("namespace:queues", "default")
+```
+
 ## How can I tell when a job has finished?
 
 You have two options:
