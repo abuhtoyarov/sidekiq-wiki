@@ -3,7 +3,7 @@
 Read below for tips.  If you still need help, you can:
 
 * Email sidekiq@librelist.org with your question.
-* Open a GitHub issue.  (Don't be afraid to open an issue, even if it's not a Sidekiq bug.  An issue is just a conversation, not an accusation!)
+* [Open a GitHub issue](../issues/new).  (Don't be afraid to open an issue, even if it's not a Sidekiq bug.  An issue is just a conversation, not an accusation!)
 
 You **should not** email any Sidekiq commmitter privately.  Please respect our time and efforts by sticking to one of the two above.
 
