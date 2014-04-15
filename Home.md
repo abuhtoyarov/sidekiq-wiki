@@ -26,7 +26,7 @@ Read for more info:
 
 ## Sidekiq Pro
 
-Sidekiq's development is sponsored by sales of [Sidekiq Pro](http://sidekiq.org/pro).  If your company is using Sidekiq successfully, please consider upgrading to Sidekiq Pro to support high quality OSS.
+Sidekiq's development is sponsored by sales of [Sidekiq Pro](http://sidekiq.org/pro).  If your company is using Sidekiq successfully, upgrade to Sidekiq Pro to support high quality OSS.
 
 * [Pro Customers!](wiki/Pro-Customers)
 * [Support](wiki/Pro-Support)
