@@ -84,4 +84,4 @@ The alternative is to use http.
 
 ## Can I get a refund?
 
-Yes, up to two weeks after purchase.  Email [prosupport&#64;sidekiq.org](prosupport%40sidekiq.org).
+Yes, up to two weeks after purchase.  Email [prosupport&#64;sidekiq.org](mailto:prosupport%40sidekiq.org).
