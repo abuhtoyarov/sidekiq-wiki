@@ -81,3 +81,7 @@ $ ruby -rnet/http -e 'puts Net::HTTP.get(URI("https://www.mikeperham.com/"))' | 
 It's likely you'll need to reinstall your Ruby to pick up the new Homebrew OpenSSL version.  Make sure you are using the latest version of your Ruby version manager to ensure you get the best outcome.
 
 The alternative is to use http.
+
+## Can I get a refund?
+
+Yes, up to two weeks after purchase.  Email [prosupport&#64;sidekiq.org](prosupport%40sidekiq.org).
