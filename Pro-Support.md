@@ -1,4 +1,4 @@
-Sidekiq offers only community support.  Sidekiq Pro offers guaranteed priority support via email.
+Sidekiq offers only community support.  Sidekiq Pro offers priority support via email.
 
 ## Priority Support
 
