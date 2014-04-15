@@ -4,7 +4,7 @@ Sidekiq Pro is an extension which adds a few nice features to Sidekiq.  Sidekiq 
 
 ## Is there a trial version?
 
-Nope, but if you like Sidekiq I think you'll like Sidekiq Pro.
+There's no free trial but I do offer a 14 day period with full refund if Pro does not work for you.
 
 ## Can I get a discount?  Do you ever put Pro on sale?
 
