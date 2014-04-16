@@ -56,7 +56,7 @@ class ImageUploader
     batch = Sidekiq::Batch.new
     batch.on(:success, self.class.name, 'pid' => product.id)
     batch.jobs do
-      ids.each do |image_id|
+      image_ids.each do |image_id|
         class.perform_async(image_id)
       end
     end
