@@ -120,7 +120,7 @@ Jobs will then be executed immediately when they are placed on the queue.
 
 ### Testing delay and delay_for methods
 
-You can access jobs by Sidekiq::Extensions::DelayedMailer (ActionMailer), Sidekiq::Extensions::DelayedModel (ActiveRecord), or Sidekiq::Extensions::DelayedClass (everything else)
+You can access the jobs queue from Sidekiq::Extensions::DelayedMailer (ActionMailer), Sidekiq::Extensions::DelayedModel (ActiveRecord), or Sidekiq::Extensions::DelayedClass (everything else) similarly.
 
 ```ruby
 assert_equal 0, Sidekiq::Extensions::DelayedMailer.jobs.size
