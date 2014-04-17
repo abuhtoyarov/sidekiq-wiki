@@ -159,6 +159,8 @@ RSpec.configure do |config|
 end
 ```
 
+When using Turnip, acceptance tests run with `:feature` and not `:acceptance`.
+
 Usage:
 
 ```ruby
@@ -168,6 +170,37 @@ end
 
 describe SomeOtherClass, sidekiq: :inline do
   # tests
+end
+```
+
+##### Around hooks
+
+Sometimes it's necessary to use an `around` block in your tests:
+
+```ruby
+around do |example|
+  Sidekiq::Testing.fake!(&example)
+end
+```
+
+Because of the way RSpec `before` and `around` blocks work, you need to switch the Sidekiq configuration to also use an `around`:
+
+```ruby
+config.before(:each) do |example_method|
+  # Clears out the jobs for tests using the fake testing
+  Sidekiq::Worker.clear_all
+end
+
+config.around(:each) do |example|
+  if example.metadata[:sidekiq] == :fake
+    Sidekiq::Testing.fake!
+  elsif example.metadata[:sidekiq] == :inline
+    Sidekiq::Testing.inline!
+  elsif example.metadata[:type] == :acceptance
+    Sidekiq::Testing.inline!
+  else
+    Sidekiq::Testing.fake!
+  end
 end
 ```
 
