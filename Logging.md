@@ -39,7 +39,7 @@ To log to a file rather than STDOUT, specify a log file `-L` on the CLI:
 bundle exec sidekiq ... -L log/sidekiq.log
 ```
 
-Or use the `logfile:` option in the config.yml:
+Or use the `logfile:` option in `config/sidekiq.yml`:
 
 ```
 ---
