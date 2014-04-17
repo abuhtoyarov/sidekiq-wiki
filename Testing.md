@@ -193,13 +193,13 @@ end
 
 config.around(:each) do |example|
   if example.metadata[:sidekiq] == :fake
-    Sidekiq::Testing.fake!
+    Sidekiq::Testing.fake!(&example)
   elsif example.metadata[:sidekiq] == :inline
-    Sidekiq::Testing.inline!
+    Sidekiq::Testing.inline!(&example)
   elsif example.metadata[:type] == :acceptance
-    Sidekiq::Testing.inline!
+    Sidekiq::Testing.inline!(&example)
   else
-    Sidekiq::Testing.fake!
+    Sidekiq::Testing.fake!(&example)
   end
 end
 ```
