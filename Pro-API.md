@@ -29,7 +29,10 @@ q.paused? # => true
 q.unpause!
 ```
 
-**Note** if you have a plain Sidekiq process processing jobs on a paused queue, it **will not** pause.
+**Notes** 
+
+1. If you have a plain Sidekiq process processing jobs on a paused queue, it **will not** pause.
+1. It can take up to 10 seconds for `pause!` and `unpause!` to take effect.
 
 
 The Pro API extensions are automatically loaded when you require 'sidekiq-pro' but you can require it directly too:
