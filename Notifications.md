@@ -80,7 +80,7 @@ class SomeClass
   end
 end
 batch = Sidekiq::Batch.new
-batch.on(:success, SomeClass, :uid => current_user.id)
+batch.on(:success, SomeClass, 'uid' => current_user.id)
 ```
 
 Regarding success, if a job fails continually it's possible the success event will never fire.  Another caveat: the batch data can expire in Redis **before** all jobs are successful, meaning callbacks will not be fired.  By default batch data expires after 72 hours; this is one case where extending batch expiration may be necessary.
