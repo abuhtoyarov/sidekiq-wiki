@@ -16,7 +16,7 @@ queue = Sidekiq::Queue.new
 queue.delete_by_class(MyWorker)
 ```
 
-* `Sidekiq::JobSet#find_job(jid)` - a Lua-based version which is **much** faster than the pure Ruby version in Sidekiq.
+* `Sidekiq::JobSet#find_job(jid)` - this Lua-based version is **much** faster than the pure Ruby version in Sidekiq.
 
 ## Pausing Queues
 
