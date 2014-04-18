@@ -16,6 +16,22 @@ queue = Sidekiq::Queue.new
 queue.delete_by_class(MyWorker)
 ```
 
-To activate the Pro API, require it in your Sidekiq initializer.
+* `Sidekiq::JobSet#find_job(jid)` - a Lua-based version which is **much** faster than the pure Ruby version in Sidekiq.
 
-    require 'sidekiq/pro/api'
+## Pausing Queues
+
+Sidekiq Pro allows you to pause processing on any reliable queue via the API:
+
+```ruby
+q = Sidekiq::Queue.new('critical')
+q.pause!
+q.paused? # => true
+q.unpause!
+```
+
+
+The Pro API extensions are automatically loaded when you require 'sidekiq-pro' but you can require it directly too:
+
+```
+require 'sidekiq/pro/api'
+```
