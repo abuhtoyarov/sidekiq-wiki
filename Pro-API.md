@@ -20,7 +20,7 @@ queue.delete_by_class(MyWorker)
 
 ## Pausing Queues
 
-Sidekiq Pro allows you to pause processing on any reliable queue via the API:
+Sidekiq Pro allows you to pause processing on any queue processed with `reliable_fetch` via the API:
 
 ```ruby
 q = Sidekiq::Queue.new('critical')
