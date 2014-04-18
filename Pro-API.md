@@ -29,6 +29,8 @@ q.paused? # => true
 q.unpause!
 ```
 
+**Note** if you have a plain Sidekiq process processing jobs on a paused queue, it **will not** pause.
+
 
 The Pro API extensions are automatically loaded when you require 'sidekiq-pro' but you can require it directly too:
 
