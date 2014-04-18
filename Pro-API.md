@@ -34,6 +34,6 @@ q.unpause!
 
 The Pro API extensions are automatically loaded when you require 'sidekiq-pro' but you can require it directly too:
 
-```
+```ruby
 require 'sidekiq/pro/api'
 ```
