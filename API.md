@@ -171,10 +171,11 @@ called 5 times, you're going to have a bad time.
 ```ruby
 workers = Sidekiq::Workers.new
 workers.size # => 2
-workers.each do |name, work, started_at|
-  # name is a unique identifier per worker
+workers.each do |process_id, thread_id, work|
+  # process_id is a unique identifier per Sidekiq process
+  # thread_id is a unique identifier per thread
   # work is a Hash which looks like:
   # { 'queue' => name, 'run_at' => timestamp, 'payload' => msg }
-  # started_at is a String rep of the time when the worker started working on the job
+  # run_at is an epoch Integer.
 end
 ```
