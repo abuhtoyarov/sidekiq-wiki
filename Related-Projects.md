@@ -50,6 +50,6 @@ A number of gems provide additional Sidekiq functionality: (in alphabetical orde
 
 ### Unique Jobs
 * [**Sidekiq Middleware**](https://github.com/krasnoukhov/sidekiq-middleware): Unique jobs for Sidekiq
-* [**Sidekiq Unique Jobs**](https://github.com/form26/sidekiq-unique-jobs): Unique jobs for Sidekiq
+* [**Sidekiq Unique Jobs**](https://github.com/mhenrixon/sidekiq-unique-jobs): Unique jobs for Sidekiq
 
 **Add yours here!**
