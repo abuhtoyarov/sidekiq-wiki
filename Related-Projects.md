@@ -11,6 +11,7 @@ A number of gems provide additional Sidekiq functionality: (in alphabetical orde
 ### Execution ordering
 * [**Batsir**](https://github.com/jwkoelewijn/batsir): Batsir is an execution platform for stage based filter queue execution. It is based on the Pipes and Filters patterns, and makes it possible to create multiples Pipes and Filters (called Stages) that can be invoked asynchronously using so called inbound Acceptors. Acceptors are started automatically and will send a payload into the filter chain, after which the (possibly) transformed message will be processed by the so called outbound Notifiers. Notifiers can be used to asynchronously send a message to another stage, as long as corresponding inbound Acceptors have been configured.
 * [**Sidekiq Superworker**](https://github.com/socialpandas/sidekiq-superworker): Chain together Sidekiq workers in parallel, serial, and batch configurations using an expressive DSL.
+* [**Sidekiq::Promise**](https://github.com/jamesotron/sidekick-promise): Turn individual workers into Async promises that can be coordinated using promise flows.
 
 ### Heroku
 * [**Sidekiq Heroku Autoscaler**](https://github.com/JustinLove/autoscaler): Autoscale your Sidekiq workers on Heroku, even down to zero, if there are no jobs to process.
