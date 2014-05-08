@@ -19,6 +19,9 @@ A number of gems provide additional Sidekiq functionality: (in alphabetical orde
 ### High Availability
 * [**Sidekiq Multi-Redis Client**](https://github.com/kevinzen/sidekiq-multi-redis-client): Allows you to specify two redis locations and have the client code 1) alternate sending jobs between the two redis instances, and 2) automatically failover to submitting jobs to the remaining instance in case one goes away.
 
+### Logging
+* [**sidekiq-gelf**](https://github.com/layervault/sidekiq-gelf-rb): Middleware that logs jobs to a GELF-supported logging server, such as Graylog2.
+
 ### Mongoid
 * [**Kiqstand** by Mongoid](https://github.com/mongoid/kiqstand): Kiqstand is a middleware for Sidekiq for use with Mongoid 3
 
