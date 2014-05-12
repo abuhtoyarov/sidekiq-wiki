@@ -41,7 +41,7 @@ If you are using a threaded app server like Puma or Rainbows, you can create the
 
 config/initializers/sidekiq.rb
 ```ruby
-request_thread_count = Puma.cli_config.options["max_threads"]
+request_thread_count = Puma.cli_config.options[:max_threads]
 Sidekiq.configure_client do |config|
   config.redis = ConnectionPool.new(:size => request_thread_count, :timeout => 1) do
     MyRedisWrapper.new(...)
