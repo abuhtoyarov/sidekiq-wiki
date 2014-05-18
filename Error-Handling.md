@@ -59,6 +59,18 @@ class NonRetryableWorker
 end
 ```
 
+You can disable a job going to the DJQ:
+
+```ruby
+class NonRetryableWorker
+  include Sidekiq::Worker
+  sidekiq_options :retry => 5, :dead => false
+
+  def perform(...)
+  end
+end
+```
+
 The retry delay can be customized using `sidekiq_retry_in`, if needed.
 
 ```ruby
