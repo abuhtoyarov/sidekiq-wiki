@@ -157,6 +157,22 @@ query.select do |job|
 end.map(&:delete)
 ```
 
+## Processes
+
+`Sidekiq::ProcessSet` gets you access to near real-time (updated every 5 sec) info about the current set of Sidekiq processes running.  You can remotely control the processes also:
+
+```ruby
+ps = Sidekiq::ProcessSet.new
+ps.size # => 2
+ps.each do |process|
+  p process
+end
+ps.each(&:quiet!) # equivalent to the USR1 signal
+ps.each(&:stop!) # equivalent to the TERM signal
+```
+
+Remote control can be useful in situations where signals are not supported: Windows, JRuby and the JVM or Heroku for instance.
+
 ## Workers
 
 Programmatic access to the current active worker set.
