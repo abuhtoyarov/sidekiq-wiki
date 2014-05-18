@@ -165,7 +165,9 @@ end.map(&:delete)
 ps = Sidekiq::ProcessSet.new
 ps.size # => 2
 ps.each do |process|
-  p process
+  p process['busy']     # => 3
+  p process['hostname'] # => 'myhost.local'
+  p process['pid']      # => 16131
 end
 ps.each(&:quiet!) # equivalent to the USR1 signal
 ps.each(&:stop!) # equivalent to the TERM signal
