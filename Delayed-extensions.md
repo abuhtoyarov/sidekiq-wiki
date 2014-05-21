@@ -44,6 +44,9 @@ MyClass.delay(:retry => false).some_method(1, 2, 3)
 MyClass.delay_for(10.minutes, :retry => false).some_method(1, 2, 3)
 ```
 
+## Notes
+
+The delay extensions can conflict with Delayed::Job if you want to run both in the same process.  You can remove the delayed extensions by calling `Sidekiq.remove_delay!` in your initializer.  You can call `sidekiq_delay`, `sidekiq_delay_for` and `sidekiq_delay_until` instead.
 
 ## Troubleshooting
 
