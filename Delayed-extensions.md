@@ -1,4 +1,4 @@
-Sidekiq includes a similar feature to DelayedJob which allows you to make ActiveRecord method calls and ActionMailer deliveries asynchronous.
+Sidekiq includes a similar API to DelayedJob which allows you to make ActiveRecord method calls and ActionMailer deliveries asynchronous.  **This feature is for compatibility with DJ, I recommend you use Sidekiq's native Workers where possible.**
 
 ## ActionMailer
 
