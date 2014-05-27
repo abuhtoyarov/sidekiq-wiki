@@ -58,7 +58,7 @@ Sidekiq includes a lot more functionality than Resque out of the box.  For examp
 
 ## Plugins
 
-Sidekiq does not support Resque's callback-based plugins.  It provides a [Middleware] API for registering your own hooks to execute code around the processing of a job.
+Sidekiq does not support Resque's callback-based plugins.  It provides a [Middleware](Middleware) API for registering your own hooks to execute code around the processing of a job.
 
 ## Limitations
 
