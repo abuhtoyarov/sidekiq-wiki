@@ -4,7 +4,7 @@ Sidekiq has a number of features to handle errors of all types.  Note this page 
 
 ## Best Practices
 
-1. Use an error service - Honeybadger, Airbrake, Rollbar, BugSnag, Sentry, Exceptiontrap, etc.  They're all similar in feature sets and pricing **but pick one and use it**.  All should have Sidekiq support built-in.  The error service will send you an email every time there is an exception in a job.
+1. Use an error service - Honeybadger, Airbrake, Rollbar, BugSnag, Sentry, Exceptiontrap, etc.  They're all similar in feature sets and pricing **but pick one and use it**.  The error service will send you an email every time there is an exception in a job. Note, Sidekiq 3.0 removed inbuilt support for Airbrake, Honeybadger, Exceptional and ExceptionNotifier. Ensure your error_service supports Sidekiq or see below for adding it as a custom error handler.
 2. Sidekiq's built-in retry mechanism will catch those exceptions and retry the jobs regularly.  The error service will notify you of the exception.  You fix the bug and Sidekiq will retry your job successfully.
 3. If you don't fix the bug within 25 retries (about 21 days), Sidekiq will stop retrying and move your job to the Dead Job Queue.  You can fix the bug and retry the job manually anytime within the next 6 months using the Web UI.
 4. After 6 months, Sidekiq will discard the job.
