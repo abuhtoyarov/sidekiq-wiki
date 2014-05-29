@@ -21,6 +21,8 @@ Sidekiq.configure_server do |config|
 end
 ```
 
+Note that error handlers are only relevant to the Sidekiq server process.  They aren't active in Rails console, for instance.
+
 ## Automatic job retry
 
 Sidekiq will retry failures with an exponential backoff using the formula `retry_count**4 + 15` (i.e. 15, 16, 31, 96, 271, ... seconds).  It will perform 25 retries over approximately 21 days.  Assuming you deploy a bug fix within that time, the job will get retried and successfully processed.  After 25 times, Sidekiq will move that job to the Dead Job queue, assuming that it will need manual intervention to work.
