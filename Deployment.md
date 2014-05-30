@@ -8,6 +8,10 @@ Running a separate utility instance or using multiple, prioritized queues adds c
 
 Use the `capistrano-sidekiq` gem.  Integrated support has been removed.
 
+## Minaina
+
+Use the `mina-sidekiq` gem.
+
 ## Heroku
 
 Using sidekiq with Heroku is simple, you need to use the (default) Cedar stack and add a `Procfile` to your Rails app to start a sidekiq worker process:
