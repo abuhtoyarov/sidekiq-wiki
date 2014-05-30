@@ -8,7 +8,7 @@ Running a separate utility instance or using multiple, prioritized queues adds c
 
 Use the `capistrano-sidekiq` gem.  Integrated support has been removed.
 
-## Minaina
+## Mina
 
 Use the `mina-sidekiq` gem.
 
