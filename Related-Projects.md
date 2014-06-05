@@ -29,6 +29,9 @@ A number of gems provide additional Sidekiq functionality: (in alphabetical orde
 ### Mongoid
 * [**Kiqstand** by Mongoid](https://github.com/mongoid/kiqstand): Kiqstand is a middleware for Sidekiq for use with Mongoid 3
 
+### ActiveRecord
+* [**Sidekiq::Activerecord**](http://sidekiq-orm.github.io): Encapsulates common patterns and various interactions between Sidekiq and ActiveRecord.
+
 ### Monitoring
 * [**Sidekiq Monitor**](https://github.com/socialpandas/sidekiq_monitor): Advanced monitoring for Sidekiq that lets you filter, search, and sort jobs by many attributes, view error backtraces, set job completion metadata, and more.
 * [**Sidekiq Spy**](https://github.com/tiredpixel/sidekiq-spy): Sidekiq monitoring in the console. A bit like Sidekiq::Web. But without the web.
