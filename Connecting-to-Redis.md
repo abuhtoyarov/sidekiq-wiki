@@ -22,7 +22,7 @@ The Sidekiq client runs within your Rails or Sinatra app server process and push
 
 ### Forking App Server
 
-If you are using a single-threaded, forking app server like Unicorn or Passenger, you'll need to create the ConnectionPool within the after_fork block:
+If you are using a forking app server like Unicorn or Passenger, you'll need to create the ConnectionPool within the after_fork block:
 
 config/unicorn.rb
 ```ruby
