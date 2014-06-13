@@ -22,6 +22,7 @@ Most popular Rubygems are thread-safe in my experience.  A few exceptions to thi
 
 Some gems can be troublesome:
 
+* typhoeus has a history of crashing a lot
 * pg (the postgres driver, make sure `PG::Connection.isthreadsafe` returns true)
 * RMagick (see [#338](../issues/338), try mini_magick instead)
 * therubyracer, versions before 0.11 can cause Sidekiq to hang
