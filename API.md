@@ -4,6 +4,8 @@ Sidekiq has a public API allowing access to real-time information about workers,
 require 'sidekiq/api'
 ```
 
+The Web UI uses the API exclusively - **anything you can do in the UI can be scripted with the API**.
+
 ## Queue
 
 ```ruby
