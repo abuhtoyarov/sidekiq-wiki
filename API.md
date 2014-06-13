@@ -43,11 +43,17 @@ Calculate the latency (in seconds) of a queue (now - when the oldest job was enq
 14.5
 ```
 
+Find a job by JID (WARNING: this is very inefficient!)
+
+```
+> Sidekiq::Queue.new.find_job(somejid)
+```
+
 ## Named Queues
 
 ### Scheduled
 
-The scheduled sorted set holds all scheduled jobs in chronologically-sorted order.
+The scheduled sorted set holds all scheduled jobs in chronologically-sorted order.  There's much more in the code, see `sidekiq/api` for more detail.
 
 ```ruby
 Sidekiq::ScheduledSet.new
@@ -66,24 +72,13 @@ and deleting them from the scheduled queue.
 
 ```ruby
 r = Sidekiq::ScheduledSet.new
-r.select do |retri|
-  retri.klass == 'Sidekiq::Extensions::DelayedClass' &&
-    # For Sidekiq::Extensions (e.g., Foo.delay.bar(*args)),
-    # the context is serialized to YAML, and must
-    # be deserialized to get to the original args
-    ((klass, method, args) = YAML.load(retri.args[0])) &&
-    klass == User &&
-    method == :setup_new_subscriber
-end.map(&:delete)
+jobs = r.select {|retri| retri.klass == 'SomeWorker' }
+jobs.each(&:delete)
 ```
 
 ### Retries
 
-The retry sorted set holds all jobs to be retried in chronologically sorted order.
-
-```ruby
-Sidekiq::RetrySet.new
-```
+The RetrySet holds all jobs to be retried in chronologically sorted order.
 
 Clear the queue
 
@@ -133,7 +128,7 @@ Programmatic access to the current active worker set.
 
 **WARNING:**
 
-This is live data that can change every millisecond.
+This is live data that changes every millisecond.
 If you call #size => 5 and then expect #each to be
 called 5 times, you're going to have a bad time.
 
@@ -152,25 +147,12 @@ end
 
 ## Stats
 
+Various stats about your Sidekiq installation.
+
 ```Ruby
 stats = Sidekiq::Stats.new
-```
-
-Gets the number of jobs that have been processed.
-
-```Ruby
 stats.processed # => 100
-```
-
-Gets the number of jobs that have failed.
-
-```Ruby
 stats.failed # => 3
-```
-
-Get the queues with name and number enqueued.
-
-```Ruby
 stats.queues # => { "default" => 1001, "email" => 50 }
 ```
 
