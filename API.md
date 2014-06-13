@@ -4,56 +4,6 @@ Sidekiq has a public API allowing access to real-time information about workers,
 require 'sidekiq/api'
 ```
 
-## Stats
-
-```Ruby
-stats = Sidekiq::Stats.new
-```
-
-Gets the number of jobs that have been processed.
-
-```Ruby
-stats.processed # => 100
-```
-
-Gets the number of jobs that have failed.
-
-```Ruby
-stats.failed # => 3
-```
-
-Get the queues with name and number enqueued.
-
-```Ruby
-stats.queues # => { "default" => 1001, "email" => 50 }
-```
-
-Gets the number of jobs enqueued in all queues (does NOT include retries and scheduled jobs).
-
-```Ruby
-stats.enqueued # => 5 
-```
-
-## Stats History
-
-All dates are UTC and history stats are cleared after 5 years.
-
-Get history of failed/processed stats:
-
-```Ruby
-s = Sidekiq::Stats::History.new(2) # Indicates how many days of data you want starting from today (UTC)
-s.failed # => { "2012-12-05" => 120, "2012-12-04" => 234 }
-s.processed # => { "2012-12-05" => 1010, "2012-12-04" => 1500 }
-```
-
-Start from a different date:
-
-```Ruby
-s = Sidekiq::Stats::History.new( 3, Date.parse("2012-12-3") )
-s.failed # => { "2012-12-03" => 10, "2012-12-02" => 24, "2012-12-01" => 4 }
-s.processed # => { "2012-12-03" => 124, "2012-12-02" => 345, "2012-12-01" => 355 }
-```
-
 ## Queue
 
 ```ruby
@@ -196,4 +146,54 @@ workers.each do |process_id, thread_id, work|
   # { 'queue' => name, 'run_at' => timestamp, 'payload' => msg }
   # run_at is an epoch Integer.
 end
+```
+
+## Stats
+
+```Ruby
+stats = Sidekiq::Stats.new
+```
+
+Gets the number of jobs that have been processed.
+
+```Ruby
+stats.processed # => 100
+```
+
+Gets the number of jobs that have failed.
+
+```Ruby
+stats.failed # => 3
+```
+
+Get the queues with name and number enqueued.
+
+```Ruby
+stats.queues # => { "default" => 1001, "email" => 50 }
+```
+
+Gets the number of jobs enqueued in all queues (does NOT include retries and scheduled jobs).
+
+```Ruby
+stats.enqueued # => 5 
+```
+
+## Stats History
+
+All dates are UTC and history stats are cleared after 5 years.
+
+Get history of failed/processed stats:
+
+```Ruby
+s = Sidekiq::Stats::History.new(2) # Indicates how many days of data you want starting from today (UTC)
+s.failed # => { "2012-12-05" => 120, "2012-12-04" => 234 }
+s.processed # => { "2012-12-05" => 1010, "2012-12-04" => 1500 }
+```
+
+Start from a different date:
+
+```Ruby
+s = Sidekiq::Stats::History.new( 3, Date.parse("2012-12-3") )
+s.failed # => { "2012-12-03" => 10, "2012-12-02" => 24, "2012-12-01" => 4 }
+s.processed # => { "2012-12-03" => 124, "2012-12-02" => 345, "2012-12-01" => 355 }
 ```
