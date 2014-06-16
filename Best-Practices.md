@@ -38,3 +38,5 @@ Sidekiq is designed for parallel execution so design your jobs so you can run lo
 You can use a connection pool to limit the overall number of connections to a resource-limited server if your Sidekiq processes are overwhelming it with traffic.
 
 Sidekiq will not provide features which hack around a lack of concurrency in your jobs.
+
+Next: [Error Handling]
