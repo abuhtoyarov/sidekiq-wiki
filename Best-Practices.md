@@ -9,7 +9,7 @@ quote = Quote.find(quote_id)
 SomeWorker.perform_async(quote)
 ```
 
-What you are doing here is serializing the entire Quote object.  What if your queue backs up and that quote object changes in the meantime?  **Don't save state to Sidekiq, save simple identifiers**.  Look up the objects once you actually need them in the worker.
+What you are doing here is serializing the entire Quote object.  What if your queue backs up and that quote object changes in the meantime?  **Don't save state to Sidekiq, save simple identifiers**.  Look up the objects once you actually need them in your perform method.
 
 ```ruby
 SomeWorker.perform_async(quote_id)
@@ -17,9 +17,9 @@ SomeWorker.perform_async(quote_id)
 
 The arguments you pass to `perform_async` **must** be composed of simple JSON datatypes: string, integer, float, boolean, null, array and hash.  The Sidekiq client API uses `JSON.dump` to send the data to Redis.  The Sidekiq server pulls that JSON data from Redis and uses `JSON.load` to convert the data back into Ruby types to pass to your perform method.  Don't pass symbols, named parameters or complex Ruby objects (like Date or Time!) as those will not survive the dump/load round trip correctly.
 
-## 2. Make your workers idempotent and transactional
+## 2. Make your jobs idempotent and transactional
 
-[Idempotency](https://en.wikipedia.org/wiki/Idempotence) means that your job can safely execute multiple times.  For instance, with the error retry functionality, your job might be half-processed, throw an error, and then be re-executed over and over until it successfully completes.  Let's say you have a worker which voids a credit card transaction and emails the user to let them know the charge has been refunded:
+[Idempotency](https://en.wikipedia.org/wiki/Idempotence) means that your job can safely execute multiple times.  For instance, with the error retry functionality, your job might be half-processed, throw an error, and then be re-executed over and over until it successfully completes.  Let's say you have a job which voids a credit card transaction and emails the user to let them know the charge has been refunded:
 
 ```ruby
 def perform(card_charge_id)
@@ -33,8 +33,8 @@ What happens when the email fails to render due to a bug?  Will the `void_transa
 
 ## 3. Embrace Concurrency
 
-Sidekiq is designed for parallel execution so design your jobs so you can run lots of them parallel.  Sidekiq has basic features for tuning concurrency (e.g. targeting a sidekiq process at a queue with a defined number of workers) but your system architecture is much simpler if you don't have such specialization.
+Sidekiq is designed for parallel execution so design your jobs so you can run lots of them parallel.  It has basic features for tuning concurrency (e.g. targeting a sidekiq process at a queue with a defined number of threads) but your system architecture is much simpler if you don't have such specialization.
 
-You can use a connection pool to limit the overall number of connections to a resource-limited server if your workers are overwhelming it with traffic.
+You can use a connection pool to limit the overall number of connections to a resource-limited server if your Sidekiq processes are overwhelming it with traffic.
 
 Sidekiq will not provide features which hack around a lack of concurrency in your jobs.
