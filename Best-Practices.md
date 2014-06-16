@@ -39,4 +39,4 @@ You can use a connection pool to limit the overall number of connections to a re
 
 Sidekiq will not provide features which hack around a lack of concurrency in your jobs.
 
-Next: [Error Handling]
+Next: [[Error Handling]]
