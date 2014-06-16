@@ -17,9 +17,9 @@ SomeWorker.perform_async(quote_id)
 
 The arguments you pass to `perform_async` **must** be composed of simple JSON datatypes: string, integer, float, boolean, null, array and hash.  The Sidekiq client API uses `JSON.dump` to send the data to Redis.  The Sidekiq server pulls that JSON data from Redis and uses `JSON.load` to convert the data back into Ruby types to pass to your perform method.  Don't pass symbols, named parameters or complex Ruby objects (like Date or Time!) as those will not survive the dump/load round trip correctly.
 
-## 2. Make your workers reentrant and transactional
+## 2. Make your workers idempotent and transactional
 
-**[Reentrancy][]** means that your worker can safely be interrupted at any point and be restarted from the beginning.  For instance, with the error retry functionality, your job might be half-processed, throw an error, and then be re-processed over and over until it successfully completes.  Let's say you have a worker which voids a credit card transaction and emails the user to let them know the charge has been refunded:
+[Idempotency](https://en.wikipedia.org/wiki/Idempotence) means that your job can safely execute multiple times.  For instance, with the error retry functionality, your job might be half-processed, throw an error, and then be re-executed over and over until it successfully completes.  Let's say you have a worker which voids a credit card transaction and emails the user to let them know the charge has been refunded:
 
 ```ruby
 def perform(card_charge_id)
@@ -30,8 +30,6 @@ end
 ```
 
 What happens when the email fails to render due to a bug?  Will the `void_transaction` method handle the case where a charge has already been refunded?  You can use a database transaction to ensure data changes are rolled back if there is an error or you can write your code to be resilient in the face of errors.  Just remember that Sidekiq will execute your job **at least** once.
-
-  [Reentrancy]: https://en.wikipedia.org/wiki/Reentrant_(subroutine)
 
 ## 3. Embrace Concurrency
 
