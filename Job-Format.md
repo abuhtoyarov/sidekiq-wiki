@@ -45,9 +45,9 @@ Sidekiq's retry feature adds several elements to the job payload, necessary for 
   "error_message": "wrong number of arguments (2 for 3)", // the exception message
   "error_class": "ArgumentError", // the exception class
   "error_backtrace": ["line 0", "line 1", ...], // some or all of the exception's backtrace, optional, array of strings
-  "failed_at": "2013-07-29 03:26:41 UTC", // the first time the job failed
-  "retried_at": "2013-07-29 03:26:56 UTC" // the last time the job failed
+  "failed_at": 1234567890, // the first time the job failed
+  "retried_at": 1234567890 // the last time the job failed
 }
 ```
 
-The two times are stored as Strings in Ruby's default format `Time.now.utc.to_s`.
+The last two items are timestamps stored as epoch integers.
