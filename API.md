@@ -1,4 +1,4 @@
-Sidekiq has a public API allowing access to real-time information about workers, queues and jobs.  See `sidekiq/api` for RDoc.  Require the API to get access to all of the functionality described below.
+Sidekiq has a public API allowing access to real-time information about workers, queues and jobs.  See [`sidekiq/api`](https://github.com/mperham/sidekiq/blob/master/lib/sidekiq/api.rb) for RDoc.  Require the API to get access to all of the functionality described below.
 
 ```Ruby
 require 'sidekiq/api'
