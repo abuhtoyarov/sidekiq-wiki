@@ -131,7 +131,7 @@ end
 
 ## Concurrency
 
-You can tune the amount of concurrency in your sidekiq process.  By default, sidekiq creates 25 Processors.  If you have a lot of I/O heavy processing, why not try 50?
+You can tune the amount of concurrency in your sidekiq process.  By default, one sidekiq process creates 25 Threads.  If you have a lot of I/O heavy processing, why not try 50?
 
 ```
 sidekiq -c 50
