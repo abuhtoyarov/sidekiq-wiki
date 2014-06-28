@@ -1,4 +1,4 @@
-Sidekiq includes a similar API to DelayedJob which allows you to make ActiveRecord method calls and ActionMailer deliveries asynchronous.  **This feature is for compatibility with DelayedJob, I recommend you use Sidekiq's native Workers where possible.**
+Delayed extensions allow method calls to be executed asynchronously. By default, all class methods can be executed asynchronously. In Rails application, you can make ActiveRecord method calls and ActionMailer deliveries asynchronous.  **This feature is for compatibility with DelayedJob, I recommend you use Sidekiq's native Workers where possible.**
 
 ## ActionMailer
 
@@ -44,10 +44,16 @@ MyClass.delay(:retry => false).some_method(1, 2, 3)
 MyClass.delay_for(10.minutes, :retry => false).some_method(1, 2, 3)
 ```
 
-## Notes
+## Disabling Extensions
 
-The delay extensions can conflict with DelayedJob if you want to run both in the same process.  You can remove Sidekiq's delayed extensions by calling `Sidekiq.remove_delay!` in your initializer.  You can call `sidekiq_delay`, `sidekiq_delay_for` and `sidekiq_delay_until` instead.
+The delay extensions can conflict with DelayedJob if you want to run both in the same process. You can disable them in a Rails application by calling `Sidekiq.remove_delay!` in an initializer. This will prevent the delay extension modules from ever being loaded. If you would like to include the delay extensions prefixed with `sidekiq_` (i.e., `sidekiq_delay`, `sidekiq_delay_for` and `sidekiq_delay_until`), call `Sidekiq.hook_rails!` first in your initializer:
+```ruby
+# config/initializers/sidekiq.rb
+# Sidekiq.hook_rails! # uncomment if you want the delay extensions prefixed with `sidekiq_`
+Sidekiq.remove_delay!
+```
 
+If you are using Sidekiq outside of a Rails application, the class method extensions are always loaded.
 ## Troubleshooting
 
 The delay extensions use YAML to dump the entire object instance to Redis.  The `psych` engine is the only supported YAML engine; this is the default engine in Ruby 1.9.  If you see a YAML dump/load stack trace, make sure `syck` is not listed.
