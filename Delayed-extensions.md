@@ -49,7 +49,7 @@ MyClass.delay_for(10.minutes, :retry => false).some_method(1, 2, 3)
 The delay extensions can conflict with DelayedJob if you want to run both in the same process. You can disable them in a Rails application by calling `Sidekiq.remove_delay!` in an initializer. This will prevent the delay extension modules from ever being loaded. If you would like to include the delay extensions prefixed with `sidekiq_` (i.e., `sidekiq_delay`, `sidekiq_delay_for` and `sidekiq_delay_until`), call `Sidekiq.hook_rails!` first in your initializer:
 ```ruby
 # config/initializers/sidekiq.rb
-# Sidekiq.hook_rails! # uncomment if you want the delay extensions prefixed with `sidekiq_`
+# Sidekiq.hook_rails! # uncomment if you want the delay extensions, but prefixed with `sidekiq_`
 Sidekiq.remove_delay!
 ```
 
