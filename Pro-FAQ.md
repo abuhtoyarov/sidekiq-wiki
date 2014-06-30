@@ -55,33 +55,6 @@ Your product must embed the Sidekiq Pro gem and not directly access the private 
 
 Open a Sidekiq issue.  If you want to submit a bugfix/PR, please follow the [[Sidekiq Pro Collaboration]] process.
 
-## I can't fetch the gem!  Is something broken?
-
-If you are getting "could not fetch spec" or other rubygem errors, I believe the problem is that your Ruby binary is using an older version of OpenSSL which does not have the necessary cert to verify my server's certificate.
-
-I was able to reproduce the problem with Homebrew's `wget` on OS X by running:
-
-```
-wget https://www.mikeperham.com/
-<doesn't work>
-brew uninstall openssl
-brew update
-brew upgrade wget
-wget https://www.mikeperham.com/
-<works!>
-```
-
-If you have a Ruby install which has this problem you are likely using a binary which is linked against an old OpenSSL library.  You can test your own ruby with this command:
-
-```
-$ ruby -rnet/http -e 'puts Net::HTTP.get(URI("https://www.mikeperham.com/"))' | head -1
-<!DOCTYPE html>
-```
-
-It's likely you'll need to reinstall your Ruby to pick up the new Homebrew OpenSSL version.  Make sure you are using the latest version of your Ruby version manager to ensure you get the best outcome.
-
-The alternative is to use http.
-
 ## Can I get a refund?
 
 Yes, up to two weeks after purchase.  Let me know the reason and maybe I can help but either way it's not a problem.  Email [prosupport&#64;sidekiq.org](mailto:prosupport%40sidekiq.org).
