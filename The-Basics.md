@@ -2,7 +2,7 @@ Sidekiq is a framework for background job processing.  It allows you to scale yo
 
 ## Client
 
-The Sidekiq client runs in your web application process (typically a Rails unicorn or passenger process) and allows you to push jobs into the background for processing.  There's three ways to create a job in your application code:
+The Sidekiq client runs in your web application process (typically a Rails unicorn or passenger process) and allows you to push jobs into the background for processing.  There are three ways to create a job in your application code:
 
 ```ruby
 MyWorker.perform_async(1, 2, 3)
