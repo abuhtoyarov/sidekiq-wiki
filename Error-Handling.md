@@ -37,7 +37,7 @@ Sidekiq 3.0 introduces this feature, a queue for jobs which have failed all thei
 
 ## Configuration
 
-You can specify the number of retries for a particular worker if 25 is too many:
+You can specify the number of retries for a particular worker if 25 are too many:
 
 ```ruby
 class LessRetryableWorker
