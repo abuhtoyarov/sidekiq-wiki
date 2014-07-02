@@ -136,9 +136,9 @@ This example looks for a `:sidekiq` tag in the example.
 If the `:sidekiq` tag isn't present and the example is tagged as an acceptance test, it defaults to inline testing.
 If the `:sidekiq` tag isn't present and the example is not an acceptance test, it defaults to fake testing.
 
+#### RSpec 2.x
 ```ruby
 require 'sidekiq/testing'
-
 RSpec.configure do |config|
   config.before(:each) do |example_method|
     # Clears out the jobs for tests using the fake testing
@@ -158,7 +158,26 @@ RSpec.configure do |config|
   end
 end
 ```
+#### RSpec 3.x
+```ruby
+require 'sidekiq/testing'
+RSpec.configure do |config|
+  config.before(:each) do | example |
+    # Clears out the jobs for tests using the fake testing
+    Sidekiq::Worker.clear_all
 
+    if example.metadata[:sidekiq] == :fake
+      Sidekiq::Testing.fake!
+    elsif example.metadata[:sidekiq] == :inline
+      Sidekiq::Testing.inline!
+    elsif example.metadata[:type] == :acceptance
+      Sidekiq::Testing.inline!
+    else
+      Sidekiq::Testing.fake!
+    end
+  end
+end
+```
 When using Turnip, acceptance tests run with `:feature` and not `:acceptance`.
 
 Usage:
