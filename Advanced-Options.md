@@ -132,7 +132,7 @@ end
 Default worker options can be set using `Sidekiq.default_worker_options=`:
 
 ```ruby
-  Sidekiq.default_worker_options = { 'backtrace' => true }
+Sidekiq.default_worker_options = { 'backtrace' => true }
 ```
 
 ## Concurrency
