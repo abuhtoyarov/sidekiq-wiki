@@ -129,6 +129,12 @@ class HardWorker
 end
 ```
 
+Default worker options can be set using `Sidekiq.default_worker_options=`:
+
+```ruby
+  Sidekiq.default_worker_options = { 'backtrace' => true }
+```
+
 ## Concurrency
 
 You can tune the amount of concurrency in your sidekiq process.  By default, one sidekiq process creates 25 Threads.  If you have a lot of I/O heavy processing, why not try 50?
