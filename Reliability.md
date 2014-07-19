@@ -3,6 +3,19 @@ There are two aspects of reliability with Sidekiq and Redis:
 1. pushing jobs to Redis with the client
 2. fetching jobs from Redis with the server
 
+## Setup
+
+TL;DR To use the Reliability features in Sidekiq Pro, add this to your initializer:
+
+```
+require 'sidekiq/pro/reliable_push'
+Sidekiq.configure_server do |config|
+  require 'sidekiq/pro/reliable_fetch'
+end
+```
+
+Read on for more detail.
+
 ## Server
 
 Sidekiq uses BRPOP to pop a job off the queue in Redis.  This is very efficient and simple but it has one drawback: the job is now removed from Redis.  If Sidekiq crashes while processing that job, it is lost forever.  This is not a problem for many but some businesses need absolute reliability when processing jobs.
