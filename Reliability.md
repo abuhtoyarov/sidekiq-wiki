@@ -14,7 +14,7 @@ Sidekiq.configure_server do |config|
 end
 ```
 
-Read on for more detail.
+You will also need to add `-i` to your `sidekiq` command line.  Read on for more detail.
 
 ## Server
 
