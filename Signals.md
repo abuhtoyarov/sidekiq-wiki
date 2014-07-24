@@ -14,9 +14,7 @@ USR1 tells Sidekiq it will be shutting down at some point in the near future.  I
 
 ## USR2
 
-As of Sidekiq v(`HEAD`), Sidekiq will reopen **all** logfiles that have been rotated using `logrotate` (without `copytruncate`) or similar tools. This behavior is the same behavior as Unicorn's `USR1` response.
-
-For previous versions, Sidekiq will reopen its log file for `logrotate`
+Sidekiq will reopen **all** logfiles that have been rotated using `logrotate` (without `copytruncate`) or similar tools. This behavior is the same behavior as Unicorn's `USR1` response.
 
 ## TERM
 
