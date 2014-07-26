@@ -62,7 +62,7 @@ b.jobs do
 end
 ```
 
-If you find your `jobs` method can't push jobs to Redis fast enough, you can use `Sidekiq::Client.push_bulk` to gather all necessary jobs and then push them all at once to Redis.
+If you find your `jobs` method can't push jobs to Redis fast enough, you can use [Sidekiq::Client.push_bulk](https://github.com/mperham/sidekiq/blob/master/lib/sidekiq/client.rb#L86) to gather all necessary jobs and then push them all at once to Redis.
 
 ## Status
 
