@@ -4,6 +4,7 @@ A number of gems provide additional Sidekiq functionality: (in alphabetical orde
 * [**Devise Async**](https://github.com/mhfs/devise-async): Send Devise's emails in background. Supports Resque, Sidekiq and Delayed::Job
 * [**Carrierwave Backgrounder**](https://github.com/lardawge/carrierwave_backgrounder): Offload CarrierWave's image processing and storage to a background process using Delayed Job, Resque, Sidekiq, Qu, Queue Classic or Girl Friday
 * [**Ryespy**](https://github.com/tiredpixel/ryespy): IMAP, FTP, Amazon S3, Google Cloud Storage, Google Drive, Rackspace Cloud Files listener.
+* [**SidekiqSendMail**](https://github.com/pgeraghty/sidekiq_send_mail): Render mail then serialize it for dispatch by Sidekiq.
 
 ### Benchmark
 * [**Sidekiq Benchmark**](https://github.com/kosmatov/sidekiq-benchmark): Adds benchmarking methods to Sidekiq workers, keeps metrics and adds tab to Web UI to let you browse them
