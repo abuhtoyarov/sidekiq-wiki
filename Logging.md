@@ -57,6 +57,8 @@ Redirect Sidekiq's output to the `logger` UNIX command to send it to syslog with
 bundle exec sidekiq 2>&1 | logger -t sidekiq
 ```
 
+(If you're running the command inside a rake task, also don't forget to add an "&" at the end of the line, otherwise the command won't return to the shell)
+
 ## Turning Off Logging In The Test Environment
 
 Sidekiq's `logger=` defaults to a null Logger, so this is all you have to do:
