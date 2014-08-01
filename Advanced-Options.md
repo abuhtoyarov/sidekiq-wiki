@@ -135,10 +135,10 @@ Sidekiq.default_worker_options = { 'backtrace' => true }
 
 ## Concurrency
 
-You can tune the amount of concurrency in your sidekiq process.  By default, one sidekiq process creates 25 Threads.  If you have a lot of I/O heavy processing, why not try 50?
+You can tune the amount of concurrency in your sidekiq process.  By default, one sidekiq process creates 25 Threads.  If that's crushing your machine with I/O, you can adjust it down:
 
 ```
-sidekiq -c 50
+sidekiq -c 10
 ```
 
 Note that ActiveRecord has a connection pool which needs to be properly configured in `config/database.yml` to work well with heavy concurrency.  Set the `pool` setting to something close or equal to the number of Processors:
