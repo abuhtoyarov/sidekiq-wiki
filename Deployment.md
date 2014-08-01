@@ -1,6 +1,6 @@
 ## Network Architecture
 
-I recommend running 1 or more Sidekiqs per app server in your production cluster.  At The Clymb, we run two Sidekiqs on each of our three app servers, for six total processes.  With default concurrency of 25, this gives us 150 worker threads.  All six processes talk to the same master Redis server and we use `critical`, `default` and `low` queues to keep things as simple as possible.
+I recommend running 1 or more Sidekiqs per app server in your production cluster.  At The Clymb, we run two Sidekiqs on each of our three app servers, for six total processes.  With default concurrency of 25, this gives us 150 worker threads.  All six processes talk to the same master Redis server and we use `high`, `default` and `low` queues to keep things as simple as possible.
 
 Running separate machines for Sidekiq or using many different queues adds complexity where it is not needed for us.
 
