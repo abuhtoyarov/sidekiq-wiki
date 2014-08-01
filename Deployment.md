@@ -6,7 +6,7 @@ Running a separate utility instance or using multiple, prioritized queues adds c
 
 ## Overview
 
-To safely shut down Sidekiq, you need to send it the USR1 signal as **early** as possible in your deploy process and the TERM signal as **late** as possible.  USR1 tells Sidekiq to stop pulling new work and finish all current work.  TERM tells Sidekiq to exit within N seconds, where N is set by the `-t` option and defaults to 8.  USR1+TERM gives your jobs the maximum amount of time to finish before exiting.
+To safely shut down Sidekiq, you need to send it the USR1 signal as **early** as possible in your deploy process and the TERM signal as **late** as possible.  USR1 tells Sidekiq to stop pulling new work and finish all current work.  TERM tells Sidekiq to exit within N seconds, where N is set by the `-t` timeout option and defaults to 8.  Using USR1+TERM in your deploy process gives your jobs the maximum amount of time to finish before exiting.
 
 ## Capistrano
 
