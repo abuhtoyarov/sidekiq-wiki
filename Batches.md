@@ -10,8 +10,6 @@ This is what **batches** allow you to do!
 
 ```ruby
 
-require 'sidekiq/batch'
-
 batch = Sidekiq::Batch.new
 batch.description = "Batch description (this is optional)"
 batch.notify(:email, :to => 'me@example.org')
