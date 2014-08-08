@@ -9,6 +9,9 @@ At The Clymb, we upload a lot of Excel spreadsheets to load data into our databa
 This is what **batches** allow you to do!
 
 ```ruby
+
+require 'sidekiq/batch'
+
 batch = Sidekiq::Batch.new
 batch.description = "Batch description (this is optional)"
 batch.notify(:email, :to => 'me@example.org')
