@@ -55,6 +55,13 @@ Your product must embed the Sidekiq Pro gem and not directly access the private 
 
 Open a Sidekiq issue.  If you want to submit a bugfix/PR, please follow the [[Sidekiq Pro Collaboration]] process.
 
+## Help, I'm getting an uninitialized constant Sidekiq::<feature_name> error.
+
+Simply using gem 'sidekiq-pro' should require the necessary files, however you may need to manually require sidekiq pro with a require statement in your Gemfile.
+
+    require 'sidekiq-pro'
+
+
 ## Can I get a refund?
 
 Yes, up to two weeks after purchase.  Let me know the reason and maybe I can help but either way it's not a problem.  Email [prosupport&#64;sidekiq.org](mailto:prosupport%40sidekiq.org).
