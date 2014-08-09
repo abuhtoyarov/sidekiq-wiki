@@ -81,9 +81,28 @@ status.failure_info # an array of failed jobs
 status.data # a hash of data about the batch which can easily be converted to JSON for javascript usage
 ```
 
-## Notifications
+## Callbacks
 
-Sidekiq can notify you when a Batch is complete.  See [Notifications](Notifications) for more detail.
+Sidekiq can notify you when a Batch is complete or successful with `batch.on(event, klass, options={})`:
+
+1. success - when all jobs in the batch have completed **successfully**.
+1. complete - when all jobs in the batch have run once, successful or not.
+
+```ruby
+class SomeClass
+  def on_complete(status, options)
+    puts "Uh oh, batch has failures" if status.failures != 0
+  end
+  def on_success(status, options)
+    puts "#{options['uid']}'s batch succeeded.  Kudos!"
+  end
+end
+batch = Sidekiq::Batch.new
+batch.expires_in 7.days
+batch.on(:success, SomeClass, 'uid' => current_user.id)
+```
+
+Regarding success, if a job fails continually **it's possible the success event will never fire**.  Another caveat: the batch data can expire in Redis **before** all jobs are successful, meaning callbacks will not fire.  By default batch data expires after 72 hours; this is one case where extending batch expiration may be necessary.
 
 ## Monitoring
 
