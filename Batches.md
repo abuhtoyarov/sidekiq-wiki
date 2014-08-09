@@ -143,3 +143,39 @@ end
 # fire callback manually
 MyCallbackClass.new.on_success(batch.status, options)
 ```
+
+## Canceling a Batch
+
+If a batch of jobs is no longer valid, can you cancel them or remove them from Redis?
+
+Sidekiq's internal data structures don't make it efficient to remove a job in Redis.  Instead I recommend you have each job check if it is still valid when it executes.  This way the jobs don't do any extra work and Redis is happy.  The Batch API makes this pretty easy to do.
+
+**Step 1** Create the batch as normal:
+
+```ruby
+batch = Sidekiq::Batch.new
+batch.jobs do
+  # define your work
+end
+# save batch.bid somewhere
+```
+
+**Step 2** Cancel the batch due to some user action
+
+```ruby
+batch = Sidekiq::Batch.new(bid)
+batch.invalidate_all
+```
+
+**Step 3** Each job verifies its own validity
+
+```ruby
+class MyWorker
+  include Sidekiq::Worker
+
+  def perform
+    return if !batch.valid?(jid)
+    # do actual work
+  end
+end
+```
