@@ -152,7 +152,7 @@ Often this is due to an old, left-over Sidekiq process that is still running.  M
 Be sure to require sidekiq-pro and other gems in your application by adding
 
 ```ruby
-#  Bundler.require(:default)
+  Bundler.require(:default)
 ```
 
 to the top of your main Sinatra file.
