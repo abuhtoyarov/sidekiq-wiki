@@ -153,5 +153,6 @@ Be sure to require sidekiq-pro and other gems in your application by adding
 
 ```ruby
 #  Bundler.require(:default)
+```
 
 to the top of your main Sinatra file.
