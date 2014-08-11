@@ -171,4 +171,18 @@ If the product search returns 10,000 results, this query will create 10,000 obje
 return "No results" if Product.search(...).count == 0
 ```
 
-Unfortunately it's up to you to determine which worker and query is causing the bloat.  Sidekiq can't help in this task.
+Unfortunately it's up to you to determine which worker and query is causing the bloat.  Sidekiq can't help in this task.  Another example:
+
+**Wrong, might load millions of user objects in memory**:
+
+```ruby
+User.each { |u| u.something }
+```
+
+**Right, will iterate through 1000 users at a time**:
+
+```ruby
+User.find_each { |u| u.something }
+```
+
+In short, it is really easy to use ActiveRecord inefficiently.  Read through your queries and make sure you understand exactly what each will do.
