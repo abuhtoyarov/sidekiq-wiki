@@ -154,3 +154,21 @@ Be sure to boot the gems in your application by adding:
 ```
 
 to the top of your main Sinatra file.  Read more about [booting Bundler](http://bundler.io/v1.6/bundler_setup.html) on the Bundler site.
+
+# Memory Bloat
+
+If you have a memory bloating and your Sidekiq process goes from X MB to BIG MB over time, 99% of the time the cause is unoptimized ActiveRecord queries.  Something in your Workers might be querying the database and loading tens or hundreds of thousands of ActiveRecord instances.  Example:
+
+```ruby
+# See if product search returns no results
+return "No results" if Product.search(...).blank?
+```
+
+If the product search returns 10,000 results, this query will create 10,000 objects and then immediately throw them away.  Terrible!  The right way:
+
+```ruby
+# See if product search returns no results
+return "No results" if Product.search(...).count == 0
+```
+
+Unfortunately it's up to you to determine which worker and query is causing the bloat.  Sidekiq can't help in this task.
