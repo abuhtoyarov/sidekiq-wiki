@@ -145,14 +145,12 @@ Since 2.9.0, Sidekiq assumes you don't touch redis until the app is booted and f
 
 Often this is due to an old, left-over Sidekiq process that is still running.  Make sure old processes are killed.
 
-#Sinatra 
+# Sinatra 
 
-##Batches are stuck in the pending state
-
-Be sure to require sidekiq-pro and other gems in your application by adding
+Be sure to boot the gems in your application by adding:
 
 ```ruby
   Bundler.require(:default)
 ```
 
-to the top of your main Sinatra file.
+to the top of your main Sinatra file.  Read more about [booting Bundler](http://bundler.io/v1.6/bundler_setup.html) on the Bundler site.
