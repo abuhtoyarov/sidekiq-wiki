@@ -1,4 +1,4 @@
-Delayed extensions allow method calls to be executed asynchronously. By default, all class methods can be executed asynchronously. In Rails application, you can make ActiveRecord method calls and ActionMailer deliveries asynchronous.  **This feature is for compatibility with DelayedJob, I recommend you use Sidekiq's native Workers where possible.**
+Delayed extensions allow method calls to be executed asynchronously. By default, all class methods can be executed asynchronously. In Rails application, you can make ActiveRecord method calls and ActionMailer deliveries asynchronous.
 
 ## ActionMailer
 
