@@ -16,6 +16,11 @@ require 'sidekiq/web'
 mount Sidekiq::Web => '/sidekiq'
 ```
 
+You can now generate a link to the Sidekiq web UI with the `sidekiq_web` url/path helpers:
+
+```erb
+<%= link_to 'Monitoring', sidekiq_web_path %>
+```
 
 ### Security
 
