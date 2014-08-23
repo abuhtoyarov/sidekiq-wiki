@@ -124,6 +124,16 @@ Another common problem is that you might have defined a namespace in `Sidekiq.co
 
 If you are using [Mongoid](http://mongoid.org/) you'll also want to use the [kiqstand](https://github.com/mongoid/kiqstand) middleware to properly disconnect workers so your connections aren't overloaded.
 
+## My Sidekiq process is disappearing!?
+
+Linux's OOM killer might kill Sidekiq if your machine is running low on memory and can't swap.  Use `dmesg | egrep -i 'killed process'` to search for OOM activity:
+
+```
+[102335.319388] Killed process 6567 (ruby) total-vm:1333004kB, anon-rss:355088kB, file-rss:688kB
+```
+
+The solution is to get more memory or optimize your workers.  See Memory Bloat below for tips.
+
 ## My Sidekiq process is crashing, what do I do?
 
 Only two things can cause a Ruby VM to crash: a VM bug or a native gem bug.  Sidekiq is pure Ruby and cannot crash the Ruby VM on its own.  You'll need to gather a core file for the crashed process and use GDB to inspect the state of the Ruby process when it crashed.  A couple of notes:
