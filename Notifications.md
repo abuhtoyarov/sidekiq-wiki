@@ -61,7 +61,7 @@ batch.on(:complete, Sidekiq::Notifications::Campfire)
 batch.on(:complete, Sidekiq::Notifications::Email, :to => 'bob@example.org')
 ```
 
-If you want to override the global configuration, just pass the same options into the `Batch#notify` method.  Sidekiq will merge the options so they override any global defaults.
+If you want to override the global configuration, just pass the same options into the `Batch#on` method.  Sidekiq will merge the options so they override any global defaults.
 
 # Pub/Sub
 
