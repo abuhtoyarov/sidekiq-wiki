@@ -2,9 +2,9 @@ Sidekiq can optionally send notifications when a Batch is complete.  **A batch i
 
 ```ruby
 batch = Sidekiq::Batch.new
-batch.notify(:campfire)
-batch.notify(:email, :to => 'bob@example.org')
-batch.notify(:webhook, :url => 'https://acmecorp.com/batch/done')
+batch.on(:complete, Sidekiq::Notifications::Campfire)
+batch.on(:complete, Sidekiq::Notifications::Email, :to => 'bob@example.org')
+batch.on(:complete, Sidekiq::Notifications::Webhook, url: 'https://acmecorp.com/batch/done')
 batch.jobs do
   # you can mix and match workers as necessary
   10.times do |idx|
@@ -57,8 +57,8 @@ Sidekiq uses [Pony](https://github.com/benprew/pony) to send emails.  The option
 # Job-Specific Configuration
 
 ```ruby
-batch.notify(:campfire)
-batch.notify(:email, :to => 'bob@example.org')
+batch.on(:complete, Sidekiq::Notifications::Campfire)
+batch.on(:complete, Sidekiq::Notifications::Email, :to => 'bob@example.org')
 ```
 
 If you want to override the global configuration, just pass the same options into the `Batch#notify` method.  Sidekiq will merge the options so they override any global defaults.
