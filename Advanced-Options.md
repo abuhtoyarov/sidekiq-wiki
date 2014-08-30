@@ -59,6 +59,8 @@ You can also configure queue weights and ordering in your [sidekiq config](https
   - myotherqueue
 ```
 
+I don't recommend having more than a handful of queues.  Sidekiq is not designed to work well with dozens of queues.
+
 ## Workers
 
 Sidekiq offers a number of options for worker behavior.
