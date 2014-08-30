@@ -52,7 +52,7 @@ Your Workers are encouraged to use Sidekiq's Redis connection pool in their work
 
 To use Redis, just wrap all operations in `Sidekiq.redis {|conn| ... }`
 
-```
+```ruby
 class MyWorker
   include Sidekiq::Worker
 
