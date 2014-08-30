@@ -45,3 +45,21 @@ end
 ```
 
 Note the size tuning.  You'll want to ensure you have plenty of connections for the threads running in each process.  Connections are created on demand so it's ok to specify a larger size (e.g. 20-30) if you aren't sure.
+
+## Using Redis
+
+Your Workers are encouraged to use Sidekiq's Redis connection pool in their work.  Sidekiq's Redis connection pool is optimized for multithreaded usage; using it ensures your code is safe and performant, even under heavy load.
+
+To use Redis, just wrap all operations in `Sidekiq.redis {|conn| ... }`
+
+```
+class MyWorker
+  include Sidekiq::Worker
+
+  def perform(count)
+    Sidekiq.redis do |conn|
+      conn.incrby('foo', count)
+    end
+  end
+end
+```
