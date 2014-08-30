@@ -5,6 +5,7 @@ Read for more info:
 * [Getting Started](wiki/Getting-Started)
 * [The Basics](wiki/The-Basics)
 * [Best Practices](wiki/Best-Practices)
+* [[Connecting to Redis]]
 * [Error Handling](wiki/Error-Handling)
 * [Advanced Options](wiki/Advanced-Options)
 * [Scheduled Jobs](wiki/Scheduled-Jobs)
