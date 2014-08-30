@@ -1,6 +1,6 @@
-## using Sidekiq's configure blocks
+By default, Sidekiq tries to connect to Redis at `localhost:6379`.  This typically works great during development but needs tuning in production.
 
-By default, Sidekiq assumes Redis is located at `localhost:6379`. This is fine for development but for many production deployments you will probably need to point Sidekiq to an external Redis server. It is important to note that to configure the location of Redis, you must define *both* the `Sidekiq.configure_server` and `Sidekiq.configure_client` blocks. To do this throw the following code into `config/initializers/sidekiq.rb`.  
+It is important to note that to configure the location of Redis, you must define *both* the `Sidekiq.configure_server` and `Sidekiq.configure_client` blocks. To do this put the following code into `config/initializers/sidekiq.rb`.  
 
 ```ruby
 Sidekiq.configure_server do |config|
@@ -17,16 +17,14 @@ end
 
 **NOTE:** Replace "7372" with the port you're using for Redis.
 
-## via ENV variable
+## Using an ENV variable
 
-You can also set the Redis url using environment variables. 
+You can also set the Redis url using environment variables.  This makes configuring Sidekiq on Heroku dead simple.
 
-Set the `REDIS_PROVIDER` env var to the key of the env var containing the redis server url. 
+Set the `REDIS_PROVIDER` env var to the name of the env var containing the Redis server url. 
 (Example with RedisGreen: set `REDIS_PROVIDER=REDISGREEN_URL` and Sidekiq will use the value of the `REDISGREEN_URL` env var when connecting to Redis.)
 
 You may also use the generic `REDIS_URL` which may be set to your own private Redis server.
-
-RedisToGo can be used with the default `REDISTOGO_URL` env var in Sidekiq 2.x and earlier (`REDISTOGO_URL` is supported for legacy reasons, the `REDIS_PROVIDER` and `REDIS_URL` vars are recommended).
 
 ## Complete Control
 
@@ -43,3 +41,5 @@ Sidekiq.configure_server do |config|
   config.redis = ConnectionPool.new(size: 25, &redis_conn)
 end
 ```
+
+Note the size tuning.  You'll want to ensure you have plenty of connections for the threads running in each process.  Connections are created on demand so it's ok to specify a larger size (e.g. 20-30) if you aren't sure.
