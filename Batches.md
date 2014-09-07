@@ -51,7 +51,7 @@ You may extend batch expiration up to 30 days.
 
 ### Race Condition
 
-The `jobs` method has a race condition: as it executes and sends jobs to Redis, Sidekiq will immediately start working on those jobs.  If Sidekiq finishes all outstanding jobs before the `jobs` method has created all of them, you can get premature complete/success notifications.  For instance:
+**NOTE: this has been fixed as of Sidekiq Pro 1.8.0** The `jobs` method has a race condition: as it executes and sends jobs to Redis, Sidekiq will immediately start working on those jobs.  If Sidekiq finishes all outstanding jobs before the `jobs` method has created all of them, you can get premature complete/success notifications.  For instance:
 
 ```ruby
 b.jobs do
