@@ -5,7 +5,7 @@ MyWorker.perform_in(3.hours, 'mike', 1)
 MyWorker.perform_at(3.hours.from_now, 'mike', 1)
 ```
 
-This is useful for example if you want to send the user an email 5 days after they sign up.
+This is useful for example if you want to send the user an email 3 hours after they sign up.
 
 ### Recurring Jobs
 
