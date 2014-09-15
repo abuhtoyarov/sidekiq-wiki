@@ -68,6 +68,16 @@ require 'sidekiq/testing'
 Sidekiq::Logging.logger = nil
 ```
 
+## Default logger and verboseness
+
+Sidekiq defaults to using Ruby's standard library [`Logger`](http://www.ruby-doc.org/stdlib/libdoc/logger/rdoc/Logger.html). Log levels thus follow the [stdlib documentation](http://www.ruby-doc.org/stdlib/libdoc/logger/rdoc/Logger.html).
+
+In production environments, a log level of `INFO` may be too verbose for your needs. For quieter logs that use less disk space, you can change the log level to only show `WARN` and higher:
+
+```ruby
+Sidekiq::Logging.logger.level = Logger::WARN
+```
+
 ## Customize Logger
 
 Log4r example
