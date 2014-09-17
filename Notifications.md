@@ -91,27 +91,23 @@ end
 
 # Example Webhook Payload
 
-When the webhook posts to the designated URL the following payload is sent as well.
+Here's an example POST body for a **complete** message.  The batch had 50 jobs; 2 failed and are still pending retry.
 
 ```ruby
-{
-  "is_complete" => true,
-  "bid" => "a96334571684a3d3",
-  "total" => 2,
-  "pending" => 0,
-  "description" => "Batch description ...",
-  "failures" => 0,
-  "created_at" => 1379023745.957226,
-  "fail_info" => nil,
-  "batch" => {
-    "is_complete" => true,
-    "bid" => "a96334571684a3d3",
-    "total" => 2,
-    "pending" => 0,
-    "description" => "Batch description ...",
-    "failures" => 0,
-    "created_at" => 1379023745.957226,
-    "fail_info" => nil
-  }
-}
+{"is_complete"=>true,
+ "bid"=>"887f4eea1c92",
+ "total"=>50,
+ "pending"=>2,
+ "description"=>nil,
+ "failures"=>2,
+ "created_at"=>1238624459.0,
+ "fail_info"=>
+  [{"jid"=>"abcdef",
+    "error_class"=>"RuntimeError",
+    "error_message"=>"Something failed",
+    "backtrace"=>nil},
+   {"jid"=>"187635",
+    "error_class"=>"ArgumentError",
+    "error_message"=>"Oops, failed",
+    "backtrace"=>nil}]}
 ```
