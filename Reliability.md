@@ -56,6 +56,14 @@ Use [$DYNO](https://devcenter.heroku.com/changelog-items/293) and some bash tric
 worker: bundle exec sidekiq -e production -i ${DYNO:-1}
 ```
 
+### Cloud66
+
+Cloud66 have implemented a similar option to Heroku. Use {{UNIQUE_INT}} to assign a unique integer to the process
+
+``` 
+worker: bundle exec sidekiq -e production -i {{UNIQUE_INT}}
+```
+
 ### Pausing Queues
 
 Reliable Fetch also allows you to pause/unpause processing on a queue.  See [Pro API](Pro-API#pausing-queues).
