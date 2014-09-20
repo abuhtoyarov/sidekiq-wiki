@@ -10,7 +10,7 @@ To safely shut down Sidekiq, you need to send it the USR1 signal as **early** as
 
 ## Capistrano
 
-Use the `capistrano-sidekiq` gem.  Integrated support has been removed.
+Use the `capistrano-sidekiq` gem ([github](https://github.com/seuros/capistrano-sidekiq)).  Integrated support has been removed.
 
 ## Mina
 
