@@ -58,7 +58,7 @@ worker: bundle exec sidekiq -e production -i ${DYNO:-1}
 
 ### Cloud66
 
-Cloud66 have implemented a similar option to Heroku. Use {{UNIQUE_INT}} to assign a unique integer to the process
+Cloud66 have implemented a similar option to Heroku. Use {{UNIQUE_INT}} to assign a unique integer to the process. This integer should be unique across processes, so multiple processes won't clash, but is not guaranteed to be unique across servers
 
 ``` 
 worker: bundle exec sidekiq -e production -i {{UNIQUE_INT}}
