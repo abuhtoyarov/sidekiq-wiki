@@ -19,6 +19,7 @@ SomeWorker.perform_async
 # Push a job to REDIS_A using the low-level Client API
 client = Sidekiq::Client.new(REDIS_A)
 client.push(...)
+client.push_bulk(...)
 
 Sidekiq::Client.via(REDIS_B) do
   # All jobs defined within this block will go to B
