@@ -34,6 +34,6 @@ Sharding comes with some serious limitations:
 1. The Sidekiq API (all the code in `sidekiq/api`) does not support sharding, it only works with the default global Redis connection in `Sidekiq.redis`
 1. The Web UI has the same restriction.  You need to start a different Rack process for each Redis shard you want to monitor with the Web UI.
 1. You need to spin up Sidekiq processes to execute jobs from each Redis instance.  A Sidekiq server process only executes jobs from a single Redis instance.
-1. Sharding greatly increases the complexity of your system.  It's just harder to mentally track which jobs are going where and thus makes debugging harder.
+1. Sharding increases the complexity of your system.  It's harder to mentally track which jobs are going where, making debugging harder.
 
 I don't recommend sharding unless all other options are unavailable.
