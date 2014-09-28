@@ -2,18 +2,18 @@ Sidekiq is a full-featured background processing framework for Ruby.  It aims to
 
 Read for more info:
 
-* [Getting Started](wiki/Getting-Started)
-* [The Basics](wiki/The-Basics)
-* [Best Practices](wiki/Best-Practices)
+* [[Getting Started]]
+* [[The Basics]]
+* [[Best Practices]]
 * [[Using Redis]]
-* [Error Handling](wiki/Error-Handling)
-* [Advanced Options](wiki/Advanced-Options)
-* [Scheduled Jobs](wiki/Scheduled-Jobs)
-* [Delayed Extensions](wiki/Delayed-Extensions)
-* [Deployment](wiki/Deployment)
-* [Monitoring](wiki/Monitoring)
-* [Internals](wiki/Internals)
-* [API](wiki/API)
+* [[Error Handling]]
+* [[Advanced Options]]
+* [[Scheduled Jobs]]
+* [[Delayed Extensions]]
+* [[Deployment]]
+* [[Monitoring]]
+* [[Internals]]
+* [[API]]
 * [Middleware](wiki/Middleware)
 * [Resque Compatibility](wiki/Resque-Compatibility)
 * [Logging](wiki/Logging)
