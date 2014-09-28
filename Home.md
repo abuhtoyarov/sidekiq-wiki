@@ -14,16 +14,16 @@ Read for more info:
 * [[Monitoring]]
 * [[Internals]]
 * [[API]]
-* [Middleware](wiki/Middleware)
-* [Resque Compatibility](wiki/Resque-Compatibility)
-* [Logging](wiki/Logging)
-* [Signals](wiki/Signals)
-* [FAQ](wiki/FAQ)
-* [Testing](wiki/Testing)
-* [Sharding](wiki/Sharding)
-* [Problems and Troubleshooting](wiki/Problems-and-Troubleshooting)
-* [Testimonials](wiki/Testimonials) - Sidekiq success stories, add yours!
-* [Related Projects](wiki/Related-Projects) - 3rd party add-ons for Sidekiq
+* [[Middleware]]
+* [[Resque Compatibility]]
+* [[Logging]]
+* [[Signals]]
+* [[FAQ]]
+* [[Testing]]
+* [[Sharding]]
+* [[Problems and Troubleshooting]]
+* [[Testimonials]] - Sidekiq success stories, add yours!
+* [[Related Projects]] - 3rd party add-ons for Sidekiq
 
 ## Sidekiq Pro
 
