@@ -6,16 +6,14 @@ It is important to note that to configure the location of Redis, you must define
 
 ```ruby
 Sidekiq.configure_server do |config|
-  config.redis = { :url => 'redis://redis.example.com:7372/12', :namespace => 'mynamespace' }
+  config.redis = { url: 'redis://redis.example.com:7372/12' }
 end
 
 Sidekiq.configure_client do |config|
-  config.redis = { :url => 'redis://redis.example.com:7372/12', :namespace => 'mynamespace' }
+  config.redis = { url: 'redis://redis.example.com:7372/12' }
 end
 ```
 **NOTE:** The configuration hash *must* have symbolized keys. 
-
-**NOTE:** The `:namespace` parameter is optional, but recommended if Sidekiq is sharing access to a Redis database.
 
 **NOTE:** Replace "7372" with the port you're using for Redis.
 
@@ -66,7 +64,7 @@ end
 
 ## Life in the Cloud
 
-One problem with cloud-based systems like EC2 and Heroku is unpredictable network performance.  If you are seeing occasional Redis timeout errors, you should verify your Redis latency by using the `redis-cli` --latency and --latency-history flags:
+One problem with cloud-based systems like EC2 and Heroku is unpredictable network performance.  If you are seeing occasional Redis timeout errors, you should check your Redis latency by using the `redis-cli` --latency and --latency-history flags:
 
 ```
 $ redis-cli --latency-history localhost
@@ -79,4 +77,4 @@ min: 0, max: 1, avg: 0.18 (1353 samples) -- 15.01 seconds range
 min: 0, max: 1, avg: 0.19 (1357 samples) -- 15.01 seconds range
 ```
 
-This says my average latency to localhost is 0.2ms or 200 microseconds: excellent.  With users seeing odd Redis behavior, I regularly see setups with latency over 5 seconds: terrible.  You can move a different Redis provider or run your own Redis server on a dedicated machine but there's nothing Sidekiq can do if the network performance is terrible.  Your Sidekiq performance will be terrible too.
+This says my average latency to localhost is 0.2ms or 200 microseconds: excellent.  With users seeing odd Redis behavior, I regularly see setups with latency over 5 seconds: terrible.  You can move a different Redis provider or run your own Redis server on a dedicated machine but there's nothing Sidekiq can do if the network performance is terrible.  Contact your Redis provider and ask about your available options.
