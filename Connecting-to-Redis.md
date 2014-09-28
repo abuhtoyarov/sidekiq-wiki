@@ -63,3 +63,20 @@ class MyWorker
   end
 end
 ```
+
+## Life in the Cloud
+
+One problem with cloud-based systems like EC2 and Heroku is unpredictable network performance.  If you are seeing occasional Redis timeout errors, you should verify your Redis latency by using the `redis-cli` --latency and --latency-history flags:
+
+```
+$ redis-cli --latency-history localhost
+min: 0, max: 1, avg: 0.20 (1359 samples) -- 15.01 seconds range
+min: 0, max: 1, avg: 0.18 (1356 samples) -- 15.01 seconds range
+min: 0, max: 1, avg: 0.18 (1355 samples) -- 15.01 seconds range
+min: 0, max: 1, avg: 0.17 (1359 samples) -- 15.01 seconds range
+min: 0, max: 1, avg: 0.19 (1358 samples) -- 15.00 seconds range
+min: 0, max: 1, avg: 0.18 (1353 samples) -- 15.01 seconds range
+min: 0, max: 1, avg: 0.19 (1357 samples) -- 15.01 seconds range
+```
+
+This says my average latency to localhost is 0.2ms or 200 microseconds: excellent.  With users seeing odd Redis behavior, I regularly see setups with latency over 5 seconds: terrible.  You can move a different Redis provider or run your own Redis server on a dedicated machine but there's nothing Sidekiq can do if the network performance is terrible.  Your Sidekiq performance will be terrible too.
