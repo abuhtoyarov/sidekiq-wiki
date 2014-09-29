@@ -1,0 +1,72 @@
+## Active Job Introduction
+
+Rails 4.2 introduced Active Job. Active Job is a standard interface for interacting with job runners. Active Job can be configured to work with Sidekiq. It should be noted that using Active Job will make some options of Sidekiq such as retry configuration, Backtracing, Connection Pooling, and other Sidekiq extensions unavailable. 
+
+## Active Job Setup
+
+The Active Job adapter must be set to `:sidekiq` or it will simply use the default `:inline`. This can be put in an initializer `config/initializers/active_job.rb` like this:
+
+```ruby
+Rails.application.configure do
+  config.active_job.queue_adapter = :sidekiq
+end
+```
+
+We can use the generator to create a new job.
+
+```bash
+rails generate job Example
+```
+This above command will create `/app/jobs/example_job.rb`
+
+```ruby
+class Example < ActiveJob::Base
+  # Set the Queue as Default
+  queue_as :default
+
+  def perform(*args)
+    # Perform Job
+  end
+end
+```
+
+## Usage 
+
+Jobs can be added to the job queue from anywhere. We can add a job to the queue by:
+
+```ruby
+Example.perform_later args
+```
+
+At this point, sidekiq will run the job for us. If the job for some reason fails, sidekiq will keep on trying.
+
+## Action Mailer
+
+Action Mailer now comes with a method named #deliver_later which will send emails asynchronously (your emails send in a background job). As long as Active Job is setup to use Sidekiq we can use #deliver_later. Unlike Sidekiq, using Active Job will serialize any activerecord instance with Global ID. Later the instance will be deserialized. 
+
+To send a basic message to the Job Queue we can use:
+
+```ruby
+UserMailer.welcome_email(@user).deliver_later!
+```
+If you would like to bypass the job queue and perform the job synchronously you can use:
+
+```ruby
+UserMailer.welcome_email(@user).deliver_now!
+```
+
+With Sidekiq we had the option to send emails with a set delay. We can do this through Active Job as well.
+
+Old syntax for delayed message in Sidekiq:
+
+```ruby
+UserMailer.delay_for(1.hour).welcome_email(@user.id)
+UserMailer.delay_until(5.days.from_now).welcome_email(@user.id)
+```
+
+New syntax to send delayed message through Active Job:
+
+```ruby
+UserMailer.welcome_email(@user).deliver_later!(wait: 1.hour)
+UserMailer.welcome_email(@user).deliver_later!(wait_until: 10.hours.from.now)
+```
