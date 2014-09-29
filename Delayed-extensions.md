@@ -54,15 +54,3 @@ Sidekiq.remove_delay!
 ```
 
 If you are using Sidekiq outside of a Rails application, the class method extensions are always loaded.
-## Troubleshooting
-
-The delay extensions use YAML to dump the entire object instance to Redis.  The `psych` engine is the only supported YAML engine; this is the default engine in Ruby 1.9.  If you see a YAML dump/load stack trace, make sure `syck` is not listed.
-
-Objects which contain Procs can be dumped but cannot be loaded by Psych.  This can happen with ActiveRecord models that use the Paperclip gem.  IMO this is a Ruby bug.
-
-```ruby
-o = Object.new
-o.instance_variable_set :@foo, Proc.new { 'hello world' }
-yml = YAML.dump(o) # works!
-YAML.load(yml) # BOOM
-```
