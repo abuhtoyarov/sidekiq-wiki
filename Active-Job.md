@@ -47,12 +47,12 @@ Action Mailer now comes with a method named #deliver_later which will send email
 To send a basic message to the Job Queue we can use:
 
 ```ruby
-UserMailer.welcome_email(@user).deliver_later!
+UserMailer.welcome_email(@user).deliver_later
 ```
 If you would like to bypass the job queue and perform the job synchronously you can use:
 
 ```ruby
-UserMailer.welcome_email(@user).deliver_now!
+UserMailer.welcome_email(@user).deliver_now
 ```
 
 With Sidekiq we had the option to send emails with a set delay. We can do this through Active Job as well.
