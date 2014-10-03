@@ -27,10 +27,11 @@ end
 Dynamically, per job:
 
 ```ruby
-Sidekiq::Client.push('class' => SomeWorker, 'args' => [...], 'expires_in' => some_time_calc)
+Sidekiq::Client.push('class' => SomeWorker, 'args' => [...], 'expires_in' => 1.day)
+Sidekiq::Client.push('class' => SomeWorker, 'args' => [...], 'expires_at' => 1.day.from_now)
 ```
 
-`expires_in` must be a relative time, not an absolute timestamp.
+`expires_in` must be a relative time, not an absolute timestamp.  Alternatively you can set `expires_at` to an absolute timestamp.
 
 Expiration knows about scheduled jobs: schedule a job to run two hours from now with a one hour expiration and it will expire **three** hours from now.
 
