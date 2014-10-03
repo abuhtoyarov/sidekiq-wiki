@@ -28,7 +28,7 @@ Dynamically, per job:
 
 ```ruby
 Sidekiq::Client.push('class' => SomeWorker, 'args' => [...], 'expires_in' => 1.day)
-Sidekiq::Client.push('class' => SomeWorker, 'args' => [...], 'expires_at' => 1.day.from_now)
+Sidekiq::Client.push('class' => SomeWorker, 'args' => [...], 'expires_at' => 1.day.from_now.to_f)
 ```
 
 `expires_in` must be a relative time, not an absolute timestamp.  Alternatively you can set `expires_at` to an absolute timestamp.
