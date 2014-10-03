@@ -1,4 +1,4 @@
-Sidekiq Pro supports jobs which expire after a certain length of time.  
+Sidekiq Pro 1.9.0 supports jobs which expire after a certain length of time.  
 
 ## Use Cases
 
