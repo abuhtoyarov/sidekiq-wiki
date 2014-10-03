@@ -30,6 +30,8 @@ Dynamically, per job:
 Sidekiq::Client.push('class' => SomeWorker, 'args' => [...], 'expires_in' => some_time_calc)
 ```
 
+`expires_in` must be a relative time, not an absolute timestamp.
+
 Expiration knows about scheduled jobs: schedule a job to run two hours from now with a one hour expiration and it will expire **three** hours from now.
 
 ## Caveats
