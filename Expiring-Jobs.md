@@ -36,4 +36,4 @@ Expiration knows about scheduled jobs: schedule a job to run two hours from now 
 
 ## Caveats
 
-If a job expires and was part of a batch, that batch will count as succeeded.
+If a job expires and was part of a batch, the job result counts as a success and the batch will count as succeeded.
