@@ -31,7 +31,7 @@ q.unpause!
 
 **Notes** 
 
-1. If you have a plain Sidekiq process processing jobs on a paused queue, it **will not** pause.
+1. The Sidekiq process **must** be using reliable fetch or it **will not** pause.
 1. It can take up to 10 seconds for `pause!` and `unpause!` to take effect.
 
 
