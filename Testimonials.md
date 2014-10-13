@@ -51,3 +51,7 @@ Glenn Goodrich, @ruprict, [kyck.com](http://kyck.com)
 Marcelo Silveira, @mhfsilveira, [140Proof](http://140proof.com)
 
 >At the moment we switched from Resque to Sidekiq, we had 7 busy m1.large boxes running 70 Resque workers. A single Sidekiq process with 25 threads was able to handle all of the load alone. We're now running 2 boxes with 1 process each, just for the sake of redundancy, and planning on reducing the instance type since they're using very few resources.
+
+Piotr Usewicz, @pusewicz, [Homestay.com](http://www.homestay.com):
+
+> We had to quickly spawn more machines to process over 200k image optimisations with various sizes. Adding more Sidekiq workers and making the whole process last much shorter was super easy!
