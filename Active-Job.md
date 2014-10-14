@@ -20,7 +20,7 @@ rails generate job Example
 This above command will create `/app/jobs/example_job.rb`
 
 ```ruby
-class Example < ActiveJob::Base
+class ExampleJob < ActiveJob::Base
   # Set the Queue as Default
   queue_as :default
 
@@ -35,7 +35,7 @@ end
 Jobs can be added to the job queue from anywhere. We can add a job to the queue by:
 
 ```ruby
-Example.perform_later args
+ExampleJob.perform_later args
 ```
 
 At this point, sidekiq will run the job for us. If the job for some reason fails, sidekiq will keep on trying.
