@@ -29,4 +29,4 @@ Sidekiq.configure_server do |config|
 end
 ```
 
-**WARNING**: If you have dozens or hundreds of Sidekiq processes, you should raise the poll_interval significantly.  `process_count * 5` is a reasonable poll_interval for most.  Otherwise your processes will slam Redis constantly looking for new scheduled jobs to run.
+This means **each** Sidekiq process checks every 15 seconds.  If you have 15 Sidekiq processes, you'll be checking on average every second and this is way too often.  Internally Sidekiq will adjust `poll_interval` to ensure that an entire set of Sidekiq processes only checks every 15 seconds on average.  Override the default `poll_interval` at your own peril.
