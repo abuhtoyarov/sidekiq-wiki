@@ -9,7 +9,7 @@ This is useful for example if you want to send the user an email 3 hours after t
 
 ### Recurring Jobs
 
-For recurring tasks, I recommend using the [clockwork](https://github.com/tomykaira/clockwork), [whenever](https://github.com/javan/whenever), [sidekiq-cron](https://github.com/ondrejbartas/sidekiq-cron) or [sidetiq](https://github.com/tobiassvn/sidetiq) gems.
+For recurring tasks, I recommend using the [clockwork](https://github.com/tomykaira/clockwork) or [whenever](https://github.com/javan/whenever) gems.  I do not recommend cron gems that integrate directly with Sidekiq.
 
 With whenever, you'll just do something like this in `config/schedule.rb`:
 
