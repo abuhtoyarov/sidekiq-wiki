@@ -35,7 +35,7 @@ Sidekiq::Client.push('class' => klass, 'args' => [])
 
 And then in your whenever `config/schedule.rb`:
 
-```
+```ruby
 job_type :job, "cd :path && :environment_variable=:environment bundle exec script/sidekiq_pusher.rb :task :output"
 every 1.day, :at => '12:01 pm' do
   job 'Warehouse::FtpPull'
