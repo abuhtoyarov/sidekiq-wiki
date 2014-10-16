@@ -9,7 +9,7 @@ This is useful for example if you want to send the user an email 3 hours after t
 
 ### Recurring Jobs
 
-For recurring tasks, I recommend using the [whenever](https://github.com/javan/whenever) or [clockwork](https://github.com/tomykaira/clockwork) gems.  I do not recommend cron gems that integrate directly with Sidekiq as they require the use of distributed locks with Redis.
+For recurring tasks, I recommend using the [whenever](https://github.com/javan/whenever) or [clockwork](https://github.com/tomykaira/clockwork) gems.  I do not recommend cron gems that integrate directly with Sidekiq as they typically add more complexity to Sidekiq than I'm comfortable with.
 
 With whenever, you'll just do something like this in `config/schedule.rb`:
 
@@ -17,6 +17,20 @@ With whenever, you'll just do something like this in `config/schedule.rb`:
 every 1.day, :at => '12:01 pm' do
   runner 'Warehouse::FtpPull.perform_async'
 end
+```
+
+If you are worried about the overhead of booting your Rails app every minute, you can [create a stripped down job type](https://github.com/javan/whenever#define-your-own-job-types) that just knows how to push a job to Redis without booting Rails:
+
+```ruby
+#! /usr/bin/env ruby
+# scripts/sidekiq_pusher.rb
+# bundle exec scripts/sidekiq_pusher.rb Warehouse::FtpPull
+klass = ARGV[0]
+require 'sidekiq'
+Sidekiq.configure_client do |config|
+  config.redis = { url: 'redis://...' }
+end
+Sidekiq::Client.push('class' => klass, 'args' => [])
 ```
 
 ## Checking for New Jobs
