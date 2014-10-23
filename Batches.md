@@ -113,6 +113,8 @@ require 'sidekiq/pro/web'
 mount Sidekiq::Web => '/sidekiq'
 ```
 
+Note that the UI shows all in-progress batches.  Successful batches are removed so as to not fill up the UI.
+
 ## Polling
 
 You can poll for the status of a batch (perhaps to show a progress bar as the batch is processed) using the built-in Rack endpoint.  Add it to your application's `config.ru`:
