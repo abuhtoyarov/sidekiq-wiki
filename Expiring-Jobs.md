@@ -1,6 +1,6 @@
 Sidekiq Pro 1.9.0 supports jobs which expire after a certain length of time.
 
-Jobs that are set to expire can run as long as long as they want, but an expiring job must _start_ executing before the expiration time.
+Jobs that are set to expire can run as long as they want, but an expiring job must _start_ executing before the expiration time.
 
 ## Use Cases
 
