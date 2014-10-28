@@ -1,3 +1,10 @@
+I recommend using a tool to monitor your Sidekiq processes in production to ensure they are always up and aren't using too much memory or CPU.  I built [Inspeqtor](http://contribsys.com/inspeqtor) because I didn't like the existing tools that were available (e.g. monit, God and bluepill).
+
+1. Use Upstart or Systemd to start/stop Sidekiq.
+2. Use Inspeqtor to monitor the CPU and memory usage and restart Sidekiq if necessary.
+
+# Web UI
+
 Sidekiq comes with a Sinatra application that can display the current state of a Sidekiq installation.
 
 # Rails 3 and 4
