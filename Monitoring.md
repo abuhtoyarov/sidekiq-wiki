@@ -1,6 +1,6 @@
 I recommend using a tool to monitor your Sidekiq processes in production to ensure they are always up and aren't using too much memory or CPU.  I built [Inspeqtor](http://contribsys.com/inspeqtor) because I didn't like the existing tools that were available (e.g. monit, God and bluepill).  My recommendations:
 
-1. Use Upstart or Systemd to start/stop Sidekiq.
+1. Use Upstart or Systemd to start/stop Sidekiq.  This ensures if the Ruby VM crashes, the process will respawn immediately.
 2. Use Inspeqtor to monitor the CPU and memory usage and restart Sidekiq if necessary.
 
 # Web UI
