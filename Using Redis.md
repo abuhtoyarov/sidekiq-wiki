@@ -64,7 +64,15 @@ end
 
 ## Life in the Cloud
 
-One problem with cloud-based systems like EC2 and Heroku is unpredictable network performance.  If you are seeing occasional Redis timeout errors, you should check your Redis latency by using the `redis-cli` --latency and --latency-history flags:
+One problem with cloud-based systems like EC2 and Heroku is unpredictable network performance.  You should tune your network timeouts to be a little more lenient if you are seeing occasional timeout errors, it defaults to 1 second.
+
+```ruby
+config.redis = { url: 'redis://...', network_timeout: 5 }
+```
+
+**REMEMBER: THIS IS A BANDAID**  You are not solving the actual cause of the slow performance.
+
+If you are seeing Redis timeout errors, you should check your Redis latency by using the `redis-cli` --latency and --latency-history flags:
 
 ```
 $ redis-cli --latency-history localhost
