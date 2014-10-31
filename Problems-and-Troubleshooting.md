@@ -171,7 +171,7 @@ If you have a memory bloating and your Sidekiq process goes from X MB to BIG MB 
 
 ```ruby
 # See if product search returns no results
-return "No results" if Product.search(...).blank?
+return "No results" unless Product.search(...).exists?
 ```
 
 If the product search returns 10,000 results, this query will create 10,000 objects and then immediately throw them away.  Terrible!  The right way:
