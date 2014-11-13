@@ -68,5 +68,5 @@ New syntax to send delayed message through Active Job:
 
 ```ruby
 UserMailer.welcome_email(@user).deliver_later!(wait: 1.hour)
-UserMailer.welcome_email(@user).deliver_later!(wait_until: 10.hours.from.now)
+UserMailer.welcome_email(@user).deliver_later!(wait_until: 10.hours.from_now)
 ```
