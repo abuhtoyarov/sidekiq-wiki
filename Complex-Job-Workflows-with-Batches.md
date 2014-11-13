@@ -26,7 +26,7 @@ class ProductImageUploader
   include Sidekiq::Worker
 
   def perform(image_id)
-    s3_upload(data_for_image(image_id))
+    upload(data_for_image(image_id))
   end
 
   def upload(product, image_ids)
@@ -50,7 +50,7 @@ class ImageUploader
   include Sidekiq::Worker
 
   def perform(image_id)
-    s3_upload(data_for_image(image_id))
+    upload(data_for_image(image_id))
   end
 
   def on_success(status, options)
