@@ -8,7 +8,7 @@ You want to upload 10 product images to S3 and only mark the product as visible 
 class ProductImageUploader
   def upload(product, image_ids)
     image_ids.each do |image_id|
-      s3_upload(data_for_image(image_id))
+      upload(data_for_image(image_id))
     end
     product.mark_visible!
   end
