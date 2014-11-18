@@ -196,3 +196,10 @@ User.find_each { |u| u.something }
 ```
 
 In short, it is really easy to use ActiveRecord inefficiently.  Read through your queries and make sure you understand exactly what each will do.
+
+## Frozen Workers
+
+If all your workers are "frozen" or no jobs seem to be finishing, it's possible a remote network call is pending forever.  This is common in two scenarios:
+
+* DNS lookup - resolving a hostname might hang.  This has a serious side effect in MRI of locking up **everything** because of the way MRI uses DNS by default.  The solution is to run `require 'resolv-replace'` in your initializer, which installs a pure Ruby DNS resolver that works concurrently.
+* Net::HTTP - unresponsive remote servers can cause a Net::HTTP call to hang and lock up your workers.  Set `open_timeout` to ensure your code raises an exception rather than hanging forever.
