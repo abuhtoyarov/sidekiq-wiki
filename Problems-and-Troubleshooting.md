@@ -28,6 +28,7 @@ Some gems can be troublesome:
 * therubyracer, versions before 0.11 can cause Sidekiq to hang
 * libxml-ruby (see [#1174](../issues/1174))
 * ActiveResource - as of v4.0.0, ActiveResource uses a lot of global state. See [the issue](https://github.com/rails/activeresource/pull/61) for more details.
+* paperclip and cocaine ([issue](https://github.com/thoughtbot/paperclip/issues/1709)) can cause the contents of `ENV` to be wiped out
 
 ## Writing thread-safe code
 
