@@ -133,8 +133,8 @@ assert_equal 1, Sidekiq::Extensions::DelayedMailer.jobs.size
 #### Example Hooks
 
 This example looks for a `:sidekiq` tag in the example.
-If the `:sidekiq` tag isn't present and the example is tagged as an acceptance test, it defaults to inline testing.
-If the `:sidekiq` tag isn't present and the example is not an acceptance test, it defaults to fake testing.
+If the `:sidekiq` tag isn't present and the example is tagged as an feature test, it defaults to inline testing.
+If the `:sidekiq` tag isn't present and the example is not an feature test, it defaults to fake testing.
 
 #### RSpec 2.x
 ```ruby
@@ -150,7 +150,7 @@ RSpec.configure do |config|
       Sidekiq::Testing.fake!
     elsif example.metadata[:sidekiq] == :inline
       Sidekiq::Testing.inline!
-    elsif example.metadata[:type] == :acceptance
+    elsif example.metadata[:type] == :feature
       Sidekiq::Testing.inline!
     else
       Sidekiq::Testing.fake!
@@ -170,7 +170,7 @@ RSpec.configure do |config|
       Sidekiq::Testing.fake!
     elsif example.metadata[:sidekiq] == :inline
       Sidekiq::Testing.inline!
-    elsif example.metadata[:type] == :acceptance
+    elsif example.metadata[:type] == :feature
       Sidekiq::Testing.inline!
     else
       Sidekiq::Testing.fake!
@@ -178,8 +178,6 @@ RSpec.configure do |config|
   end
 end
 ```
-When using Turnip, acceptance tests run with `:feature` and not `:acceptance`.
-
 Usage:
 
 ```ruby
@@ -215,7 +213,7 @@ config.around(:each) do |example|
     Sidekiq::Testing.fake!(&example)
   elsif example.metadata[:sidekiq] == :inline
     Sidekiq::Testing.inline!(&example)
-  elsif example.metadata[:type] == :acceptance
+  elsif example.metadata[:type] == :feature
     Sidekiq::Testing.inline!(&example)
   else
     Sidekiq::Testing.fake!(&example)
