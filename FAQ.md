@@ -136,15 +136,17 @@ bundle exec rerun --background --dir app,db,lib --pattern '{**/*.rb}' -- bundle 
 
 ## How do I cancel a Sidekiq job?
 
-Sidekiq does not provide this functionality as it's better for the application to do it.  You should implement something like this:
+Sidekiq does not provide this functionality; it's safer and better for the application to do it.  You should implement something like this:
 
 ```
 class MyWorker
   include Sidekiq::Worker
+
   def perform(args)
     return if cancelled?
     # do stuff
   end
+
   def cancelled?
     Sidekiq.redis {|c| c.exists("cancelled-#{jid}") }
   end
