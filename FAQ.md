@@ -133,3 +133,23 @@ It's super easy with the [rerun](https://github.com/alexch/rerun) gem:
 ```
 bundle exec rerun --background --dir app,db,lib --pattern '{**/*.rb}' -- bundle exec sidekiq --verbose
 ```
+
+## How do I cancel a Sidekiq job?
+
+Sidekiq does not provide this functionality as it's better for the application to do it.  You should implement something like this:
+
+```
+class MyWorker
+  include Sidekiq::Worker
+  def perform(args)
+    return if cancelled?
+    # do stuff
+  end
+  def cancelled?
+    Sidekiq.redis {|c| c.exists("cancelled-#{jid}") }
+  end
+  def self.cancel!(jid)
+    Sidekiq.redis {|c| c.setex("cancelled-#{jid}", 86400, 1) }
+  end
+end
+```
