@@ -138,7 +138,7 @@ bundle exec rerun --background --dir app,db,lib --pattern '{**/*.rb}' -- bundle 
 
 Sidekiq does not provide this functionality; it's safer and better for the application to do it.  You should implement something like this:
 
-```
+``` ruby
 class MyWorker
   include Sidekiq::Worker
 
@@ -150,6 +150,7 @@ class MyWorker
   def cancelled?
     Sidekiq.redis {|c| c.exists("cancelled-#{jid}") }
   end
+
   def self.cancel!(jid)
     Sidekiq.redis {|c| c.setex("cancelled-#{jid}", 86400, 1) }
   end
