@@ -27,6 +27,9 @@ Before version 3.0 Sidekiq will automatically configure itself to use Redis-to-G
 Starting from 3.0 version the built-in support for Redis-to-Go is removed, you'll need to set 
 `heroku config:set REDIS_PROVIDER=REDISTOGO_URL` env variable for it to work.
 
+Keep in mind that Heroku puts a hard limit of 10 seconds on a process restart and you cannot send
+a USR1 signal so restarting Sidekiq gracefully when running long running jobs is tough.  Sidekiq will push the unfinished jobs back to Redis; make sure your jobs are [idempotent](Best-Practices) so it can restart them when the process starts back up.
+
 See [this page](http://devcenter.heroku.com/articles/procfile) for more details about Procfiles, Foreman and Heroku.
 
 ## Daemonization
