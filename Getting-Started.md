@@ -24,6 +24,12 @@ Sidekiq makes every effort to make usage with modern Rails (3.0+) applications a
   ```ruby
   HardWorker.perform_async('bob', 5)
   ```
+  
+  You can also send a message to be processed in the future:
+
+  ```ruby
+  HardWorker.perform_in(5.minutes, 'bob', 5)
+  ```
 
   You can also send messages by calling the `delay` method on a class method:
 
