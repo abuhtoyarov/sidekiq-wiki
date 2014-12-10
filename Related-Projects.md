@@ -9,6 +9,9 @@ A number of gems provide additional Sidekiq functionality: (in alphabetical orde
 ### Benchmark
 * [**Sidekiq Benchmark**](https://github.com/kosmatov/sidekiq-benchmark): Adds benchmarking methods to Sidekiq workers, keeps metrics and adds tab to Web UI to let you browse them
 
+### Capistrano & Deployment
+* [**Sidekiq Capistrano**](https://github.com/seuros/capistrano-sidekiq): Sidekiq integration for Capistrano
+
 ### Execution ordering
 * [**Batsir**](https://github.com/jwkoelewijn/batsir): Batsir is an execution platform for stage based filter queue execution. It is based on the Pipes and Filters patterns, and makes it possible to create multiples Pipes and Filters (called Stages) that can be invoked asynchronously using so called inbound Acceptors. Acceptors are started automatically and will send a payload into the filter chain, after which the (possibly) transformed message will be processed by the so called outbound Notifiers. Notifiers can be used to asynchronously send a message to another stage, as long as corresponding inbound Acceptors have been configured.
 * [**Sidekiq Superworker**](https://github.com/socialpandas/sidekiq-superworker): Chain together Sidekiq workers in parallel, serial, and batch configurations using an expressive DSL.
