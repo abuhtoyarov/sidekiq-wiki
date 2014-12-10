@@ -49,7 +49,7 @@ class LessRetryableWorker
 end
 ```
 
-You can disable retry support for a particular worker:
+You can disable retry support for a particular worker.  Note with retry disabled, Sidekiq will not track or save **any** error data for the worker's jobs.
 
 ```ruby
 class NonRetryableWorker
