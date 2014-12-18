@@ -14,6 +14,10 @@ I'm sure you're awesome but I prefer to keep things fair and simple: everyone pa
 
 You lose access to the gem server and priority support.  You won't get any more updates or bug fixes and 'bundle install' won't work anymore.  You retain the right to run the version you have.
 
+## What if I don't have a credit card?
+
+I can also accept PayPal.  Email [support&#64;contribsys.com](support&#64;contribsys.com) for details.
+
 ## Can you transfer a license?
 
 Licenses are **not** transferrable to another company.  I will transfer the license from a user-specific email to a group email address (e.g. john_smith@example.com -> tech@example.com) but only for **the same domain**.  It is strongly recommended that you buy the license using a group email address so the license is not attached to any one employee's email address.
@@ -49,7 +53,7 @@ The Embedded license changes this paragraph to read:
 
 > You may redistribute the Software as part of Your own products.
 
-Your product must embed the Sidekiq Pro gem and not directly access the private Rubygems server when deployed.  Typically this is not a problem if you are using `bundle package`.  Email [proinfo&#64;sidekiq.org](mailto:proinfo%40sidekiq.org) if you have further licensing questions.
+Your product must embed the Sidekiq Pro gem and not directly access the private Rubygems server when deployed.  Typically this is not a problem if you are using `bundle package`.  Email [support&#64;contribsys.com](support&#64;contribsys.com) if you have further licensing questions.
 
 ## What if I find a bug?
 
@@ -64,4 +68,4 @@ Simply using gem 'sidekiq-pro' should require the necessary files, however you m
 
 ## Can I get a refund?
 
-Yes, up to two weeks after purchase.  Let me know the reason and maybe I can help but either way it's not a problem.  Email [prosupport&#64;sidekiq.org](mailto:prosupport%40sidekiq.org).
+Yes, up to two weeks after purchase.  Let me know the reason and maybe I can help but either way it's not a problem.  Email [support&#64;contribsys.com](mailto:support&#64;contribsys.com).
