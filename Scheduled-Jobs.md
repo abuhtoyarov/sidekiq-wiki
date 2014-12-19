@@ -19,7 +19,7 @@ every 1.day, :at => '12:01 pm' do
 end
 ```
 
-If you are worried about the overhead of booting your Rails app every minute, you can [create a stripped down job type](https://github.com/javan/whenever#define-your-own-job-types) that just knows how to push a job to Redis without booting Rails:
+If you are worried about the overhead of booting your Rails app to push jobs, you can [create a stripped down job type](https://github.com/javan/whenever#define-your-own-job-types) that just knows how to push a job to Redis without booting Rails:
 
 ```ruby
 #! /usr/bin/env ruby
