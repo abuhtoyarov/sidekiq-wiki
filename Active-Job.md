@@ -1,6 +1,6 @@
 ## Active Job Introduction
 
-Rails 4.2 introduced Active Job. Active Job is a standard interface for interacting with job runners. Active Job can be configured to work with Sidekiq. It should be noted that using Active Job will make some options of Sidekiq such as retry configuration, Backtracing, Connection Pooling, and other Sidekiq extensions unavailable. 
+Rails 4.2 introduced Active Job. Active Job is a standard interface for interacting with job runners. Active Job can be configured to work with Sidekiq. It should be noted that using Active Job will make some Sidekiq options such as retry configuration or saving backtraces unavailable. 
 
 ## Active Job Setup
 
@@ -38,7 +38,7 @@ Jobs can be added to the job queue from anywhere. We can add a job to the queue 
 ExampleJob.perform_later args
 ```
 
-At this point, sidekiq will run the job for us. If the job for some reason fails, sidekiq will keep on trying.
+At this point, Sidekiq will run the job for us. If the job for some reason fails, Sidekiq will retry as normal.
 
 ## Action Mailer
 
