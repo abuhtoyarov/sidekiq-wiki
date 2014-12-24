@@ -75,7 +75,8 @@ after 'deploy:starting', 'sidekiq:quiet'
 after 'deploy:reverted', 'sidekiq:restart'
 after 'deploy:published', 'sidekiq:restart'
 
-# See extra credit below
+# If you wish to use Inspeqtor to monitor Sidekiq
+# https://github.com/mperham/inspeqtor/wiki/Deployments
 namespace :inspeqtor do
   task :start do
     execute :sudo, :inspeqtorctl, :start, :deploy
