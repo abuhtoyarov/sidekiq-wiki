@@ -1,8 +1,8 @@
-The most common deployment scenario is using Capistrano to deploy Sidekiq to an Ubuntu server.  This page explains how to do this correctly.
+The most common deployment scenario is using Capistrano to deploy Sidekiq to an Ubuntu server.  This page explains how I would do this.
 
 ## Use Upstart
 
-Upstart is Ubuntu's init system which controls all critical system services.  When the machine reboots, Upstart will restart these services.  Assuming you want to start a single Sidekiq process, you'll use this script:
+Upstart is Ubuntu's init system which controls all critical system services.  When the machine reboots, Upstart will restart these services.  Services are configured in `/etc/init/*.conf` and controlled via `initctl <verb> <service>`.  Assuming you want to start a single Sidekiq process, you'll use this script:
 
 ```
 description "Sidekiq worker"
@@ -102,8 +102,6 @@ check service workers
   if memory:rss > 2g then alert, restart
   if cpu:user > 95% for 2 cycles then alert
 ```
-
-Note the capistrano integration with Inspeqtor so it doesn't alert you during the deploy when the process is restarting.
 
 ## That's it!
 
