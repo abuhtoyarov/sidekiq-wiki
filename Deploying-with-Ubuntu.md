@@ -56,10 +56,10 @@ Now that we have Sidekiq set up as a system service, we'll create some simple Ca
 namespace :sidekiq do
   task :quiet do
     # Horrible hack to get PID without having to use terrible PID files
-    execute "kill -USR1 $(sudo initctl status sidekiq | grep /running | awk '{print $NF}') || :"    
+    puts capture("kill -USR1 $(sudo initctl status sidekiq | grep /running | awk '{print $NF}') || :") 
   end
   task :restart do
-    execute "initctl restart sidekiq"
+    execute :initctl, :restart, :sidekiq
   end
 end
 
