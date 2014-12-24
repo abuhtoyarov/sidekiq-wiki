@@ -1,0 +1,69 @@
+The most common deployment scenario is using Capistrano to deploy Sidekiq to an Ubuntu server.  This page explains how to do this correctly.
+
+## Use Upstart
+
+Upstart is Ubuntu's init system which controls all critical system services.  When the machine reboots, Upstart will restart these services.  Assuming you want to start a single Sidekiq process, you'll use this script:
+
+```
+description "Sidekiq worker"
+start on runlevel [2345]
+stop on runlevel [06]
+
+# change to match your deployment user
+setuid deploy
+setgid deploy
+env HOME=/home/deploy
+
+# restart the process if it crashes
+respawn
+# respawn a max of 3 times within 30 seconds
+respawn limit 3 30
+
+script
+# this script runs in /bin/sh by default
+# respawn as bash so we can source in rbenv
+exec /bin/bash <<'EOT'
+  # Pick your poison :) Or none if you're using a system wide installed Ruby.
+  # rbenv
+  # source /home/apps/.bash_profile
+  # OR
+  # source /home/apps/.profile
+  # OR system:
+  # source /etc/profile.d/rbenv.sh
+  #
+  # rvm
+  # source /home/apps/.rvm/scripts/rvm
+
+  # Logs out to /var/log/upstart/sidekiq.log by default
+
+  cd /var/www/app
+  exec bin/sidekiq -e production
+EOT
+end script
+```
+
+The most complex part of that script is juggling whichever Ruby manager you want to use.  Save that script to `/etc/init/sidekiq.conf`.
+
+## Using Capistrano
+
+Now that we have Sidekiq set up as a system service, we'll create some simple Capistrano hooks to control the process as part of the deploy process.  We want to do two things:
+
+1. Send the USR1 signal at the very start of the deploy to tell Sidekiq to stop processing new jobs.  This allows the process to "quiet" down so it can terminated cleanly.
+2. Use Upstart to restart the process at the very end of the deploy so it picks up the new source code.
+
+```
+# For capistrano 3
+namespace :sidekiq do
+  task :quiet do
+    # Horrible hack to get PID without having to use terrible PID files
+    execute "kill -USR1 $(sudo initctl status sidekiq | grep /running | awk '{print $NF}') || :"    
+  end
+  task :restart do
+    execute "initctl restart sidekiq"
+  end
+end
+
+after 'deploy:starting', 'sidekiq:quiet'
+after 'deploy:reverted', 'sidekiq:restart'
+after 'deploy:published', 'sidekiq:restart'
+```
