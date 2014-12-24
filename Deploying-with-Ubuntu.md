@@ -74,6 +74,19 @@ end
 after 'deploy:starting', 'sidekiq:quiet'
 after 'deploy:reverted', 'sidekiq:restart'
 after 'deploy:published', 'sidekiq:restart'
+
+# See extra credit below
+namespace :inspeqtor do
+  task :start do
+    execute :sudo, :inspeqtorctl, :start, :deploy
+  end
+  task :finish do
+    execute :sudo, :inspeqtorctl, :finish, :deploy
+  end
+end
+
+before 'deploy:starting', 'inspeqtor:start'
+after 'deploy:finished', 'inspeqtor:finish'
 ```
 
 Note we're not using capistrano-sidekiq gem here.  capistrano-sidekiq is more full featured but also more complex and doesn't defer process control to Upstart, which I think is a bad idea.
@@ -82,13 +95,14 @@ Note we're not using capistrano-sidekiq gem here.  capistrano-sidekiq is more fu
 
 One problem with Upstart is that if Sidekiq crashes it doesn't notify you so you know there was a problem.  You can use [Inspeqtor](http://github.com/mperham/inspeqtor/wiki) to monitor your Sidekiq service to ensure it is stable, isn't leaking memory or consuming too much CPU, etc.  Here's an example script to monitor Sidekiq with Inspeqtor:
 
-
 ```
 # /etc/inspeqtor/services.d/sidekiq.inq
 check service sidekiq
   if memory:rss > 2g then alert, restart
   if cpu:user > 95% for 2 cycles then alert
 ```
+
+Note the capistrano integration with Inspeqtor so it doesn't alert you during the deploy when the process is restarting.
 
 ## That's it!
 
