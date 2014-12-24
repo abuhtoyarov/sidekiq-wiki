@@ -75,3 +75,7 @@ after 'deploy:starting', 'sidekiq:quiet'
 after 'deploy:reverted', 'sidekiq:restart'
 after 'deploy:published', 'sidekiq:restart'
 ```
+
+## That's it!
+
+Now you should be able to run `cap production deploy` to update your site and have Sidekiq restarted as part of the [normal deploy flow](http://capistranorb.com/documentation/getting-started/flow/).
