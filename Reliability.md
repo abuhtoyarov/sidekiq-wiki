@@ -110,4 +110,4 @@ You can activate "reliable push" in your sidekiq initializer:
 require 'sidekiq/pro/reliable_push' unless Rails.env.test?
 ```
 
-You don't want reliable push during testing because you don't want it to swallow unexpected errors.
+You don't want reliable push during testing because you don't want it to swallow unexpected errors and cause your test suite to pass despite problems.
