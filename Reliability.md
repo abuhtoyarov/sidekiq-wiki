@@ -8,7 +8,8 @@ There are two aspects of reliability with Sidekiq and Redis:
 TL;DR To use the Reliability features in Sidekiq Pro, add this to your initializer:
 
 ```
-require 'sidekiq/pro/reliable_push'
+require 'sidekiq/pro/reliable_push' unless Rails.env.test?
+
 Sidekiq.configure_server do |config|
   require 'sidekiq/pro/reliable_fetch'
 end
@@ -106,5 +107,7 @@ You can activate "reliable push" in your sidekiq initializer:
 ```ruby
 # This should not go in a Sidekiq.configure_{client,server} block
 # since it should always be activated no matter which environment.
-require 'sidekiq/pro/reliable_push'
+require 'sidekiq/pro/reliable_push' unless Rails.env.test?
 ```
+
+You don't want reliable push during testing because you don't want it to swallow unexpected errors.
