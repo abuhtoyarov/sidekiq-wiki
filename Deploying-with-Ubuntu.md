@@ -42,7 +42,7 @@ EOT
 end script
 ```
 
-The most complex part of that script is juggling whichever Ruby manager you want to use.  Edit the user, directory, etc as necessary and save the script to `/etc/init/sidekiq.conf`.  If you need multiple processes, you can create multiple copies with some naming scheme of your choice.  Run `initctl start sidekiq` and verify the process starts up and works.  Log output will go to `/var/log/upstart/sidekiq.log`; check it for error messages.  `initctl status sidekiq` will give you the current PID.
+The most complex part of that script is juggling whichever Ruby manager you want to use.  Edit the user, directory, etc as necessary and save the script to `/etc/init/workers.conf`.  If you need multiple processes, you can create multiple copies with some naming scheme of your choice.  Run `initctl start workers` and verify the process starts up and works.  Log output will go to `/var/log/upstart/workers.log`; check it for error messages.  `initctl status workers` will give you the current PID.
 
 ## Set up `sudo`
 
@@ -64,10 +64,10 @@ Now that we have Sidekiq set up and running as a system service, we'll create so
 namespace :sidekiq do
   task :quiet do
     # Horrible hack to get PID without having to use terrible PID files
-    puts capture("kill -USR1 $(sudo initctl status sidekiq | grep /running | awk '{print $NF}') || :") 
+    puts capture("kill -USR1 $(sudo initctl status workers | grep /running | awk '{print $NF}') || :") 
   end
   task :restart do
-    execute :sudo, :initctl, :restart, :sidekiq
+    execute :sudo, :initctl, :restart, :workers
   end
 end
 
@@ -97,8 +97,8 @@ Note we're not using capistrano-sidekiq gem here.  capistrano-sidekiq is more fu
 One problem with Upstart is that if Sidekiq crashes it doesn't notify you so you know there was a problem.  You can use [Inspeqtor](http://github.com/mperham/inspeqtor/wiki) to monitor your Sidekiq service to ensure it is stable, isn't leaking memory or consuming too much CPU, etc.  Here's an example script to monitor Sidekiq with Inspeqtor:
 
 ```
-# /etc/inspeqtor/services.d/sidekiq.inq
-check service sidekiq
+# /etc/inspeqtor/services.d/workers.inq
+check service workers
   if memory:rss > 2g then alert, restart
   if cpu:user > 95% for 2 cycles then alert
 ```
