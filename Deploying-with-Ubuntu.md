@@ -42,11 +42,19 @@ EOT
 end script
 ```
 
-The most complex part of that script is juggling whichever Ruby manager you want to use.  Save that script to `/etc/init/sidekiq.conf`.
+The most complex part of that script is juggling whichever Ruby manager you want to use.  Edit the user, directory, etc as necessary and save the script to `/etc/init/sidekiq.conf`.  If you need multiple processes, you can create multiple copies with some naming scheme of your choice.  Run `initctl start sidekiq` and verify the process starts up and works.  Log output will go to `/var/log/upstart/sidekiq.log`; check it for error messages.  `initctl status sidekiq` will give you the current PID.
+
+## Set up `sudo`
+
+Make sure your deploy user has sudo access to initctl.  Upstart is poorly designed in that you must have root credentials to do anything with it so we'll need sudo.  Add `deploy` to the sudo group:
+
+```
+usermod -a -G sudo deploy
+```
 
 ## Using Capistrano
 
-Now that we have Sidekiq set up as a system service, we'll create some simple Capistrano hooks to control the process as part of the deploy process.  We want to do two things:
+Now that we have Sidekiq set up and running as a system service, we'll create some simple Capistrano hooks to control the process as part of the deploy process.  We want to do two things:
 
 1. Send the USR1 signal at the very start of the deploy to tell Sidekiq to stop processing new jobs.  This allows the process to "quiet" down so it can terminated cleanly.
 2. Use Upstart to restart the process at the very end of the deploy so it picks up the new source code.
@@ -59,7 +67,7 @@ namespace :sidekiq do
     puts capture("kill -USR1 $(sudo initctl status sidekiq | grep /running | awk '{print $NF}') || :") 
   end
   task :restart do
-    execute :initctl, :restart, :sidekiq
+    execute :sudo, :initctl, :restart, :sidekiq
   end
 end
 
