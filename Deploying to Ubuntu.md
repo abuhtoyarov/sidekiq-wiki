@@ -1,6 +1,8 @@
-The most common deployment scenario is using Capistrano to deploy Sidekiq to an Ubuntu server.  This page explains how I would do this.
+The most common deployment scenario is using Capistrano to deploy Sidekiq to an Ubuntu server.  This page explains how I would do this.  Note these directions will 99% work for CentOS 6.x too.
 
-## Use Upstart
+NOTE: If you come across a typo, feel free to click Edit and fix it.  This is community documentation.
+
+## Using Upstart
 
 Upstart is Ubuntu's init system which controls all critical system services.  When the machine reboots, Upstart will restart these services.  Services are configured in `/etc/init/*.conf` and controlled via `initctl <verb> <service>`.  Assuming you want to start a single Sidekiq process, you'll use this script:
 
@@ -34,9 +36,7 @@ exec /bin/bash <<'EOT'
   # rvm
   # source /home/apps/.rvm/scripts/rvm
 
-  # Logs out to /var/log/upstart/sidekiq.log by default
-
-  cd /var/www/app
+  cd /YOUR_APPS_ROOT_DIR
   exec bin/sidekiq -e production
 EOT
 end script
@@ -79,10 +79,10 @@ after 'deploy:published', 'sidekiq:restart'
 # https://github.com/mperham/inspeqtor/wiki/Deployments
 namespace :inspeqtor do
   task :start do
-    execute :sudo, :inspeqtorctl, :start, :deploy
+    execute :inspeqtorctl, :start, :deploy
   end
   task :finish do
-    execute :sudo, :inspeqtorctl, :finish, :deploy
+    execute :inspeqtorctl, :finish, :deploy
   end
 end
 
@@ -101,6 +101,12 @@ One problem with Upstart is that if Sidekiq crashes it doesn't notify you so you
 check service workers
   if memory:rss > 2g then alert, restart
   if cpu:user > 95% for 2 cycles then alert
+```
+
+Add your deploy user to the `adm` group so it can control Inspeqtor without sudo.
+
+```
+usermod -a -G adm deploy
 ```
 
 ## That's it!
