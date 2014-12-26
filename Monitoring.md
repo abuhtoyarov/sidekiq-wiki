@@ -13,7 +13,7 @@ Add `sinatra` (and `sprockets` if you are on Rails 3.0) to your Gemfile
 
 ```ruby
 # if you require 'sinatra' you get the DSL extended to Object
-gem 'sinatra', '>= 1.3.0', :require => nil
+gem 'sinatra', :require => nil
 ```
 
 Add the following to your `config/routes.rb`:
