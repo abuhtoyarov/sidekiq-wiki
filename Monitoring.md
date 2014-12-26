@@ -249,7 +249,7 @@ Now when you hit http://example.com/queue-latency, the body of the response will
 
 ## Using the built-in dashboard
 
-Sidekiq provides a JSON formatted dashboard at [http://example.com/sidekiq/dashboard/stats](http://example.com/sidekiq/dashboard/stats). You get this :
+Sidekiq provides a JSON formatted dashboard at `/dashboard/stats`. You get this :
 
 ```json
 {
