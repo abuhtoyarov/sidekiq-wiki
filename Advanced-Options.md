@@ -104,6 +104,17 @@ production:
   pool: 25
 ```
 
+## Namespaces
+Sidekiq supports namespacing, which will prefix all it's keys in redis with the namespace you specify. This can be useful if you use your redis instance for more than Sidekiq, or with multiple sidekiq clusters performing different jobs.
+
+```ruby
+Sidekiq.configure_client do |config|
+  config.redis = {url: ENV.fetch("REDIS_URL", "redis://localhost/0"), namespace: "background-cluster"}
+end
+```
+
+If you are running multiple sidekiq workers under different namespaces, the [[sidekiq_namespaced|https://github.com/alexbartlow/sidekiq_namespaced]] gem provides a simple method for working with multiple namespaces (eg. cross-namespace job posting, building a unified dashboard.)
+
 ### Heroku
 
 If you're running on [Heroku](http://heroku.com), you can't rely on the `config/database.yml` as that platform relies on the `DATABASE_URL` environment variable to determine the database connection configuration. Heroku overwrites the `database.yml` during slug compilation so that it reads from `DATABASE_URL`. 
