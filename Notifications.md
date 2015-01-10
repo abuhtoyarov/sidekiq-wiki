@@ -1,10 +1,18 @@
-Sidekiq can optionally send notifications when a Batch is complete.  **A batch is complete when all of its jobs have executed once.**  If a batch has five jobs and four finish successfully and one raises an error, that batch is considered complete, even though that one job might be retried for the next few days.
+Sidekiq can optionally send notifications when a Batch is complete or successful.  If a batch has five jobs and four finish successfully and one raises an error, that batch is considered complete, even though that one job might be retried for the next few days.
+
+Starting in Sidekiq Pro 2.0, if you want to use the notifications that come built into Sidekiq Pro, require them in your initializer:
+
+```ruby
+require 'sidekiq/pro/notifications'
+```
+
+Then pass the notification class in the `on(event)` call:
 
 ```ruby
 batch = Sidekiq::Batch.new
 batch.on(:complete, Sidekiq::Notifications::Campfire)
 batch.on(:complete, Sidekiq::Notifications::Email, :to => 'bob@example.org')
-batch.on(:complete, Sidekiq::Notifications::Webhook, url: 'https://acmecorp.com/batch/done')
+batch.on(:success, Sidekiq::Notifications::Webhook, url: 'https://acmecorp.com/batch/done')
 batch.jobs do
   # you can mix and match workers as necessary
   10.times do |idx|
@@ -14,11 +22,11 @@ batch.jobs do
 end
 ```
 
-This will ping Campfire, send an email to bob@example.org and POST a JSON payload to a URL when a batch is complete.
+This will ping Campfire and send an email to bob@example.org when the batch is complete and POST a JSON payload to a URL when the batch is successful.
 
 # Configuration
 
-Global notification configuration can be done in an initializer:
+Global notification configuration should be done in your initializer:
 
 ```ruby
 Sidekiq.configure_server do |config|
