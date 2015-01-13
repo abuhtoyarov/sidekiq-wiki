@@ -49,22 +49,6 @@ batch.expires_in 2.weeks
 
 You may extend batch expiration up to 30 days.
 
-### Race Condition
-
-**NOTE: this has been fixed as of Sidekiq Pro 1.8.0** The `jobs` method has a race condition: as it executes and sends jobs to Redis, Sidekiq will immediately start working on those jobs.  If Sidekiq finishes all outstanding jobs before the `jobs` method has created all of them, you can get premature complete/success notifications.  For instance:
-
-```ruby
-b.jobs do
-  SomeWorker.perform_async(1)
-  sleep 1
-  # Uh oh, Sidekiq has finished all outstanding batch jobs
-  # and fires the complete message!
-  SomeWorker.perform_async(2)
-end
-```
-
-If you find your `jobs` method can't push jobs to Redis fast enough, you can use [Sidekiq::Client.push_bulk](https://github.com/mperham/sidekiq/blob/master/lib/sidekiq/client.rb#L86) to gather all necessary jobs and then push them all at once to Redis.
-
 ## Status
 
 To fetch the status for a Batch programmatically, you use `Sidekiq::Batch::Status`:
