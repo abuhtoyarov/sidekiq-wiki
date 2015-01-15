@@ -124,7 +124,7 @@ Remote control can be useful in situations where signals are not supported: Wind
 
 ## Workers
 
-Programmatic access to the current active worker set.
+Programmatic access to the current active worker set for all Sidekiq processes.  A 'worker' is defined as a thread currently processing a job.
 
 **WARNING:**
 
