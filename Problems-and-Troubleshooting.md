@@ -156,6 +156,10 @@ Since 2.9.0, Sidekiq assumes you don't touch redis until the app is booted and f
 
 Often this is due to an old, left-over Sidekiq process that is still running.  Make sure old processes are killed.
 
+## Why isn't Sidekiq using all of the available cores?
+
+Each Sidekiq process running on MRI will only use one core, regardless of the number of threads. To get the benefit of multiple cores, you should run several Sidekiq processes with a lower concurrency setting.
+
 # Sinatra 
 
 Be sure to boot the gems in your application by adding:
