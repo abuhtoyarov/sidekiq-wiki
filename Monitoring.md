@@ -112,6 +112,17 @@ constraints lambda {|request| AuthConstraint.admin?(request) } do
 end
 ```
 
+#### Rails HTTP Basic Auth from Routes
+
+```ruby
+# config/routes.rb
+require "sidekiq/web"
+Sidekiq::Web.use Rack::Auth::Basic do |username, password|
+  username == ENV["SIDEKIQ_USERNAME"] && password == ENV["SIDEKIQ_PASSWORD"]
+end if Rails.env.production?
+mount Sidekiq::Web, at: "/sidekiq"
+```
+
 # Standalone
 
 Here's an example `config.ru` for booting Sidekiq::Web in your choice of Rack server:
