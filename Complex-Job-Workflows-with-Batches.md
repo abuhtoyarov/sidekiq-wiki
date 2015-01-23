@@ -65,7 +65,7 @@ class ImageUploader
     batch.on(:success, self, 'pid' => product.id)
     batch.jobs do
       image_ids.each do |image_id|
-        class.perform_async(image_id)
+        perform_async(image_id)
       end
     end
   end
