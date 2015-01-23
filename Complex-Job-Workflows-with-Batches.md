@@ -29,9 +29,9 @@ class ProductImageUploader
     s3_upload(data_for_image(image_id))
   end
 
-  def upload(product, image_ids)
+  def self.upload(product, image_ids)
     image_ids.each do |image_id|
-      class.perform_async(image_id)
+      perform_async(image_id)
     end
     # Can't do this here!
     #product.mark_visible!
