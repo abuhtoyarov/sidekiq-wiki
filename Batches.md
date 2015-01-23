@@ -160,7 +160,7 @@ class MyWorker
   include Sidekiq::Worker
 
   def perform
-    return if !batch.valid?(jid)
+    return unless batch.valid?(jid)
     # do actual work
   end
 end
