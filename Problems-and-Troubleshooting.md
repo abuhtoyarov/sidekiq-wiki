@@ -40,7 +40,7 @@ Use the TTIN signal to get a dump of stack traces from all Threads.
 
 Complete Sidekiq lockups are often caused by one of two things:
 
-1. A DNS lookup hanging.  Use `require 'resolv-replace'` to fix this.
+1. A DNS lookup hanging.  Put `require 'resolv-replace'` in your initializer to fix this.
 2. A 3rd party HTTP call hanging on connection.  Set `Net::HTTP`'s `open_timeout` option to ensure your worker doesn't hang forever waiting for the server to respond.
 
 ## ActiveRecord
