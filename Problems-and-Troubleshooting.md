@@ -142,6 +142,7 @@ The solution is to get more memory or optimize your workers.  See Memory Bloat b
 
 Only two things can cause a Ruby VM to crash: a VM bug or a native gem bug.  Sidekiq is pure Ruby and cannot crash the Ruby VM on its own.  A couple of notes:
 
+* Ruby can have a bug - make sure you are running the latest Ruby version
 * native gem bugs can cause crashes - **make sure you are running the latest version of all native gems so you have the latest fixes**
 * every time the Sidekiq process crashes, any messages being processed are lost.  You can avoid this with Sidekiq Pro's reliable fetch feature.
 
