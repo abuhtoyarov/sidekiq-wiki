@@ -38,7 +38,10 @@ Well-factored code is typically thread-safe without any changes.  Always prefer 
 
 Use the TTIN signal to get a dump of stack traces from all Threads.
 
-Ruby 2.0 has proven to be more stable than Ruby 1.9 and solve lockups for several people.  Give it a shot if you are on Ruby 1.9.
+Complete Sidekiq lockups are often caused by one of two things:
+
+1. A DNS lookup hanging.  Use `require 'resolv-replace'` to fix this.
+2. A 3rd party HTTP call hanging on connection.  Set `Net::HTTP`'s `open_timeout` option to ensure your worker doesn't hang forever waiting for the server to respond.
 
 ## ActiveRecord
 
