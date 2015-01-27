@@ -36,7 +36,7 @@ Well-factored code is typically thread-safe without any changes.  Always prefer 
 
 ## Sidekiq locking up
 
-Use the [TTIN signal](Signals) to get a dump of stack traces from all Threads.
+Use the [TTIN signal](Signals) to get a dump of stack traces from all Threads output to the log file.  This should tell you if all worker threads are blocked at the same location.
 
 Complete Sidekiq lockups are often caused by one of two things:
 
