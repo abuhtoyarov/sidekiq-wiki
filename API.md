@@ -43,7 +43,7 @@ Calculate the latency (in seconds) of a queue (now - when the oldest job was enq
 14.5
 ```
 
-Find a job by JID (WARNING: this is very inefficient!)
+Find a job by JID (WARNING: this is very inefficient if your queue is big!)
 
 ```
 > Sidekiq::Queue.new.find_job(somejid)
