@@ -1,6 +1,6 @@
 Follow these rules to improve your Sidekiq experience:
 
-## 1. Make your jobs input small and simple
+## 1. Make your job's input small and simple
 
 Sidekiq persists the arguments to `perform_async` to Redis.  I see a lot of people do this:
 
@@ -9,7 +9,7 @@ quote = Quote.find(quote_id)
 SomeWorker.perform_async(quote)
 ```
 
-What you are doing here is serializing the entire Quote object.  What if your queue backs up and that quote object changes in the meantime?  **Don't save state to Sidekiq, save simple identifiers**.  Look up the objects once you actually need them in your perform method.
+What you are doing here is serializing the entire Quote object to Redis.  What if your queue backs up and that quote object changes in the meantime?  **Don't save state to Sidekiq, save simple identifiers**.  Look up the objects once you actually need them in your perform method.
 
 ```ruby
 SomeWorker.perform_async(quote_id)
@@ -17,7 +17,7 @@ SomeWorker.perform_async(quote_id)
 
 The arguments you pass to `perform_async` **must** be composed of simple JSON datatypes: string, integer, float, boolean, null, array and hash.  The Sidekiq client API uses `JSON.dump` to send the data to Redis.  The Sidekiq server pulls that JSON data from Redis and uses `JSON.load` to convert the data back into Ruby types to pass to your perform method.  Don't pass symbols, named parameters or complex Ruby objects (like Date or Time!) as those will not survive the dump/load round trip correctly.
 
-## 2. Make your jobs idempotent and transactional
+## 2. Make your job idempotent and transactional
 
 [Idempotency](https://en.wikipedia.org/wiki/Idempotence) means that your job can safely execute multiple times.  For instance, with the error retry functionality, your job might be half-processed, throw an error, and then be re-executed over and over until it successfully completes.  Let's say you have a job which voids a credit card transaction and emails the user to let them know the charge has been refunded:
 
