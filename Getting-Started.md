@@ -8,7 +8,7 @@ Sidekiq makes every effort to make usage with modern Rails (3.0+) applications a
   gem 'sidekiq'
   ```
 
-2. Add a worker in `app/workers` to process messages asynchronously:
+2. Add a worker in `app/workers` to process jobs asynchronously:
 
   ```ruby
   class HardWorker
@@ -19,25 +19,25 @@ Sidekiq makes every effort to make usage with modern Rails (3.0+) applications a
   end
   ```
 
-4. Send a message to be processed asynchronously:
+4. Create a job to be processed asynchronously:
 
   ```ruby
   HardWorker.perform_async('bob', 5)
   ```
   
-  You can also send a message to be processed in the future:
+  You can also create a job to be processed in the future:
 
   ```ruby
   HardWorker.perform_in(5.minutes, 'bob', 5)
   ```
 
-  You can also send messages by calling the `delay` method on a class method:
+  You can also create jobs by calling the `delay` method on a class method:
 
   ```ruby
   User.delay.do_some_stuff(current_user.id, 20)
   ```
 
-5. Start sidekiq from the root of your Rails application so the message will be processed:
+5. Start sidekiq from the root of your Rails application so the jobs will be processed:
 
   ```
   bundle exec sidekiq
