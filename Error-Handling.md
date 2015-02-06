@@ -112,3 +112,7 @@ As of Sidekiq 3.3.2, you can change the maximum number of jobs in the DJQ or the
 ## Process Crashes
 
 If the Sidekiq process segfaults or crashes the Ruby VM, any jobs that were being processed are lost.  [Sidekiq Pro](http://sidekiq.org/pro) offers a [reliable queueing](Reliability) feature which does not lose those jobs.
+
+## No More Bike Shedding
+
+Sidekiq's retry mechanism is a set of best practices but many people have suggested various knobs and options to tweak in order to handle their own edge case.  This way lies madness.  Design your code to work well with Sidekiq's retry mechanism as it exists today or fork the RetryJobs middleware and add your own logic.  I'm no longer accepting any functional changes to the retry mechanism unless you make an **extremely** compelling case for why Sidekiq's thousands of users would want that change.
