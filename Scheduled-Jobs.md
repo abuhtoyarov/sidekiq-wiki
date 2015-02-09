@@ -54,3 +54,5 @@ end
 ```
 
 This means **each** Sidekiq process checks every 15 seconds.  If you have 15 Sidekiq processes, you'll be checking on average every second and this is way too often.  If you do not set `poll_interval`, Sidekiq will automatically adjust the poll interval to ensure that your entire set of Sidekiq processes checks every 15 seconds on average.  Override the default `poll_interval` at your own peril.
+
+Example: if you have 20 Sidekiq processes and want to check every 5 seconds, you'd set the `poll_interval` to 100.
