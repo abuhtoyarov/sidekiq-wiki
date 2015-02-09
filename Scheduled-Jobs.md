@@ -37,6 +37,7 @@ And then in your whenever `config/schedule.rb`:
 
 ```ruby
 job_type :job, "cd :path && :environment_variable=:environment bundle exec script/sidekiq_pusher.rb :task :output"
+
 every 1.day, :at => '12:01 pm' do
   job 'Warehouse::FtpPull'
 end
@@ -52,4 +53,4 @@ Sidekiq.configure_server do |config|
 end
 ```
 
-This means **each** Sidekiq process checks every 15 seconds.  If you have 15 Sidekiq processes, you'll be checking on average every second and this is way too often.  Internally Sidekiq will adjust `poll_interval` to ensure that an entire set of Sidekiq processes only checks every 15 seconds on average.  Override the default `poll_interval` at your own peril.
+This means **each** Sidekiq process checks every 15 seconds.  If you have 15 Sidekiq processes, you'll be checking on average every second and this is way too often.  If you do not set `poll_interval`, Sidekiq will automatically adjust the poll interval to ensure that your entire set of Sidekiq processes checks every 15 seconds on average.  Override the default `poll_interval` at your own peril.
