@@ -75,3 +75,7 @@ New syntax to send delayed message through Active Job:
 UserMailer.welcome_email(@user).deliver_later!(wait: 1.hour)
 UserMailer.welcome_email(@user).deliver_later!(wait_until: 10.hours.from_now)
 ```
+
+## Limitations
+
+Active Job cannot configure any Sidekiq-specific options, including `retry`.
