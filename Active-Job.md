@@ -78,4 +78,37 @@ UserMailer.welcome_email(@user).deliver_later!(wait_until: 10.hours.from_now)
 
 ## Limitations
 
-Active Job cannot configure any Sidekiq-specific options, including `retry`.
+ActiveJob cannot configure any Sidekiq-specific options, including `retry`.
+
+GlobalID, which ActiveJob uses, allows serializing full ActiveRecord objects as an argument to `#perform`, so that
+
+```ruby
+def perform(user_id)
+  user = User.find(user_id)
+  user.send_welcome_email!
+end
+```
+
+can be replaced with
+
+```ruby
+def perform(user)
+  user.send_welcome_email!
+end
+```
+
+Unfortunately this means that if the `User` record is deleted after the job is enqueued but before the `perform` method is called, exception handling is different. With regular Sidekiq, you could handle this with
+
+```ruby
+def perform(user_id)
+  user = User.find_by(id: user_id)
+
+  if user
+    user.send_welcome_email!
+  else
+    # handle a deleted user record
+  end
+end
+```
+
+With `ActiveJob`, the `perform(user)` will instead `raise` for a missing record exception as part of deserializing the `User` instance.
