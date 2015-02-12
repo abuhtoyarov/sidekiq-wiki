@@ -91,7 +91,7 @@ config.action_dispatch.x_sendfile_header = 'X-Accel-Redirect'
 ```
 Heroku uses Nginx to server up static assets so it needs this specific x_sendfile_header to serve the Sidekiq assets correctly.
 
-## How do I push a job to Sidekiq without Ruby?
+## How do I push a job to Sidekiq without Rails?
 
 If you are integrating two different systems, you might want to kick off a job without the benefit of the Sidekiq client API.  The Sidekiq message format is quite simple and stable: it's just a Hash in JSON format.  Here's the bare bones way to do it in Ruby; you can translate to the language of your choice.  Remember to adjust or remove the namespace as necessary. A unique identifier must be generated and provided for the job id.
 
