@@ -18,7 +18,7 @@ Sidekiq will reopen all logfiles that have been rotated using `logrotate` (witho
 
 ## TERM
 
-TERM signals that Sidekiq should shut down within the `-t` timeout option.  Any workers that do not finish within the timeout are forcefully terminated and their messages are pushed back to Redis to be executed again when Sidekiq starts up.  The timeout defaults to 8 seconds since all Heroku processes must exit within 10 seconds.
+TERM signals that Sidekiq should shut down within the `-t` timeout option given at start-up.  It will stop accepting new work, but continue working on current messages (as with USR1).  Any workers that do not finish within the timeout are forcefully terminated and their messages are pushed back to Redis to be executed again when Sidekiq starts up.  The timeout defaults to 8 seconds since all Heroku processes must exit within 10 seconds.
 
 ## Capistrano
 
