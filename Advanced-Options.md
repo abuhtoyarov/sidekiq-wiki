@@ -106,11 +106,17 @@ production:
 
 ### Heroku
 
+#### Rails 4.1 and newer
+
+As of Rails 4.1, the [`config/database.yml` file will be merged with the `DATABASE_URL`](https://devcenter.heroku.com/changelog-items/426) environment variable. With that change, Heroku stopped generating a custom `config/database.yml` file for you. Use the `config/database.yml` file for custom configuration.
+
+#### Rails 4.0 and older
+
 If you're running on [Heroku](http://heroku.com), you can't rely on the `config/database.yml` as that platform relies on the `DATABASE_URL` environment variable to determine the database connection configuration. Heroku overwrites the `database.yml` during slug compilation so that it reads from `DATABASE_URL`. 
 
 See [Heroku Concurrency and DB Connections](https://devcenter.heroku.com/articles/concurrency-and-database-connections) for Active Record connection pool configuration on Heroku.
 
-#### Rails 3.2 and newer
+##### Rails 3.2 and newer
 
 As of Rails 3.2, `ActiveRecord`'s initialization code will _prefer_ a `DATABASE_URL` over the `database.yml` file. (See [Issue #503](https://github.com/mperham/sidekiq/issues/503#issuecomment-11862427) for a more complete explanation.) You can set a custom connection pool size for the Sidekiq server process via:
 
@@ -128,7 +134,7 @@ end
 
 When we detect a `DATABASE_URL` environment variable we tack the new pool size onto it (this __only__ affects the current process's environment variable). Then we force `ActiveRecord::Base` to re-establish a new connection with the database using the new pool size.
 
-#### Rails 3.1 and older
+##### Rails 3.1 and older
 
 If you're running an older (before 3.2) version of Rails you'll need to _hack_ your `DATABASE_URL` environment variable so that the pool size is properly set when Heroku generates the new `database.yml` file:
 
