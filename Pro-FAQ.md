@@ -14,10 +14,6 @@ I'm sure you're awesome but I prefer to keep things fair and simple: everyone pa
 
 You lose access to the gem server and priority support.  You won't get any more updates or bug fixes and 'bundle install' won't work anymore.
 
-## What if I don't have a credit card?
-
-I can also accept PayPal.  Email [support&#64;contribsys.com](support&#64;contribsys.com) for details.
-
 ## What is the license?
 
 See [COMM-LICENSE](https://github.com/mperham/sidekiq/blob/master/COMM-LICENSE) in the root of the Sidekiq repo.
