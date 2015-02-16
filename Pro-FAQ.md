@@ -37,9 +37,7 @@ Here's some examples:
 
 ## What is the buying process?
 
-Click the [Buy Now](http://sidekiq.org/pro) button and put in your info.  Your license will be associated with the email address you use.  I'll generate your download URL and email it to you within 24 hours.
-
-You'll receive a confirmation email upon purchase which can be used as an invoice/receipt.
+Click the [Buy Now](http://sidekiq.org/pro) button and put in your info.  Your license will be associated with the email address you use.  You'll receive a confirmation email upon purchase which can be used as an invoice/receipt.
 
 ## Can I embed Sidekiq Pro in an appliance or product that I sell?
 
