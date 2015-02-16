@@ -12,7 +12,7 @@ I'm sure you're awesome but I prefer to keep things fair and simple: everyone pa
 
 ## What happens if my subscription lapses?
 
-You lose access to the gem server and priority support.  You won't get any more updates or bug fixes and 'bundle install' won't work anymore.  You retain the right to run the version you have.
+You lose access to the gem server and priority support.  You won't get any more updates or bug fixes and 'bundle install' won't work anymore.
 
 ## What if I don't have a credit card?
 
