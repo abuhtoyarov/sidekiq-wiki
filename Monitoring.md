@@ -59,8 +59,8 @@ end
 # lib/admin_constraint.rb
 class AdminConstraint
   def matches?(request)
-    return false unless request.cookies['user_credentials'].present?
-    user = User.find_by_persistence_token(request.cookies['user_credentials'].split(':')[0])
+    return false unless request.cookie_jar['user_credentials'].present?
+    user = User.find_by_persistence_token(request.cookie_jar['user_credentials'].split(':')[0])
     user && user.admin?
   end
 end
@@ -95,7 +95,7 @@ mount Sidekiq::Web => '/sidekiq', :constraints => AdminConstraint.new
 ```ruby
 class AuthConstraint
   def self.admin?(request)
-    return false unless (cookie = request.cookies['auth'])
+    return false unless (cookie = request.cookie_jar['auth'])
 
     Rails.cache.fetch(cookie['user'], :expires_in => 1.minute) do
       auth_data = JSON.parse(Base64.decode64(cookie['data']))
