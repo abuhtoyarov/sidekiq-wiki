@@ -18,6 +18,10 @@ You lose access to the gem server and priority support.  You won't get any more 
 
 I can also accept PayPal.  Email [support&#64;contribsys.com](support&#64;contribsys.com) for details.
 
+## What is the license?
+
+See [COMM-LICENSE](https://github.com/mperham/sidekiq/blob/master/COMM-LICENSE) in the root of the Sidekiq repo.
+
 ## Can you transfer a license?
 
 Licenses are **not** transferrable to another company.  I will transfer the license from a user-specific email to a group email address (e.g. john_smith@example.com -> tech@example.com) but only for **the same domain**.  It is strongly recommended that you buy the license using a group email address so the license is not attached to any one employee's email address.
