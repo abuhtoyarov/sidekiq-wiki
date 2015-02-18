@@ -12,7 +12,7 @@ I'm sure you're awesome but I prefer to keep things fair and simple: everyone pa
 
 ## What happens if my subscription lapses?
 
-You lose access to the gem server and priority support.  You won't get any more updates or bug fixes and 'bundle install' won't work anymore.
+You must have a subscription to run Sidekiq Pro.  After a grace period, you'll lose access to the gem server and priority support.  You won't get any more updates or bug fixes and 'bundle install' won't work anymore.
 
 ## What is the license?
 
