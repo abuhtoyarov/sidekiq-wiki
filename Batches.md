@@ -162,3 +162,5 @@ bs.each do |status|
   puts status.bid
 end
 ```
+
+Keep in mind that Batches are deleted from Redis the millisecond they are successful so BatchSet will contain only current Batches with outstanding jobs.
