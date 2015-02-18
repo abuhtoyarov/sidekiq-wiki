@@ -151,3 +151,14 @@ class MyWorker
   end
 end
 ```
+
+## API
+
+You can iterate through all known Batches, getting a `Sidekiq::Batch::Status` for each entry:
+
+```ruby
+bs = Sidekiq::BatchSet.new
+bs.each do |status|
+  puts status.bid
+end
+```
