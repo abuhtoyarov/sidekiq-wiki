@@ -9,17 +9,16 @@ At The Clymb, we upload a lot of Excel spreadsheets to load data into our databa
 This is what **batches** allow you to do!
 
 ```ruby
-
 batch = Sidekiq::Batch.new
 batch.description = "Batch description (this is optional)"
-batch.notify(:email, :to => 'me@example.org')
+batch.on(:success, MyCallback, :to => user.email)
 batch.jobs do
   rows.each { |row| RowWorker.perform_async(row) }
 end
 puts "Just started Batch #{batch.bid}"
 ```
 
-Here we've created a new Batch, told it to notify us via email when it's complete and then filled it with jobs to perform.  The `bid`, or Batch ID, is the unique identifier for a Batch.
+Here we've created a new Batch, told it to fire a callback when all jobs are successful and then filled it with jobs to perform.  The `bid`, or Batch ID, is the unique identifier for a Batch.
 
 You can dynamically add jobs to a batch from within an executing job:
 
@@ -27,27 +26,15 @@ You can dynamically add jobs to a batch from within an executing job:
 class SomeWorker
   include Sidekiq::Worker
   def perform(...)
-    b = Sidekiq::Batch.new(bid)
-    b.jobs do
+    puts "Working within batch #{bid}"
+    batch.jobs do
       # add more jobs
     end
   end
 end
 ```
 
-`bid` is a method on Sidekiq::Worker that gives access to the Batch ID associated to the job.
-
-## Watch Out!
-
-### Expiry
-
-Batch data expires in Redis after 72 hours.  If the jobs in a batch take longer than 72 hours to process, you need to extend the expiration:
-
-```ruby
-batch.expires_in 2.weeks
-```
-
-You may extend batch expiration up to 30 days.
+`bid` is a method on Sidekiq::Worker which gives access to the ID of the Batch associated with this job.  `batch` is a method on Sidekiq::Worker that gives access to the Batch associated to this job.
 
 ## Status
 
@@ -82,11 +69,10 @@ class SomeClass
   end
 end
 batch = Sidekiq::Batch.new
-batch.expires_in 7.days
 batch.on(:success, SomeClass, 'uid' => current_user.id)
 ```
 
-Regarding success, if a job fails continually **it's possible the success event will never fire**.  Another caveat: the batch data can expire in Redis **before** all jobs are successful, meaning callbacks will not fire.  By default batch data expires after 72 hours; this is one case where extending batch expiration may be necessary.
+Regarding success, if a job fails continually **it's possible the success event will never fire**.
 
 ## Monitoring
 
@@ -160,7 +146,7 @@ class MyWorker
   include Sidekiq::Worker
 
   def perform
-    return unless batch.valid?(jid)
+    return unless valid_within_batch? # this method is on Sidekiq::Worker
     # do actual work
   end
 end
