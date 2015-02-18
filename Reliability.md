@@ -8,10 +8,11 @@ There are two aspects of reliability with Sidekiq and Redis:
 TL;DR To use the Reliability features in Sidekiq Pro, add this to your initializer:
 
 ```
-require 'sidekiq/pro/reliable_push' unless Rails.env.test?
+Sidekiq::Client.reliable_push! unless Rails.env.test?
 
 Sidekiq.configure_server do |config|
-  require 'sidekiq/pro/reliable_fetch'
+  config.reliable_fetch!
+  config.reliable_scheduler!
 end
 ```
 
@@ -34,7 +35,7 @@ sidekiq -e production -i 2
 ```ruby
 Sidekiq.configure_server do |config|
   # This needs to be within the configure_server block
-  require 'sidekiq/pro/reliable_fetch'
+  config.reliable_fetch!
 end
 ```
 
@@ -105,9 +106,20 @@ There are a few limitations:
 You can activate "reliable push" in your sidekiq initializer:
 
 ```ruby
-# This should not go in a Sidekiq.configure_{client,server} block
-# since it should always be activated no matter which environment.
-require 'sidekiq/pro/reliable_push' unless Rails.env.test?
+# This should not go in a Sidekiq.configure_{client,server} block.
+Sidekiq::Client.reliable_push! unless Rails.env.test?
 ```
 
 You don't want reliable push during testing because you don't want it to swallow unexpected errors and cause your test suite to pass despite problems.
+
+## Scheduler
+
+Sidekiq's default scheduler is not atomic, it pops jobs off the scheduled queue and enqueues them with two network round trips.  Sidekiq Pro offers a reliable scheduler which uses Lua to perform the same task atomically:
+
+```ruby
+Sidekiq.configure_server do |config|
+  config.reliable_scheduler!
+end
+```
+
+This feature requires Redis 2.6.  It is optional but highly recommended to enable.
