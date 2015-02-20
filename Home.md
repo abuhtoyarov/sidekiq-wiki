@@ -37,6 +37,7 @@ Sidekiq's development is sponsored by sales of [Sidekiq Pro](http://sidekiq.org/
 * [Web UI Filtering](wiki/UI-Filtering)
 * [[Expiring Jobs]]
 * [API](wiki/Pro-API)
+* [[Pro Installation]]
 * [[Pro FAQ]]
 * [[Pro Customers]]
 * [[Pro Support]]
