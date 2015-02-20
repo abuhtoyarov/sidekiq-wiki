@@ -13,3 +13,5 @@ end
 ```
 
 Now run `bundle install` to install the Sidekiq Pro gem and use `bundle upgrade sidekiq-pro` when you want to upgrade.
+
+Please remember that your Gemfile should remain private since that URL is tied to your account.
