@@ -11,3 +11,5 @@ source 'YOUR_CUSTOM_URL' do
   gem 'sidekiq-pro'
 end
 ```
+
+Now run `bundle install` to install the Sidekiq Pro gem and use `bundle upgrade sidekiq-pro` when you want to upgrade.
