@@ -14,7 +14,6 @@ REDIS_A = ConnectionPool.new { Redis.new(...) }
 REDIS_B = ConnectionPool.new { Redis.new(...) }
 
 # To create a new connection pool for a namespaced Sidekiq worker:
-
 ConnectionPool.new do
   client = Redis.new(:url => "Your Redis Url")
   Redis::Namespace.new("Your Namespace", :redis => client
