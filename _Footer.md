@@ -1,1 +1,1 @@
-[[Home]] | [[Best Practices]] | [[The Basics]] | [[Using Redis]] | [[Error Handling]] | [[Advanced Options]]
+[[Home]] | [[Best Practices]] | [[The Basics]] | [[Using Redis]] | [[Error Handling]] | [[Advanced Options]] | [Problems?](Problems-and-Troubleshooting)
