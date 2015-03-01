@@ -2,21 +2,25 @@
 
 Sidekiq Pro is an extension which adds a few nice features to Sidekiq.  Sidekiq is open source and free for all to use but unfortunately it takes a lot of my time to maintain and support.  Sidekiq Pro is a way for you to purchase really useful functionality while also ensuring Sidekiq will be supported for years to come.
 
+## What is the license?
+
+See [COMM-LICENSE](https://github.com/mperham/sidekiq/blob/master/COMM-LICENSE) in the root of the Sidekiq repo.
+
+## How does licensing work?
+
+Every organization running Sidekiq Pro on its own servers must have a license.  There's no limit to the amount of servers or environments used by that org.
+
 ## Is there a trial version?
 
 There's no free trial but I do offer a 14 day period with full refund if Pro does not work for you.
-
-## Can I get a discount?  Do you ever put Pro on sale?
-
-I'm sure you're awesome but I prefer to keep things fair and simple: everyone pays the same price.  No discounts, no payment plans.
 
 ## What happens if my subscription lapses?
 
 You must have a subscription to run Sidekiq Pro.  After a grace period, you'll lose access to the gem server and priority support.  You won't get any more updates or bug fixes and 'bundle install' won't work anymore.
 
-## What is the license?
+## Can I get a discount?  Do you ever put Pro on sale?
 
-See [COMM-LICENSE](https://github.com/mperham/sidekiq/blob/master/COMM-LICENSE) in the root of the Sidekiq repo.
+I'm sure you're awesome but I prefer to keep things fair and simple: everyone pays the same price.  No discounts, no payment plans.
 
 ## Can you transfer a license?
 
@@ -24,7 +28,7 @@ Licenses are **not** transferrable to another company.  I will transfer the lice
 
 ## How many licenses do I need to buy?
 
-Every organization that runs Sidekiq Pro for their own benefit must purchase a license.  I offer two licensing schemes:
+I offer two licensing schemes:
 
  * Organization license ($750/yr) - allows use on all servers and all sites run by one company/organization.
  * Appliance license ($7,500/yr) - allows a company/organization to embed and redistribute Sidekiq Pro within their products/appliances to an unlimited number of customers.
@@ -52,17 +56,6 @@ The Embedded license changes this paragraph to read:
 > You may redistribute the Software as part of Your own products.
 
 Your product must embed the Sidekiq Pro gem and not directly access the private Rubygems server when deployed.  Typically this is not a problem if you are using `bundle package`.  Email [support&#64;contribsys.com](support&#64;contribsys.com) if you have further licensing questions.
-
-## What if I find a bug?
-
-Open a Sidekiq issue.  If you want to submit a bugfix/PR, please follow the [[Sidekiq Pro Collaboration]] process.
-
-## Help, I'm getting an uninitialized constant Sidekiq::<feature_name> error.
-
-Simply using gem 'sidekiq-pro' should require the necessary files, however you may need to manually require sidekiq pro with a require statement in your Gemfile.
-
-    require 'sidekiq-pro'
-
 
 ## Can I get a refund?
 
