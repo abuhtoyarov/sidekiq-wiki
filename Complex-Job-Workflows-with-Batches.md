@@ -1,4 +1,4 @@
-Whenever you use an asynchronous system, workflow becomes much harder to control.  It's easy to create a lot of work in parallel, to fire and forget 10 jobs but synchronizing based on those parallel jobs in a more complex workflow can quickly become a hard problem to solve yourself. Let's consider an example.
+Whenever you use an asynchronous system, workflow becomes much harder to control.  It's easy to create a lot of work in parallel, to fire and forget 10 jobs, but synchronizing based on those parallel jobs in a more complex workflow can quickly become a hard problem to solve yourself. Let's consider an example.
 
 # The Naive Approach
 
