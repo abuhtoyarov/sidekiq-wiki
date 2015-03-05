@@ -23,16 +23,34 @@ sidekiq -C config/myapp_sidekiq.yml
 
 ## Queues
 
-By default, sidekiq uses a single queue called "default" in Redis.  If you want to use multiple queues, you can either specify them as arguments to the `sidekiq` command, or set them in the Sidekiq configuration file. Each queue can be configured with an optional weight.  A queue with a weight of 2 will be checked twice as often as a queue with a weight of 1:
+By default, sidekiq uses a single queue called "default" in Redis.  If you want to use multiple queues, you can either specify them as arguments to the `sidekiq` command, or set them in the Sidekiq [configuration file](https://github.com/mperham/sidekiq/blob/master/examples/config.yml). Each queue can be configured with an optional weight.  A queue with a weight of 2 will be checked twice as often as a queue with a weight of 1:
 
+As arguments...
 ```
 sidekiq -q critical,2 -q default
 ```
+In the configuration file...
+```yaml
+# ...
+:queues:
+  - [critical, 2]
+  - default
+```
+
 
 If you want queues always processed in a specific order, just declare them in order without weights:
 
+As arguments...
 ```
 sidekiq -q critical -q default -q low
+```
+In the configuration file...
+```yaml
+# ...
+:queues:
+  - critical
+  - default
+  - low
 ```
 
 You can specify a queue to use for a given worker just by declaring it:
@@ -46,17 +64,6 @@ class ImportantWorker
     puts "Doing critical work"
   end
 end
-```
-
-You can also configure queue weights and ordering in your [sidekiq config](https://github.com/mperham/sidekiq/blob/master/examples/config.yml):
-
-```
-...
-:queues:
-  - [often, 7]
-  - [default, 5]
-  - [seldom, 3]
-  - myotherqueue
 ```
 
 I don't recommend having more than a handful of queues.  Sidekiq is not designed to work well with dozens of queues.
