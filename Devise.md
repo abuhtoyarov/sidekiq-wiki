@@ -23,9 +23,8 @@ And finally tell DeviseAsync to use Sidekiq to enqueue the emails.
 ```ruby
 # config/initializers/devise_async.rb
 Devise::Async.backend = :sidekiq
+Devise::Async.queue = :default
 ```
-
-Note: devise-async enqueues to the `mailer` queue by default, so don't forget to tell your workers to process this queue or configure devise-async to use a different queue.
 
 ## Do it yourself
 
