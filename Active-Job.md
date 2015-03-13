@@ -112,3 +112,13 @@ end
 ```
 
 With `ActiveJob`, the `perform(user)` will instead `raise` for a missing record exception as part of deserializing the `User` instance.
+
+As long as your job won't initialize other ActiveRecord objects, you can work around this with
+
+```ruby
+class MyJob < ActiveJob::Base
+  rescue_from ActiveRecord::RecordNotFound, with: -> {}
+
+  # ...
+end
+```
