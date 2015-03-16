@@ -2,7 +2,7 @@
 
 Rails 4.2 introduced Active Job. Active Job is a standard interface for interacting with job runners. Active Job can be configured to work with Sidekiq.
 
-Note that more advanced Sidekiq features cannot be controlled or configured via ActiveJob, e.g. retry configuration or saving backtraces.
+Note that more advanced Sidekiq features cannot be controlled or configured via ActiveJob, e.g. saving backtraces.
 
 ## Active Job Setup
 
@@ -43,6 +43,32 @@ ExampleJob.perform_later args
 
 At this point, Sidekiq will run the job for us. If the job for some reason fails, Sidekiq will retry as normal.
 
+## Customizing error handling
+
+Activejob does not support the full richness Sidekiq's `retry` feature. Instead it has a simple abstraction for encoding retries upon encountering specific exceptions.
+
+```ruby
+class ExampleJob < ActiveJob::Base
+  rescue_from(ErrorLoadingSite) do
+    retry_job wait: 5.minutes, queue: :low_priority 
+  end 
+
+  def perform(*args)
+    # Perform Job
+  end
+end
+```
+
+You can also selectively retry depending on the exception type or exception arguments:
+
+```ruby
+  rescue_from(ErrorLoadingSite) do |exception|
+    # do what you wish with the exception here  
+  end 
+end
+```
+ 
+
 ## Action Mailer
 
 Action Mailer now comes with a method named #deliver_later which will send emails asynchronously (your emails send in a background job). As long as Active Job is setup to use Sidekiq we can use #deliver_later. Unlike Sidekiq, using Active Job will serialize any activerecord instance with Global ID. Later the instance will be deserialized.
@@ -77,8 +103,6 @@ UserMailer.welcome_email(@user).deliver_later!(wait_until: 10.hours.from_now)
 ```
 
 ## Limitations
-
-ActiveJob cannot configure any Sidekiq-specific options, including `retry`.
 
 GlobalID, which ActiveJob uses, allows serializing full ActiveRecord objects as an argument to `#perform`, so that
 
