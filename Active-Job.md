@@ -64,8 +64,7 @@ You can also selectively retry depending on the exception type or exception argu
 ```ruby
   rescue_from(ErrorLoadingSite) do |exception|
     # do what you wish with the exception here  
-  end 
-end
+  end
 ```
  
 
