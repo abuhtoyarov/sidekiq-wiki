@@ -212,3 +212,7 @@ If all your workers are "frozen" or no jobs seem to be finishing, it's possible 
 
 * DNS lookup - resolving a hostname might hang.  This has a serious side effect in MRI of locking up **everything** because of the way MRI uses DNS by default.  The solution is to run `require 'resolv-replace'` in your initializer, which installs a pure Ruby DNS resolver that works concurrently.
 * Net::HTTP - unresponsive remote servers can cause a Net::HTTP call to hang and lock up your workers.  Set `open_timeout` to ensure your code raises an exception rather than hanging forever.
+
+## No Leak Issues
+
+I don't accept generic memory leak issues for Sidekiq.  Memory leaks can be caused by any part of the stack or gem in your application.  Unless you can present evidence that Sidekiq is actually the root problem, please don't open an issue.
