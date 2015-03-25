@@ -34,19 +34,6 @@ Some gems can be troublesome:
 
 Well-factored code is typically thread-safe without any changes.  Always prefer instance variables and methods to class variables and methods.  Require all necessary classes on startup so you aren't requiring code while executing jobs: Ruby's `require` statement is not atomic, as explained in [this Stack Overflow answer](http://stackoverflow.com/questions/2837912/is-autoload-thread-safe-in-ruby-1-9#answer-6555010).
 
-## Sidekiq locking up
-
-Use the [TTIN signal](Signals) to get a dump of stack traces from all Threads output to the log file.  This should tell you if all worker threads are blocked at the same location.
-
-Complete Sidekiq lockups are often caused by one of two things:
-
-1. A DNS lookup hanging.  Put `require 'resolv-replace'` in your initializer to fix this.
-2. A 3rd party HTTP call hanging on connection.  Set `Net::HTTP`'s `open_timeout` option to ensure your worker doesn't hang forever waiting for the server to respond.
-
-## ActiveRecord
-
-Take care to avoid unsafe code related to the ActiveRecord database connection or connection pool.  Calls like ```verify_active_connections!``` manipulate the ConnectionPool in a thread-unsafe way.  Avoid these calls from inside of your jobs' ```perform``` method.  See [issue #267](https://github.com/mperham/sidekiq/issues/267) for an example.
-
 ### "Cannot find ModelName with ID=12345"
 
 Sidekiq is so fast that it is quite easy to get transactional race conditions where a job will try to access a database record that has not committed yet.  The clean solution is to use `after_commit`:
@@ -77,9 +64,7 @@ If you poll your model periodically (say, from an ajax request) to determine whe
 
 This may be caused by rails' use of `Rails.cache`. By default, `Model.cache_key` is only precise to the second. Updates that start and finish during the same second may cause your status polling to return a stale record. In databases that support sub-second time values (such as postgres), set `config.active_record.cache_timestamp_format = :nsec` in `config/application.rb` to increase the cache precision and avoid stale records.
 
-## Heroku
-
-### "ERR max number of clients reached"
+### Heroku "ERR max number of clients reached"
 
 You've hit the max number of Redis connections allowed by your plan.
 
@@ -91,7 +76,7 @@ Limit the number of redis connections per process in config/sidekiq.yml. For exa
 
 See [#117](https://github.com/mperham/sidekiq/issues/117) for a discussion on the topic.
 
-## Why does the Sidekiq Web UI look terrible / not render correctly in production but works fine in development?
+## Sidekiq Web does not render correctly in production but works fine in development
 
 Sidekiq Web wants to serve CSS/JS assets out of the gem.  Your production web server is not forwarding CSS/JS requests to your app so Sidekiq Web can serve them but instead returning a 404 if they aren't found on the filesystem.
 
@@ -162,21 +147,21 @@ Often this is due to an old, left-over Sidekiq process that is still running.  M
 
 ## Why isn't Sidekiq using all of the available cores?
 
-Each Sidekiq process running on MRI will only use one core, regardless of the number of threads. To get the benefit of multiple cores, you should run several Sidekiq processes with a lower concurrency setting.
+Each Sidekiq process running on MRI will only use one core, regardless of the number of threads. To get the benefit of multiple cores, you should run several Sidekiq processes.
 
 # Sinatra 
 
 Be sure to boot the gems in your application by adding:
 
 ```ruby
-  Bundler.require(:default)
+Bundler.require(:default)
 ```
 
 to the top of your main Sinatra file.  Read more about [booting Bundler](http://bundler.io/v1.6/bundler_setup.html) on the Bundler site.
 
 # Memory Bloat
 
-If you have a memory bloating and your Sidekiq process goes from X MB to BIG MB over time, 99% of the time the cause is unoptimized ActiveRecord queries.  Something in your Workers might be querying the database and loading tens or hundreds of thousands of ActiveRecord instances.  Example:
+If you have a memory bloating and your Sidekiq process goes from X MB to BIG MB over time, much of the time the cause is unoptimized ActiveRecord queries.  Something in your Workers might be querying the database and loading tens or hundreds of thousands of ActiveRecord instances.  Example:
 
 ```ruby
 # See if product search returns no results
@@ -190,7 +175,7 @@ If the product search returns 10,000 results, this query will create 10,000 obje
 return "No results" if Product.search(...).count == 0
 ```
 
-Unfortunately it's up to you to determine which worker and query is causing the bloat.  Sidekiq can't help in this task.  Another example:
+Unfortunately it's up to you to determine which worker and query is causing the bloat.  Another example:
 
 **Wrong, might load millions of user objects in memory**:
 
