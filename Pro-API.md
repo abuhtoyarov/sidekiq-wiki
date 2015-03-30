@@ -18,6 +18,18 @@ queue.delete_by_class(MyWorker)
 
 * `Sidekiq::JobSet#find_job(jid)` - this Lua-based version is **much** faster than the pure Ruby version in Sidekiq.
 
+## Job Scanning
+
+Using `Sidekiq::RetrySet.new.each { |job|` to find a job based on some criteria is extremely slow.  Sidekiq Pro provides a `scan` API for each of the three job sets: Retry, Scheduled and Dead.  Just pass a string that would match any content within the job payload:
+
+```ruby
+Sidekiq::RetrySet.new.scan("NoMethodError") { |job| job.delete }
+Sidekiq::DeadSet.new.scan("FTPWorker") { |job| ... }
+Sidekiq::ScheduledSet.new.scan(some_jid) { |job| ... }
+```
+
+**The `scan` API requires Redis 2.8+**.
+
 ## Pausing Queues
 
 Sidekiq Pro allows you to pause processing on any queue processed with `reliable_fetch` via the API:
