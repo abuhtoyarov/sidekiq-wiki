@@ -142,6 +142,13 @@ workers.each do |process_id, thread_id, work|
   # work is a Hash which looks like:
   # { 'queue' => name, 'run_at' => timestamp, 'payload' => msg }
   # run_at is an epoch Integer.
+  # payload is a Hash which looks like:
+  # { 'retry' => true,
+  #   'queue' => 'default',
+  #   'class' => 'Redacted',
+  #   'args' => [1, 2, 'foo'],
+  #   'jid' => '80b1e7e46381a20c0c567285',
+  #   'enqueued_at' => 1427811033.2067106 }
 end
 ```
 
