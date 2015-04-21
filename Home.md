@@ -42,3 +42,5 @@ Sidekiq's development is sponsored by sales of [Sidekiq Pro](http://sidekiq.org/
 * [[Pro Customers]]
 * [[Pro Support]]
 * [[Sidekiq Pro collaboration]]
+
+Next: Read [Getting Started](Getting-Started)
