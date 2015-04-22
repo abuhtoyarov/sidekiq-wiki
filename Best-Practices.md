@@ -39,4 +39,4 @@ You can use a [connection pool](https://github.com/mperham/sidekiq/wiki/Advanced
 
 Sidekiq will not provide features which hack around a lack of concurrency in your jobs.
 
-Next: [[Error Handling]]
+Previous: [[The Basics]] Next: [[Using Redis]]
