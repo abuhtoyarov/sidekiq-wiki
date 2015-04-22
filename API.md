@@ -13,6 +13,7 @@ The Web UI uses the API exclusively - **anything you can do in the UI can be scr
   Sidekiq::Queue.new("mailer")
 ```
 
+Previous: [[Internals]] Next: [[Middleware]]
 Gets the number of jobs within a queue.
 
 ```ruby
