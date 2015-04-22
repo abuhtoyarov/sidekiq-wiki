@@ -239,3 +239,5 @@ This is an excellent blog post about [using GDB with Ruby](http://blog.newrelic.
 ## No Leak Issues
 
 I don't accept generic memory leak issues for Sidekiq.  Memory leaks can be caused by any part of the stack or gem in your application.  Unless you can show evidence that Sidekiq is actually the root problem, please don't open an issue.
+
+Previous: [[Sharding]] Next: [[Testimonials]]
