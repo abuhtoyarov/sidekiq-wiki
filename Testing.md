@@ -131,3 +131,5 @@ assert_equal 1, Sidekiq::Extensions::DelayedMailer.jobs.size
 ### RSpec
 
 See the [rspec-sidekiq](https://github.com/philostler/rspec-sidekiq) gem.
+
+Previous: [[FAQ]] Next: [[Sharding]]
