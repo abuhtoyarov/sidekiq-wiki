@@ -55,3 +55,5 @@ Marcelo Silveira, @mhfsilveira, [140Proof](http://140proof.com)
 Piotr Usewicz, @pusewicz, [Homestay.com](http://www.homestay.com):
 
 > We had to quickly spawn more machines to process over 200k image optimisations with various sizes. Adding more Sidekiq workers and making the whole process last much shorter was super easy!
+
+Previous: [[Problems and Troubleshooting]] Next: [[Related Projects]]
