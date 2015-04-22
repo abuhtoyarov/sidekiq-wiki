@@ -63,3 +63,5 @@ Sidekiq does not support Resque's callback-based plugins.  It provides a [Middle
 ## Limitations
 
 Jobs enqueued with the resque client API do not have parameters like retry in the payload. This means that jobs will not be automatically retried if they fail. Please migrate your code to use the Sidekiq API to automatically pick up this feature or other features that rely on such parameters.
+
+Previous: [[Middleware]] Next: [[Logging]]
