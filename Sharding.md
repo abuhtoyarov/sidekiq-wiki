@@ -43,3 +43,5 @@ Sharding comes with some serious limitations:
 1. Sharding increases the complexity of your system.  It's harder to mentally track which jobs are going where, making debugging harder.
 
 I don't recommend sharding unless all other options are unavailable.
+
+Previous: [[Testing]] Next: [[Problems and Troubleshooting]]
