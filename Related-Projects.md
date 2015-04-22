@@ -73,3 +73,5 @@ A number of gems provide additional Sidekiq functionality: (in alphabetical orde
 * [**Sidekiq Unique Jobs**](https://github.com/mhenrixon/sidekiq-unique-jobs): Unique jobs for Sidekiq
 
 [**Add yours here!**](https://github.com/mperham/sidekiq/wiki/Related-Projects/_edit)
+
+Previous: [[Testimonials]]
