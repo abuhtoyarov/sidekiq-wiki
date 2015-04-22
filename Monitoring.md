@@ -281,3 +281,5 @@ Sidekiq provides a JSON formatted dashboard at `/dashboard/stats`. You get this 
   }
 }
 ```
+
+Previous: [[Deployment]] Next: [[Internals]]
