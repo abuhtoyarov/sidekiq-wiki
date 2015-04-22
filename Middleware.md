@@ -95,3 +95,5 @@ Sidekiq.configure_server do |config|
   end
 end
 ```
+
+Previous: [[API]] Next: [[Resque Compatibility]]
