@@ -101,3 +101,5 @@ Default format:
 Use your own formatter:
 
     Sidekiq.logger.formatter = MyFormatter.new
+
+Previous: [[Resque Compatibility]] Next: [[Signals]]
