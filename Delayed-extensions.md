@@ -55,3 +55,5 @@ Sidekiq.remove_delay!
 ```
 
 If you are using Sidekiq outside of a Rails application, the class method extensions are always loaded.
+
+Previous: [[Scheduled Jobs]] Next: [[Deployment]]
