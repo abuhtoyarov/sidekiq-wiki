@@ -39,6 +39,7 @@ A number of gems provide additional Sidekiq functionality: (in alphabetical orde
 ### Monitoring
 * [**Sidekiq Monitor**](https://github.com/socialpandas/sidekiq_monitor): Advanced monitoring for Sidekiq that lets you filter, search, and sort jobs by many attributes, view error backtraces, set job completion metadata, and more.
 * [**Sidekiq Spy**](https://github.com/tiredpixel/sidekiq-spy): Sidekiq monitoring in the console. A bit like Sidekiq::Web. But without the web.
+* [**Sidekiq Monitor Stats**](https://github.com/harvesthq/sidekiq-monitor-stats): Add a json endpoint with useful metrics for monitor scripts. Here are [some sensu scripts](https://github.com/sensu/sensu-community-plugins/tree/master/plugins/sidekiq) to consume this api and raise warnings when Sidekiq is having problems and track useful metrics.
 
 ### Prioritization
 * [**Sidekiq Priority**](https://github.com/socialpandas/sidekiq-priority): Prioritize Sidekiq jobs within queues.
