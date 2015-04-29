@@ -109,6 +109,16 @@ If you are migrating from Resque make sure there the Redis database does not con
 
 Another common problem is that you might have defined a namespace in `Sidekiq.configure_server` but not in `Sidekiq.configure_client` or named it something else. Make sure you configure both!
 
+Another issue that some have experienced is caused by `rspec-sidekiq`. You need to make sure that `rspec-sidekiq` is under the `test` group **ONLY** : 
+
+```ruby
+group :test do
+  gem 'rspec-sidekiq'
+end
+```
+
+Related stackoverflow question can be found at [http://stackoverflow.com/a/17065723/1965817](http://stackoverflow.com/a/17065723/1965817)
+
 ## Too many connections to MongoDB
 
 If you are using [Mongoid](http://mongoid.org/) you'll also want to use the [kiqstand](https://github.com/mongoid/kiqstand) middleware to properly disconnect workers so your connections aren't overloaded.
