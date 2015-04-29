@@ -265,13 +265,13 @@ Sidekiq provides a JSON formatted dashboard at `/dashboard/stats`. You get this 
 ```json
 {
   "sidekiq": {
-    "processed": "12345",
-    "failed": "56",
-    "busy": "25",
-    "enqueued": "178",
-    "scheduled": "0",
-    "retries": "0",
-    "default_latency": "12",
+    "processed": 12345,
+    "failed": 56,
+    "busy": 25,
+    "enqueued": 178,
+    "scheduled": 0,
+    "retries": 0,
+    "default_latency": 12
   },
   "redis": {
     "connected_clients": "120",
