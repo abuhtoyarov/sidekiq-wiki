@@ -34,6 +34,8 @@ Some gems can be troublesome:
 
 Well-factored code is typically thread-safe without any changes.  Always prefer instance variables and methods to class variables and methods.  Require all necessary classes on startup so you aren't requiring code while executing jobs: Ruby's `require` statement is not atomic, as explained in [this Stack Overflow answer](http://stackoverflow.com/questions/2837912/is-autoload-thread-safe-in-ruby-1-9#answer-6555010).
 
+Don't ever use Ruby's `Timeout` module.  You will get mysterious stuck or hung processes randomly.
+
 ### "Cannot find ModelName with ID=12345"
 
 Sidekiq is so fast that it is quite easy to get transactional race conditions where a job will try to access a database record that has not committed yet.  The clean solution is to use `after_commit`:
