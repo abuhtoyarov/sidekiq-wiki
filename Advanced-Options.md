@@ -113,6 +113,8 @@ production:
 
 ### Heroku
 
+See [this great writeup on StackOverflow](http://stackoverflow.com/a/30242840/1494519) on how to get Sidekiq working in Heroku.
+
 #### Rails 4.1 and newer
 
 As of Rails 4.1, the [`config/database.yml` file will be merged with the `DATABASE_URL`](https://devcenter.heroku.com/changelog-items/426) environment variable. With that change, Heroku stopped generating a custom `config/database.yml` file for you. Use the `config/database.yml` file for custom configuration.
