@@ -70,6 +70,8 @@ class SomeClass
 end
 batch = Sidekiq::Batch.new
 batch.on(:success, SomeClass, 'uid' => current_user.id)
+# You can also use Class#method notation
+batch.on(:complete, 'AnotherClass#method', 'uid' => current_user.id)
 ```
 
 Regarding success, if a job fails continually **it's possible the success event will never fire**.
