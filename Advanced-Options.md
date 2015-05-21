@@ -102,7 +102,7 @@ You can tune the amount of concurrency in your sidekiq process.  By default, one
 sidekiq -c 10
 ```
 
-Note that ActiveRecord has a connection pool which needs to be properly configured in `config/database.yml` to work well with heavy concurrency.  Set the `pool` setting to something close or equal to the number of threads:
+Don't set the concurrency higher than 50.  I've seen stability issues with concurrency of 100, for example.  Note that ActiveRecord has a connection pool which needs to be properly configured in `config/database.yml` to work well with heavy concurrency.  Set the `pool` setting to something close or equal to the number of threads:
 
 ```yaml
 production:
