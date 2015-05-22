@@ -1,4 +1,4 @@
-Batches are Sidekiq's term for a collection of jobs which can be monitored as a group.
+Batches are Sidekiq's term for a collection of jobs which can be monitored as a group.  You can create a set of jobs to execute in parallel and then execute a callback when all the jobs are finished.
 
 **This feature is available in Sidekiq Pro only**
 
