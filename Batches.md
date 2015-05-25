@@ -36,6 +36,16 @@ end
 
 `bid` is a method on Sidekiq::Worker which gives access to the ID of the Batch associated with this job.  `batch` is a method on Sidekiq::Worker that gives access to the Batch associated to this job.
 
+## Batch expiration
+
+Batch data expires in Redis after 30 days. If a batch has any callback information, when it expires from Redis, the callback won't trigger and you will have to deal with performing any callback work yourself, manually.
+
+## Manually deleting a job for a batch
+
+Say you have a batch `b` with three jobs, `j1`, `j2` and `j3`. Suppose `b` has a success callback. `j1` and `j2` complete successfully but `j3` fails for some reason. If you delete the job `j3` manually, then the batch callback will _never automatically complete_. (It is recommended that you allow jobs to [intelligently cancel themselves](FAQ#how-do-i-cancel-a-sidekiq-job).)
+
+In this case, the batch data will remain in Redis until it expires. The web UI will show the batch as waiting on a job that has now been deleted.
+
 ## Status
 
 To fetch the status for a Batch programmatically, you use `Sidekiq::Batch::Status`:
