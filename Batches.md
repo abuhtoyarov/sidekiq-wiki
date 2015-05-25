@@ -166,3 +166,12 @@ end
 ```
 
 Keep in mind that Batches are deleted from Redis the millisecond they are successful so BatchSet will contain only current Batches with outstanding jobs.
+
+In some rare cases, you no longer need a batch in Redis. To remove batch data from Redis, use `delete`:
+
+```ruby
+batch = Sidekiq::Batch.new(bid) # bid is the batch ID
+batch.delete
+```
+
+You may need to do this if you've manually resolved issues with jobs and wish to clean up the batch before its 30-day expiration.
