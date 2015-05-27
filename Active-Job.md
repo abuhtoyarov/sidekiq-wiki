@@ -140,7 +140,9 @@ You can work around this with
 
 ```ruby
 class MyJob < ActiveJob::Base
-  rescue_from ActiveJob::DeserializationError, with: -> { # handle a deleted user record }
+  rescue_from ActiveJob::DeserializationError do |exception|
+    # handle a deleted user record
+  end
 
   # ...
 end
