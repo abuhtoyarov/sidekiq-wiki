@@ -1,5 +1,5 @@
 Sidekiq makes every effort to make usage with modern Rails (3.0+) applications as simple as possible.
-
+ввв
 ## Rails
 
 1. Add sidekiq to your Gemfile:
