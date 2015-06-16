@@ -49,6 +49,10 @@ INFO: ReliableFetch activated
 INFO: Starting processing, hit Ctrl-C to stop
 ```
 
+#### Watch Out!
+
+> Redis does not provide a blocking reliable queue operation that works for multiple queues.  This means that the Reliability feature needs to poll each queue.  In practice that means if you have a lot of queues, your reliable Sideiq processes will call Redis with up to (#queues * #processes) operations per second.  If you have 100 queues and 5 processes, they can hit Redis up to 500 times per second!  This is why I recommend you minimize the number of queues your application uses.
+
 ### Heroku
 
 Use [$DYNO](https://devcenter.heroku.com/changelog-items/293) and some bash trickery to set a unique index for each worker process in your Procfile:
