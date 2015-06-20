@@ -192,7 +192,7 @@ Unfortunately it's up to you to determine which worker and query is causing the 
 **Wrong, might load millions of user objects in memory**:
 
 ```ruby
-User.each { |u| u.something }
+User.all.each { |u| u.something }
 ```
 
 **Right, will iterate through 1000 users at a time**:
