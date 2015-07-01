@@ -105,7 +105,7 @@ and comment this one:
 # config.action_dispatch.x_sendfile_header = "X-Sendfile"
 ```
 
-## The workers are not starting
+## The threads are not processing jobs
 
 If you are migrating from Resque make sure there the Redis database does not contain any old tasks. You can clear **all** data with `redis-cli flushall`.
 
@@ -205,12 +205,12 @@ User.find_each { |u| u.something }
 
 In short, it is really easy to use ActiveRecord inefficiently.  Read through your queries and make sure you understand exactly what each will do.
 
-## Frozen Workers
+## Frozen Processes
 
-If all your workers are "frozen" or no jobs seem to be finishing, it's possible a remote network call is pending forever.  This is common in two scenarios:
+If your process "freezes" or no jobs seem to be finishing, it's possible a remote network call is pending forever.  This is common in two scenarios:
 
-* DNS lookup - resolving a hostname might hang.  This has a serious side effect in MRI of locking up **everything** because of the way MRI uses DNS by default.  The solution is to run `require 'resolv-replace'` in your initializer, which installs a pure Ruby DNS resolver that works concurrently.
-* Net::HTTP - unresponsive remote servers can cause a Net::HTTP call to hang and lock up your workers.  Set `open_timeout` to ensure your code raises an exception rather than hanging forever.
+* DNS lookup - resolving a hostname might hang.  This has a serious side effect in MRI of locking up **everything** because of the way MRI uses DNS by default.  A possible solution is to run `require 'resolv-replace'` in your initializer, which installs a pure Ruby DNS resolver that works concurrently.
+* Net::HTTP - unresponsive remote servers can cause a Net::HTTP call to hang and lock up your threads.  Set `open_timeout` to ensure your code raises an exception rather than hanging forever.
 
 If the Sidekiq process is not responding to signals at all (nothing appears in the logs when you send TTIN), you can use GDB to dump backtraces for all threads:
 
