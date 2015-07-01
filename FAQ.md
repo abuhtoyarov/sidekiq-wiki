@@ -12,7 +12,7 @@ Essentially all three perform the same task, executing background jobs, but go a
 
 Performance is too variable to give a simple answer.  Most server-side work is dominated by I/O time and Sidekiq shines when lots of I/O is present.  You should see an order of magnitude improvement or more with one Sidekiq process vs one Resque or Delayed::Job process.
 
-The largest customers I'm aware of are processing ~500,000 jobs/min with Sidekiq with one customer reporting a peak of ~50,000 jobs/sec.  Note that on dedicated hardware, Redis should be able to handle about 7-8000 jobs/sec.  After that, you'll need to shard your application to use multiple Redis instances or use multiple independent applications.
+The largest customers I'm aware of are processing ~500,000 jobs/min with Sidekiq with one customer reporting a peak of ~50,000 jobs/sec.  Note that on dedicated hardware, Redis should be able to handle about 7000-8000 jobs/sec.  After that, you'll need to shard your application to use multiple Redis instances or use multiple independent applications.
 
 ## Wouldn't it be awesome if Sidekiq supported {MongoDB, postgresql, mysql, SQS, ...} for persistence?
 
