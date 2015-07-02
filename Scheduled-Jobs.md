@@ -30,6 +30,7 @@ require 'sidekiq'
 Sidekiq.configure_client do |config|
   config.redis = { url: 'redis://...' }
 end
+# NOTE: the arguments to `push` must be of type `String`
 Sidekiq::Client.push('class' => klass, 'args' => [])
 ```
 
