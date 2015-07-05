@@ -1,9 +1,9 @@
 Sidekiq has a similar notion of middleware to Rack: these are small bits of code that can implement functionality.  Sidekiq breaks middleware into client-side and server-side.
 
-* **Server-side middleware** runs 'around' job processing.  Sidekiq's retry feature is implemented as a simple middleware.
+* **Server-side middleware** runs 'around' job processing.  [Sidekiq's retry feature is implemented as a simple middleware](https://github.com/mperham/sidekiq/blob/master/lib/sidekiq/middleware/server/retry_jobs.rb).
 * **Client-side middleware** runs before the pushing of the job to Redis and allows you to modify/stop the job before it gets pushed. Client middleware may receive the class argument as a Class object *or* a String containing the name of the class.
 
-Writing your own middleware is easy; this is the server-side middleware which ensures that ActiveRecord connections are closed after each job is processed:
+Writing your own middleware is easy; here is [the server-side middleware built into Sidekiq](https://github.com/mperham/sidekiq/blob/master/lib/sidekiq/middleware/server/active_record.rb) which ensures that ActiveRecord connections are closed after each job is processed:
 
 ```ruby
 class Sidekiq::Middleware::Server::ActiveRecord
