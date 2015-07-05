@@ -1,9 +1,13 @@
 Sidekiq has a similar notion of middleware to Rack: these are small bits of code that can implement functionality.  Sidekiq breaks middleware into client-side and server-side.
 
 * **Server-side middleware** runs 'around' job processing.  [Sidekiq's retry feature is implemented as a simple middleware](https://github.com/mperham/sidekiq/blob/master/lib/sidekiq/middleware/server/retry_jobs.rb).
-* **Client-side middleware** runs before the pushing of the job to Redis and allows you to modify/stop the job before it gets pushed. Client middleware may receive the class argument as a Class object *or* a String containing the name of the class.
+* **Client-side middleware** runs before the pushing of the job to Redis and allows you to modify/stop the job before it gets pushed.
 
-Writing your own middleware is easy; here is [the server-side middleware built into Sidekiq](https://github.com/mperham/sidekiq/blob/master/lib/sidekiq/middleware/server/active_record.rb) which ensures that ActiveRecord connections are closed after each job is processed:
+## Writing your own middleware
+
+### Server-side middleware
+
+Here is [the server-side middleware built into Sidekiq](https://github.com/mperham/sidekiq/blob/master/lib/sidekiq/middleware/server/active_record.rb) which ensures that ActiveRecord connections are closed after each job is processed:
 
 ```ruby
 class Sidekiq::Middleware::Server::ActiveRecord
@@ -40,7 +44,10 @@ end
 
 I'd suggest putting this code in `config/initializers/sidekiq.rb` in your Rails app.
 
-**Remember that the jobs running in the Sidekiq server can themselves push new jobs to Sidekiq, thus acting as clients.**  You must configure your client middleware within the `configure_server` block **also** in that case:
+
+### Client-side middleware
+
+Here is an example of some client-side middleware. Client middleware may receive the class argument as a Class object *or* a String containing the name of the class. As of Sidekiq 3.0, client-side middleware takes a fourth option, redis_pool, which is a connection pool for the Redis instance where this job is going.
 
 ```ruby
 class AcmeCo::MyClientMiddleware
@@ -56,6 +63,15 @@ Sidekiq.configure_client do |config|
     chain.add AcmeCo::MyClientMiddleware
   end
 end
+```
+
+#### Sometimes client-side middleware should be registered in both places
+
+The jobs running in the Sidekiq server can themselves push new jobs to Sidekiq, thus acting as clients. You must configure your client middleware within the `configure_server` block **also** in that case:
+
+```ruby
+# you'll need the same Sidekiq.configure_client block as in the definition above, and...
+
 Sidekiq.configure_server do |config|
   config.client_middleware do |chain|
     chain.add AcmeCo::MyClientMiddleware
@@ -66,9 +82,7 @@ Sidekiq.configure_server do |config|
 end
 ```
 
-As of Sidekiq 3.0, client-side middleware takes a fourth option, redis_pool, which is a connection pool for the Redis instance where this job is going.
-
-# Default Middleware
+## Default Middleware
 
 By default, Sidekiq's server middleware includes the following:
 
