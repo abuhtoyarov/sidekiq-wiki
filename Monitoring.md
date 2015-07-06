@@ -9,8 +9,7 @@ Sidekiq comes with a Sinatra application that can display the current state of a
 
 # Rails 3 and 4
 
-Add `sinatra` and `sprockets` if you are on Rails 3.0 to your Gemfile (not required for rails 4)
-
+Add `sinatra` (and `sprockets` if you are on Rails 3.0) to your Gemfile
 ```ruby
 # if you require 'sinatra' you get the DSL extended to Object
 gem 'sinatra', :require => nil
