@@ -134,6 +134,7 @@ Sidekiq.configure_client do |config|
 end
 
 require 'sidekiq/web'
+use Rack::Session::Cookie, :secret => "some unique secret string here"
 run Sidekiq::Web
 ```
 
