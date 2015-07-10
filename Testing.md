@@ -128,6 +128,10 @@ MyMailer.delay.send_welcome_email('foo@example.com')
 assert_equal 1, Sidekiq::Extensions::DelayedMailer.jobs.size
 ```
 
+### API
+
+Sidekiq's API does not have a testing mode.  You can use `Sidekiq::Testing.disable!` to use it in your tests against a real Redis instance.
+
 ### RSpec
 
 See the [rspec-sidekiq](https://github.com/philostler/rspec-sidekiq) gem.
