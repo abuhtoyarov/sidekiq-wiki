@@ -127,4 +127,4 @@ Sidekiq.configure_server do |config|
 end
 ```
 
-This feature requires Redis 2.6.  It is optional but highly recommended to enable.
+This feature requires Redis 2.6.  It is optional but highly recommended to enable.  It is not safe to enable if you are running Redis Cluster.
