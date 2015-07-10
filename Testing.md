@@ -130,7 +130,7 @@ assert_equal 1, Sidekiq::Extensions::DelayedMailer.jobs.size
 
 ### API
 
-Sidekiq's API does not have a testing mode.  You can use `Sidekiq::Testing.disable!` to use it in your tests against a real Redis instance.
+Sidekiq's API does not have a testing mode, e.g. something like `Sidekiq::ScheduledSet.new.each(...)` will always hit Redis.  You can use `Sidekiq::Testing.disable!` to set up jobs in order to use the API in your tests against a real Redis instance.
 
 ### RSpec
 
