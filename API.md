@@ -56,13 +56,9 @@ Find a job by JID (WARNING: this is very inefficient if your queue is big!)
 The scheduled sorted set holds all scheduled jobs in chronologically-sorted order.  There's much more in the code, see `sidekiq/api` for more detail.
 
 ```ruby
-Sidekiq::ScheduledSet.new
-```
-
-Clear the queue
-
-```ruby
-Sidekiq::ScheduledSet.new.clear
+ss = Sidekiq::ScheduledSet.new
+ss.size
+ss.clear
 ```
 
 Allows enumeration of scheduled jobs within Sidekiq.
@@ -78,12 +74,12 @@ jobs.each(&:delete)
 
 ### Retries
 
-The RetrySet holds all jobs to be retried in chronologically sorted order.
-
-Clear the queue
+When a job raises an error, Sidekiq places it in the RetrySet for automatic retry later.  Jobs are sorted based on when they will next retry.
 
 ```ruby
-Sidekiq::RetrySet.new.clear
+rs = Sidekiq::RetrySet.new
+rs.size
+rs.clear
 ```
 
 Allows enumeration of retries within Sidekiq.
@@ -102,6 +98,16 @@ query.select do |job|
     klass == User &&
     method == :setup_new_subscriber
 end.map(&:delete)
+```
+
+### Dead
+
+Like RetrySet and ScheduledSet, the DeadSet holds all jobs considered dead by Sidekiq, ordered by when they died.  It supports the same basic operations as the others.
+
+```ruby
+ds = Sidekiq::DeadSet.new
+ds.size
+ds.clear
 ```
 
 ## Processes
