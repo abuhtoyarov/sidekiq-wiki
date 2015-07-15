@@ -89,6 +89,6 @@ This says my average latency to localhost is 0.2ms or 200 microseconds: excellen
 
 ## Tuning
 
-If you have a huge processing farm, you probably need to tune the `hz` variable.  By default, `hz` is 10.  You should increase it based on the number of `connected_clients`, roughly `hz = connected_clients / 100`.  If connected_clients is 2000, set it to 20.  **Never set hz below 10 or above 100.**  If connected_clients is 2, set it to 10.  If connected_clients is 20000, set it to 100.
+If you have a huge processing farm, you may need to tune Redis's `hz` config variable.  By default, `hz` is 10.  You should increase it based on the number of `connected_clients`, roughly `hz = connected_clients / 100`.  If connected_clients is 2000, set it to 20.  **Never set hz below 10 or above 100.**  If connected_clients is 2, set it to 10.  If connected_clients is 20000, set it to 100.
 
 Previous: [[Best Practices]] Next: [[Error Handling]]
