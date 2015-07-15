@@ -87,4 +87,8 @@ min: 0, max: 1, avg: 0.19 (1357 samples) -- 15.01 seconds range
 
 This says my average latency to localhost is 0.2ms or 200 microseconds: excellent.  With users seeing odd Redis behavior, I regularly see setups with latency over 5 seconds: terrible.  You can move a different Redis provider or run your own Redis server on a dedicated machine but there's nothing Sidekiq can do if the network performance is terrible.  Contact your Redis provider and ask about your available options.
 
+## Tuning
+
+If you have a huge processing farm, you probably need to tune the `hz` variable.  By default, `hz` is 10.  You should increase it based on the number of `connected_clients`, roughly `hz = connected_clients / 100`.  If connected_clients is 2000, set it to 20.  **Never set hz below 10 or above 100.**  If connected_clients is 2, set it to 10.  If connected_clients is 20000, set it to 100.
+
 Previous: [[Best Practices]] Next: [[Error Handling]]
