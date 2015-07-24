@@ -144,6 +144,7 @@ You can mount sidekiq to existing Rack (Sinatra) application as well:
 require 'your_app'
 
 require 'sidekiq/web'
+Sidekiq::Web.use Rack::Session::Cookie, :secret => ENV['RACK_SESSION_COOKIE']
 run Rack::URLMap.new('/' => Sinatra::Application, '/sidekiq' => Sidekiq::Web)
 ```
 
@@ -213,6 +214,7 @@ Sidekiq.configure_client do |config|
 end
 
 require 'sidekiq/web'
+Sidekiq::Web.use Rack::Session::Cookie, :secret => ENV['RACK_SESSION_COOKIE']
 map '/sidekiq' do
   use Rack::Auth::Basic, "Protected Area" do |username, password|
     username == 'sidekiq' && password == 'sidekiq'
