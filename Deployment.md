@@ -34,8 +34,26 @@ See [this page](http://devcenter.heroku.com/articles/procfile) for more details 
 
 ## Daemonization
 
-I strongly recommend people use a process supervisor like `runit` or `upstart` to manage Sidekiq (or any other server daemon) versus something like `nohup` or the `-d` flag.  This ensures Sidekiq will immediately restart if it crashes for some reason.
+I strongly recommend people not to use the `-d` flag but instead use a process supervisor like `systemd` or `upstart` to manage Sidekiq (or any other server daemon).  This ensures Sidekiq will immediately restart if it crashes for some reason.
 
 I've included the [Upstart config](https://github.com/mperham/sidekiq/tree/master/examples/upstart) The Clymb uses to manage our Sidekiq instances on our app servers.  These files go in `/etc/init` and will automatically startup Sidekiq when the machine is booted.  The Sidekiq process group can be very simply managed with `[start | stop | restart] workers`.
+
+## Events
+
+Sidekiq fires process lifecycle events when starting up and shutting down:
+
+```ruby
+Sidekiq.configure_server do |config|
+  # runs after your app has finished initializing but before any jobs are dispatched.
+  config.on(:startup) do
+    make_some_singleton
+  end
+  # runs once all jobs are terminated and threads are shut down
+  config.on(:shutdown) do
+    stop_the_world
+  end
+end
+```
+
 
 Previous: [[Delayed Extensions]] Next: [[Monitoring]]
