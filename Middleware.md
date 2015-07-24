@@ -96,8 +96,8 @@ def self.default_middleware
 end
 ```
 
-* **Logging** - logs the start and finish of message processing
-* **RetryJobs** - puts the message in the retry queue if it raises an exception
+* **Logging** - logs the start and finish of job processing
+* **RetryJobs** - puts the job in the retry queue if it raises an exception
 * **ActiveRecord** - closes active connections associated with the worker thread
 
 If you need to remove a middleware for some reason, you can do this in your configuration:
