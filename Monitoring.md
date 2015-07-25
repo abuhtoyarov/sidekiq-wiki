@@ -116,6 +116,7 @@ end
 ```ruby
 # config/routes.rb
 require "sidekiq/web"
+Sidekiq::Web.use Rack::Session::Cookie, :secret => "some unique secret string here"
 Sidekiq::Web.use Rack::Auth::Basic do |username, password|
   username == ENV["SIDEKIQ_USERNAME"] && password == ENV["SIDEKIQ_PASSWORD"]
 end if Rails.env.production?
