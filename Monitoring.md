@@ -111,6 +111,10 @@ constraints lambda {|request| AuthConstraint.admin?(request) } do
 end
 ```
 
+#### Rails with Google authentication
+
+@jonhyman breaks down [how Appboy uses Google to protect access to Sidekiq](https://github.com/mperham/sidekiq/issues/2460#issuecomment-125694743).
+
 #### Rails HTTP Basic Auth from Routes
 
 ```ruby
