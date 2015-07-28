@@ -120,12 +120,13 @@ end
 ```ruby
 # config/routes.rb
 require "sidekiq/web"
-Sidekiq::Web.use Rack::Session::Cookie, :secret => "some unique secret string here"
 Sidekiq::Web.use Rack::Auth::Basic do |username, password|
   username == ENV["SIDEKIQ_USERNAME"] && password == ENV["SIDEKIQ_PASSWORD"]
 end if Rails.env.production?
 mount Sidekiq::Web, at: "/sidekiq"
 ```
+
+If you get an `ActionDispatch::Request::Session` error, you've hit an incompatibility between Rails and Rack.  See [this comment](https://github.com/rails/rails/issues/15843#issuecomment-125784043) for a workaround.
 
 # Standalone
 
