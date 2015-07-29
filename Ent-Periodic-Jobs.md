@@ -16,7 +16,7 @@ Sidekiq.configure_server do |config|
 end
 ```
 
-For example, with the schedule above Sidekiq will create a `SomeWorkerClass` job every minute in the `foo` queue to be processed like any normal job.  If the job raises an error, Sidekiq will retry it twice before giving up.  Periodic job options will override any options set with `sidekiq_options` within the Worker class.
+For example, with the schedule above Sidekiq will create a `SomeWorkerClass` job every minute in the `foo` queue to be processed like any normal job.  If the job raises an error, Sidekiq will retry it like any normal job.  Periodic job options will override any options set with `sidekiq_options` within the Worker class.
 
 ## Web UI
 
