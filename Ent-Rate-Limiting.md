@@ -26,12 +26,12 @@ Concurrent limiters will pause up to `wait_timeout` seconds for a lock to become
 
 The concurrent rate limiter tracks the following metrics:
 
-* **Held** - the number of times this limiter held a lock, meaning the work block was executed.
-* **Held Time** - the amount of time the lock was held, in seconds.
-* **Immediate** - the number of times a lock was available immediately, without waiting.
+* **Held** - the number of times this limiter held a lock, meaning the block was executed.
+* **Held Time** - total time a lock was held, in seconds.
+* **Immediate** - the number of times a lock was available immediately, without waiting
 * **Waited** - the number of times a worker had to wait for a lock to become available
-* **Wait Time** - the total amount of time workers waited
-* **Overages** - number of times the block took longer than **lock_timeout** to execute, **this is bad***
+* **Wait Time** - total time workers waited for a lock
+* **Overages** - number of times the block took longer than `lock_timeout` to execute, **this is bad**
 * **Reclaimed** - number of times another worker reclaimed a lock that was over timeout, **this is very bad and can lead to rate limit violations**
 
 ## Bucket
@@ -52,6 +52,8 @@ end
 The limiter will try to perform the operation once per second until `wait_timeout` is passed or the rate limit is satisfied.  It calls `sleep` to achieve this so the worker thread is paused during that sleep time.
 
 You can also use `:minute`, `:hour` or `:day` buckets but they will not sleep until the next interval and retry the operation.  They immediately raise `Sidekiq::Limiter::OverLimit`.
+
+You can see recent usage history for bucket limiters in the Web UI.
 
 ## Window
 
