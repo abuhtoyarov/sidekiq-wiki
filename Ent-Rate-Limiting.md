@@ -22,6 +22,18 @@ You can use a concurrent limiter of size 1 to make a distributed mutex, ensuring
 
 Concurrent limiters will pause up to `wait_timeout` seconds for a lock to become available.  **This API is blocking and as efficient as possible: it does not poll unlike most other locking or mutex libraries for Redis.**  Blocking ensures the lock will be made available to a waiter within milliseconds of it being released.
 
+#### Concurrent Metrics
+
+The concurrent rate limiter tracks the following metrics:
+
+* **Held** - the number of times this limiter held a lock, meaning the work block was executed.
+* **Held Time** - the amount of time the lock was held, in seconds.
+* **Immediate** - the number of times a lock was available immediately, without waiting.
+* **Waited** - the number of times a worker had to wait for a lock to become available
+* **Wait Time** - the total amount of time workers waited
+* **Overages** - number of times the block took longer than **lock_timeout** to execute, **this is bad***
+* **Reclaimed** - number of times another worker reclaimed a lock that was over timeout, **this is very bad and can lead to rate limit violations**
+
 ## Bucket
 
 Bucket means that each interval is a bucket: you can perform 5 operations at 12:42:51.999 and then another 5 operations at 12:42:52.000 because they are tracked in a different bucket.
@@ -82,10 +94,8 @@ By default, the Sidekiq::Limiter API uses Sidekiq's default Redis pool so you do
 
 The Web UI contains a "Limits" tab which lists all limits configured in the system.  Concurrent limiters track a number of metrics and expose those metrics in the UI.
 
-![screenshot](https://github.com/mperham/sidekiq/blob/master/examples/ent-limit.png)
+![screenshot](https://github.com/mperham/sidekiq/blob/master/examples/ent-concurrent.png)
 
 Bucket limiters track recent history so you can see a graph of recent usage.
 
-![screenshot](https://github.com/mperham/sidekiq/blob/master/examples/ent-quota.png)
-
-Note the one spike of 5, meaning the rate limit had to kick in.  The graph shows "attempts" so the peak of 5 means one thread paused until the next second and retried the operation at that time.
+![screenshot](https://github.com/mperham/sidekiq/blob/master/examples/ent-bucket.png)
