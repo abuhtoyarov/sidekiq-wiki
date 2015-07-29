@@ -22,7 +22,7 @@ For example, with the schedule above Sidekiq will create a `SomeWorkerClass` job
 
 The Web UI exposes a "Cron" tab with any registered jobs.  You can see an overview of all registered jobs and see job execution history.
 
-![screenshot](https://github.com/mperham/sidekiq/blob/master/examples/ent-cron.png)
+![screenshot](https://github.com/mperham/sidekiq/blob/master/examples/ent-periodic.png)
 
 ## Notes
 
