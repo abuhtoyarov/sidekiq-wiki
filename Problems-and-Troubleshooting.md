@@ -125,6 +125,14 @@ Related stackoverflow question can be found at [http://stackoverflow.com/a/17065
 
 If you are using [Mongoid](http://mongoid.org/) you'll also want to use the [kiqstand](https://github.com/mongoid/kiqstand) middleware to properly disconnect workers so your connections aren't overloaded.
 
+## Postgres connection corruption
+
+If you see strange postgres connection errors, try using ActiveRecord's reaper to clean up connections.  Add this to your database.yml:
+
+```
+reaping_frequency: 10
+```
+
 ## My Sidekiq process is disappearing!?
 
 Linux's OOM killer might kill Sidekiq if your machine is running low on memory and can't swap.  Use `dmesg | egrep -i 'killed process'` to search for OOM activity:
