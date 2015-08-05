@@ -38,9 +38,10 @@ Sidekiq's development is sponsored by sales of [Sidekiq Pro](http://sidekiq.org/
 * [[Expiring Jobs]]
 * [API](wiki/Pro-API)
 * [[Pro Installation]]
-* [[Pro FAQ]]
 * [[Pro Customers]]
 * [[Pro Support]]
 * [[Sidekiq Pro collaboration]]
+* [[Commercial FAQ]]
+
 
 Next: Read [Getting Started](Getting-Started)
