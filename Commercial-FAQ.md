@@ -1,3 +1,20 @@
+## Sidekiq Enterprise
+
+Sidekiq Enterprise provides the ultimate in Sidekiq functionality, with features not available in Sidekiq or Sidekiq Pro.
+
+### What is the license?
+
+See [COMM-LICENSE](https://github.com/mperham/sidekiq/blob/master/COMM-LICENSE) in the root of the Sidekiq repo.
+
+### How does Enterprise licensing work?
+
+Every organization running Sidekiq Enterprise on its own servers must have a license, sold as an annual subscription.  The price is based on the number of worker threads running in production environment.  You can use Sidekiq Enterprise with any number of apps as long as their total worker thread count is <= the licensed amount.
+
+### What happens if my subscription lapses?
+
+You must have a subscription to run Sidekiq Enterprise.  After a one week grace period, you'll lose access to the gem server and priority support.  You won't get any more updates or bug fixes and 'bundle install' won't work anymore.
+
+
 ## Sidekiq Pro
 
 Sidekiq Pro is an extension which adds some nice features to Sidekiq.  Sidekiq is open source and free for all to use but unfortunately it takes a lot of my time to maintain and support.  With Sidekiq Pro you get really useful functionality while also ensuring Sidekiq will be supported for years to come.
@@ -30,7 +47,7 @@ Licenses are **not** transferrable to another company.  I will transfer the lice
 
 I offer two licensing schemes:
 
- * Organization license ($750/yr) - allows use on all servers and all sites run by one company/organization.
+ * Organization license ($950/yr) - allows use on all servers and all sites run by one company/organization.
  * Appliance license ($7,500/yr) - allows a company/organization to embed and redistribute Sidekiq Pro within their products/appliances to an unlimited number of customers.
 
 Here's some examples:
@@ -41,7 +58,7 @@ Here's some examples:
 
 ### What is the buying process?
 
-Click the [Buy Now](http://sidekiq.org/pro) button and put in your info.  Your license will be associated with the email address you use.  You'll receive a confirmation email upon purchase which can be used as an invoice/receipt.
+Click the [Buy Now](http://sidekiq.org/products/pro) button and put in your info.  Your license will be associated with the email address you use.  You'll receive a confirmation email upon purchase which can be used as an invoice/receipt.
 
 ### Can I embed Sidekiq Pro in an appliance or product that I sell?
 
