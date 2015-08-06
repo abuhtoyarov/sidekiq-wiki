@@ -27,8 +27,6 @@ Read for more info:
 
 ## Sidekiq Pro
 
-Sidekiq's development is sponsored by sales of [Sidekiq Pro](http://sidekiq.org/pro).  If your company is using Sidekiq successfully, upgrade to Sidekiq Pro to support high quality OSS.
-
 * [[Batches]]
   - [Complex Workflows](wiki/Complex-Job-Workflows-with-Batches)
 * [[Notifications]]
@@ -39,9 +37,9 @@ Sidekiq's development is sponsored by sales of [Sidekiq Pro](http://sidekiq.org/
 * [API](wiki/Pro-API)
 * [[Pro Installation]]
 * [[Pro Customers]]
-* [[Sidekiq Pro collaboration]]
 * [[Commercial Support]]
 * [[Commercial FAQ]]
+* [[Sidekiq Pro collaboration]]
 
 
 Next: Read [Getting Started](Getting-Started)
