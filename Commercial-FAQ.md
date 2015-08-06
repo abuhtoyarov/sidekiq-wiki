@@ -18,6 +18,10 @@ You must have a subscription to run Sidekiq Enterprise.  After a one week grace 
 
 Fill out the [quote form](https://enterprise.contribsys.com/quote.html) with your info.  A PDF quote will be emailed to you with the price.  Reply to that email with your purchase order or just "Sounds good" and I will send an invoice which can be paid with a credit card, ACH bank transfer or a paper check.
 
+### Can I upgrade from Sidekiq Pro?
+
+Yes!  Current subscribers can upgrade by requesting a quote as above.  I will add a one-time discount on your first invoice to reflect any remaining Pro subscription credit.  If you purchased Sidekiq Pro 6 months ago for $950, you'll get a $475 discount.
+
 ## Sidekiq Pro
 
 Sidekiq Pro is an extension which adds some nice features to Sidekiq.  Sidekiq is open source and free for all to use but unfortunately it takes a lot of my time to maintain and support.  With Sidekiq Pro you get really useful functionality while also ensuring Sidekiq will be supported for years to come.
