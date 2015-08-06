@@ -54,4 +54,4 @@ Read for more info:
 * [[Commercial collaboration]]
 
 
-Next: Read [Getting Started](Getting-Started)
+Next: [Getting Started](Getting-Started)
