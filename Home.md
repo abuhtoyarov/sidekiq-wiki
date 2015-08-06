@@ -37,7 +37,7 @@ Read for more info:
 * [API](wiki/Pro-API)
 * [[Commercial Support]]
 * [[Commercial FAQ]]
-* [[Sidekiq Pro collaboration]]
+* [[Commercial collaboration]]
 
 
 Next: Read [Getting Started](Getting-Started)
