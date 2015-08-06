@@ -35,6 +35,15 @@ Read for more info:
 * [Web UI Filtering](wiki/UI-Filtering)
 * [[Expiring Jobs]]
 * [API](wiki/Pro-API)
+
+## Sidekiq Enterprise
+
+* [Rate Limiting](wiki/Ent-Rate-Limiting)
+* [Periodic Jobs](wiki/Ent-Periodic-Jobs)
+* [Unique Jobs](wiki/Ent-Unique-Jobs)
+
+## Commercial Aspects
+
 * [[Commercial Support]]
 * [[Commercial FAQ]]
 * [[Commercial collaboration]]
