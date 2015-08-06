@@ -14,6 +14,9 @@ Every organization running Sidekiq Enterprise on its own servers must have a lic
 
 You must have a subscription to run Sidekiq Enterprise.  After a one week grace period, you'll lose access to the gem server and priority support.  You won't get any more updates or bug fixes and 'bundle install' won't work anymore.
 
+### How do I buy Sidekiq Enterprise?
+
+Fill out the [quote form](https://enterprise.contribsys.com/quote.html) with your info.  A PDF quote will be emailed to you with the price.  Reply to that email with your purchase order or just "Sounds good" and I will send an invoice which can be paid with a credit card, ACH bank transfer or a paper check.
 
 ## Sidekiq Pro
 
