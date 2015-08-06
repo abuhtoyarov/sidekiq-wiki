@@ -41,6 +41,7 @@ Read for more info:
 * [Rate Limiting](wiki/Ent-Rate-Limiting)
 * [Periodic Jobs](wiki/Ent-Periodic-Jobs)
 * [Unique Jobs](wiki/Ent-Unique-Jobs)
+* [Leader Election](wiki/Ent-Leader-Election)
 
 ## Commercial Aspects
 
