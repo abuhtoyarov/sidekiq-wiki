@@ -21,7 +21,5 @@ Redis provides data storage for Sidekiq.  It holds all the job data along with r
 
 Each Sidekiq server process pulls jobs from the queue in Redis and processes them.  Like your web processes, Sidekiq boots Rails so your jobs and workers have the full Rails API, including ActiveRecord, available for use.  The server will instantiate your worker and pass the arguments.  Everything else is up to your code.
 
-Next you might want to read about [[Error Handling]] in your worker or [[Best Practices]] for designing your workers.
-
 Previous: [[Getting Started]]
 Next: [[Best Practices]]
