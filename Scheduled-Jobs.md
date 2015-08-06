@@ -7,43 +7,6 @@ MyWorker.perform_at(3.hours.from_now, 'mike', 1)
 
 This is useful for example if you want to send the user an email 3 hours after they sign up.
 
-### Recurring Jobs
-
-For recurring tasks, I recommend using the [whenever](https://github.com/javan/whenever) gem with cron directly.  I do not recommend gems that integrate directly with Sidekiq or reinvent cron as they typically add more complexity than I'm comfortable with.
-
-With whenever, you'll just do something like this in `config/schedule.rb`:
-
-```ruby
-every 1.day, :at => '12:01 pm' do
-  runner 'Warehouse::FtpPull.perform_async'
-end
-```
-
-If you are worried about the overhead of booting your Rails app to push jobs, you can [create a stripped down job type](https://github.com/javan/whenever#define-your-own-job-types) that just knows how to push a job to Redis without booting Rails:
-
-```ruby
-#! /usr/bin/env ruby
-# scripts/sidekiq_pusher.rb
-# bundle exec scripts/sidekiq_pusher.rb Warehouse::FtpPull
-klass = ARGV[0]
-require 'sidekiq'
-Sidekiq.configure_client do |config|
-  config.redis = { url: 'redis://...' }
-end
-# NOTE: the keys of the hash passed to `push` must be of type `String`
-Sidekiq::Client.push('class' => klass, 'args' => [])
-```
-
-And then in your whenever `config/schedule.rb`:
-
-```ruby
-job_type :job, "cd :path && :environment_variable=:environment bundle exec script/sidekiq_pusher.rb :task :output"
-
-every 1.day, :at => '12:01 pm' do
-  job 'Warehouse::FtpPull'
-end
-```
-
 ## Checking for New Jobs
 
 Sidekiq checks for scheduled jobs every 15 seconds by default.  You can adjust this interval:
@@ -53,5 +16,9 @@ Sidekiq.configure_server do |config|
   config.average_scheduled_poll_interval = 15
 end
 ```
+
+### Periodic Jobs
+
+Sidekiq Enterprise supports [periodic jobs](wiki/Ent-Periodic-Jobs).  Other 3rd party gems also offer cron-like functionality.
 
 Previous: [[Advanced Options]] Next: [[Delayed Extensions]]
