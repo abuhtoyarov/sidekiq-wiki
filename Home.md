@@ -36,7 +36,6 @@ Read for more info:
 * [[Expiring Jobs]]
 * [API](wiki/Pro-API)
 * [[Pro Installation]]
-* [[Pro Customers]]
 * [[Commercial Support]]
 * [[Commercial FAQ]]
 * [[Sidekiq Pro collaboration]]
