@@ -19,6 +19,6 @@ end
 
 ### Periodic Jobs
 
-Sidekiq Enterprise supports [periodic jobs](wiki/Ent-Periodic-Jobs).  Other 3rd party gems also offer cron-like functionality.
+Sidekiq Enterprise supports [periodic jobs](Ent-Periodic-Jobs).  Other 3rd party gems also offer cron-like functionality.
 
 Previous: [[Advanced Options]] Next: [[Delayed Extensions]]
