@@ -1,32 +1,34 @@
-## What is Sidekiq Pro?
+## Sidekiq Pro
 
-Sidekiq Pro is an extension which adds a few nice features to Sidekiq.  Sidekiq is open source and free for all to use but unfortunately it takes a lot of my time to maintain and support.  Sidekiq Pro is a way for you to purchase really useful functionality while also ensuring Sidekiq will be supported for years to come.
+### What is Sidekiq Pro?
 
-## What is the license?
+Sidekiq Pro is an extension which adds some nice features to Sidekiq.  Sidekiq is open source and free for all to use but unfortunately it takes a lot of my time to maintain and support.  Sidekiq Pro is a way for you to purchase really useful functionality while also ensuring Sidekiq will be supported for years to come.
+
+### What is the license?
 
 See [COMM-LICENSE](https://github.com/mperham/sidekiq/blob/master/COMM-LICENSE) in the root of the Sidekiq repo.
 
-## How does licensing work?
+### How does Pro licensing work?
 
 Every organization running Sidekiq Pro on its own servers must have a license.  There's no limit to the amount of servers or environments used by that org.
 
-## Is there a trial version?
+### Is there a trial version?
 
-There's no free trial but I do offer a 14 day period with full refund if Pro does not work for you.
+There's no free trial but I do offer a 14 day period with full refund if it does not work for you.
 
-## What happens if my subscription lapses?
+### What happens if my subscription lapses?
 
 You must have a subscription to run Sidekiq Pro.  After a grace period, you'll lose access to the gem server and priority support.  You won't get any more updates or bug fixes and 'bundle install' won't work anymore.
 
-## Can I get a discount?  Do you ever put Pro on sale?
+### Can I get a discount?  Do you ever put it on sale?
 
 I'm sure you're awesome but I prefer to keep things fair and simple: everyone pays the same price.  No discounts, no payment plans.
 
-## Can you transfer a license?
+### Can you transfer a license?
 
 Licenses are **not** transferrable to another company.  I will transfer the license from a user-specific email to a group email address (e.g. john_smith@example.com -> tech@example.com) but only for **the same domain**.  It is strongly recommended that you buy the license using a group email address so the license is not attached to any one employee's email address.
 
-## How many licenses do I need to buy?
+### How many licenses do I need to buy?
 
 I offer two licensing schemes:
 
@@ -39,24 +41,16 @@ Here's some examples:
 - GitHub sells a GitHub Enterprise appliance to large customers.  GitHub needs **either** (1) an Appliance license, or (2) a Organization license **for each customer**.  Because GitHub sells a product / virtual appliance which is installed and run locally by the customer, each customer must be licensed to run Sidekiq Pro.
 - Pivotal Labs is a consultancy which builds websites on behalf of their clients.  Each client whose website uses Sidekiq Pro needs an Organization license because the customer is the one getting the benefit of Sidekiq Pro.
 
-## What is the buying process?
+### What is the buying process?
 
 Click the [Buy Now](http://sidekiq.org/pro) button and put in your info.  Your license will be associated with the email address you use.  You'll receive a confirmation email upon purchase which can be used as an invoice/receipt.
 
-## Can I embed Sidekiq Pro in an appliance or product that I sell?
+### Can I embed Sidekiq Pro in an appliance or product that I sell?
 
 Yes, with an Appliance license.  This provides a license for all of your customers to use Sidekiq Pro as part of your product only.  The Embedded license price is **$7,500/yr**.
 
-Section 4, paragraph 2 of the COMM-LICENSE says:
+Email [support&#64;contribsys.com](support&#64;contribsys.com) if you wish to purchase an appliance license.
 
-> You may not redistribute the Software as part of a product, "appliance" or "virtual server".  You may not redistribute the Software on any server which is not directly under Your control.
-
-The Embedded license changes this paragraph to read:
-
-> You may redistribute the Software as part of Your own products.
-
-Your product must embed the Sidekiq Pro gem and not directly access the private Rubygems server when deployed.  Typically this is not a problem if you are using `bundle package`.  Email [support&#64;contribsys.com](support&#64;contribsys.com) if you wish to purchase an appliance license.
-
-## Can I get a refund?
+### Can I get a refund?
 
 Yes, up to two weeks after purchase.  Let me know the reason and maybe I can help but either way it's not a problem.  Email [support&#64;contribsys.com](mailto:support&#64;contribsys.com).
