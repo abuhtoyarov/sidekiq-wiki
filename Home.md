@@ -27,6 +27,8 @@ Read for more info:
 
 ## Sidekiq Pro
 
+[Purchase Sidekiq Pro](https://plasso.co/s/YSeEjhi5ga)
+
 * [[Batches]]
   - [Complex Workflows](wiki/Complex-Job-Workflows-with-Batches)
 * [[Notifications]]
@@ -37,6 +39,8 @@ Read for more info:
 * [API](wiki/Pro-API)
 
 ## Sidekiq Enterprise
+
+[Purchase Sidekiq Enterprise](https://enterprise.contribsys.com/quote.html)
 
 * [Rate Limiting](wiki/Ent-Rate-Limiting)
 * [Periodic Jobs](wiki/Ent-Periodic-Jobs)
