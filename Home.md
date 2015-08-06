@@ -35,7 +35,6 @@ Read for more info:
 * [Web UI Filtering](wiki/UI-Filtering)
 * [[Expiring Jobs]]
 * [API](wiki/Pro-API)
-* [[Pro Installation]]
 * [[Commercial Support]]
 * [[Commercial FAQ]]
 * [[Sidekiq Pro collaboration]]
