@@ -83,10 +83,14 @@ after 'deploy:published', 'sidekiq:restart'
 # https://github.com/mperham/inspeqtor/wiki/Deployments
 namespace :inspeqtor do
   task :start do
-    execute :inspeqtorctl, :start, :deploy
+    on roles(:app) do
+      execute :inspeqtorctl, :start, :deploy
+    end
   end
   task :finish do
-    execute :inspeqtorctl, :finish, :deploy
+    on roles(:app) do
+      execute :inspeqtorctl, :finish, :deploy
+    end
   end
 end
 
