@@ -2,7 +2,7 @@
 
 ### What is Sidekiq Pro?
 
-Sidekiq Pro is an extension which adds some nice features to Sidekiq.  Sidekiq is open source and free for all to use but unfortunately it takes a lot of my time to maintain and support.  Sidekiq Pro is a way for you to purchase really useful functionality while also ensuring Sidekiq will be supported for years to come.
+Sidekiq Pro is an extension which adds some nice features to Sidekiq.  Sidekiq is open source and free for all to use but unfortunately it takes a lot of my time to maintain and support.  With Sidekiq Pro you get really useful functionality while also ensuring Sidekiq will be supported for years to come.
 
 ### What is the license?
 
