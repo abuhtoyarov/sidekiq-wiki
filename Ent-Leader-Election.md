@@ -6,7 +6,7 @@ The first time Sidekiq Enterprise starts, it will check Redis for the current le
 
 There's no need for Raft, Paxos or other fancy algorithms because there's no distributed consensus going on here: Redis determines who is leader.
 
-Leaders renew and verify their leadership every 20 seconds.  Followers verify there is a leader every 60 seconds.  Followers are prepared to take over as leader during that verification check.
+Leaders renew and verify their leadership every 20 seconds.  Followers verify there is a leader every 60 seconds.  Followers are prepared to take over as leader during that verification check.  If the leader loses connectivity to Redis, its leadership will expire and a follower with connectivity will take over as leader.
 
 ## Running Code on the Leader
 
