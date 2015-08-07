@@ -2,11 +2,13 @@ Sidekiq Enterprise will automatically elect a **leader** from the set of running
 
 ## The Election Process
 
-The first time Sidekiq Enterprise starts, it will check Redis for the current leader.  If the leader's info is current, the process will automatically configure itself as a follower.  If there's no leader information, the process will attempt a coup and elect itself leader.  Viva la revolución!
+The first time a Sidekiq Enterprise process starts, it will check Redis for the current leader.  If the leader's info is current, the process will automatically configure itself as a follower.  If there's no leader information, the process will attempt a coup and elect itself leader.  Viva la revolución!
 
 There's no need for Raft, Paxos or other fancy algorithms because there's no distributed consensus going on here: Redis determines who is leader.
 
 Leaders renew and verify their leadership every 20 seconds.  Followers verify there is a leader every 60 seconds.  Followers are prepared to take over as leader during that verification check.  If the leader loses connectivity to Redis, its leadership will expire and a follower with connectivity will take over as leader.
+
+Leader processes automatically "step down" when they exit, ensuring that another leader is elected promptly when deploying.
 
 ## Running Code on the Leader
 
