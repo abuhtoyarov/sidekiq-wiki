@@ -22,7 +22,7 @@ class MyActor
   include Celluloid
 
   def start
-    every(60, &method(:process)
+    every(60, &method(:process))
   end
 
   def process
