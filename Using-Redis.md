@@ -17,6 +17,8 @@ end
 
 **NOTE:** Replace "7372" with the port you're using for Redis.
 
+**NOTE:** To use UNIX socket rather than TCP port, specify the URL like this: `unix://#{Rails.root}/tmp/sockets/redis.sock`.
+
 ## Using an ENV variable
 
 You can also set the Redis url using environment variables.  This makes configuring Sidekiq on Heroku dead simple.
