@@ -14,7 +14,7 @@ All timestamps are in UTC. Timezones suck.
 
 Workers can use `logger`.
 
-```
+```ruby
 class YourWorker
   include Sidekiq::Worker
 
@@ -43,7 +43,7 @@ bundle exec sidekiq ... -L log/sidekiq.log
 
 Or use the `logfile:` option in `config/sidekiq.yml`:
 
-```
+```yaml
 ---
 :verbose: false
 :pidfile: ./tmp/pids/sidekiq.pid
