@@ -20,7 +20,7 @@ For example, with the schedule above Sidekiq will create a `SomeWorkerClass` job
 
 ## Web UI
 
-The Web UI exposes a "Cron" tab with any registered jobs.  You can see an overview of all registered jobs and see job execution history.
+The Web UI exposes a "Cron" tab with any registered jobs.  You can see an overview of all registered jobs and see job execution history.  Make sure you `require 'sidekiq-ent/web'` in your `config/routes.rb`.
 
 ![screenshot](https://github.com/mperham/sidekiq/blob/master/examples/ent-periodic.png)
 
