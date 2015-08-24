@@ -1,7 +1,8 @@
-There are two aspects of reliability with Sidekiq and Redis: 
+There are three aspects of reliability with Sidekiq and Redis: 
 
 1. pushing jobs to Redis with the client
 2. fetching jobs from Redis with the server
+3. scheduling jobs
 
 ## Setup
 
