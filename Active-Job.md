@@ -45,7 +45,7 @@ At this point, Sidekiq will run the job for us. If the job for some reason fails
 
 ## Customizing error handling
 
-Activejob does not support the full richness Sidekiq's `retry` feature. Instead it has a simple abstraction for encoding retries upon encountering specific exceptions.
+Activejob does not support the full richness of Sidekiq's `retry` feature. Instead it has a simple abstraction for encoding retries upon encountering specific exceptions.
 
 ```ruby
 class ExampleJob < ActiveJob::Base
