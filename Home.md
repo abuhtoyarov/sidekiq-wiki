@@ -22,7 +22,6 @@ Read for more info:
 * [[Testing]]
 * [[Sharding]]
 * [[Problems and Troubleshooting]]
-* [[Testimonials]] - Sidekiq success stories, add yours!
 * [[Related Projects]] - 3rd party add-ons for Sidekiq
 
 ## Sidekiq Pro
@@ -31,7 +30,6 @@ Read for more info:
 
 * [[Batches]]
   - [Complex Workflows](wiki/Complex-Job-Workflows-with-Batches)
-* [[Notifications]]
 * [[Reliability]]
 * [[Metrics]]
 * [Web UI Filtering](wiki/UI-Filtering)
