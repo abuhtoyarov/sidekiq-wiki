@@ -8,7 +8,7 @@ See [COMM-LICENSE](https://github.com/mperham/sidekiq/blob/master/COMM-LICENSE) 
 
 ### How does Enterprise licensing work?
 
-Every organization running Sidekiq Enterprise on its own servers must have a license, sold as an annual subscription.  The price is based on the number of worker threads running in production environment.  You can use Sidekiq Enterprise with any number of apps as long as their total worker thread count is <= the licensed amount.
+Every organization running Sidekiq Enterprise on its own servers must have a license, sold as an annual subscription.  The price is based on the number of worker threads running in production environment in processes using the Sidekiq Pro or Sidekiq Enterprise gems.  You can use Sidekiq Enterprise with any number of apps as long as their total worker thread count is <= the licensed amount.
 
 ### What happens if my subscription lapses?
 
@@ -21,6 +21,10 @@ Fill out the [quote form](https://enterprise.contribsys.com/quote.html) with you
 ### Can I upgrade from Sidekiq Pro?
 
 Yes!  Current subscribers can upgrade by requesting a quote as above.  **Please note that you are an existing Pro subscriber.**  I will add a one-time discount on your first invoice to reflect any remaining Pro subscription credit.  If you purchased Sidekiq Pro 6 months ago for $950, you'll get a $475 discount.
+
+Enterprise customers also have access to Sidekiq Pro so the upgrade is as simple as changing the Gemfile source URL.  Your application code does not need to change at all.
+
+You will lose access to the Pro gem repository two weeks after you gain access to the Enterprise gem repository so you do need to change your URL promptly.
 
 ## Sidekiq Pro
 
