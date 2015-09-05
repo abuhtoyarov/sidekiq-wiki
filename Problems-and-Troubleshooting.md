@@ -179,7 +179,7 @@ Bundler.require(:default)
 
 to the top of your main Sinatra file.  Read more about [booting Bundler](http://bundler.io/v1.6/bundler_setup.html) on the Bundler site.
 
-# Memory Bloat
+# Memory bloat
 
 If you have a memory bloating and your Sidekiq process goes from X MB to BIG MB over time, much of the time the cause is unoptimized ActiveRecord queries.  Something in your Workers might be querying the database and loading tens or hundreds of thousands of ActiveRecord instances.  Example:
 
@@ -258,7 +258,11 @@ You can get the Ruby backtrace of the current (hung) thread by running this in G
 
 This is an excellent blog post about [using GDB with Ruby](http://blog.newrelic.com/2013/04/29/debugging-stuck-ruby-processes-what-to-do-before-you-kill-9/).
 
-## No Leak Issues
+## Memory leaks
+
+Your application or various gems can leak memory.  Read [Sam Saffron's blog post about memory leaks](http://samsaffron.com/archive/2015/03/31/debugging-memory-leaks-in-ruby) for how to instrument and track down any leaks in your Sidekiq processes.
+
+## No leak issues please
 
 I don't accept generic memory leak issues for Sidekiq.  Memory leaks can be caused by any part of the stack or gem in your application.  Unless you can show evidence that Sidekiq is actually the root problem, please don't open an issue.
 
