@@ -61,6 +61,7 @@ A number of gems provide additional Sidekiq functionality: (in alphabetical orde
 
 ### Non-Ruby
 * [**Coffeekiq**](https://github.com/nerdyglasses/coffeekiq): Basic node.js Library that enqueues jobs to Sidekiq.
+* [**sidekiq-job-php**](https://github.com/spinx/sidekiq-job-php): PHP library that enqueues/schedules jobs to Sidekiq.
 
 ### Task status
 * [**Sidekiq-Status**](https://github.com/utgarda/sidekiq-status): Resque-Status-like functionality for sidekiq, allow you to track job status.
