@@ -128,6 +128,18 @@ MyMailer.delay.send_welcome_email('foo@example.com')
 assert_equal 1, Sidekiq::Extensions::DelayedMailer.jobs.size
 ```
 
+### Testing Server Middleware
+
+By default, the test harness (in either mode) does not run any server side middleware.  You can add middleware to the harness with the following:
+
+```ruby
+Sidekiq::Testing.server_middleware do |chain|
+  chain.add AwesomeMiddleware
+end
+```
+
+Middleware in the `Sidekiq::Testing.server_middleware` stack will be run in `inline` mode whenever jobs are run and in `fake` mode whenever `.drain` or `.perform_one` are called.
+
 ### API
 
 Sidekiq's API does not have a testing mode, e.g. something like `Sidekiq::ScheduledSet.new.each(...)` will always hit Redis.  You can use `Sidekiq::Testing.disable!` to set up jobs in order to use the API in your tests against a real Redis instance.
