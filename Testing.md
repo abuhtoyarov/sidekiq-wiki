@@ -150,6 +150,28 @@ Middleware in the `Sidekiq::Testing.server_middleware` stack will be run in `inl
 
 Sidekiq's API does not have a testing mode, e.g. something like `Sidekiq::ScheduledSet.new.each(...)` will always hit Redis.  You can use `Sidekiq::Testing.disable!` to set up jobs in order to use the API in your tests against a real Redis instance.
 
+### Testing Batches
+
+You can test out your batch code:
+
+```ruby
+class SomeCallback
+  def on_success(status, options)
+    $count += 1
+  end
+end
+$count = 0
+Sidekiq::Testing.server_middleware.add Sidekiq::Batch::Server
+Sidekiq::Testing.inline! do
+  b = Sidekiq::Batch.new
+  b.on(:success, SomeCallback)
+  b.jobs do
+    5.times { HardWorker.perform_async }
+  end
+end
+assert_equal 1, $count
+```
+
 ### RSpec
 
 See the [rspec-sidekiq](https://github.com/philostler/rspec-sidekiq) gem.
