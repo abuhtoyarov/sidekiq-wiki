@@ -11,7 +11,7 @@ Sidekiq::Client.push('class' => MyWorker, 'args' => [1, 2, 3])  # Lower-level ge
 Sidekiq::Client.push('class' => 'MyWorker', 'args' => [1, 2, 3])  # Can also pass class as a string.
 ```
 
-All three ways create a Hash which represents the job, serializes that Hash to a JSON string and pushes that String into a queue in Redis.  **This means the arguments to your worker must be simple JSON datatypes (numbers, strings, boolean, array, hash).**  Complex Ruby objects (e.g. Date, Time, ActiveRecord instances) will not serialize properly.
+All three ways create a Hash which represents the job, serializes that Hash to a JSON string and pushes that String into a queue in Redis.  **This means the arguments to your worker must be simple JSON datatypes (numbers, strings, boolean, array, hash).**  Complex Ruby objects (e.g. Date, Time, Active Record models) will not serialize properly.
 
 ## Redis
 
