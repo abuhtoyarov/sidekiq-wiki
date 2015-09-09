@@ -152,7 +152,7 @@ Sidekiq's API does not have a testing mode, e.g. something like `Sidekiq::Schedu
 
 ### Testing Batches
 
-You can test out your batch code:
+You can test out any code using Sidekiq Pro's Batch feature by setting up the middleware and running inline:
 
 ```ruby
 class SomeCallback
