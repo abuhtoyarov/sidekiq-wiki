@@ -42,7 +42,7 @@ Sidekiq makes every effort to make usage with modern Rails (3.0+) applications a
   bundle exec sidekiq
   ```
 
-That's it.  You do not need to turn on thread-safe mode.  You probably should tune your ActiveRecord pool size if your workers are using ActiveRecord.  See [Advanced Options](Advanced-Options) for more detail.
+That's it.  You do not need to turn on thread-safe mode.  You probably should tune your Active Record pool size if your workers are using Active Record.  See [Advanced Options](Advanced-Options) for more detail.
 
 ## Plain Ruby
 
