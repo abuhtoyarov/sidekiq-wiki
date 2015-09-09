@@ -114,6 +114,12 @@ You can run Sidekiq workers inline in your tests by requiring the `sidekiq/testi
 ```ruby
 require 'sidekiq/testing'
 Sidekiq::Testing.inline!
+
+# or use block mode to avoid switching global state
+Sidekiq::Testing.inline! do
+  HardWorker.perform_async
+  assert_worked_hard
+end
 ```
 
 Jobs will then be executed immediately when they are placed on the queue.
