@@ -147,3 +147,12 @@ class MyJob < ActiveJob::Base
   # ...
 end
 ```
+
+## Job ID
+
+ActiveJob has its own Job ID which means nothing to Sidekiq.  To get Sidekiq's JID, you use `provider_job_id`:
+
+```ruby
+job = SomeJob.perform_later
+jid = job.provider_job_id
+```
