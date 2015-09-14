@@ -79,7 +79,7 @@ Autoscaling **down** can be dangerous: any jobs left in the private queue for a 
 
 > When we autoscale down, we first run a script which gracefully stops all the Sidekiq workers, and returns an error if they do not stop after the timeout period, and that aborts the auto-scale-down.
 
-> As for pending jobs in internal queues, we also wrote our own monitoring that does a scan_each with the pattern queue:\*_\*_\* , saves everything it finds, and diffs every half hour to see if we have any jobs that are "stuck" (where stuck could be due to a frozen process or a machine that died that had jobs in an internal queue). We then manually reconcile, as it is an uncommon occurrence.
+> As for pending jobs in internal queues, we also wrote our own monitoring that does a scan_each with the pattern queue:\*\_\*\_\* , saves everything it finds, and diffs every half hour to see if we have any jobs that are "stuck" (where stuck could be due to a frozen process or a machine that died that had jobs in an internal queue). We then manually reconcile, as it is an uncommon occurrence.
 
 ### Pausing Queues
 
