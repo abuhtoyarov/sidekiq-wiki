@@ -98,6 +98,22 @@ RSpec.configure do |config|
 end
 ```
 
+```ruby
+module SidekiqMinitestSupport
+  def after_teardown
+    Sidekiq::Worker.clear_all
+  end
+end
+
+class MiniTest::Spec
+  include SidekiqMinitestSupport
+end
+
+class MiniTest::Unit::TestCase
+  include SidekiqMinitestSupport
+end
+```
+
 ### Testing Workers Directly
 
 To test your worker directly, just treat it like a ruby object. Easy!
