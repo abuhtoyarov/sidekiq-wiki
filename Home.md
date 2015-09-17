@@ -38,6 +38,8 @@ Read for more info:
 
 ## Sidekiq Enterprise
 
+Sidekiq Enterprise requires Redis 2.6.12+.  Some functionality will not work without Redis 2.8.
+
 [Purchase Sidekiq Enterprise](https://enterprise.contribsys.com/quote.html)
 
 * [Rate Limiting](wiki/Ent-Rate-Limiting)
