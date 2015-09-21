@@ -24,7 +24,7 @@ respawn limit 3 30
 script
 # this script runs in /bin/sh by default
 # respawn as bash so we can source in rbenv
-exec /bin/bash <<'EOT'
+exec /bin/bash << 'EOT'
   # Pick your poison :) Or none if you're using a system wide installed Ruby.
   # rbenv
   # source /home/apps/.bash_profile
