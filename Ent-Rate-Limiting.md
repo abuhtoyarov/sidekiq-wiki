@@ -84,8 +84,8 @@ If the rate limit is breached and cannot be satisfied within `wait_timeout`, the
 
 ## Redis
 
-Rate limiting is unusually hard on Redis for a Sidekiq feature.  For this reason, I recommend
-scoping the rate limiting subsystem to a different database or Redis instance.
+Rate limiting is unusually hard on Redis for a Sidekiq feature.  For this reason, **I recommend
+scoping the rate limiting subsystem to a different database or Redis instance**.
 
 Rate limiting is shared by **ALL** processes using the same Redis configuration.  If you have 50 Ruby processes connected to the same Redis instance, they will all use the same rate limits.  You can configure the Redis instance used by rate limiting:
 
