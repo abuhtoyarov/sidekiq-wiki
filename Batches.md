@@ -76,19 +76,19 @@ batch.on(:complete, 'AnotherClass#method', 'uid' => current_user.id)
 
 Regarding success, if a job fails continually **it's possible the success event will never fire**.
 
-## Batch expiration
+## Expiration
 
-Batch data expires in Redis after 30 days. If a batch has any callback information, when it expires from Redis, the callback won't trigger and you will have to deal with performing any callback work yourself, manually.
+Normally batches complete quickly and are removed from Redis upon success.  Pending batches expire in Redis after 30 days.  Callbacks won't trigger and you will have to deal with performing any cleanup work manually.
 
 ## Manually deleting a job for a batch
 
 Say you have a batch `b` with three jobs, `j1`, `j2` and `j3`. Suppose `b` has a success callback. `j1` and `j2` complete successfully but `j3` fails for some reason. If you delete the job `j3` manually, then the batch callback will _never automatically complete_. (It is recommended that you allow jobs to [intelligently cancel themselves](FAQ#how-do-i-cancel-a-sidekiq-job).)
 
-In this case, the batch data will remain in Redis until it expires. The web UI will show the batch as waiting on a job that has now been deleted.
+In this case, the batch data will remain in Redis until it expires. The Web UI will show the batch as waiting on a job that has now been deleted.
 
 ## Callback retries
 
-Batch callbacks run in their own job. If there are errors in the batch callback, it will retry like any other jobs.
+Batch callbacks run in their own job. If there are errors in the batch callback, it will retry like any other job.
 
 ## Monitoring
 
@@ -115,21 +115,6 @@ Then you can query the server to get a JSON blob of data about a batch by passin
 
 ```
 {"complete":true,"bid":"bc7f822afbb40747","total":10,"pending":0,"description":null,"failures":0,"created_at":1367700200.1111438,"fail_info":[]}
-```
-
-## Testing
-
-Batches require server-side middleware to function properly and as such, don't work in the test environment.  If you are using inline testing and want to test your batch callbacks, you'll need to fire the callbacks manually.
-
-```ruby
-options = { 'user_id' => 123 }
-batch = Sidekiq::Batch.new
-batch.on(:success, MyCallbackClass, options)
-batch.jobs do
-  # define your work
-end
-# fire callback manually
-MyCallbackClass.new.on_success(batch.status, options)
 ```
 
 ## Canceling a Batch
