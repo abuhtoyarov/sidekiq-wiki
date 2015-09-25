@@ -8,8 +8,16 @@ The Web UI uses the API exclusively - **anything you can do in the UI can be scr
 
 ## Queue
 
+Get all queues
+
 ```ruby
-Sidekiq::Queue.new # the default queue
+Sidekiq::Queue.all
+```
+
+Get a queue
+
+```ruby
+Sidekiq::Queue.new # the "default" queue
 Sidekiq::Queue.new("mailer")
 ```
 
