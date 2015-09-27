@@ -6,7 +6,7 @@ To activate the feature, enable it in your initializer:
 
 ```ruby
 # Disable uniqueness in testing, this has the potential to cause much head scratching...
-Sidekiq::Enterprise.unique! unless Rails.env.testing?
+Sidekiq::Enterprise.unique! unless Rails.env.test?
 ```
 
 ## Use
