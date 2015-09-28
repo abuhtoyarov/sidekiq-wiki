@@ -84,6 +84,8 @@ If the rate limit is breached and cannot be satisfied within `wait_timeout`, the
 
 ## Advanced Options
 
+Place the `Sidekiq::Limiter.configure` block in your initializer to configure these options.
+
 ### Back off
 
 You can configure how the limiter subsystem backs off by providing your own custom proc:
