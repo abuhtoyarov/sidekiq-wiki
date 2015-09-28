@@ -82,7 +82,24 @@ If the rate limit is breached and cannot be satisfied within `wait_timeout`, the
 2015-05-28T23:25:23.159Z 73456 TID-oxf94yioo LimitedWorker JID-41c51a2123eef30dbad4544a INFO: erp over rate limit, rescheduling for later
 ```
 
-## Redis
+## Advanced Options
+
+### Back off
+
+You can configure how the limiter subsystem backs off by providing your own custom proc:
+
+```ruby
+Sidekiq::Limiter.configure do |config|
+  # job is the job hash, 'overrated' is the number of times we've failed due to rate limiting
+  # limiter is the associated limiter that raised the OverLimit error
+  # By default, back off 5 minutes for each rate limit failure
+  config.backoff = ->(limiter, job) do
+    (300 * job['overrated']) + rand(300) + 1
+  end
+end
+```
+
+### Redis
 
 Rate limiting is unusually hard on Redis for a Sidekiq feature.  For this reason, **I recommend
 scoping the rate limiting subsystem to a different database or Redis instance**.
@@ -90,10 +107,22 @@ scoping the rate limiting subsystem to a different database or Redis instance**.
 Rate limiting is shared by **ALL** processes using the same Redis configuration.  If you have 50 Ruby processes connected to the same Redis instance, they will all use the same rate limits.  You can configure the Redis instance used by rate limiting:
 
 ```ruby
-Sidekiq::Limiter.redis = { size: 10, url: 'redis://localhost/15' }
+Sidekiq::Limiter.configure do |config|
+  config.redis = { size: 10, url: 'redis://localhost/15' }
+end
 ```
 
 By default, the Sidekiq::Limiter API uses Sidekiq's default Redis pool so you don't need to configure anything.
+
+### Custom Errors
+
+If you have a library which raises a custom exception to signify a rate limit failure, you can add it to the list of errors which trigger backoff:
+
+```ruby
+Sidekiq::Limiter.configure do |config|
+  config.errors << SomeLib::SlowDownPlease
+end
+```
 
 ## Web UI
 
