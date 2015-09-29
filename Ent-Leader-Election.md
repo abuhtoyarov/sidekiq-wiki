@@ -17,12 +17,12 @@ You can start your own Celluloid actors within Sidekiq and use the Leader API to
 
 ```ruby
 # Define an Actor which does something within the Leader process only
-# every 60 seconds.
+# every 30 seconds.
 class MyActor
   include Celluloid
 
   def start
-    every(60, &method(:process))
+    every(30, &method(:process))
   end
 
   def process
