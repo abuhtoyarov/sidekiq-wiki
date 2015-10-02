@@ -150,7 +150,7 @@ end
 
 ## Job ID
 
-ActiveJob has its own Job ID which means nothing to Sidekiq.  To get Sidekiq's JID, you use `provider_job_id`:
+ActiveJob has its own Job ID which means nothing to Sidekiq.  In **Rails 5** and later, you will be able to get Sidekiq's JID, by using `provider_job_id`:
 
 ```ruby
 job = SomeJob.perform_later
