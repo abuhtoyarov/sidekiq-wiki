@@ -127,7 +127,14 @@ end
 
 ## Web UI
 
-The Web UI contains a "Limits" tab which lists all limits configured in the system.  Concurrent limiters track a number of metrics and expose those metrics in the UI.
+The Web UI contains a "Limits" tab which lists all limits configured in the system.  Enable the tab by requiring the Enterprise web extensions:
+
+```ruby
+require 'sidekiq/web'
+require 'sidekiq-ent/web'
+```
+
+Concurrent limiters track a number of metrics and expose those metrics in the UI.
 
 ![screenshot](https://github.com/mperham/sidekiq/blob/master/examples/ent-concurrent.png)
 
