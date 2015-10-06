@@ -7,9 +7,9 @@ I recommend using a tool to monitor your Sidekiq processes in production to ensu
 
 Sidekiq comes with a Sinatra application that can display the current state of a Sidekiq installation.
 
-# Rails 3 and 4
+## Rails
 
-Add `sinatra` (and `sprockets` if you are on Rails 3.0) to your Gemfile
+Add `sinatra` to your Gemfile:
 ```ruby
 # if you require 'sinatra' you get the DSL extended to Object
 gem 'sinatra', :require => nil
@@ -20,12 +20,6 @@ Add the following to your `config/routes.rb`:
 ```ruby
 require 'sidekiq/web'
 mount Sidekiq::Web => '/sidekiq'
-```
-
-You can now generate a link to the Sidekiq web UI with the `sidekiq_web` url/path helpers:
-
-```erb
-<%= link_to 'Monitoring', sidekiq_web_path %>
 ```
 
 ### Security
@@ -128,7 +122,7 @@ mount Sidekiq::Web, at: "/sidekiq"
 
 If you get an `ActionDispatch::Request::Session` error, you've hit an incompatibility between Rails and Rack.  See [this comment](https://github.com/rails/rails/issues/15843#issuecomment-125784043) for a workaround.
 
-# Standalone
+## Standalone
 
 Here's an example `config.ru` for booting Sidekiq::Web in your choice of Rack server:
 
@@ -172,7 +166,7 @@ If you do everything right, you should see this in your browser:
 
 ![Web UI](https://github.com/mperham/sidekiq/raw/master/examples/web-ui.png)
 
-# Standalone with GitHub OAuth
+## Standalone with GitHub OAuth
 
 This configuration will allow access only to members of your GitHub organization. Start by [creating a new OAuth application](https://github.com/settings/applications/new). You will also need to create a secure session cookie:
 
@@ -207,7 +201,7 @@ module Sidekiq
 end
 ```
 
-# Standalone with Basic Auth
+## Standalone with Basic Auth
 
 ```ruby
 # this code goes in your config.ru
@@ -241,7 +235,7 @@ The [Sidekiq Monitor plugin](https://scoutapp.com/plugin_urls/7111-sidekiq-monit
 
 # Monitoring Queue Backlog
 
-At The Clymb, we use a simple HTTP endpoint with Pingdom to check the size of our Sidekiq 'default' queue backlog.  Put this in `config/routes.rb`:
+You can use a simple HTTP endpoint with Pingdom to check the size of your Sidekiq 'default' queue backlog.  Put this in `config/routes.rb`:
 
 ```ruby
 require 'sidekiq/api'
