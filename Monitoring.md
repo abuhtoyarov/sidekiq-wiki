@@ -160,6 +160,10 @@ task :monitor do
 end
 ```
 
+## Rack Session
+
+Please note that Sidekiq::Web requires a valid Rack session to work.  If you see a `Forbidden` error when clicking a button in the Web UI, it's because the Rack session is not configured correctly.  Sidekiq cannot configure a session for you.  Your best option is to search StackOverflow or post a question there with the code you are using to run the Web UI.
+
 ***
 
 If you do everything right, you should see this in your browser:
