@@ -164,6 +164,7 @@ Since 2.9.0, Sidekiq assumes you don't touch redis until the app is booted and f
 ## Jobs are mysteriously disappearing or failing without anything in the logs!
 
 Often this is due to an old, left-over Sidekiq process that is still running.  Make sure old processes are killed.
+Also, you can have this issue on multi-app server, if you don't properly set [redis namespaces](https://github.com/mperham/sidekiq/wiki/Using-Redis) for each sidekiq instance.
 
 ## Why isn't Sidekiq using all of the available cores?
 
