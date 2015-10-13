@@ -1,4 +1,4 @@
-Delayed extensions allow method calls to be executed asynchronously. By default, all class methods can be executed asynchronously. In Rails application, you can make ActiveRecord method calls and ActionMailer deliveries asynchronous.
+Delayed extensions provide a very easy and simple way to make method calls asynchronous. By default, all class methods and ActionMailer deliveries can be performed asynchronously.
 
 ## ActionMailer
 
@@ -10,17 +10,16 @@ UserMailer.delay_for(5.days).find_more_friends_email(@user.id)
 UserMailer.delay_until(5.days.from_now).find_more_friends_email(@user.id)
 ```
 
-**It is recommended to avoid passing an object instance to mailer methods.** Instead, pass an object id and then re-instantiate the object in the mailer method.
+**It is recommended to avoid passing an object instance to mailer methods.** Instead, pass an object id and then re-instantiate the object in the mailer method, per [[Best Practices]].
 
 You can also easily extend the devise gem to [send emails using sidekiq](devise).
 
 ## ActiveRecord
 
-Use `delay`, `delay_for(interval)`, or `delay_until(time)` to asynchronously execute arbitrary methods on your ActiveRecord instance or classes.
+Use `delay`, `delay_for(interval)`, or `delay_until(time)` to asynchronously execute arbitrary methods on your ActiveRecord classes.
 
 ```ruby
 User.delay.delete_old_users('some', 'params')
-@user.delay.update_orders(1, 2, 3)
 User.delay_for(2.weeks).whatever
 User.delay_until(2.weeks.from_now).whatever
 ```
