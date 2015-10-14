@@ -5,7 +5,7 @@ Sidekiq has a number of features to handle errors of all types.  Note this page 
 ## Best Practices
 
 1. Use an error service - Honeybadger, Airbrake, Rollbar, BugSnag, Sentry, Exceptiontrap, Raygun, etc.  They're all similar in feature sets and pricing **but pick one and use it**.  The error service will send you an email every time there is an exception in a job. Note, Sidekiq 3.0 removed built-in support for Airbrake, Honeybadger, Exceptional and ExceptionNotifier. Ensure your error_service supports Sidekiq or see below for adding it as a custom error handler.
-2. Sidekiq's built-in retry mechanism will catch those exceptions and retry the jobs regularly.  The error service will notify you of the exception.  You fix the bug and Sidekiq will retry your job successfully.
+2. Let Sidekiq catch errors raised by your jobs.  Sidekiq's built-in retry mechanism will catch those exceptions and retry the jobs regularly.  The error service will notify you of the exception.  You fix the bug, deploy the fix and Sidekiq will retry your job successfully.
 3. If you don't fix the bug within 25 retries (about 21 days), Sidekiq will stop retrying and move your job to the Dead Job Queue.  You can fix the bug and retry the job manually anytime within the next 6 months using the Web UI.
 4. After 6 months, Sidekiq will discard the job.
 
@@ -13,7 +13,7 @@ Sidekiq has a number of features to handle errors of all types.  Note this page 
 
 Gems can attach to Sidekiq's global error handlers so they will be informed any time there is an error inside Sidekiq.  Error services should all provide integration automatically by including their gem within your application's Gemfile.
 
-You can create your own error handler by providing something with responds to `call(exception, context_hash)`:
+You can create your own error handler by providing something which responds to `call(exception, context_hash)`:
 
 ```ruby
 Sidekiq.configure_server do |config|
@@ -39,7 +39,7 @@ The Sidekiq Web UI has a "Retries" and "Dead" tab which lists failed jobs and al
 
 ## Dead Job Queue
 
-Sidekiq 3.0 introduces this feature, a queue for jobs which have failed all their retries.  Sidekiq will not retry those jobs, you must manually retry them via the UI.  The dead job queue is limited by default to 10,000 jobs or 6 months so it doesn't grow infinitely.  **Only jobs configured with 0 or greater retries will go to the Dead Job Queue.**  Use `:retry => false` if you want a particular type of job to be completely ephemeral: no retries or death.
+The DJQ is a holding pen for jobs which have failed all their retries.  Sidekiq will not retry those jobs, you must manually retry them via the UI.  The dead job queue is limited by default to 10,000 jobs or 6 months so it doesn't grow infinitely.  **Only jobs configured with 0 or greater retries will go to the Dead Job Queue.**  Use `:retry => false` if you want a particular type of job to be completely ephemeral: no retries or death.
 
 ## Configuration
 
