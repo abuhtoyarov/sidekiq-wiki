@@ -48,7 +48,7 @@ A number of gems provide additional Sidekiq functionality: (in alphabetical orde
 * [**Sidekiq Prioritized Queues**](https://github.com/publitas/sidekiq-prioritized_queues): Adds numeric based priorities to your jobs.
 
 ### Queue control
-* [**Sidekiq Custom Queue](https://github.com/evansagge/sidekiq-custom-queue): A Sidekiq plugin for allowing workers to define custom/dynamic queues based on the queued message.
+* [**Sidekiq Custom Queue**](https://github.com/evansagge/sidekiq-custom-queue): A Sidekiq plugin for allowing workers to define custom/dynamic queues based on the queued message.
 
 ### Queue limits
 * [**Sidekiq Limit Fetch**](https://github.com/brainopia/sidekiq-limit_fetch): Restrict number of workers which are able to run specified queues simultaneously. You can pause queues and resize queue distribution dynamically. Also tracks number of active workers per queue. Supports global mode (multiple sidekiq processes). There is an additional blocking queue mode.
