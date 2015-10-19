@@ -18,6 +18,10 @@ end
 
 For example, with the schedule above Sidekiq will create a `SomeWorkerClass` job every minute in the `foo` queue to be processed like any normal job.  If the job raises an error, Sidekiq will retry it like any normal job.  Periodic job options will override any options set with `sidekiq_options` within the Worker class.
 
+## Limitations
+
+The most frequently a job can be scheduled with the crontab format is every minute.  If you want a job to run every 15 seconds, you'll need to build it yourself or use a meta-job to schedule jobs to run in 0,15,30,45 seconds.  Note that Sidekiq's scheduler is not very precise out of the box, you can adjust the precision [as explained here](https://github.com/mperham/sidekiq/wiki/Scheduled-Jobs#checking-for-new-jobs).
+
 ## Web UI
 
 The Web UI exposes a "Cron" tab with any registered jobs.  You can see an overview of all registered jobs and see job execution history.  Make sure you `require 'sidekiq-ent/web'` in your `config/routes.rb`.
