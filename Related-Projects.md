@@ -47,6 +47,9 @@ A number of gems provide additional Sidekiq functionality: (in alphabetical orde
 * [**sidekiq-apriori**](https://github.com/enova/sidekiq-apriori): Sidekiq middleware to prioritize jobs using the facilities built into sidekiq. Additional hooks to simplify active record & worker classes.
 * [**Sidekiq Prioritized Queues**](https://github.com/publitas/sidekiq-prioritized_queues): Adds numeric based priorities to your jobs.
 
+### Queue control
+* [**Sidekiq Custom Queue](https://github.com/evansagge/sidekiq-custom-queue): A Sidekiq plugin for allowing workers to define custom/dynamic queues based on the queued message.
+
 ### Queue limits
 * [**Sidekiq Limit Fetch**](https://github.com/brainopia/sidekiq-limit_fetch): Restrict number of workers which are able to run specified queues simultaneously. You can pause queues and resize queue distribution dynamically. Also tracks number of active workers per queue. Supports global mode (multiple sidekiq processes). There is an additional blocking queue mode.
 * [**Sidekiq Throttler**](https://github.com/gevans/sidekiq-throttler): Sidekiq::Throttler is a middleware for Sidekiq that adds the ability to rate limit job execution on a per-worker basis.
