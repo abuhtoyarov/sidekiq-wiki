@@ -14,7 +14,7 @@ Use the `capistrano-sidekiq` gem ([github](https://github.com/seuros/capistrano-
 
 ## Mina
 
-Use the `mina-sidekiq` gem.
+Use the `mina-sidekiq` gem. (Update 10/15: This gem is no longer maintained.)
 
 ## Heroku
 
