@@ -28,8 +28,8 @@ The Periodic API allows you to list registered periodic jobs and see enqueue his
 
 ```ruby
 loops = Sidekiq::Periodic::LoopSet.new
-loops.each do |loop|
-  p [loop.schedule, loop.klass, loop.lid, loop.options, loop.history]
+loops.each do |lop|
+  p [lop.schedule, lop.klass, lop.lid, lop.options, lop.history]
 end
 ```
 
