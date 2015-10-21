@@ -9,7 +9,7 @@ This is useful for example if you want to send the user an email 3 hours after t
 
 ## Checking for New Jobs
 
-Sidekiq checks for scheduled jobs every 15 seconds by default.  You can adjust this interval:
+Sidekiq is **not** second-precise.  It checks for scheduled jobs **approximately** every 15 seconds by default.  You can adjust this interval:
 
 ```ruby
 Sidekiq.configure_server do |config|
