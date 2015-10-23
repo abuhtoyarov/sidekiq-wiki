@@ -36,7 +36,7 @@ end
 
 `bid` is a method on Sidekiq::Worker which gives access to the ID of the Batch associated with this job.  `batch` is a method on Sidekiq::Worker that gives access to the Batch associated to this job.
 
-The `jobs` method is **atomic**.  All jobs pushed in the block are actually stored and pushed atomically at the end of the block.  If an error is raised, *none* of the jobs will go to Redis.
+The `jobs` method is **atomic**.  All jobs created in the block are actually pushed atomically at the end of the block.  If an error is raised, *none* of the jobs will go to Redis.
 
 ## Status
 
