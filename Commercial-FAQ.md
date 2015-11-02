@@ -26,6 +26,10 @@ Enterprise customers also have access to Sidekiq Pro so the upgrade is as simple
 
 You will lose access to the Pro gem repository two weeks after you gain access to the Enterprise gem repository so you do need to change your URL promptly.
 
+### Can I distribute Sidekiq Enterprise to my customers?
+
+Not with the standard license.  Like Sidekiq Pro, Sidekiq Enterprise has an Appliance license option which **does** allow you to distribute Sidekiq Enterprise.  The Appliance license is a flat $17,500/yr and allows each of your customers to run Sidekiq Enterprise with up to 250 threads **as part of your application only**.
+
 ## Sidekiq Pro
 
 Sidekiq Pro is an extension which adds some nice features to Sidekiq.  Sidekiq is open source and free for all to use but unfortunately it takes a lot of my time to maintain and support.  With Sidekiq Pro you get really useful functionality while also ensuring Sidekiq will be supported for years to come.
@@ -59,7 +63,7 @@ Licenses are **not** transferrable to another company.  I will transfer the lice
 I offer two licensing schemes:
 
  * Organization license ($950/yr) - allows use on all servers and all sites run by one company/organization.
- * Appliance license ($7,500/yr) - allows a company/organization to embed and redistribute Sidekiq Pro within their products/appliances to an unlimited number of customers.
+ * Appliance license ($9,500/yr) - allows a company/organization to embed and redistribute Sidekiq Pro within their products/appliances to an unlimited number of customers.
 
 Here's some examples:
 
