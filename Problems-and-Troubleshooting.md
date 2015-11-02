@@ -11,9 +11,11 @@ You **should not** email any Sidekiq commmitter privately.  Please respect our t
 
 Sidekiq is multithreaded so your Workers must be thread-safe.
 
-## Thread-safe libraries
+## Use only thread-safe libraries!
 
-Most popular Rubygems are thread-safe in my experience.  A few exceptions to this rule:
+Most popular Rubygems are thread-safe in my experience.  A few exceptions to this rule...
+
+### Not thread safe gems:
 
 * right_aws
 * aws-sdk (According to a somewhat old post in the discussion group, this gem is thread-safe with the exception of the use of autoload.  More details [here](https://forums.aws.amazon.com/thread.jspa?messageID=290781&#290781).  Explicitly calling AWS.eager_autoload! during initialization should allow it to be used with Sidekiq)
