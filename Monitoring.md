@@ -26,7 +26,7 @@ mount Sidekiq::Web => '/sidekiq'
 
 In a production application you'll likely want to protect access to this information. You can use the constraints feature of routing (in the _config/routes.rb_ file) to accomplish this:
 
-#### [Devise](https://github.com/plataformatec/devise)
+#### Devise
 
 Allow any authenticated `User`
 
@@ -46,7 +46,7 @@ authenticate :user, lambda { |u| u.admin? } do
 end
 ```
 
-#### [Clearance](https://github.com/thoughtbot/clearance)
+#### Clearance
 
 Clearance provides [routing constraints](https://github.com/thoughtbot/clearance#access-control) to restrict access to routes.
 
