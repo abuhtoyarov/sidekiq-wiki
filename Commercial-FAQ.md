@@ -77,7 +77,7 @@ Click the [Buy Now](http://sidekiq.org/products/pro) button and put in your info
 
 ### Can I embed Sidekiq Pro in an appliance or product that I sell?
 
-Yes, with an Appliance license.  This provides a license for all of your customers to use Sidekiq Pro as part of your product only.  The Embedded license price is **$7,500/yr**.
+Yes, with an Appliance license.  This provides a license for all of your customers to use Sidekiq Pro as part of your product only.  The Embedded license price is **$9,500/yr**.
 
 Email [support&#64;contribsys.com](support&#64;contribsys.com) if you wish to purchase an appliance license.
 
