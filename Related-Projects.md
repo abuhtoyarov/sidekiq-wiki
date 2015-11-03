@@ -54,6 +54,7 @@ A number of gems provide additional Sidekiq functionality: (in alphabetical orde
 * [**Sidekiq Limit Fetch**](https://github.com/brainopia/sidekiq-limit_fetch): Restrict number of workers which are able to run specified queues simultaneously. You can pause queues and resize queue distribution dynamically. Also tracks number of active workers per queue. Supports global mode (multiple sidekiq processes). There is an additional blocking queue mode.
 * [**Sidekiq Throttler**](https://github.com/gevans/sidekiq-throttler): Sidekiq::Throttler is a middleware for Sidekiq that adds the ability to rate limit job execution on a per-worker basis.
 * [**sidekiq-rate-limiter**](https://github.com/enova/sidekiq-rate-limiter): Redis backed, per worker rate limits for job processing.
+* [**Sidekiq::Throttled**](https://github.com/sensortower/sidekiq-throttled): Concurrency and threshold throttling.
 
 ### Recurring jobs
 * [**Sidetiq**](https://github.com/tobiassvn/sidetiq): Sidetiq provides a simple API for defining recurring workers for Sidekiq.
