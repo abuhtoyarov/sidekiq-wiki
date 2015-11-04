@@ -22,7 +22,9 @@ Fill out the [quote form](https://enterprise.contribsys.com/quote.html) with you
 
 Yes!  Current subscribers can upgrade by requesting a quote as above.  **Please note that you are an existing Pro subscriber.**  I will add a one-time discount on your first invoice to reflect any remaining Pro subscription credit.  If you purchased Sidekiq Pro 6 months ago for $950, you'll get a $475 discount.
 
-Enterprise customers also have access to Sidekiq Pro so the upgrade is as simple as changing the Gemfile source URL.  Your application code does not need to change at all.
+Enterprise customers also have access to Sidekiq Pro 2.x and greater so the upgrade is as simple as changing the Gemfile source URL.  Your application code does not need to change at all.
+
+Customers who are still on Sidekiq Pro 1.x are urged to upgrade to Pro 2.x before upgrading to Enterprise.
 
 You will lose access to the Pro gem repository two weeks after you gain access to the Enterprise gem repository so you do need to change your URL promptly.
 
