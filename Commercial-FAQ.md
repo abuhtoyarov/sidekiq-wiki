@@ -50,4 +50,4 @@ Licenses are **not** transferrable to another company.  We will transfer the lic
 
 ### Can I get a refund?
 
-Yes, up to two weeks after purchase.  Let me know the reason and maybe we can help but either way it's not a problem.  Email [support&#64;contribsys.com](mailto:support&#64;contribsys.com).
+Yes, up to two weeks after purchase.  Let us know the reason and maybe we can help but either way it's not a problem.  Email [support&#64;contribsys.com](mailto:support&#64;contribsys.com).
