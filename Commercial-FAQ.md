@@ -18,6 +18,8 @@ Every organization running Sidekiq Pro on its own servers must have a license.  
 
 Every organization running Sidekiq Enterprise on its own servers must have a license.  The price is based on the number of worker threads running in production environment in processes using the Sidekiq Pro or Sidekiq Enterprise gems.  You can use Sidekiq Enterprise with any number of apps and processes and machines as long as their total worker thread count is <= the licensed amount.
 
+If you wish to expand your Sidekiq Enterprise thread count beyond your current license, email [support&#64;contribsys.com](mailto:support&#64;contribsys.com) so we can update your account and let you know how we will bill you.
+
 ### What happens if my subscription lapses?
 
 You must have an active subscription to run Sidekiq Pro or Enterprise.  After a one week grace period, you'll lose access to the gem server and priority support.  You won't get any more updates or bug fixes and 'bundle install' won't work anymore.
