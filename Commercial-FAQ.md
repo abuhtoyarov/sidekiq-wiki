@@ -4,7 +4,7 @@ Sidekiq Pro and Sidekiq Enterprise are extensions to Sidekiq which add more func
 
 ### Is there a trial version?
 
-There's no free trial but I do offer a 14 day period with full refund if it does not work for you.
+There's no free trial but we do offer a 14 day period with full refund if it does not work for you.
 
 ### What is the license?
 
@@ -26,11 +26,11 @@ You must have an active subscription to run Sidekiq Pro or Enterprise.  After a 
 
 ### How do I buy Sidekiq Enterprise?
 
-Fill out the [quote form](https://enterprise.contribsys.com/quote.html) with your info.  A PDF quote will be emailed to you with the price.  Reply to that email with your purchase order or just "Sounds good" and I will send an invoice which can be paid with a credit card, ACH bank transfer or a paper check.
+Fill out the [quote form](https://enterprise.contribsys.com/quote.html) with your info.  A PDF quote will be emailed to you with the price.  Reply to that email with your purchase order or just "Sounds good" and we will send an invoice which can be paid with a credit card, ACH bank transfer or a paper check.
 
 ### Can I upgrade from Sidekiq Pro?
 
-Yes!  Current subscribers can upgrade by requesting a quote as above.  **Please note that you are an existing Pro subscriber.**  I will add a one-time discount on your first invoice to reflect any remaining Pro subscription credit.  If you purchased Sidekiq Pro 6 months ago for $950, you'll get a $475 discount.
+Yes!  Current subscribers can upgrade by requesting a quote as above.  **Please note that you are an existing Pro subscriber.**  We will add a one-time discount on your first invoice to reflect any remaining Pro subscription credit.  If you purchased Sidekiq Pro 6 months ago for $950, you'll get a $475 discount.
 
 Enterprise customers also have access to Sidekiq Pro 2.x and greater so the upgrade is as simple as changing the Gemfile source URL.  Your application code does not need to change at all.
 
@@ -46,8 +46,8 @@ The standard license is appropriate for SaaS usage.  Sidekiq Pro and Enterprise 
 
 ### Can you transfer a license?
 
-Licenses are **not** transferrable to another company.  I will transfer the license from a user-specific email to a group email address (e.g. john_smith@example.com -> tech@example.com) but only for **the same domain**.  It is strongly recommended that you buy the license using a group email address so the license is not attached to any one employee's email address.
+Licenses are **not** transferrable to another company.  We will transfer the license from a user-specific email to a group email address (e.g. john_smith@example.com -> tech@example.com) but only for **the same domain**.  It is strongly recommended that you buy the license using a group email address so the license is not attached to any one employee's email address.
 
 ### Can I get a refund?
 
-Yes, up to two weeks after purchase.  Let me know the reason and maybe I can help but either way it's not a problem.  Email [support&#64;contribsys.com](mailto:support&#64;contribsys.com).
+Yes, up to two weeks after purchase.  Let me know the reason and maybe we can help but either way it's not a problem.  Email [support&#64;contribsys.com](mailto:support&#64;contribsys.com).
