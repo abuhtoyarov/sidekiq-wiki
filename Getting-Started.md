@@ -23,7 +23,8 @@ Sidekiq makes every effort to make usage with modern Rails (3.0+) applications a
   ```ruby
   HardWorker.perform_async('bob', 5)
   ```
-  
+  Note that `perform` is an instance method, whereas `perform_async` is called on the class.
+
   You can also create a job to be processed in the future:
 
   ```ruby
