@@ -114,6 +114,41 @@ class MiniTest::Unit::TestCase
 end
 ```
 
+#### Queue API (4.0+)
+
+A testing API form the queues is now available. This is helpful during times when a Worker may not live in the application being testing. One might enqueue a job using `Sidekiq::Client`:
+
+```ruby
+Sidekiq::Client.push(
+  'class' => 'NonExistentWorker',
+  'queue' => 'other',
+  'args' => [1]
+)
+
+```
+
+Since the `NonExistentWorker` doesn't exist in the application, we can assert the job made it to the queue:
+
+
+```ruby
+assert_equal 0, Sidekiq::Queues["other"].size
+
+Sidekiq::Client.push(
+  'class' => 'NonExistentWorker',
+  'queue' => 'other',
+  'args' => [1]
+)
+
+assert_equal 1, Sidekiq::Queues["other"].size
+assert_equal "NonExistentWorker", Sidekiq::Queues["other"].first["class"]
+
+# Clear an individual queue
+Sidekiq::Queues["other"].clear
+
+# Clear all queues (equivalent to Sidekiq::Worker.clear_all)
+Sidekiq::Queues.clear_all
+```
+
 ### Testing Workers Directly
 
 To test your worker directly, just treat it like a ruby object. Easy!
