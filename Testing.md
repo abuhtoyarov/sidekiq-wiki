@@ -114,7 +114,7 @@ class MiniTest::Unit::TestCase
 end
 ```
 
-#### Queue API
+#### Queue API (4.0+)
 
 A testing API for queues is available in 4.0+. This is helpful when the Worker class does not exist in the application being testing. One might enqueue a job using `Sidekiq::Client`:
 
