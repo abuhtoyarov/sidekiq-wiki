@@ -18,6 +18,10 @@ end
 
 For example, with the schedule above Sidekiq will create a `SomeWorkerClass` job every minute in the `foo` queue to be processed like any normal job.  If the job raises an error, Sidekiq will retry it like any normal job.  Periodic job options will override any options set with `sidekiq_options` within the Worker class.
 
+## Time Zones
+
+The cron expressions above implicitly use Ruby processes's Time Zone, which defaults to the system time zone.  You can set the TZ manually with something like `TZ=America/Los_Angeles bundle exec ...`.  There's no way to manually set the TZ in your cron expression.
+
 ## Limitations
 
 The most frequently a job can be scheduled with the crontab format is every minute.  If you want a job to run every 15 seconds, you'll need to build it yourself (perhaps creating a Celluloid Actor or custom thread plus the [Leader Election](Ent-Leader-Election) feature) or use a meta-job to schedule jobs to run in 0,15,30,45 seconds.  Note that Sidekiq's scheduler is not very precise out of the box, you can adjust the precision [as explained here](https://github.com/mperham/sidekiq/wiki/Scheduled-Jobs#checking-for-new-jobs).
