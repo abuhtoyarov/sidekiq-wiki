@@ -20,7 +20,7 @@ For example, with the schedule above Sidekiq will create a `SomeWorkerClass` job
 
 ## Time Zones
 
-The cron expressions above implicitly use the Ruby process's Time Zone, which defaults to the system time zone.  You can set the TZ manually with something like `TZ=America/Los_Angeles bundle exec ...`.  There's no way to manually set the TZ in your cron expression.
+The cron expressions above implicitly use the Ruby process's Time Zone, which defaults to the system time zone.  You can set the TZ manually with something like `TZ=America/Los_Angeles bundle exec ...`.  There's no way to manually set the TZ in your cron expression.  If you have a machine set to Pacific time and want to run a job at 4am Eastern, you can set the cron expression to run at 1am since 1am Pacific == 4am Eastern.
 
 ## Limitations
 
