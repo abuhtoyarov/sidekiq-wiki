@@ -72,7 +72,10 @@ You can also selectively retry depending on the exception type or exception argu
 
 Action Mailer now comes with a method named #deliver_later which will send emails asynchronously (your emails send in a background job). As long as Active Job is setup to use Sidekiq we can use #deliver_later. Unlike Sidekiq, using Active Job will serialize any activerecord instance with Global ID. Later the instance will be deserialized.
 
-> Mailers are queued in the queue *mailers*. Remember to start sidekiq processing that queue: `bundle exec sidekiq -q default -q mailers`.
+Mailers are queued in the queue *mailers*. Remember to start sidekiq processing that queue: 
+```
+bundle exec sidekiq -q default -q mailers
+```
 
 To send a basic message to the Job Queue we can use:
 
