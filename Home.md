@@ -26,8 +26,6 @@ Read for more info:
 
 ## Sidekiq Pro
 
-Sidekiq Pro requires Redis 2.6.12+.  Some functionality will not work without Redis 2.8.
-
 [Purchase Sidekiq Pro](https://plasso.co/s/YSeEjhi5ga)
 
 * [[Batches]]
@@ -39,8 +37,6 @@ Sidekiq Pro requires Redis 2.6.12+.  Some functionality will not work without Re
 * [API](wiki/Pro-API)
 
 ## Sidekiq Enterprise
-
-Sidekiq Enterprise requires Redis 2.6.12+.  Some functionality will not work without Redis 2.8.
 
 [Purchase Sidekiq Enterprise](https://enterprise.contribsys.com/quote.html)
 
