@@ -12,7 +12,6 @@ Read for more info:
 * [[Delayed Extensions]]
 * [[Deployment]]
 * [[Monitoring]]
-* [[Internals]]
 * [[API]]
 * [[Middleware]]
 * [[Resque Compatibility]]
