@@ -81,4 +81,7 @@ A number of gems provide additional Sidekiq functionality: (in alphabetical orde
 
 [**Add yours here!**](https://github.com/mperham/sidekiq/wiki/Related-Projects/_edit)
 
+### Remove scheduled Jobs
+* [**Sidekiq Remove Scheduled**](https://github.com/rohitjangid/sidekiq_remove_scheduled): Remove scheduled jobs easily
+
 Previous: [[Testimonials]]
