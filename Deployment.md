@@ -58,5 +58,7 @@ Sidekiq.configure_server do |config|
 end
 ```
 
+This can be extremely useful if you want to start/stop your own threads/actors.
+
 
 Previous: [[Delayed Extensions]] Next: [[Monitoring]]
