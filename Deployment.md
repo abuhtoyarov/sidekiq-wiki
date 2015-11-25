@@ -48,8 +48,11 @@ Sidekiq.configure_server do |config|
   config.on(:startup) do
     make_some_singleton
   end
-  # runs once all jobs are terminated and threads are shut down
+  config.on(:quiet) do
+    puts "Got USR1, stopping further job processing..."
+  end
   config.on(:shutdown) do
+    puts "Got TERM, shutting down process..."
     stop_the_world
   end
 end
