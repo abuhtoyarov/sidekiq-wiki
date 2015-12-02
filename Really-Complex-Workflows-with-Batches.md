@@ -11,23 +11,23 @@ First of all, we're going to create an overall Batch to represent the entire wor
 ```ruby
 order = ...
 overall = Sidekiq::Batch.new
-overall.on(:success, 'OrderCallbacks#shipped', 'oid' => order.id)
-overall.description = "Order #{order.id}"
+overall.on(:success, 'FulfillmentCallbacks#shipped', 'oid' => order.id)
+overall.description = "Fulfillment for Order #{order.id}"
 overall.jobs do
   step1 = Sidekiq::Batch.new
-  step1.on(:success, 'OrderCallbacks#step1_done', 'oid' => order.id)
+  step1.on(:success, 'FulfillmentCallbacks#step1_done', 'oid' => order.id)
   step1.jobs do
     A.perform_async(order.id)
   end
 end
 
-class OrderCallbacks
+class FulfillmentCallbacks
   def step1_done(status, options)
     oid = options['oid']
     overall = Sidekiq::Batch.new(status.parent_bid)
     overall.jobs do
       step2 = Sidekiq::Batch.new
-      step2.on(:success, 'OrderCallbacks#step2_done', 'oid' => order.id)
+      step2.on(:success, 'FulfillmentCallbacks#step2_done', 'oid' => order.id)
       step2.jobs do
         B.perform_async
         C.perform_async
