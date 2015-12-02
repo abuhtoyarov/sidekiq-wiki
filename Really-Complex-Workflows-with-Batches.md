@@ -2,6 +2,8 @@ Sidekiq Pro's Batches feature can handle job workflows of any complexity.  This 
 
 The workflow looks like this, where jobs are blue circles and purple boxes hold jobs which can execute in parallel.  All jobs within a purple box must succeed before the workflow can move "down".
 
+![complex workflow](https://raw.githubusercontent.com/mperham/sidekiq/master/examples/complex_batch_workflow.png)
+
 Let's call this workflow the Order workflow.  Perhaps it represents the series of steps necessary to ship a customer's order.
 
 First of all, we're going to create an overall Batch to represent the entire workflow and then create a child batch to represent the first step in the workflow.  That child batch will use a success callback to schedule step 2 in the workflow:
