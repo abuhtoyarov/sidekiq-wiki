@@ -39,12 +39,59 @@ class FulfillmentCallbacks
   end
 
   def step2_done(status, options)
-    # implement in a similar fashion to step1_done, kicking off G
+    oid = options['oid']
+    overall = Sidekiq::Batch.new(status.parent_bid)
+    overall.jobs do
+      step3 = Sidekiq::Batch.new
+      step3.on(:success, 'FulfillmentCallbacks#step3_done', 'oid' => oid)
+      step3.jobs do
+        G.perform_async(oid)
+      end
+    end
+  end
+
+  def step3_done(status, options)
+    oid = options['oid']
+    overall = Sidekiq::Batch.new(status.parent_bid)
+    overall.jobs do
+      step4 = Sidekiq::Batch.new
+      step4.on(:success, 'FulfillmentCallbacks#step4_done', 'oid' => oid)
+      step4.jobs do
+        H.perform_async(oid)
+        I.perform_async(oid)
+      end
+    end
+  end
+
+  def step4_done(status, options)
+    oid = options['oid']
+    overall = Sidekiq::Batch.new(status.parent_bid)
+    overall.jobs do
+      J.perform_async(oid)
+      K.perform_async(oid)
+      L.perform_async(oid)
+    end
   end
 
   def shipped(status, options)
+    # this callback will fire once M has succeeded
     oid = options['oid']
     puts "Order #{oid} has shipped!"
+  end
+end
+
+class L
+  include Sidekiq::Worker
+
+  def perform(oid)
+    # do stuff
+    if bid
+      # if we belong to a batch, assume we're within the fulfillment workflow
+      # and need to kick off job M
+      batch.jobs do
+        M.perform_async(oid)
+      end
+    end
   end
 end
 ```
