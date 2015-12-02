@@ -36,6 +36,10 @@ class OrderCallbacks
     end
   end
 
+  def step2_done(status, options)
+    # implement in a similar fashion to step 1, kicking off G
+  end
+
   def shipped(status, options)
     oid = options['oid']
     puts "Order #{oid} has shipped!"
