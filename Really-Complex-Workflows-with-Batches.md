@@ -37,7 +37,7 @@ class OrderCallbacks
   end
 
   def step2_done(status, options)
-    # implement in a similar fashion to step 1, kicking off G
+    # implement in a similar fashion to step1_done, kicking off G
   end
 
   def shipped(status, options)
