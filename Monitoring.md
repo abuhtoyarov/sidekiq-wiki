@@ -178,9 +178,11 @@ task :monitor do
 end
 ```
 
-### Rack Session
+### Rack session and protection against web attacks
 
 Note that Sidekiq::Web requires a valid Rack session to work.  If you see a `Forbidden` error when clicking a button in the Web UI, it's because the Rack session is not configured correctly.  Sidekiq cannot configure a session for you.  If you do not know how to set up a valid session in your system, your best option is to search StackOverflow or post a question there with the code you are using to run the Web UI.
+
+Sidekiq::Web uses [Rack::Protection](https://github.com/sinatra/rack-protection) to protect your application against typical web attacks (such as [CSRF](https://en.wikipedia.org/wiki/Cross-site_request_forgery), [XSS](https://en.wikipedia.org/wiki/Cross-site_scripting), etc). Rack::Protection would invalidate your session and raise `Forbidden` error if it founds that your request doesn't satisfy security requirements. One of the possible situations is having your application working behind a reverse proxy and not passing important headers to it (`X-Forwarded-For`, `X-Forwarded-Proto`). Such situation and solution could be found [in this article](http://www.sourcediver.org/blog/2015/07/01/rack-protection-and-nginx/) and [issue #2560](https://github.com/mperham/sidekiq/issues/2560).
 
 ***
 
