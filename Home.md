@@ -29,7 +29,7 @@ Read for more info:
 
 * [[Batches]]
   - [Complex Workflows](wiki/Complex-Job-Workflows-with-Batches)
-  - [Really Complex Workflows](wiki/Really-Complex-Job-Workflows-with-Batches)
+  - [Really Complex Workflows](wiki/Really-Complex-Workflows-with-Batches)
 * [[Reliability]]
 * [[Metrics]]
 * [Web UI Filtering](wiki/UI-Filtering)
