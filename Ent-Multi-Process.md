@@ -32,4 +32,4 @@ You may send the TERM and USR1 signals to the master process and it will pass th
 
 ## Future Ideas
 
-The master could watch the children and restart them if they get above a certain RSS memory usage.
+The master could watch the children and restart them if they get above a certain RSS memory usage, helping minimize the pain of leaky applications.
