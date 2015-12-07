@@ -23,7 +23,7 @@ COUNT	Number of Sidekiq processes to start, defaults to number of cores
 INDEX	Starting index for Sidekiq Pro's reliable fetch, defaults to 0
 
 Example:
-COUNT=5 bundle exec bin/sidekiqswarm -r ./myworker.rb
+COUNT=5 bundle exec sidekiqswarm -r ./myworker.rb
 ```
 
 ## Controlling a Swarm
