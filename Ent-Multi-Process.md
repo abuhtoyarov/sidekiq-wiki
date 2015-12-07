@@ -26,8 +26,6 @@ Example:
 COUNT=5 bundle exec bin/sidekiqswarm -r ./myworker.rb
 ```
 
-COUNT defaults to the number of cores on the machine.
-
 ## Controlling a Swarm
 
 You may send the TERM and USR1 signals to the master process and it will pass those signals to the underlying children.
