@@ -29,3 +29,7 @@ COUNT=5 bundle exec bin/sidekiqswarm -r ./myworker.rb
 ## Controlling a Swarm
 
 You may send the TERM and USR1 signals to the master process and it will pass those signals to the underlying children.
+
+## Future Plans
+
+The master will watch the children and restart them if they get above a certain RSS memory usage.
