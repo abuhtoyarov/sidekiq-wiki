@@ -78,7 +78,7 @@ In addition to the `:second`, `:minute`, `:hour` and `:day` symbols, window limi
 
 ```ruby
 # allow 5 operations within a 30 second window
-Sidekiq::Limiter.window("stripe-#{user_id}", 5, 30, wait_timeout: 5)
+Sidekiq::Limiter.window("stripe-#{user_id}", 5, 30)
 ```
 
 ## Limiting is not Throttling
