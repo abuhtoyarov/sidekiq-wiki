@@ -74,6 +74,13 @@ A :second limiter will try to perform the operation every half second until `wai
 
 You can also use `:minute`, `:hour` or `:day` buckets but they will not sleep until the next interval and retry the operation.  They immediately raise `Sidekiq::Limiter::OverLimit`.
 
+In addition to the `:second`, `:minute`, `:hour` and `:day` symbols, window limiters can accept an arbitrary amount of seconds for the window:
+
+```ruby
+# allow 5 operations within a 30 second window
+Sidekiq::Limiter.window("stripe-#{user_id}", 5, 30, wait_timeout: 5)
+```
+
 ## Limiting is not Throttling
 
 Rate limiters do **not** slow down Sidekiq's job processing.  If you push 1000 jobs to Redis, Sidekiq will run those jobs as fast as possible which may cause many of those jobs to fail with an OverLimit error.  If you want to trickle jobs into Sidekiq slowly, the only way to do that is with manual scheduling.  Here's how you can schedule 1 job per second to ensure that Sidekiq doesn't run all jobs immediately:
