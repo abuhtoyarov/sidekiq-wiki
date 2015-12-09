@@ -203,7 +203,7 @@ Sidekiq's API does not have a testing mode, e.g. something like `Sidekiq::Schedu
 
 ### Testing Batches
 
-You can test out any code using Sidekiq Pro's Batch feature by setting up the middleware and running inline:
+Batches are a high-level integration between many jobs.  It's difficult to actually run the full batch implementation when testing: I suggest firing any callbacks manually rather than trying to set up the batch middleware.
 
 ```ruby
 class SomeCallback
@@ -212,13 +212,15 @@ class SomeCallback
   end
 end
 $count = 0
-Sidekiq::Testing.server_middleware.add Sidekiq::Batch::Server
 Sidekiq::Testing.inline! do
   b = Sidekiq::Batch.new
   b.on(:success, SomeCallback)
   b.jobs do
+    # jobs will perform immediately
     5.times { HardWorker.perform_async }
   end
+  # fire callback manually
+  SomeCallback.new.on_success(...)
 end
 assert_equal 1, $count
 ```
