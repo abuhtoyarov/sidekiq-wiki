@@ -203,7 +203,7 @@ Sidekiq's API does not have a testing mode, e.g. something like `Sidekiq::Schedu
 
 ### Testing Batches
 
-Batches are a high-level integration between many jobs.  It's difficult to actually run the full batch implementation when testing: I suggest firing any callbacks manually rather than trying to set up the batch middleware.
+Batches are a high-level integration between many jobs.  It's difficult to actually run the full batch implementation when testing: I suggest firing callbacks manually rather than trying to set up the batch middleware.
 
 ```ruby
 class SomeCallback
@@ -220,7 +220,7 @@ Sidekiq::Testing.inline! do
     5.times { HardWorker.perform_async }
   end
   # fire callback manually
-  SomeCallback.new.on_success(...)
+  SomeCallback.new.on_success(nil, nil)
 end
 assert_equal 1, $count
 ```
