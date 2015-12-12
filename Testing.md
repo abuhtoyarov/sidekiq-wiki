@@ -206,23 +206,16 @@ Sidekiq's API does not have a testing mode, e.g. something like `Sidekiq::Schedu
 Batches are a high-level integration between many jobs.  It's difficult to actually run the full batch implementation when testing: I suggest firing callbacks manually rather than trying to set up the batch middleware.
 
 ```ruby
-class SomeCallback
-  def on_success(status, options)
-    $count += 1
-  end
-end
-$count = 0
 Sidekiq::Testing.inline! do
   b = Sidekiq::Batch.new
   b.on(:success, SomeCallback)
   b.jobs do
-    # jobs will perform immediately
+    # inline will perform jobs immediately
     5.times { HardWorker.perform_async }
   end
   # fire callback manually
   SomeCallback.new.on_success(nil, nil)
 end
-assert_equal 1, $count
 ```
 
 ### RSpec
