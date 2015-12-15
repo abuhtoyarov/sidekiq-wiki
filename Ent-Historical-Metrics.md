@@ -15,3 +15,13 @@ Sidekiq.configure_server do |config|
   config.save_history(statsd, 30)
 end
 ```
+
+## Metrics
+
+Sidekiq Enterprise sends the following metrics:
+
+* Total Enqueued Size
+* Total Retries Size
+* Total Scheduled Size
+* Total Busy Size
+* Per-Queue Enqueued Size
