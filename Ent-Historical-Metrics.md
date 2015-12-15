@@ -8,6 +8,7 @@ In your initializer, add this:
 
 ```ruby
 statsd = Statsd.new('127.0.0.1', 8125)
+statsd.namespace = 'myapp'
 
 Sidekiq.configure_server do |config|
   # statsd must be something which quacks like a statsd-ruby instance
@@ -25,3 +26,5 @@ Sidekiq Enterprise sends the following metrics:
 * sidekiq.scheduled - Total Scheduled Size
 * sidekiq.busy - Total Busy Size
 * sidekiq.#{queue}.enqueued - Per-Queue Enqueued Size
+
+Your app's namespace will be prepended to each metric, e.g. "myapp.sidekiq.enqueued".
