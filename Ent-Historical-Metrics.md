@@ -20,8 +20,8 @@ end
 
 Sidekiq Enterprise sends the following metrics:
 
-* Total Enqueued Size
-* Total Retries Size
-* Total Scheduled Size
-* Total Busy Size
-* Per-Queue Enqueued Size
+* sidekiq.enqueued - Total Enqueued Size
+* sidekiq.retries - Total Retries Size
+* sidekiq.scheduled - Total Scheduled Size
+* sidekiq.busy - Total Busy Size
+* sidekiq.#{queue}.enqueued - Per-Queue Enqueued Size
