@@ -7,6 +7,7 @@ Sidekiq Enterprise has the ability to send queue processing metrics to Statsd fo
 In your initializer, add this:
 
 ```ruby
+# gem install statsd-ruby
 statsd = Statsd.new('127.0.0.1', 8125)
 statsd.namespace = 'myapp'
 
@@ -27,4 +28,4 @@ Sidekiq Enterprise sends the following metrics:
 * sidekiq.busy - Total Busy Size
 * sidekiq.#{queue}.enqueued - Per-Queue Enqueued Size
 
-Your app's namespace will be prepended to each metric, e.g. "myapp.sidekiq.enqueued".
+The statsd namespace will be prepended to each metric, e.g. "myapp.sidekiq.enqueued".
