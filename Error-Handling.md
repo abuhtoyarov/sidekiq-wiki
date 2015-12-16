@@ -113,8 +113,6 @@ class FailingWorker
 end
 ```
 
-As of Sidekiq 3.3.2, you can change the maximum number of jobs in the DJQ or the maximum time spent in the DJQ by setting `dead_max_jobs` and `dead_timeout_in_seconds` in your Sidekiq options hash.
-
 ## Process Crashes
 
 If the Sidekiq process segfaults or crashes the Ruby VM, any jobs that were being processed are lost.  [Sidekiq Pro](http://sidekiq.org/pro) offers a [reliable queueing](Reliability) feature which does not lose those jobs.
