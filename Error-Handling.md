@@ -39,7 +39,7 @@ The Sidekiq Web UI has a "Retries" and "Dead" tab which lists failed jobs and al
 
 ## Dead Job Queue
 
-The DJQ is a holding pen for jobs which have failed all their retries.  Sidekiq will not retry those jobs, you must manually retry them via the UI.  The dead job queue is limited by default to 10,000 jobs or 6 months so it doesn't grow infinitely.  **Only jobs configured with 0 or greater retries will go to the Dead Job Queue.**  Use `:retry => false` if you want a particular type of job to be completely ephemeral: success or death (no retries).
+The DJQ is a holding pen for jobs which have failed all their retries.  Sidekiq will not retry those jobs, you must manually retry them via the UI.  The dead job queue is limited by default to 10,000 jobs or 6 months so it doesn't grow infinitely.  **Only jobs configured with 0 or greater retries will go to the Dead Job Queue.**  Use `:retry => false` if you want a particular type of job to be executed only once, no matter what happens.
 
 ## Configuration
 
