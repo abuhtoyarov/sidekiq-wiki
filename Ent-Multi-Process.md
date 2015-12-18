@@ -53,6 +53,6 @@ exec bundle exec sidekiqswarm -e production
 
 Use the standard upstart and systemd tools to manage the service for your swarm, e.g. `systemctl restart sidekiq`.  You can send the TERM and USR1 signals to the master process and it will pass those signals to the underlying children.
 
-## Future TODO
+## TODO
 
-The master could watch the children and restart them if they get above a certain RSS memory usage, helping minimize the pain of leaky applications.
+The master should watch the children and restart them if they get above a certain RSS memory usage, minimizing the pain of leaky applications.
