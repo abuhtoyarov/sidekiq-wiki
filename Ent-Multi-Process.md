@@ -6,7 +6,7 @@ The term for running multi-process is **swarm**.  A swarm has a master process a
 
 ## Starting a Swarm
 
-Sidekiq Enterprise provides a `sidekiqswarm` binary.  This binary is designed to run under Upstart, Systemd or Foreman.  It does not allow old-style options like --daemonize, --logfile or --pidfile.
+Sidekiq Enterprise provides a `sidekiqswarm` binary.  This binary is designed to run under Upstart, Systemd or Foreman as a service.  It does not allow old-style options like --daemonize, --logfile or --pidfile.
 
 ```
 sidekiqswarm [options]
@@ -40,7 +40,7 @@ ExecStart=/usr/local/bin/bundle exec sidekiqswarm -e production
 
 ### upstart
 
-Sidekiq has a [sample upstart conf file here](/mperham/sidekiq/blob/master/examples/upstart/sidekiq.conf).  Starting sidekiqswarm instead is almost identical, just update [the `exec` line](https://github.com/mperham/sidekiq/blob/master/examples/upstart/sidekiq.conf#L65) within the script block and configure the environment as necessary:
+Sidekiq has a [sample upstart conf file here](/mperham/sidekiq/blob/master/examples/upstart/sidekiq.conf).  Starting sidekiqswarm instead is almost identical, just update [the `exec` line](/mperham/sidekiq/blob/master/examples/upstart/sidekiq.conf#L65) within the script block and configure the environment as necessary:
 
 ```
 # if you want to override the default number of processes
@@ -51,7 +51,7 @@ exec bundle exec sidekiqswarm -e production
 
 ## Controlling a Swarm
 
-You may send the TERM and USR1 signals to the master process and it will pass those signals to the underlying children.
+Use the standard upstart and systemd tools to manage the service for your swarm, e.g. `systemctl restart sidekiq`.  You can send the TERM and USR1 signals to the master process and it will pass those signals to the underlying children.
 
 ## Future Ideas
 
