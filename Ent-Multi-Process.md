@@ -26,6 +26,15 @@ Example:
 COUNT=5 bundle exec sidekiqswarm -r ./myworker.rb
 ```
 
+## Running via init
+
+Sidekiq has a [sample systemd unit file here](/mperham/sidekiq/blob/master/examples/systemd/sidekiq.service).  Starting sidekiqswarm instead is almost identical:
+
+```
+Environment=COUNT=2
+ExecStart=/usr/local/bin/bundler exec sidekiqswarm -e production
+```
+
 ## Controlling a Swarm
 
 You may send the TERM and USR1 signals to the master process and it will pass those signals to the underlying children.
