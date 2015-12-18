@@ -35,7 +35,7 @@ Sidekiq has a [sample systemd unit file here](/mperham/sidekiq/blob/master/examp
 ```
 # if you want to override the default number of processes
 Environment=COUNT=2
-ExecStart=/usr/local/bin/bundler exec sidekiqswarm -e production
+ExecStart=/usr/local/bin/bundle exec sidekiqswarm -e production
 ```
 
 ### upstart
