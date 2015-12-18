@@ -40,15 +40,14 @@ ExecStart=/usr/local/bin/bundler exec sidekiqswarm -e production
 
 ### upstart
 
-Sidekiq has a [sample upstart conf file here](/mperham/sidekiq/blob/master/examples/upstart/sidekiq.conf).  Starting sidekiqswarm instead is almost identical, just update the `exec` line within the script block and configure the environment as necessary:
+Sidekiq has a [sample upstart conf file here](/mperham/sidekiq/blob/master/examples/upstart/sidekiq.conf).  Starting sidekiqswarm instead is almost identical, just update [the `exec` line](https://github.com/mperham/sidekiq/blob/master/examples/upstart/sidekiq.conf#L65) within the script block and configure the environment as necessary:
 
 ```
 # if you want to override the default number of processes
 env COUNT=2
 
-exec /usr/local/bin/bundler exec sidekiqswarm -e production
+exec bundle exec sidekiqswarm -e production
 ```
-
 
 ## Controlling a Swarm
 
