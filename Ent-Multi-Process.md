@@ -28,7 +28,7 @@ COUNT=5 bundle exec sidekiqswarm -r ./myworker.rb
 
 ## Running via init
 
-Sidekiq has a [sample systemd unit file here](/mperham/sidekiq/blob/master/examples/systemd/sidekiq.service).  Starting sidekiqswarm instead is almost identical:
+Sidekiq has a [sample systemd unit file here](/mperham/sidekiq/blob/master/examples/systemd/sidekiq.service).  Starting sidekiqswarm instead is almost identical, just update the `ExecStart` line and configure the environment as necessary:
 
 ```
 # if you want to override the default number of processes
