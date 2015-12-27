@@ -30,6 +30,8 @@ class MyActor
     @done = true
   end
 
+  private
+
   def process
     until @done
       if Sidekiq::Senate.leader?
