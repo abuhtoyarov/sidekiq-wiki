@@ -12,30 +12,41 @@ Leader processes automatically "step down" when they exit, ensuring that another
 
 ## Running Code on the Leader
 
-You can start your own Celluloid actors within Sidekiq and use the Leader API to determine if your actor is running within the Leader process:
-
+You can start your own actors within Sidekiq and use the Leader API to determine if your actor is running within the Leader process:
 
 ```ruby
-# Define an Actor which does something within the Leader process only
+# Define an actor which does something within the Leader process only
 # every 30 seconds.
 class MyActor
-  include Celluloid
+  def initialize
+    @done = false
+  end
 
   def start
-    every(30, &method(:process))
+    @thread = Thread.new(&method(:process))
+  end
+
+  def stop
+    @done = true
   end
 
   def process
-    return unless Sidekiq::Senate.leader?
-
-    # I am the leader, do something!
+    until @done
+      if Sidekiq::Senate.leader?
+        # I am the leader, do something!
+      end
+      sleep 30
+    end
   end
 end
 
 Sidekiq.configure_server do |config|
   config.on(:startup) do
-    my = MyActor.new
-    my.async.start
+    $my = MyActor.new
+    $my.start
+  end
+  config.on(:quiet) do
+    $my.stop
   end
 end
 ```
