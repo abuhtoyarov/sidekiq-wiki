@@ -46,24 +46,6 @@ end
 
 Note the size tuning.  You'll want to ensure you have plenty of connections for the threads running in each process.  Connections are created on demand so it's ok to specify a larger size (e.g. 20-30) if you aren't sure.
 
-## Using Redis
-
-If you need to use Redis for some reason in your own code, your Workers may use Sidekiq's Redis connection pool.  Sidekiq's Redis connection pool is optimized for multithreaded usage; using it ensures your code is safe and performant, even under heavy load.
-
-To use Redis, just wrap all operations in `Sidekiq.redis {|conn| ... }`
-
-```ruby
-class MyWorker
-  include Sidekiq::Worker
-
-  def perform(count)
-    Sidekiq.redis do |conn|
-      conn.incrby('foo', count)
-    end
-  end
-end
-```
-
 ## Life in the Cloud
 
 One problem with cloud-based systems like EC2 and Heroku is unpredictable network performance.  You should tune your network timeouts to be a little more lenient if you are seeing occasional timeout errors, it defaults to 1 second.
