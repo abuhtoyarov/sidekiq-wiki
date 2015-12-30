@@ -48,7 +48,7 @@ Note the size tuning.  You'll want to ensure you have plenty of connections for 
 
 ## Using Redis
 
-Your Workers are encouraged to use Sidekiq's Redis connection pool in their work.  Sidekiq's Redis connection pool is optimized for multithreaded usage; using it ensures your code is safe and performant, even under heavy load.
+If you need to use Redis for some reason in your own code, your Workers may use Sidekiq's Redis connection pool.  Sidekiq's Redis connection pool is optimized for multithreaded usage; using it ensures your code is safe and performant, even under heavy load.
 
 To use Redis, just wrap all operations in `Sidekiq.redis {|conn| ... }`
 
