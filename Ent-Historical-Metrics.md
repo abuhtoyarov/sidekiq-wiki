@@ -22,10 +22,10 @@ end
 
 Sidekiq Enterprise sends the following metrics:
 
-* sidekiq.enqueued - Total Enqueued Size
+* sidekiq.enqueued - Total Size of all known queues
 * sidekiq.retries - Total Retries Size
 * sidekiq.scheduled - Total Scheduled Size
 * sidekiq.busy - Total Busy Size
-* sidekiq.#{queue}.enqueued - Per-Queue Enqueued Size
+* sidekiq.enqueued.#{queue} - Current Size of queue
 
 The statsd namespace will be prepended to each metric, e.g. "myapp.sidekiq.enqueued".
