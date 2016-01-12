@@ -1,6 +1,4 @@
-**This feature is still under development**
-
-Sidekiq Enterprise has the ability to send queue processing metrics to Statsd for dashboards and historical reporting.
+Sidekiq Enterprise v1.1+ has the ability to send queue processing metrics to Statsd for dashboards and historical reporting.
 
 ## Configuration
 
@@ -22,10 +20,13 @@ end
 
 Sidekiq Enterprise sends the following metrics:
 
+* sidekiq.processed - Number of job executions completed (success or failure)
+* sidekiq.failures - Number of job executions which raised an error
 * sidekiq.enqueued - Total Size of all known queues
 * sidekiq.retries - Total Retries Size
+* sidekiq.dead - Total Dead Size
 * sidekiq.scheduled - Total Scheduled Size
 * sidekiq.busy - Total Busy Size
-* sidekiq.enqueued.#{queue} - Current Size of queue
+* sidekiq.enqueued.#{x} - Current Size of queue x
 
 The statsd namespace will be prepended to each metric, e.g. "myapp.sidekiq.enqueued".
