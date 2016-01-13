@@ -44,6 +44,7 @@ Read for more info:
 * [Periodic Jobs](wiki/Ent-Periodic-Jobs)
 * [Unique Jobs](wiki/Ent-Unique-Jobs)
 * [Leader Election](wiki/Ent-Leader-Election)
+* [History Metrics](wiki/Ent-History-Metrics)
 
 ## Commercial Aspects
 
