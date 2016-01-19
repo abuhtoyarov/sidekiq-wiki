@@ -47,13 +47,14 @@ I'd suggest putting this code in `config/initializers/sidekiq.rb` in your Rails 
 
 ### Client-side middleware
 
-Here is an example of some client-side middleware. Client middleware may receive the class argument as a Class object *or* a String containing the name of the class. As of Sidekiq 3.0, client-side middleware takes a fourth option, redis_pool, which is a connection pool for the Redis instance where this job is going.
+Here is an example of some client-side middleware. Client middleware may receive the class argument as a Class object *or* a String containing the name of the class.  You can use client-side middleware to add job metadata to the job before pushing it to Redis.  The same job data will be available to the server-side middleware before the job is executed, if you need to set up some global state, e.g. current locale, current tenant in a multi-tentant app, etc.
 
 ```ruby
 class AcmeCo::MyClientMiddleware
-  def call(worker_class, msg, queue, redis_pool)
+  def call(worker_class, job, queue, redis_pool)
     # return false/nil to stop the job from going to redis
     return false if queue != 'default'
+    job['customer'] = Customer.current_id
     yield
   end
 end
