@@ -2,14 +2,14 @@ Sidekiq is a framework for background job processing.  It allows you to scale yo
 
 ## Client
 
-The Sidekiq client runs in your web application process (typically a Rails unicorn or passenger process) and allows you to push jobs into the background for processing.  There are two ways to create a job in your application code:
+The Sidekiq client runs in your web application process (typically a puma or passenger process) and allows you to create jobs for processing later.  There are two ways to create a job in your application code:
 
 ```ruby
 MyWorker.perform_async(1, 2, 3)
 Sidekiq::Client.push('class' => MyWorker, 'args' => [1, 2, 3])  # Lower-level generic API
 ```
 
-These methods create a Hash which represents the job, serializes that Hash to a JSON string and pushes that String into a queue in Redis.  **This means the arguments to your worker must be simple JSON datatypes (numbers, strings, boolean, array, hash).**  Complex Ruby objects (e.g. Date, Time, Active Record models) will not serialize properly.
+These two methods are equivalent and create a Hash which represents the job, serializes that Hash to a JSON string and pushes that String into a queue in Redis.  **This means the arguments to your worker must be simple JSON datatypes (numbers, strings, boolean, array, hash).**  Complex Ruby objects (e.g. Date, Time, ActiveRecord models) will not serialize properly.
 
 ## Redis
 
@@ -17,7 +17,7 @@ Redis provides data storage for Sidekiq.  It holds all the job data along with r
 
 ## Server
 
-Each Sidekiq server process pulls jobs from the queue in Redis and processes them.  Like your web processes, Sidekiq boots Rails so your jobs and workers have the full Rails API, including Active Record, available for use.  The server will instantiate your worker and pass the arguments. Everything else is up to your code.
+Each Sidekiq server process pulls jobs from the queue in Redis and processes them.  Like your web processes, Sidekiq boots Rails so your jobs and workers have the full Rails API, including Active Record, available for use.  The server will instantiate the worker and call `perform` with the given arguments. Everything else is up to your code.
 
 Previous: [[Getting Started]]
 Next: [[Best Practices]]
