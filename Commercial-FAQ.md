@@ -63,4 +63,4 @@ Yes, up to two weeks after purchase.  Let us know the reason and maybe we can he
 
 If you purchased Sidekiq Enterprise, there's nothing to do.  Each annual invoice is paid separately.
 
-If you purchased Sidekiq Pro, log into Plasso with your email address, click the Billing tab and enter your new card.  I can't provide support for the Plasso website and don't have the ability to edit customer info - if you can't log in or change your credit card, you can always let your current subscription expire and purchase a new subscription.
+If you purchased Sidekiq Pro, log into [Plasso](https://plasso.co/s/YSeEjhi5ga) with your email address, click the Billing tab and enter your new card.  I can't provide support for the Plasso website and don't have the ability to edit customer info - if you can't log in or change your credit card, you can always let your current subscription expire and purchase a new subscription.
