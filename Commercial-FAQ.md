@@ -58,3 +58,9 @@ Your purchase gets you a unique access URL for downloading the Pro and/or Enterp
 ### Can I get a refund?
 
 Yes, up to two weeks after purchase.  Let us know the reason and maybe we can help but either way it's not a problem.  Email [support&#64;contribsys.com](mailto:support&#64;contribsys.com).
+
+### How do I update my credit card info?
+
+If you purchased Sidekiq Enterprise, there's nothing to do.  Each annual invoice is paid separately.
+
+If you purchased Sidekiq Pro, log into Plasso with your email address, click the Billing tab and enter your new card.  I can't provide support for the Plasso website - if you can't log in or change your credit card, you can always let your current subscription expire and purchase a new subscription.
