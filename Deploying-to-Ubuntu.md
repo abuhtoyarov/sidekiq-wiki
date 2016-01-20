@@ -64,8 +64,7 @@ Now that we have Sidekiq set up and running as a system service, we'll create so
 namespace :sidekiq do
   task :quiet do
     on roles(:app) do
-      # Horrible hack to get PID without having to use terrible PID files
-      puts capture("kill -USR1 $(sudo initctl status workers | grep /running | awk '{print $NF}') || :") 
+      puts capture("pgrep -f 'workers' | xargs kill -USR1") 
     end
   end
   task :restart do
