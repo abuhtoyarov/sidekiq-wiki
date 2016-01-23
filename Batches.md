@@ -4,7 +4,7 @@ Batches are Sidekiq's term for a collection of jobs which can be monitored as a 
 
 ## Overview
 
-At The Clymb, we upload a lot of Excel spreadsheets to load data into our database.  These spreadsheets might have hundreds of rows, each row requiring a few seconds of processing.  I don't want to process the file synchronously (the web browser will time out after 60 seconds) and I don't want to spin off the upload as a single Sidekiq job (there's no performance benefit to serial execution).  Instead I want to break up the Excel spreadsheet into one job per row and get the benefit of parallelism to massively speed up the data load time.  But how do I know when the entire thing is done?  How do I track the progress?
+Some businesses upload a lot of Excel spreadsheets to load data into their database.  These spreadsheets might have hundreds of rows, each row requiring a few seconds of processing.  I don't want to process the file synchronously (the web browser will time out after 60 seconds) and I don't want to spin off the upload as a single Sidekiq job (there's no performance benefit to serial execution).  Instead I want to break up the Excel spreadsheet into one job per row and get the benefit of parallelism to massively speed up the data load time.  But how do I know when the entire thing is done?  How do I track the progress?
 
 This is what **batches** allow you to do!
 
