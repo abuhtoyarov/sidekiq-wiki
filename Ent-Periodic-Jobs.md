@@ -26,7 +26,7 @@ The cron expressions above implicitly use the Ruby process's Time Zone, which de
 
 The most frequently a job can be scheduled with the crontab format is every minute.  If you want a job to run every 15 seconds, you'll need to build it yourself (perhaps creating a custom thread plus the [Leader Election](Ent-Leader-Election) feature) or use a meta-job to schedule jobs to run in 0,15,30,45 seconds.  Note that Sidekiq's scheduler is not very precise out of the box, you can adjust the precision [as explained here](https://github.com/mperham/sidekiq/wiki/Scheduled-Jobs#checking-for-new-jobs).
 
-This implementation does not support backfill.  If Sidekiq is shutdown, it will not create jobs for the times missed on restart.  I advise people to make their cron jobs resilient to timing.  Instead of having an hourly job which processes only the last hour of data, make it process the last two hours.  99.9% of the time, it will only need to process one hour's worth of data anyways but if a job is missed, the next hour's job will process it.
+This implementation does not support backfill.  If Sidekiq is shutdown, it will not create jobs for the times missed on restart.  I advise people to make their cron jobs resilient to timing.  Instead of having an hourly job which processes only the last hour of data, make it process the last N hours.  99.9% of the time, it will only need to process one hour's worth of data anyways but if a job is missed, the next hour's job will process it.
 
 ## API
 
