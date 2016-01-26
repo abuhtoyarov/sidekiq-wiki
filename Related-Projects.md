@@ -75,8 +75,7 @@ A number of gems provide additional Sidekiq functionality: (in alphabetical orde
 
 ### Unique Jobs
 
-@mperham's note: job uniqueness or locking is impossible to implement safely and efficiently in a distributed system.  I recommend using optimistic or pessimistic locking with database transactions instead of using these projects.
-
+* [**Sidekiq Enterprise**](https://github.com/mperham/sidekiq/wiki/Ent-Unique-Jobs)
 * [**Sidekiq Middleware**](https://github.com/krasnoukhov/sidekiq-middleware): Unique jobs for Sidekiq
 * [**Sidekiq Unique Jobs**](https://github.com/mhenrixon/sidekiq-unique-jobs): Unique jobs for Sidekiq
 
