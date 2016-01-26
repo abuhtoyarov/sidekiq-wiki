@@ -59,6 +59,10 @@ Use the standard upstart and systemd tools to manage the service for your swarm,
 
 You can send the TERM and USR1 signals to the master process and it will pass those signals to the underlying children.  Once the master process has received USR1 or TERM, it will not spawn any more children; it must be restarted.  The master process does not handle the TTIN signal.
 
+## Limitations
+
+Sidekiq forks the worker processes after running `Bundler.require(:default)` but before booting the application.  Your Gemfile should eager load gems where possible; using `require: false` in your Gemfile will hurt any memory savings.
+
 ## TODO
 
 The master should watch the children and restart them if they get above a certain RSS memory usage, minimizing the pain of leaky applications.
