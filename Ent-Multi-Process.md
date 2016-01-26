@@ -61,7 +61,7 @@ You can send the TERM and USR1 signals to the master process and it will pass th
 
 ## Limitations
 
-Sidekiq forks the worker processes after running `Bundler.require(:default)` but before booting the application.  Your Gemfile should eager load gems where possible; using `require: false` in your Gemfile will hurt any memory savings.
+Sidekiq forks the worker processes after running `Bundler.require(:default)` but before booting the application so the workers can share the memory consumed by loading the gems.  Your Gemfile should eager load gems where possible; using `gem 'something', require: false` in your Gemfile will hurt any memory savings.
 
 ## TODO
 
