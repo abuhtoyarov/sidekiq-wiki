@@ -1,4 +1,4 @@
-To activate the Sidekiq Pro Web UI, you must require it instead of `sidekiq/web`:
+See the [Monitoring](wiki/Monitoring) page for basics on setting up Sidekiq's Web UI.  To activate the Sidekiq Pro web features, you must require it:
 
 ```ruby
 require 'sidekiq/pro/web'
@@ -13,8 +13,6 @@ Sidekiq Pro allows you to filter the jobs in the Dead, Retry and Scheduled queue
 ![filtering](https://f.cloud.github.com/assets/2911/1619465/f47529f2-5657-11e3-8cd1-33899eb72aad.png)
 
 Type any substring that can be found in the job data: the worker class, a snippet of the arguments, etc.
-
-**Note: you must be running Redis 2.8.  The filter box does not show at all if an earlier version is detected.**
 
 ## Sharding
 
