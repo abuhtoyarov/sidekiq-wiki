@@ -34,9 +34,9 @@ Read for more info:
   - [Really Complex Workflows](wiki/Really-Complex-Workflows-with-Batches)
 * [[Reliability]]
 * [[Metrics]]
-* [Web-UI](wiki/Pro-Web-UI)
 * [[Expiring Jobs]]
-* [API](wiki/Pro-API)
+* [Web UI extensions](wiki/Pro-Web-UI)
+* [API extensions](wiki/Pro-API)
 
 ## Sidekiq Enterprise
 
