@@ -1,4 +1,4 @@
-Sidekiq Pro adds a few API extensions which execute Lua scripts directly in the Redis process for maximum performance.  **Lua-based features are only available with Redis 2.6+**
+Sidekiq Pro adds a few API extensions which execute Lua scripts directly in the Redis process for maximum performance.
 
 * `Sidekiq::Queue#delete_job` - takes a JID and deletes the corresponding job from the given queue, if it exists.  Returns the deleted job or nil.
 
@@ -28,8 +28,6 @@ Sidekiq::DeadSet.new.scan("FTPWorker") { |job| ... }
 Sidekiq::ScheduledSet.new.scan(some_jid) { |job| ... }
 ```
 
-**The `scan` API requires Redis 2.8+**.
-
 ## Pausing Queues
 
 Sidekiq Pro allows you to pause processing on any queue processed with `reliable_fetch` via the API:
@@ -41,14 +39,4 @@ q.paused? # => true
 q.unpause!
 ```
 
-**Notes** 
-
-1. The Sidekiq process **must** be using reliable fetch or it **will not** pause.
-1. It can take up to 10 seconds for `pause!` and `unpause!` to take effect.
-
-
-The Pro API extensions are automatically loaded when you require 'sidekiq-pro' but you can require it directly too:
-
-```ruby
-require 'sidekiq/pro/api'
-```
+**Note**: the Sidekiq process **must** be using reliable fetch or it **will not** pause.
