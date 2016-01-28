@@ -6,8 +6,6 @@ Sidekiq Enterprise 1.2.0+ has the ability to start and manage multiple Sidekiq w
 
 The term for running multi-process is **swarm**.  A swarm has a master process and N worker processes.
 
-NB: The benefit of this feature is significantly limited by an open [MRI bug](https://bugs.ruby-lang.org/issues/11164) on 2.2 and 2.3.
-
 ## Starting a Swarm
 
 Sidekiq Enterprise provides a `sidekiqswarm` binary.  This binary is designed to run under Upstart, Systemd or Foreman as a service.  It does not allow old-style options like --daemonize, --logfile or --pidfile.
