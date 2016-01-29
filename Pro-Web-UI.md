@@ -1,4 +1,4 @@
-See the [Monitoring](wiki/Monitoring) page for basics on setting up Sidekiq's Web UI.  To activate the Sidekiq Pro web features, you must require it:
+See the [[Monitoring]] page for basics on setting up Sidekiq's Web UI.  To activate the Sidekiq Pro web features, you must require it:
 
 ```ruby
 require 'sidekiq/pro/web'
