@@ -28,7 +28,6 @@ Some gems can be troublesome:
 * pg (the postgres driver, make sure `PG::Connection.isthreadsafe` returns true)
 * RMagick (see [#338](../issues/338), try mini_magick instead)
 * libxml-ruby (see [#1174](../issues/1174))
-* paperclip and cocaine ([issue](https://github.com/thoughtbot/paperclip/issues/1709)) can cause the contents of `ENV` to be wiped out
 * aws-sdk (use [AWS.eager_autoload!](http://docs.aws.amazon.com/sdkforruby/api/Aws.html#eager_autoload%21-class_method) during initialization)
 
 ## Writing thread-safe code
