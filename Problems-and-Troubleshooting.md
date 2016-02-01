@@ -18,7 +18,6 @@ Most popular Rubygems are thread-safe in my experience.  A few exceptions to thi
 ### Not thread safe gems:
 
 * right_aws
-* aws-sdk (According to a somewhat old post in the discussion group, this gem is thread-safe with the exception of the use of autoload.  More details [here](https://forums.aws.amazon.com/thread.jspa?messageID=290781&#290781).  Explicitly calling AWS.eager_autoload! during initialization should allow it to be used with Sidekiq)
 * aws-s3 (For S3 and other AWS work, use [Fog](https://github.com/fog/fog) instead, it is substantially better and under active development (aws-s3 is old and hasn't been updated in years). There is a [guide to using S3 with Fog](https://github.com/fog/fog/blob/master/docs/storage/index.markdown) available, and it has been tested to be thread safe).
 * basecamp
 * therubyracer, all versions can cause Sidekiq to hang due to unsafe locking code
@@ -31,6 +30,7 @@ Some gems can be troublesome:
 * libxml-ruby (see [#1174](../issues/1174))
 * ActiveResource - as of v4.0.0, ActiveResource uses a lot of global state. See [the issue](https://github.com/rails/activeresource/pull/61) for more details.
 * paperclip and cocaine ([issue](https://github.com/thoughtbot/paperclip/issues/1709)) can cause the contents of `ENV` to be wiped out
+* aws-sdk (use [AWS.eager_autoload!](http://docs.aws.amazon.com/sdkforruby/api/Aws.html#eager_autoload%21-class_method) during initialization)
 
 ## Writing thread-safe code
 
