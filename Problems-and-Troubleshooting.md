@@ -18,9 +18,9 @@ Most popular Rubygems are thread-safe in my experience.  A few exceptions to thi
 ### Not thread safe gems:
 
 * right_aws
-* aws-s3 (For S3 and other AWS work, use [Fog](https://github.com/fog/fog) instead, it is substantially better and under active development (aws-s3 is old and hasn't been updated in years). There is a [guide to using S3 with Fog](https://github.com/fog/fog/blob/master/docs/storage/index.markdown) available, and it has been tested to be thread safe).
+* aws-s3
 * basecamp
-* therubyracer, all versions can cause Sidekiq to hang due to unsafe locking code
+* therubyracer [#270](https://github.com/cowboyd/therubyracer/issues/270)
 
 Some gems can be troublesome:
 
