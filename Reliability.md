@@ -23,6 +23,8 @@ You will also need to add `-i` to your `sidekiq` command line.  Read on for more
 
 Sidekiq uses BRPOP to pop a job off the queue in Redis.  This is very efficient and simple but it has one drawback: the job is now removed from Redis.  If Sidekiq crashes while processing that job, it is lost forever.  This is not a problem for many but some businesses need absolute reliability when processing jobs.
 
+Sidekiq does its best to never lose jobs but it can't guarantee it; the only way to guarantee job durability is to **not remove it from Redis until it is complete**.
+
 Sidekiq Pro offers an alternative strategy for job processing using Redis' [RPOPLPUSH](http://redis.io/commands/rpoplpush) command which ensures that a crash will not result in lost jobs.  To enable "reliable fetch" you must tag each process on a machine with a unique index and require the strategy:
 
 **Start Sidekiq with a unique index for each process on the machine:**
