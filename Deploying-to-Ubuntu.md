@@ -4,43 +4,7 @@ NOTE: If you come across a typo, feel free to click Edit and fix it.  This is co
 
 ## Using Upstart
 
-Upstart is Ubuntu's init system which controls all critical system services.  When the machine reboots, Upstart will restart these services.  Services are configured in `/etc/init/*.conf` and controlled via `initctl <verb> <service>`.  Assuming you want to start a single Sidekiq process, you'll use this script:
-
-```
-description "Sidekiq worker"
-start on runlevel [2345]
-stop on runlevel [06]
-
-# change to match your deployment user
-setuid deploy
-setgid deploy
-env HOME=/home/deploy
-
-# restart the process if it crashes
-respawn
-# respawn a max of 3 times within 30 seconds
-respawn limit 3 30
-
-script
-# this script runs in /bin/sh by default
-# respawn as bash so we can source in rbenv
-exec /bin/bash << 'EOT'
-  # Pick your poison :) Or none if you're using a system wide installed Ruby.
-  # rbenv
-  # source /home/apps/.bash_profile
-  # OR
-  # source /home/apps/.profile
-  # OR system:
-  # source /etc/profile.d/rbenv.sh
-  #
-  # rvm
-  # source /home/apps/.rvm/scripts/rvm
-
-  cd /YOUR_APPS_ROOT_DIR
-  exec bin/sidekiq -e production
-EOT
-end script
-```
+Upstart is Ubuntu's init system which controls all critical system services.  When the machine reboots, Upstart will restart these services.  Services are configured in `/etc/init/*.conf` and controlled via `initctl <verb> <service>`.  Assuming you want to start a single Sidekiq process, you'll use [this script](https://github.com/mperham/sidekiq/blob/master/examples/upstart/sidekiq.conf).
 
 The most complex part of that script is juggling whichever Ruby manager you want to use.  Edit the user, directory, etc as necessary and save the script to `/etc/init/workers.conf`.  If you need multiple processes, you can create multiple copies with some naming scheme of your choice.  Run `initctl start workers` and verify the process starts up and works.  Log output will go to `/var/log/upstart/workers.log`; check it for error messages.  `initctl status workers` will give you the current PID.
 
