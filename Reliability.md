@@ -25,7 +25,7 @@ Sidekiq uses BRPOP to pop a job off the queue in Redis.  This is very efficient 
 
 Sidekiq does its best to never lose jobs but it can't guarantee it; the only way to guarantee job durability is to **not remove it from Redis until it is complete**.
 
-Sidekiq Pro offers an alternative strategy for job processing using Redis' [RPOPLPUSH](http://redis.io/commands/rpoplpush) command which ensures that a crash will not result in lost jobs.  To enable "reliable fetch" you must tag each process on a machine with a unique index and require the strategy:
+Sidekiq Pro offers an alternative strategy for job processing using Redis' [RPOPLPUSH](http://redis.io/commands/rpoplpush) command which keeps jobs in Redis.  To enable "reliable fetch" you must tag each process on a machine with a unique index and enable the strategy:
 
 **Start Sidekiq with a unique index for each process on the machine:**
 ```
@@ -60,7 +60,7 @@ Sidekiq Pro's reliable fetch does not work with Amazon's Elastic Beanstalk and C
 
 Redis does not provide a blocking reliable queue operation that works for multiple queues.  This means that the Reliability feature needs to poll each queue.  In practice that means if you have a lot of queues, your reliable Sidekiq processes will call Redis with up to (#queues * #processes) operations per second.  If you have 100 queues and 5 processes, they can hit Redis up to 500 times per second!  This is why I recommend you minimize the number of queues your application uses.
 
-You must ensure that the old process using reliable fetch is shut down before starting up a new process to replace it during deploy.  If old and new processes are running at the same time, it's possible for jobs to be processed twice.
+You must ensure that any old process using reliable fetch is shut down before starting up a new process to replace it during deploy.  If old and new processes are running at the same time, it's possible for jobs to be processed twice.
 
 ### Heroku
 
