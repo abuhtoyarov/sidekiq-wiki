@@ -2,7 +2,7 @@ Sidekiq serializes jobs to Redis in [JSON format](http://json.org/).  Each Job i
 
 # Job
 
-At bare minimum, a job requires three fields:
+At bare minimum, a job requires five fields:
 
 ```
 {
@@ -29,7 +29,7 @@ When a job is serialized, the options for the Worker are serialized as part of t
 
 # Scheduled Jobs
 
-The `at` element stores when a job was scheduled to execute, in Unix epoch format:
+The `at` element stores when a job is scheduled to execute, in Unix epoch format:
 
 ```
 {
