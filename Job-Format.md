@@ -8,11 +8,13 @@ At bare minimum, a job requires three fields:
 {
   "class": "SomeWorker",
   "jid": "b4a577edbccf1d805744efa9", // 12-byte random number as 24 char hex string
-  "args": [1, "arg", true]
+  "args": [1, "arg", true],
+  "created_at": 1234567890,
+  "enqueued_at": 1234567890
 }
 ```
 
-`args` is splatted into an instance of the worker class's `perform` method.
+`args` is splatted into an instance of the worker class's `perform` method.  Note that `enqueued_at` isn't added to the payload for scheduled jobs.  They get the enqueued_at field when they are pushed onto a queue.
 
 # Worker Options
 
