@@ -87,10 +87,6 @@ Autoscaling **down** can be dangerous: any jobs left in the private queue for a 
 
 > As for pending jobs in internal queues, we also wrote our own monitoring that does a scan_each with the pattern queue:\*\_\*\_\* , saves everything it finds, and diffs every half hour to see if we have any jobs that are "stuck" (where stuck could be due to a frozen process or a machine that died that had jobs in an internal queue). We then manually reconcile, as it is an uncommon occurrence.
 
-### Pausing Queues
-
-Reliable Fetch also allows you to pause/unpause processing on a queue.  See [Pro API](Pro-API#pausing-queues).
-
 ### Fetch algorithms
 
 Reliable fetch supports the same two fetch algorithms as Sidekiq's basic fetch: strict priority and weighted random.
@@ -145,4 +141,4 @@ Sidekiq.configure_server do |config|
 end
 ```
 
-This feature requires Redis 2.6.  It is optional but highly recommended to enable.  It is not safe to enable if you are running Redis Cluster.
+This feature is optional but highly recommended to enable.  It is not safe to enable if you are running Redis Cluster.
