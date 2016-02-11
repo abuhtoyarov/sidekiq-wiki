@@ -40,11 +40,11 @@ Sidekiq.configure_client do |config|
   config.redis = ConnectionPool.new(size: 5, &redis_conn)
 end
 Sidekiq.configure_server do |config|
-  config.redis = ConnectionPool.new(size: 27, &redis_conn)
+  config.redis = ConnectionPool.new(size: 25, &redis_conn)
 end
 ```
 
-Note the size parameter of 27 in the server config.  You will need to adjust this for your configuration if you've changed your concurrency from the default 25.  The [correct setting](https://github.com/mperham/sidekiq/issues/1941) is concurrency + 2.
+Note the size tuning.  You'll want to ensure you have plenty of connections for the threads running in each process.  Connections are created on demand so it's ok to specify a larger size (e.g. 20-30) if you aren't sure.
 
 ## Life in the Cloud
 
