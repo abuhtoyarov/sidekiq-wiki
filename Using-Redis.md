@@ -1,0 +1,1 @@
+[Go Here](https://github.com/mperham/sidekiq/wiki/Redis-Config-and-Tuning)
