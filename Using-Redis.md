@@ -1,1 +1,1 @@
-[Go Here](https://github.com/mperham/sidekiq/wiki/Redis-Config-and-Tuning)
+The page that used to be he was renamed to [Redis Config and Tuning](https://github.com/mperham/sidekiq/wiki/Redis-Config-and-Tuning)
