@@ -15,6 +15,8 @@ These two methods are equivalent and create a Hash which represents the job, ser
 
 Redis provides data storage for Sidekiq.  It holds all the job data along with runtime and historical data to power Sidekiq's Web UI.
 
+See [Redis Config and Tuning](https://github.com/mperham/sidekiq/wiki/Redis-Config-and-Tuning) for info about connecting to Redis.
+
 ## Server
 
 Each Sidekiq server process pulls jobs from the queue in Redis and processes them.  Like your web processes, Sidekiq boots Rails so your jobs and workers have the full Rails API, including Active Record, available for use.  The server will instantiate the worker and call `perform` with the given arguments. Everything else is up to your code.
