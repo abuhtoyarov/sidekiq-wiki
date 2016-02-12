@@ -5,7 +5,7 @@ Read for more info:
 * [[Getting Started]]
 * [[The Basics]]
 * [[Best Practices]]
-* [[Using Redis]]
+* [[Redis Config and Tuning]]
 * [[Error Handling]]
 * [[Advanced Options]]
 * [[Scheduled Jobs]]
