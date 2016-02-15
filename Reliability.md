@@ -8,7 +8,7 @@ There are three aspects of reliability with Sidekiq and Redis:
 
 TL;DR To use the Reliability features in Sidekiq Pro, add this to your initializer:
 
-```
+```ruby
 Sidekiq::Client.reliable_push! unless Rails.env.test?
 
 Sidekiq.configure_server do |config|
