@@ -88,9 +88,16 @@ Say you have a batch `b` with three jobs, `j1`, `j2` and `j3`. Suppose `b` has a
 
 In this case, the batch data will remain in Redis until it expires. The Web UI will show the batch as waiting on a job that has now been deleted.
 
-## Callback retries
+## Callback Details
 
-Batch callbacks run in their own job. If there are errors in the batch callback, it will retry like any other job.
+Batch callbacks run in their own job. If there are errors in the batch callback, it will retry like any other job.  You can specify a different queue for the callback jobs so they have a higher priority:
+
+```ruby
+batch = Sidekiq::Batch.new
+batch.callback_queue = 'critical'
+batch.on(:success, ...)
+batch.jobs ...
+```
 
 ## Monitoring
 
