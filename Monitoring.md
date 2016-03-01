@@ -205,7 +205,7 @@ require 'sinatra_auth_github'
 
 module Sidekiq
   class Web
-    use Rack::Session::Cookie, :secret => ENV['RACK_SESSION_COOKIE']
+    set :session_secret, ENV['RACK_SESSION_COOKIE']
 
     set :github_options, {
       :scopes    => "user",
