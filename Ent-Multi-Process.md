@@ -61,6 +61,24 @@ You can send the TERM and USR1 signals to the master process and it will pass th
 
 Sidekiq forks the worker processes after running `Bundler.require(:default)` but before booting the application so the workers can share the memory consumed by loading the gems.  Your Gemfile should eager load gems where possible; using `gem 'something', require: false` in your Gemfile will limit any memory savings.
 
-## TODO
+## Memory Monitoring
 
-The master should watch the children and restart them if they get above a certain RSS memory usage, minimizing the pain of leaky applications.
+The master process can watch all children and restart any that get above a certain memory usage.  Set the `MAXMEM_KB` environment variable with the maximum memory in kilobytes.  If a child goes over that limit, the master will detect it and do the following:
+
+1. Send USR1
+2. Wait 60 seconds
+3. Send TERM
+4. Fork a new child
+
+```
+$ MAXMEM_KB=30000 COUNT=1 bundle exec sidekiqswarm -r ./test.rb
+2016-03-02T21:12:08.802Z 18308 TID-8nnh4 INFO: Running in ruby 2.0.0p598 (2014-11-13) [x86_64-linux]
+2016-03-02T21:12:08.846Z 18308 TID-8nnh4 INFO: Starting processing, hit Ctrl-C to stop
+Process 18308 too large at 31184KB, stopping it...
+2016-03-02T21:12:43.893Z 18308 TID-8nnh4 INFO: Received USR1, no longer accepting new work
+2016-03-02T21:12:43.893Z 18308 TID-8nnh4 INFO: Terminating quiet workers
+2016-03-02T21:12:43.898Z 18308 TID-9xw6k INFO: Scheduler exiting...
+2016-03-02T21:13:43.909Z 18308 TID-8nnh4 INFO: Shutting down
+2016-03-02T21:13:44.014Z 18308 TID-8nnh4 INFO: Bye!
+Child exited, PID 18308, code 0, restarting...
+```
