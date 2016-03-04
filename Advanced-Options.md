@@ -53,12 +53,22 @@ In the configuration file...
   - low
 ```
 
-You can specify a queue to use for a given worker just by declaring it:
+You can get random queue priorities by declaring each queue with a weight of 1, so each queue has an equal chance of being processed:
+
+```yaml
+# ...
+:queues:
+  - ["foo", 1]
+  - ["bar", 1]
+  - ["xyzzy", 1]
+```
+
+You can specify a queue to use for a given worker by declaring it:
 
 ```ruby
 class ImportantWorker
   include Sidekiq::Worker
-  sidekiq_options :queue => :critical
+  sidekiq_options queue: 'critical'
 
   def perform(*important_args)
     puts "Doing critical work"
