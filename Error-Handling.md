@@ -2,6 +2,8 @@ I hate to say it but some of your workers will raise exceptions when processing 
 
 Sidekiq has a number of features to handle errors of all types.  Note this page covers Sidekiq 3.0.
 
+[![Error Handling](http://img.youtube.com/vi/dGpbYqP5lr8/0.jpg)](https://www.youtube.com/watch?v=dGpbYqP5lr8&list=PLjeHh2LSCFrWGT5uVjUuFKAcrcj5kSai1&index=2 "Error Handling")
+
 ## Best Practices
 
 1. Use an error service - Honeybadger, Airbrake, Rollbar, BugSnag, Sentry, Exceptiontrap, Raygun, etc.  They're all similar in feature sets and pricing **but pick one and use it**.  The error service will send you an email every time there is an exception in a job. Note, Sidekiq 3.0 removed built-in support for Airbrake, Honeybadger, Exceptional and ExceptionNotifier. Ensure your error service supports Sidekiq or see below for adding it as a custom error handler.
