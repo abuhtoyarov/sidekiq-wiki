@@ -49,4 +49,6 @@ That's it.  You do not need to turn on thread-safe mode.  You probably should tu
 
 There are some non-Rails examples in [`examples/`](https://github.com/mperham/sidekiq/tree/master/examples). `por.rb` is a "Plain Old Ruby" example, and `sinkiq.rb` is a Sinatra integration.
 
+<iframe width="560" height="315" src="https://www.youtube.com/embed/bfPb1zD91Rg?list=PLjeHh2LSCFrWGT5uVjUuFKAcrcj5kSai1" frameborder="0" allowfullscreen></iframe>
+
 Next: Read [[The Basics]]
