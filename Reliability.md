@@ -62,7 +62,7 @@ Redis does not provide a blocking reliable queue operation that works for multip
 
 You must ensure that any old process using reliable fetch is shut down before starting up a new process to replace it during deploy.  If old and new processes are running at the same time, it's possible for jobs to be processed twice.
 
-Reliable fetch creates private queues for each process named "#{queue}_#{hostname}_#{index}".  If your hostnames are not stable (e.g. with Docker, ECS, etc), you will need to set the `ephemeral_hostname` option in the initializer:
+Reliable fetch creates private queues for each process named `#{queue}_#{hostname}_#{index}`.  If your hostnames are not stable (e.g. with Docker, etc), you will need to set the `ephemeral_hostname` option in the initializer:
 
 ```ruby
 Sidekiq.configure_server do |config|
@@ -71,7 +71,7 @@ Sidekiq.configure_server do |config|
 end
 ```
 
-The (queue, hostname, index) tuple **must** be unique for each Sidekiq process.  If multiple processes share the same private queue, jobs can get duplicated or executed multiple times.
+The (queue, hostname, index) tuple **must** be unique for each Sidekiq process.  If multiple processes share the same private queue, jobs can be duplicated or executed multiple times.
 
 ### Heroku
 
