@@ -32,7 +32,7 @@ Good choice if you are running in the traditional manner on your own servers, vi
 
 ## timed_fetch
 
-This is a new algorithm introduced in Sidekiq Pro v3.1.  It stores jobs within a "pending" area with a timeout.  If the job execution is not finished and acknowledged by the client within that timeout period, the job can be pushed back onto the queue for another process to pick up.
+This is a new algorithm introduced in Sidekiq Pro v3.1.  It stores jobs within a "pending" area with a timeout.  If the job execution is not finished and acknowledged by the Sidekiq process within that timeout period, the job can be pushed back onto the queue for another process to pick up.
 
 #### Pros
 
