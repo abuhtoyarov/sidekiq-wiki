@@ -31,7 +31,7 @@ Good choice if you are running in the traditional manner on your own servers, vi
 
 ## timed_fetch
 
-This is a new algorithm introduced in Sidekiq Pro v3.1.  It uses Lua and stores jobs within a "pending" area with a timeout.  If the job execution is not finished and acknowledged by the client within that timeout period, the job can be pushed back onto the queue for another process to pick up.
+This is a new algorithm introduced in Sidekiq Pro v3.1.  It stores jobs within a "pending" area with a timeout.  If the job execution is not finished and acknowledged by the client within that timeout period, the job can be pushed back onto the queue for another process to pick up.
 
 #### Pros
 
@@ -43,7 +43,7 @@ This is a new algorithm introduced in Sidekiq Pro v3.1.  It uses Lua and stores 
 #### Cons
 
 * Less scalable because it uses O(log N) operations
-* Jobs **must** finish within the global job timeout or they can be re-executed
+* Jobs must finish within the global job timeout or they can be re-executed
 * New, unproven
 
 Good choice for anyone processing less than 10M jobs/day or wanting to use containers.  Jobs which crash the Ruby VM, "poison pills", are not retried until the timeout is up (default of one hour) so they can't crash Sidekiq non-stop, only one per hour.
