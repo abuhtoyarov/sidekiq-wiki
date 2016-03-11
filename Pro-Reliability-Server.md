@@ -5,8 +5,9 @@ To handle those edge cases, the job must remain in Redis while Sidekiq executes 
 ```ruby
 ONE_HOUR = 3600 # this is the default
 Sidekiq.configure_server do |config|
-  config.reliable_fetch!
-  config.timed_fetch! ONE_HOUR
+  # uncomment one!
+  #config.reliable_fetch!
+  #config.timed_fetch! ONE_HOUR
 end
 ```
 
