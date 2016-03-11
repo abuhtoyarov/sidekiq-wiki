@@ -77,4 +77,8 @@ You can see Redis's config variables with the command `redis-cli info`.
 
 If you have a large processing farm and are running Redis < 3.0.3, you may need to tune Redis's `hz` config variable.  By default, `hz` is 10.  You should increase it based on the number of `connected_clients`, roughly `hz = connected_clients / 100`.  If connected_clients is 2000, set it to 20.  **Never set hz below 10 or above 100.**  If connected_clients is 2, set it to 10.  If connected_clients is 20000, set it to 100.  If not set properly, you can see spurious client timeouts.  See #2431 for further discussion.
 
+## Memory
+
+Redis runs best when all data fits in memory.  Many people use [Redis as a cache](http://redis.io/topics/lru-cache) but it's important that Sidekiq be run against a Redis instance that is **not** configured as a cache.  You should use the `noeviction` policy so Redis doesn't drop Sidekiq's data silently.  I suggest using two separate Redis instances, each configured appropriately, if you wish to use Redis for caching and Sidekiq.
+
 Previous: [[Best Practices]] Next: [[Error Handling]]
