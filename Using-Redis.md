@@ -79,6 +79,6 @@ If you have a large processing farm and are running Redis < 3.0.3, you may need 
 
 ## Memory
 
-Redis runs best when all data fits in memory.  Many people use [Redis as a cache](http://redis.io/topics/lru-cache) but it's important that Sidekiq be run against a Redis instance that is **not** configured as a cache.  You should use the `noeviction` policy so Redis doesn't drop Sidekiq's data silently.  I suggest using two separate Redis instances, each configured appropriately, if you wish to use Redis for caching and Sidekiq.
+Redis runs best when all data fits in memory.  Many people use [Redis as a cache](http://redis.io/topics/lru-cache) but it's important that Sidekiq be run against a Redis instance that is **not** configured as a cache but as a persistent store.  You should use the `noeviction` policy so Redis doesn't drop Sidekiq's data silently.  I suggest using two separate Redis instances, each configured appropriately, if you wish to use Redis for caching and Sidekiq.
 
 Previous: [[Best Practices]] Next: [[Error Handling]]
