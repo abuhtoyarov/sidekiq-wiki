@@ -18,6 +18,7 @@ This is the algorithm that Sidekiq Pro has provided from Day 1.  It uses the `rp
 #### Pros
 
 * Scales to 10,000+ jobs/sec because it uses O(1) operations
+* Works with short or long jobs, 75ms or 75 minutes.
 * Old and battle tested
 
 #### Cons
@@ -43,7 +44,7 @@ This is a new algorithm introduced in Sidekiq Pro v3.1.  It stores jobs within a
 #### Cons
 
 * Less scalable because it uses O(log N) operations
-* Jobs must finish within the global job timeout or they can be re-executed
+* All jobs must finish within the global job timeout or they can be re-executed
 * New, unproven
 
 Good choice for anyone processing less than 10M jobs/day or wanting to use containers.  Jobs which crash the Ruby VM, "poison pills", are not retried until the timeout is up (default of one hour) so they can't crash Sidekiq non-stop, only one per hour.
