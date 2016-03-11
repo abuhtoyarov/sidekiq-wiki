@@ -3,17 +3,17 @@ Sidekiq does what it can to not lose jobs.  When it shuts down, it will push bac
 To handle those edge cases, the job must remain in Redis while Sidekiq executes it.  Sidekiq Pro provides two different algorithms to do just that.  To activate one, add this to your initializer:
 
 ```ruby
-ONE_HOUR = 3600 # this is the default
+ONE_HOUR_TIMEOUT = 3600 # this is the default
 Sidekiq.configure_server do |config|
   # uncomment one!
-  #config.reliable_fetch!
-  #config.timed_fetch! ONE_HOUR
+  # config.reliable_fetch!
+  # config.timed_fetch! ONE_HOUR_TIMEOUT
 end
 ```
 
 ## reliable_fetch
 
-This is the algorithm that Sidekiq Pro has provided from Day 1.  It uses the rpoplpush command and stores jobs within a private queue for each process while executing.
+This is the algorithm that Sidekiq Pro has provided from Day 1.  It uses the `rpoplpush` command and stores jobs within a private queue for each process while executing.
 
 #### Pros
 
@@ -25,6 +25,7 @@ This is the algorithm that Sidekiq Pro has provided from Day 1.  It uses the rpo
 * Requires stable hostnames and a unique index per-process
 * Does not work well with Heroku, Docker, Amazon's ECS or Elastic Beanstalk
 * Susceptible to "poison pill" jobs
+* Not easy to autoscale
 
 Good choice if you are running in the traditional manner on your own servers, virtual or physical.  Avoid if you are using containers or a PaaS like Heroku.  If a job can crash the Ruby VM, this "poison pill" can crash your processes non-stop until the job is removed manually because jobs are retried when the process restarts.
 
@@ -37,10 +38,12 @@ This is a new algorithm introduced in Sidekiq Pro v3.1.  It uses Lua and stores 
 * No special configuration or specialization required
 * Works in every deployment environment, containers or not
 * Handles "poison pills" gracefully
+* Works well with autoscaling
 
 #### Cons
 
-* Less scalable because it uses O(log N) operations.
+* Less scalable because it uses O(log N) operations
+* Jobs **must** finish within the global job timeout or they can be re-executed
 * New, unproven
 
 Good choice for anyone processing less than 10M jobs/day or wanting to use containers.  Jobs which crash the Ruby VM, "poison pills", are not retried until the timeout is up (default of one hour) so they can't crash Sidekiq non-stop, only one per hour.
