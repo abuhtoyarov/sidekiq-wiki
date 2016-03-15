@@ -190,7 +190,9 @@ If you have a memory bloating and your Sidekiq process goes from X MB to BIG MB 
 return "No results" unless Product.search(...).blank?
 ```
 
-If the product search returns 10,000 results, this query will create 10,000 objects and then immediately throw them away.  Terrible!  The right way:
+If the product search returns 10,000 results, this query will create 10,000 objects and then immediately throw them away.  This will expand the heap and cause VM bloat.  For more information about how the Ruby heap works, check out [these slides](http://www.schneems.com/2015/05/11/how-ruby-uses-memory.html)
+
+The right way:
 
 ```ruby
 # See if product search returns no results
