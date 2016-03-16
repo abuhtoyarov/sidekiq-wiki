@@ -1,6 +1,6 @@
 There are three aspects of reliability with Sidekiq and Redis: 
 
-1. pushing jobs to Redis with the client
+1. pushing jobs to Redis with the client, see the [client reliability](wiki/Pro-Reliability-Client) page.
 2. fetching jobs from Redis with the server
 3. scheduling jobs
 
@@ -12,14 +12,14 @@ TL;DR To use the Reliability features in Sidekiq Pro, add this to your initializ
 Sidekiq::Client.reliable_push! unless Rails.env.test?
 
 Sidekiq.configure_server do |config|
-  config.reliable_fetch!
+  config.reliable_fetch! # (or timed_fetch!)
   config.reliable_scheduler!
 end
 ```
 
-You will also need to add `-i` to your `sidekiq` command line.  Read on for more detail.
+Read on for more detail.
 
-## Server
+## Using reliable_fetch
 
 Sidekiq uses BRPOP to pop a job off the queue in Redis.  This is very efficient and simple but it has one drawback: the job is now removed from Redis.  If Sidekiq crashes while processing that job, it is lost forever.  This is not a problem for many but some businesses need absolute reliability when processing jobs.
 
@@ -56,13 +56,19 @@ Any jobs which are not fully processed (e.g. due to a segfault or network failur
 
 #### Limitations
 
-Sidekiq Pro's reliable fetch does not work with Amazon's Elastic Beanstalk and Container Services.  These services don't allow any way to send a unique index per process.
+Sidekiq Pro's reliable fetch does not work well with Docker, Amazon's Elastic Beanstalk and Container Services, etc.  These services might not allow any way to send a unique index per process or use stable hostnames.  In this case, use the `timed_fetch` strategy instead:
 
-Redis does not provide a blocking reliable queue operation that works for multiple queues.  This means that the Reliability feature needs to poll each queue.  In practice that means if you have a lot of queues, your reliable Sidekiq processes will call Redis with up to (#queues * #processes) operations per second.  If you have 100 queues and 5 processes, they can hit Redis up to 500 times per second!  This is why I recommend you minimize the number of queues your application uses.
+```ruby
+Sidekiq.configure_server do |config|
+  config.timed_fetch!
+end
+```
+
+Redis does not provide a blocking reliable queue operation that works for multiple queues.  This means that the  feature must poll each queue.  In practice that means if you have a lot of queues, your reliable Sidekiq processes will call Redis with up to (#queues * #processes) operations per second.  If you have 100 queues and 5 processes, they can hit Redis up to 500 times per second!  This is why I recommend you minimize the number of queues your application uses.
 
 You must ensure that any old process using reliable fetch is shut down before starting up a new process to replace it during deploy.  If old and new processes are running at the same time, it's possible for jobs to be processed twice.
 
-Reliable fetch creates private queues for each process named `#{queue}_#{hostname}_#{index}`.  If your hostnames are not stable (e.g. with Docker, etc), you will need to set the `ephemeral_hostname` option in the initializer:
+Reliable fetch creates private queues for each process named `#{queue}_#{hostname}_#{index}`.  If your hostnames are not stable, you can need to set the `ephemeral_hostname` option in the initializer:
 
 ```ruby
 Sidekiq.configure_server do |config|
@@ -100,9 +106,9 @@ Autoscaling **down** can be dangerous: any jobs left in the private queue for a 
 
 ### Fetch algorithms
 
-Reliable fetch supports the same two fetch algorithms as Sidekiq's basic fetch: strict priority and weighted random.
+Reliable and timed fetch support the same two queue prioritization mechanisms as Sidekiq's basic fetch: strict priority and weighted random.
 
-#### Strict queue ordering algorithm
+#### Strict queue ordering
 ```
 sidekiq -e production -i 0 -q critical -q default -q bulk
 ```
@@ -121,6 +127,11 @@ sidekiq -e production -i 0 -q critical,3 -q default,2 -q bulk,1
 ```
 
 When using weighted queues, sidekiq will randomly choose a queue to check, without blocking, using weighted random choice. For example, in the command given above, sidekiq will `sample` from the array `["critical", "critical", "critical", "default", "default", "bulk"]`
+
+
+## Using timed_fetch
+
+Timed fetch is an alternative algorithm to reliable_fetch which doesn't require any configuration or process customization, so it works well in containers and PaaS environments.  See the [server reliability](wiki/Pro-Reliability-Server) page for a rundown on each and their pros and cons.
 
 ## Scheduler
 
