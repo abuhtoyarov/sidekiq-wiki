@@ -1,5 +1,3 @@
-## Client
-
 When the Sidekiq client pushes a job to Redis, it just assumes the network call will work.  There's no error handling so any exception will trickle up into your app and cause a 500 error.  The Sidekiq Pro client offers additional reliability by locally enqueueing the job for delivery once the network connection is successfully re-established.
 
 There are a few limitations:
