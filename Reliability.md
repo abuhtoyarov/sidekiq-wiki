@@ -1,6 +1,6 @@
 There are three aspects of reliability with Sidekiq and Redis: 
 
-1. pushing jobs to Redis with the client, see the [client reliability](wiki/Pro-Reliability-Client) page.
+1. pushing jobs to Redis with the client, see the [client reliability](Pro-Reliability-Client) page.
 2. fetching jobs from Redis with the server
 3. scheduling jobs
 
@@ -131,7 +131,7 @@ When using weighted queues, sidekiq will randomly choose a queue to check, witho
 
 ## Using timed_fetch
 
-Timed fetch is an alternative algorithm to reliable_fetch which doesn't require any configuration or process customization, so it works well in containers and PaaS environments.  See the [server reliability](wiki/Pro-Reliability-Server) page for a rundown on each and their pros and cons.
+Timed fetch is an alternative algorithm to reliable_fetch which doesn't require any configuration or process customization, so it works well in containers and PaaS environments.  See the [server reliability](Pro-Reliability-Server) page for a rundown on each and their pros and cons.
 
 ## Scheduler
 
