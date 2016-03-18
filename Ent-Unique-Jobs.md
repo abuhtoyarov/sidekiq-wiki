@@ -33,8 +33,8 @@ The uniqueness period for a scheduled job includes the delay time.  If you use `
 
 ## Bypassing Uniqueness
 
-If you really want to push a job and bypass the uniqueness check, pass false as the `unique_for` option with Sidekiq::Client:
+If you really want to push a job and bypass the uniqueness check, pass false as the `unique_for` option:
 
 ```ruby
-Sidekiq::Client.push('class' => MyWorker, 'args' => [1,2,3], 'unique_for' => false)
+MyWorker.set(unique_for: false).perform_async(1,2,3)
 ```
