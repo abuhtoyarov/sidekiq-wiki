@@ -69,45 +69,13 @@ Sidekiq.configure_server do |config|
 end
 ```
 
-Redis does not provide a blocking reliable queue operation that works for multiple queues.  This means that the  feature must poll each queue.  In practice that means if you have a lot of queues, your reliable Sidekiq processes will call Redis with up to (#queues * #processes) operations per second.  If you have 100 queues and 5 processes, they can hit Redis up to 500 times per second!  This is why I recommend you minimize the number of queues your application uses.
-
-You must ensure that any old process using reliable fetch is shut down before starting up a new process to replace it during deploy.  If old and new processes are running at the same time, it's possible for jobs to be processed twice.
-
-Reliable fetch creates private queues for each process named `#{queue}_#{hostname}_#{index}`.  If your hostnames are not stable, you can need to set the `ephemeral_hostname` option in the initializer:
-
-```ruby
-Sidekiq.configure_server do |config|
-  # this is automatically enabled when Heroku is detected
-  config.options[:ephemeral_hostname] = true
-end
-```
+You must ensure that any old process using reliable_fetch is shut down before starting up a new process to replace it during deploy.  If old and new processes are running at the same time, it's possible for jobs to be processed twice.
 
 The (queue, hostname, index) tuple **must** be unique for each Sidekiq process.  If multiple processes share the same private queue, jobs can be duplicated or executed multiple times.
 
-### Heroku
+## Using timed_fetch
 
-Use [$DYNO](https://devcenter.heroku.com/changelog-items/293) and some bash trickery to set a unique index for each worker process in your Procfile:
-
-```
-# DYNO will be set to worker.1, worker.2, etc for each worker process
-worker: bundle exec sidekiq -e production -i ${DYNO:-1}
-```
-
-### Cloud66
-
-Cloud66 have implemented a similar option to Heroku. Use {{UNIQUE_INT}} to assign a unique integer to the process. This integer should be unique across processes, so multiple processes won't clash, but is not guaranteed to be unique across servers
-
-``` 
-worker: bundle exec sidekiq -e production -i {{UNIQUE_INT}}
-```
-
-### Autoscaling
-
-Autoscaling **down** can be dangerous: any jobs left in the private queue for a process won't be executed.  Jon Hyman [explains how](https://github.com/mperham/sidekiq/issues/2474) they do it at Appboy:
-
-> When we autoscale down, we first run a script which gracefully stops all the Sidekiq workers, and returns an error if they do not stop after the timeout period, and that aborts the auto-scale-down.
-
-> As for pending jobs in internal queues, we also wrote our own monitoring that does a scan_each with the pattern queue:\*\_\*\_\* , saves everything it finds, and diffs every half hour to see if we have any jobs that are "stuck" (where stuck could be due to a frozen process or a machine that died that had jobs in an internal queue). We then manually reconcile, as it is an uncommon occurrence.
+Timed fetch is an alternative algorithm to reliable_fetch which doesn't require any configuration or process customization, so it works well in containers and PaaS environments.  See the [server reliability](Pro-Reliability-Server) page for a rundown on each and their pros and cons.
 
 ### Fetch algorithms
 
@@ -133,11 +101,6 @@ sidekiq -e production -i 0 -q critical,3 -q default,2 -q bulk,1
 
 When using weighted queues, sidekiq will randomly choose a queue to check, without blocking, using weighted random choice. For example, in the command given above, sidekiq will `sample` from the array `["critical", "critical", "critical", "default", "default", "bulk"]`
 
-
-## Using timed_fetch
-
-Timed fetch is an alternative algorithm to reliable_fetch which doesn't require any configuration or process customization, so it works well in containers and PaaS environments.  See the [server reliability](Pro-Reliability-Server) page for a rundown on each and their pros and cons.
-
 ## Scheduler
 
 Sidekiq's default scheduler is not atomic, it pops jobs off the scheduled queue and enqueues them with two network round trips.  Sidekiq Pro offers a reliable scheduler which uses Lua to perform the same task atomically:
@@ -148,4 +111,4 @@ Sidekiq.configure_server do |config|
 end
 ```
 
-This feature is optional but highly recommended to enable.  It is not safe to enable if you are running Redis Cluster.
+This feature is optional but highly recommended to enable.  **It is not safe to enable if you are running Redis Cluster.**
