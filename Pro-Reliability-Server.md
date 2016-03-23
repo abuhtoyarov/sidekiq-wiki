@@ -3,11 +3,10 @@ Sidekiq does what it can to not lose jobs.  When it shuts down, it will push bac
 To handle those edge cases, the job must remain in Redis while Sidekiq executes it.  Sidekiq Pro provides two different algorithms to do just that.  To activate one, add this to your initializer:
 
 ```ruby
-ONE_HOUR_TIMEOUT = 3600 # this is the default
 Sidekiq.configure_server do |config|
   # uncomment one!
   # config.reliable_fetch!
-  # config.timed_fetch! ONE_HOUR_TIMEOUT
+  # config.timed_fetch!
 end
 ```
 
