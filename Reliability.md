@@ -63,12 +63,6 @@ Any jobs which are not fully processed (e.g. due to a segfault or network failur
 
 Sidekiq Pro's reliable fetch does not work well with Docker, Amazon's Elastic Beanstalk and Container Services, etc.  These services might not allow any way to send a unique index per process or use stable hostnames.  In this case, use the `timed_fetch` strategy instead:
 
-```ruby
-Sidekiq.configure_server do |config|
-  config.timed_fetch!
-end
-```
-
 You must ensure that any old process using reliable_fetch is shut down before starting up a new process to replace it during deploy.  If old and new processes are running at the same time, it's possible for jobs to be processed twice.
 
 The (queue, hostname, index) tuple **must** be unique for each Sidekiq process.  If multiple processes share the same private queue, jobs can be duplicated or executed multiple times.
@@ -76,6 +70,12 @@ The (queue, hostname, index) tuple **must** be unique for each Sidekiq process. 
 ## Using timed_fetch
 
 Timed fetch is an alternative algorithm to reliable_fetch which doesn't require any configuration or process customization, so it works well in containers and PaaS environments.  See the [server reliability](Pro-Reliability-Server) page for a rundown on each and their pros and cons.
+
+```ruby
+Sidekiq.configure_server do |config|
+  config.timed_fetch!
+end
+```
 
 ### Fetch algorithms
 
