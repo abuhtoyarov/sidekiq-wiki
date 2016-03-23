@@ -12,10 +12,12 @@ TL;DR To use the Reliability features in Sidekiq Pro, add this to your initializ
 Sidekiq::Client.reliable_push! unless Rails.env.test?
 
 Sidekiq.configure_server do |config|
+  # uncomment ONE of these fetch algorithms:
   # uncomment this if you are on your own servers
   #config.reliable_fetch!
   # uncomment this if you are using containers (Docker, AWS ECS) or on a PaaS like Heroku
   #config.timed_fetch!
+
   config.reliable_scheduler!
 end
 ```
