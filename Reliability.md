@@ -1,7 +1,7 @@
 There are three aspects of reliability with Sidekiq and Redis: 
 
 1. pushing jobs to Redis with the client, see the [client reliability](Pro-Reliability-Client) page.
-2. fetching jobs from Redis with the server
+2. fetching jobs from Redis with the server, see the [server reliability](Pro-Reliability-Server) page.
 3. scheduling jobs
 
 ## Setup
