@@ -69,7 +69,7 @@ The (queue, hostname, index) tuple **must** be unique for each Sidekiq process. 
 
 ## Using timed_fetch
 
-Timed fetch is an alternative algorithm to reliable_fetch which doesn't require any configuration or process customization, so it works well in containers and PaaS environments.  See the [server reliability](Pro-Reliability-Server) page for a rundown on each and their pros and cons.
+Timed fetch is an alternative algorithm to reliable_fetch which doesn't require any configuration or process customization, so it works well in containers and PaaS environments but does not scale as well as reliable_fetch.  See the [server reliability](Pro-Reliability-Server) page for a rundown on each and their pros and cons.
 
 ```ruby
 Sidekiq.configure_server do |config|
