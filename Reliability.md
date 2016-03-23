@@ -30,7 +30,7 @@ Sidekiq uses BRPOP to pop a job off the queue in Redis.  This is very efficient 
 
 Sidekiq does its best to never lose jobs but it can't guarantee it; the only way to guarantee job durability is to **not remove it from Redis until it is complete**.  For instance, if Sidekiq is restarted mid-job, it will try to push the unfinished jobs back to Redis but networking issues can prevent this.
 
-Sidekiq Pro offers an alternative strategy for job processing using Redis' [RPOPLPUSH](http://redis.io/commands/rpoplpush) command which keeps jobs in Redis.  To enable "reliable fetch" you must tag each process on a machine with a unique index and enable the strategy:
+Sidekiq Pro offers an alternative strategy for job processing using Redis' [RPOPLPUSH](http://redis.io/commands/rpoplpush) command which keeps jobs in Redis.  To enable reliable_fetch you must tag each process on a machine with a unique index and enable the strategy:
 
 **Start Sidekiq with a unique index for each process on the machine:**
 ```
@@ -61,7 +61,7 @@ Any jobs which are not fully processed (e.g. due to a segfault or network failur
 
 #### Limitations
 
-Sidekiq Pro's reliable fetch does not work well with Docker, Amazon's Elastic Beanstalk and Container Services, etc.  These services might not allow any way to send a unique index per process or use stable hostnames.  In this case, use the `timed_fetch` strategy instead:
+Sidekiq Pro's reliable fetch does not work well with Docker, Amazon's Elastic Beanstalk and Container Services, etc.  These services might not allow any way to send a unique index per process or use stable hostnames.  In this case, use `timed_fetch`.
 
 You must ensure that any old process using reliable_fetch is shut down before starting up a new process to replace it during deploy.  If old and new processes are running at the same time, it's possible for jobs to be processed twice.
 
