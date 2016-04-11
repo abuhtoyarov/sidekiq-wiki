@@ -23,6 +23,8 @@ Sidekiq makes every effort to make usage with modern Rails (3.0+) applications a
 
   ```ruby
   class HardJob < ActiveJob::Base
+    # Set the Queue as Default
+    queue_as :default
 
     def perform(name)
       # do something
