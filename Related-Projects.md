@@ -18,8 +18,8 @@ A number of gems provide additional Sidekiq functionality: (in alphabetical orde
 * [**Sidekiq Superworker**](https://github.com/socialpandas/sidekiq-superworker): Chain together Sidekiq workers in parallel, serial, and batch configurations using an expressive DSL.
 * [**Sidekiq::Promise**](https://github.com/jamesotron/sidekick-promise): Turn individual workers into Async promises that can be coordinated using promise flows.
 * [**sidekiq-grouping**](https://github.com/gzigzigzeo/sidekiq-grouping): Lets you group similar tasks to run them all as a single task. Is useful to reduce number of similar counter update queries, grouping separate background indexing queries into a bulks, etc.
-
 * [**sidekiq-retries**](https://github.com/govdelivery/sidekiq-retries): a Retry middleware with more flexible retry handling.
+* [**sidekiq-enqueuer**](https://github.com/richfisher/sidekiq-enqueuer): A Sidekiq Web extension to enqueue/schedule job in Web UI. Support both Sidekiq::Worker and ActiveJob.
 
 ### Heroku
 * [**Sidekiq Heroku Autoscaler**](https://github.com/JustinLove/autoscaler): Autoscale your Sidekiq workers on Heroku, even down to zero, if there are no jobs to process.
