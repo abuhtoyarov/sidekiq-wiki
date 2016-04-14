@@ -78,6 +78,15 @@ end
 
 I don't recommend having more than a handful of queues.  Sidekiq is not designed to work well with dozens of queues.
 
+#### Reserved Queues
+
+If you'd like to "reserve" a queue so it only handles certain jobs, the easiest way is to run two sidekiq runners each handling different queues:
+
+```
+sidekiq -q critical # Only handles jobs on the "critical" queue
+sidekiq -q default -q low # Handles the other jobs
+```
+
 ## Workers
 
 Sidekiq offers a number of options for worker behavior.
