@@ -27,7 +27,7 @@ class FulfillmentCallbacks
     overall = Sidekiq::Batch.new(status.parent_bid)
     overall.jobs do
       step2 = Sidekiq::Batch.new
-      step2.on(:success, 'FulfillmentCallbacks#step2_done', 'oid' => order.id)
+      step2.on(:success, 'FulfillmentCallbacks#step2_done', 'oid' => oid)
       step2.jobs do
         B.perform_async
         C.perform_async
