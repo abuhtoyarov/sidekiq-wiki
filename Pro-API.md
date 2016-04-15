@@ -30,7 +30,7 @@ Sidekiq::ScheduledSet.new.scan(some_jid) { |job| ... }
 
 ## Pausing Queues
 
-Sidekiq Pro allows you to pause processing on any queue processed with `reliable_fetch` via the API:
+Sidekiq Pro allows you to pause processing on any queue via the API:
 
 ```ruby
 q = Sidekiq::Queue.new('critical')
@@ -38,5 +38,3 @@ q.pause!
 q.paused? # => true
 q.unpause!
 ```
-
-**Note**: the Sidekiq process **must** be using reliable fetch or it **will not** pause.
