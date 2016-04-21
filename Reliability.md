@@ -22,7 +22,9 @@ Sidekiq.configure_server do |config|
 end
 ```
 
-Read on for more detail.
+Read on for more detail.  This screencast gives a quick overview:
+
+[![Reliability](http://img.youtube.com/vi/3HY6lcAvuhU/0.jpg)](https://www.youtube.com/watch?v=3HY6lcAvuhU&list=PLjeHh2LSCFrWGT5uVjUuFKAcrcj5kSai1&index=2 "Reliability")
 
 ## Using reliable_fetch
 
