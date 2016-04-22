@@ -1,6 +1,6 @@
 I hate to say it but some of your workers will raise exceptions when processing jobs.  It's true.
 
-Sidekiq has a number of features to handle errors of all types.  Note this page covers Sidekiq 3.0.
+Sidekiq has a number of features to handle errors of all types.
 
 [![Error Handling](http://img.youtube.com/vi/dGpbYqP5lr8/0.jpg)](https://www.youtube.com/watch?v=dGpbYqP5lr8&list=PLjeHh2LSCFrWGT5uVjUuFKAcrcj5kSai1&index=2 "Error Handling")
 
