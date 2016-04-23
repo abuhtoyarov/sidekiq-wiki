@@ -2,7 +2,7 @@ Batches are Sidekiq Pro's term for a collection of jobs which can be monitored a
 
 See batches in action here:
 
-https://www.youtube.com/watch?v=b2fI0vGf3Bo
+[![Batches](http://img.youtube.com/vi/b2fI0vGf3Bo/0.jpg)](https://www.youtube.com/watch?v=b2fI0vGf3Bo&list=PLjeHh2LSCFrWGT5uVjUuFKAcrcj5kSai1)
 
 ## Overview
 
