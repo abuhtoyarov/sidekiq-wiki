@@ -14,19 +14,14 @@ To safely shut down Sidekiq, you need to send it the USR1 signal as **early** as
 
 Use the `capistrano-sidekiq` gem ([github](https://github.com/seuros/capistrano-sidekiq)).  Integrated support has been removed.
 
-## Mina
-
-Use the `mina-sidekiq` gem. (Update 10/15: This gem is no longer maintained.)
-
 ## Heroku
 
-Using sidekiq with Heroku is simple, you need to use the (default) Cedar stack and add a `Procfile` to your Rails app to start a sidekiq worker process:
+Using sidekiq with Heroku is simple, add a `Procfile` to your Rails app to start a sidekiq worker process:
 
-    web: bundle exec unicorn ...
+    web: bundle exec puma ...
     worker: bundle exec sidekiq ...
 
-Before version 3.0 Sidekiq will automatically configure itself to use Redis-to-Go so you don't need to customize the Redis server location.
-Starting from 3.0 version the built-in support for Redis-to-Go is removed, you'll need to set 
+To connect to your Redis addon, you'll need to tell Sidekiq which environment variable name to use.  Set
 `heroku config:set REDIS_PROVIDER=REDISTOGO_URL` env variable for it to work.
 
 Keep in mind that Heroku puts a hard limit of 10 seconds on a process restart and you cannot send
@@ -38,7 +33,7 @@ See [this page](http://devcenter.heroku.com/articles/procfile) for more details 
 
 I strongly recommend people not to use the `-d` flag but instead use a process supervisor like `systemd` or `upstart` to manage Sidekiq (or any other server daemon).  This ensures Sidekiq will immediately restart if it crashes for some reason.
 
-I've included the [Upstart config](https://github.com/mperham/sidekiq/tree/master/examples/upstart) The Clymb uses to manage our Sidekiq instances on our app servers.  These files go in `/etc/init` and will automatically startup Sidekiq when the machine is booted.  The Sidekiq process group can be very simply managed with `[start | stop | restart] workers`.
+Here's an example [Upstart config](https://github.com/mperham/sidekiq/tree/master/examples/upstart) used to manage Sidekiq instances.  These files go in `/etc/init` and will automatically startup Sidekiq when the machine is booted.  The Sidekiq process group can be very simply managed with `[start | stop | restart] workers`.
 
 ## Events
 
