@@ -155,8 +155,8 @@ class MyWorker
     Sidekiq.redis {|c| c.setex("cancelled-#{jid}", 86400, 1) }
   end
 end
+```
 
 PS.: This solution isn't reliable to be used at production systems because the way Redis EXPIRE command works. More details here: http://redis.io/commands/expire#expires-and-persistence
-```
 
 Previous: [[Signals]] Next: [[Testing]]
