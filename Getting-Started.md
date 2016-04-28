@@ -1,48 +1,6 @@
-Sidekiq makes every effort to make usage with modern Rails (3.0+) applications as simple as possible.
+Sidekiq makes every effort to make usage with modern Rails applications as simple as possible.  Please see the [ActiveJob page](https://github.com/mperham/sidekiq/wiki/ActiveJob) if you want to use Sidekiq with ActiveJob.
 
-## Rails version `4.2` and later
-
-1. Add sidekiq to your Gemfile:
-
-  ```ruby
-  gem 'sidekiq'
-  ```
-
-2. Add sidekiq as your [ActiveJob](http://edgeguides.rubyonrails.org/active_job_basics.html) adapter
-
-  ```ruby
-  # config/initializers/active_job.rb 
-  if Rails.env.test?
-    ActiveJob::Base.queue_adapter = :inline
-  else
-    ActiveJob::Base.queue_adapter = :sidekiq
-  end
-  ```
-
-3. create a job file in `app/jobs/hard_job.rb`
-
-  ```ruby
-  class HardJob < ActiveJob::Base
-    # Set the Queue as Default
-    queue_as :default
-
-    def perform(name)
-      # do something
-    end
-  end
-  ```
-
-4. Trigger a job:
-
-  ```ruby
-  # perform asynchronously using Sidekiq
-  HardJob.perform_later("Tomas")
-
-  # perform without Sidekiq
-  HardJob.perform_now("Tomas")
-  ```
-
-## Rails before version `4.2`
+# Rails
 
 1. Add sidekiq to your Gemfile:
 
