@@ -38,3 +38,5 @@ q.pause!
 q.paused? # => true
 q.unpause!
 ```
+
+Pausing requires that `reliable_fetch` is enabled.
