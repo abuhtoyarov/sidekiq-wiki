@@ -59,7 +59,7 @@ Redirect Sidekiq's output to the `logger` UNIX command to send it to syslog with
 bundle exec sidekiq 2>&1 | logger -t sidekiq
 ```
 
-This will not work correctly with Upstart.  If using Upstart, [this answer will help](http://serverfault.com/questions/114052/logging-a-daemons-output-with-upstart/316649#316649).
+This will not work correctly with Upstart.  If using Upstart, [take a look at this issue](https://github.com/mperham/sidekiq/issues/2957).
 
 **Notes**
 * If you're running the command inside a rake task, also don't forget to add an "&" at the end of the line, otherwise the command won't return to the shell
