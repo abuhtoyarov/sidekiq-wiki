@@ -6,6 +6,10 @@ Sidekiq Pro and Sidekiq Enterprise are extensions to Sidekiq which add more func
 
 There's no free trial but we do offer a 14 day period with full refund if it does not work for you.
 
+### Can I get a discount?
+
+I'm sure you're very nice but no.  Everyone pays the same price.
+
 ### What is the license?
 
 See [COMM-LICENSE](https://github.com/mperham/sidekiq/blob/master/COMM-LICENSE) in the root of the Sidekiq repo.
