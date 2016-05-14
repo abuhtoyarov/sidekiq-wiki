@@ -15,6 +15,11 @@ All of the Sidekiq Pro and Enterprise functionality is designed to integrate and
 
 A senior developer is typically $10,000/mo or more.  The price of Sidekiq Pro is roughly $1000 or 2 working days of a senior developer.  The price of Sidekiq Enterprise is roughly $2000 or roughly 4 working days of a senior developer.  Can your senior developer can reproduce the same functionality in that time?  Is your business building Sidekiq infrastructure or user functionality?  **Paying money for good tools means you have more time to focus on user-facing features.**
 
+
+From Jonas Chevalier, pusher.com:
+
+> Just wanted to say how great Sidekiq is. It's refreshing to see a software that has been well thought out, handles all the corner cases and is solid.  We're actually saving money with the enterprise plan because we were running a lot of queues and each queue was mapped to a worker. And clockwork is now gone too. Also sidekiq is so simple to integrate compared to the hacky solutions we had before. It's harder to calculate but we spent a couple of weeks figuring out all of this, vs two days for the sidekiq integration. I expect maintenance to also be cheaper so it will also work out over time nicely.
+
 ## Support
 
 You can scale your Rails application easily with background jobs.  At that point Sidekiq becomes a major piece of your business's infrastructure so a dedicated support policy becomes insurance: three years from now, after half of your engineering team has moved on, **who will help you if a problem suddenly develops**?  It's very common for issues to OSS projects to linger for weeks or months.  During business hours, I typically respond to emails and issues within hours.
