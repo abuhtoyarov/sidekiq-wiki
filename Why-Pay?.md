@@ -13,7 +13,7 @@ All of the Sidekiq Pro and Enterprise functionality is designed to integrate and
 
 ## Pricing
 
-A senior developer is typically $10,000/mo or more.  The price of Sidekiq Pro is roughly $1000 or 2 working days of a senior developer.  The price of Sidekiq Enterprise is roughly $2000 or roughly 4 working days of a senior developer.  Can your senior developer can reproduce the same functionality in that time?  Is your business building Sidekiq infrastructure or user functionality?  **Paying money for good tools means you have more time to focus on user-facing features.**
+A senior developer is typically $10,000/mo or more.  The price of Sidekiq Pro is roughly $1000 or 2 working days of a senior developer.  The price of Sidekiq Enterprise is roughly $2000 or roughly 4 working days of a senior developer.  Can your senior developer can reproduce the same functionality in that time?  Is your business building infrastructure or user functionality?  **Paying money for good infrastructure means you have more time to focus on user-facing features.**
 
 
 From Jonas Chevalier, pusher.com:
