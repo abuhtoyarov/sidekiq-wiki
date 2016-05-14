@@ -18,3 +18,5 @@ A senior developer is typically $10,000/mo or more.  The price of Sidekiq Pro is
 ## Support
 
 You can scale your Rails application easily with background jobs.  At that point Sidekiq becomes a major piece of your business's infrastructure so a dedicated support policy becomes insurance: three years from now, after half of your engineering team has moved on, **who will help you if a problem suddenly develops**?  It's very common for issues to OSS projects to linger for weeks or months.  During business hours, I typically respond to emails and issues within hours.
+
+Upgrades months or years from now are as simple as `bundle update sidekiq-pro`.  The upgrade path between major versions is always well documented.  It's my business to make your life as simple and easy as possible: that's why you pay.
