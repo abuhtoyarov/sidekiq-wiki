@@ -21,6 +21,7 @@ Statically:
 
 ```ruby
 class SomeWorker
+  include Sidekiq::Worker
   sidekiq_options expires_in: 1.hour
   ...
 end
