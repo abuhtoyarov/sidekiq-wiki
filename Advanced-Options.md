@@ -17,11 +17,11 @@ production:
 
 Note the use of environment-specific subsections.  These values will override top-level values.  If you don't use the default location, use the `-C` flag to tell Sidekiq where the file is:
 
-Options passed on the command line will also override options specified in the config file.
-
 ```
 sidekiq -C config/myapp_sidekiq.yml
 ```
+
+Options passed on the command line will also override options specified in the config file.
 
 ## Queues
 
