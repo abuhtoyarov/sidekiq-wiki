@@ -18,7 +18,7 @@ A senior developer is typically $10,000/mo or more.  The price of Sidekiq Pro is
 
 From Jonas Chevalier, pusher.com:
 
-> Just wanted to say how great Sidekiq is. It's refreshing to see a software that has been well thought out, handles all the corner cases and is solid.  We're actually saving money with the enterprise plan because clockwork is now gone. Also sidekiq is so simple to integrate compared to the hacky solutions we had before. It's harder to calculate but we spent a couple of weeks figuring out all of this, vs two days for the sidekiq integration. I expect maintenance to also be cheaper so it will also work out over time nicely.
+> Just wanted to say how great Sidekiq [Enterprise] is. It's refreshing to see a software that has been well thought out, handles all the corner cases and is solid.  We're actually saving money with the Enterprise plan because clockwork is now gone. Also Sidekiq is so simple to integrate compared to the hacky solutions we had before. It's harder to calculate but we spent a couple of weeks figuring out all of this, vs two days for the Sidekiq Enterprise integration. I expect maintenance to also be cheaper so it will also work out over time nicely.
 
 ## Support
 
