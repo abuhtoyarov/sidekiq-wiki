@@ -30,7 +30,7 @@ end
 Dynamically, per job:
 
 ```ruby
-Sidekiq::Client.push('class' => SomeWorker, 'args' => [...], 'expires_in' => 1.day)
+SomeWorker.set(expires_in: 1.day).perform_async(...)
 ```
 
 `expires_in` must be a relative time, not an absolute timestamp.
