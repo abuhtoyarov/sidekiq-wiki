@@ -59,7 +59,7 @@ end
 
 Clearance provides [routing constraints](https://github.com/thoughtbot/clearance#access-control) to restrict access to routes.
 
-```
+```ruby
 Blog::Application.routes.draw do
   # Restricts access to all authenticated users
   constraints Clearance::Constraints::SignedIn.new do
