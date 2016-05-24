@@ -107,7 +107,7 @@ and comment this one:
 
 ## The threads are not processing jobs
 
-If you are migrating from Resque make sure there the Redis database does not contain any old tasks. You can clear **all** data with `redis-cli flushall`.
+If you are migrating from Resque make sure there the Redis database does not contain any old tasks. You can completely clear **all** keys and values in **all** databases with `redis-cli flushall`.
 
 Another common problem is that you might have defined a namespace in `Sidekiq.configure_server` but not in `Sidekiq.configure_client` or named it something else. Make sure you configure both!
 
