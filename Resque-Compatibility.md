@@ -64,4 +64,18 @@ Sidekiq does not support Resque's callback-based plugins.  It provides a [Middle
 
 Jobs enqueued with the resque client API do not have parameters like retry in the payload. This means that jobs will not be automatically retried if they fail. Please migrate your code to use the Sidekiq API to automatically pick up this feature or other features that rely on such parameters.
 
+## Redis
+
+If your Resque processors are using a namespace, make sure you configure Sidekiq to use the same namespace.  Add this to your sidekiq.rb initializer.
+
+```ruby
+# Add gem 'redis-namespace' to your Gemfile too
+Sidekiq.configure_client do |config|
+  config.redis = { namespace: 'resque' }
+end
+Sidekiq.configure_server do |config|
+  config.redis = { namespace: 'resque' }
+end
+```
+
 Previous: [[Middleware]] Next: [[Logging]]
