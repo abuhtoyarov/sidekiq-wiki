@@ -2,7 +2,7 @@
 
 Rails 4.2 introduced Active Job. Active Job is a standard interface for interacting with job runners. Active Job can be configured to work with Sidekiq.
 
-Note that more advanced Sidekiq features (`sidekiq_options`) cannot be controlled or configured via ActiveJob, e.g. saving backtraces.
+Note that more advanced Sidekiq features (`sidekiq_options`) cannot be controlled or configured via ActiveJob, e.g. saving backtraces.  _By switching from the native Sidekiq API to ActiveJob, you will lose access to a number of Sidekiq-specific features_.
 
 ## Active Job Setup
 
