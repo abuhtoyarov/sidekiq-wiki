@@ -316,4 +316,22 @@ Sidekiq provides a JSON formatted dashboard at `/dashboard/stats`. You get this 
 }
 ```
 
+# Troubleshooting
+
+## The /sidekiq route is not there even though I've added it to config/routes.rb
+
+If you have added the route to your application but run into a 'no route error' when trying to access it, it is likely that you have the following in your Gemfile:
+
+```ruby
+gem 'sinatra'
+```
+
+Change it to:
+
+```ruby
+gem 'sinatra', require: false
+```
+
+This is because if you allow sinatra to be required, it makes the `sinatra/base` api, which Sidekiq uses, inaccessible.
+
 Previous: [[Deployment]] Next: [[Internals]]
