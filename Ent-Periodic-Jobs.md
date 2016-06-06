@@ -24,17 +24,19 @@ The cron expressions above implicitly use the Ruby process's Time Zone, which de
 
 ## Dynamic Jobs
 
-Sidekiq Enterprise does not support end-user-managed cron jobs out of the box.  Sidekiq never touches your database and anything user-managed should be controlled by your database.  Your application should have a user interface to manage dynamic jobs like any other Rails resource, allowing the user to create, list, delete, etc as normal.
+Sidekiq Enterprise does not support end-user-managed cron jobs out of the box.  Sidekiq never touches your database and anything user-managed should be controlled by your database.  Your application should have a user interface to manage dynamic jobs like any other Rails resource, allowing the user to create, list, delete, etc their jobs as normal.
 
 You'd then have a Periodic Job running every minute which looks for database records representing jobs which need to run now.  The static job would enqueue each dynamic job and update the database record with the next timestamp.
 
 ```ruby
 create_table :dynamic_jobs do |t|
-  t.integer :account_id, null: false
-  t.integer :user_id, null: false
+  # these are totally optional, might want to track them for multi-tenancy or security purposes
+  t.references :account_id, null: false, index: true
+  t.references :user_id, null: false, index: true
+
   t.string :klass, null: false
   t.string :cron_expression, null: false
-  t.timestamp :next_run_at, null: false
+  t.timestamp :next_run_at, null: false, index: true
 end
 
 class DynamicJobWorker
@@ -58,7 +60,7 @@ Sidekiq.configure_server do |config|
 end
 ```
 
-Now your application needs to manage DynamicJobs like any other model and expose a CRUD UI to the end-user.
+Extra credit: support a job argument by adding it to the model and passing it in the `push` method.
 
 ## Limitations
 
