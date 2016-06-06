@@ -22,6 +22,44 @@ For example, with the schedule above Sidekiq will create a `SomeWorkerClass` job
 
 The cron expressions above implicitly use the Ruby process's Time Zone, which defaults to the system time zone.  You can set the TZ manually with something like `TZ=America/Los_Angeles bundle exec ...`.  There's no way to manually set the TZ in your cron expression.  If you have a machine set to Pacific time and want to run a job at 4am Eastern, you can set the cron expression to run at 1am since 1am Pacific == 4am Eastern.
 
+## Dynamic Jobs
+
+Sidekiq Enterprise does not support end-user-managed cron jobs out of the box.  Sidekiq never touches your database and anything user-managed should be controlled by your database.  Your application should have a user interface to manage dynamic jobs like any other Rails resource, allowing the user to create, list, delete, etc as normal.
+
+You'd then have a Periodic Job running every minute which looks for database records representing jobs which need to run now.  The static job would enqueue each dynamic job and update the database record with the next timestamp.
+
+```ruby
+create_table :dynamic_jobs do |t|
+  t.integer :account_id, null: false
+  t.integer :user_id, null: false
+  t.string :klass, null: false
+  t.string :cron_expression, null: false
+  t.timestamp :next_run_at, null: false
+end
+
+class DynamicJobWorker
+  include Sidekiq::Worker
+
+  def perform
+    DynamicJob.find_each("next_run_at <= ?", Time.now) do |job|
+      # Multi-tenant apps can use a server-side middleware to set DB connection based on account_id and/or user_id.
+      Sidekiq::Client.push(:class => job.klass.constantize, :args => [],
+                           :account_id => job.account_id, :user_id => job.user_id)
+      x = Sidekiq::CronParser.new(job.cron_expression)
+      job.update_attribute!(:next_run_at, x.next.to_time)
+    end
+  end
+end
+
+Sidekiq.configure_server do |config|
+  config.periodic do |mgr|
+    mgr.register("* * * * * *", DynamicJobWorker)
+  end
+end
+```
+
+Now your application needs to manage DynamicJobs like any other model and expose a CRUD UI to the end-user.
+
 ## Limitations
 
 The most frequently a job can be scheduled with the crontab format is every minute.  If you want a job to run every 15 seconds, you'll need to build it yourself (perhaps creating a custom thread plus the [Leader Election](Ent-Leader-Election) feature) or use a meta-job to schedule jobs to run in 0,15,30,45 seconds.  Note that Sidekiq's scheduler is not very precise out of the box, you can adjust the precision [as explained here](https://github.com/mperham/sidekiq/wiki/Scheduled-Jobs#checking-for-new-jobs).
