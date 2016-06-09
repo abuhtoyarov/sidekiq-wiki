@@ -6,7 +6,7 @@ NOTE: If you come across a typo, feel free to click Edit and fix it.  This is co
 
 Upstart is Ubuntu's init system which controls all critical system services.  When the machine reboots, Upstart will restart these services.  Services are configured in `/etc/init/*.conf` and controlled via `initctl <verb> <service>`.  Assuming you want to start a single Sidekiq process, you'll use [this script](https://github.com/mperham/sidekiq/blob/master/examples/upstart/sidekiq.conf).
 
-The most complex part of that script is juggling whichever Ruby manager you want to use.  Edit the user, directory, etc as necessary and save the script to `/etc/init/workers.conf`.  If you need multiple processes, you can create multiple copies with some naming scheme of your choice.  Run `initctl start workers` and verify the process starts up and works.  Log output will go to `/var/log/upstart/workers.log`; check it for error messages.  `initctl status workers` will give you the current PID.
+The most complex part of that script is juggling whichever Ruby manager you want to use.  Edit the user, directory, etc as necessary and save the script to `/etc/init/workers.conf`.  If you need multiple processes, you can create multiple copies with some naming scheme of your choice.  Run `initctl start workers index=0` and verify the process starts up and works.  Log output will go to `/var/log/upstart/workers.log`; check it for error messages.  `initctl status workers` will give you the current PID.
 
 ## Set up `sudo`
 
