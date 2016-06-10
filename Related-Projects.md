@@ -49,6 +49,7 @@ A number of gems provide additional Sidekiq functionality: (in alphabetical orde
 
 ### Queue control
 * [**Sidekiq Custom Queue**](https://github.com/evansagge/sidekiq-custom-queue): A Sidekiq plugin for allowing workers to define custom/dynamic queues based on the queued message.
+* [**Sidekiq Canary**](https://github.com/dmathieu/sidekiq-canary): A sidekiq plugin for doing canary deployments
 
 ### Queue limits
 * [**Sidekiq Limit Fetch**](https://github.com/brainopia/sidekiq-limit_fetch): Restrict number of workers which are able to run specified queues simultaneously. You can pause queues and resize queue distribution dynamically. Also tracks number of active workers per queue. Supports global mode (multiple sidekiq processes). There is an additional blocking queue mode.
