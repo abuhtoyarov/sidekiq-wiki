@@ -1,4 +1,4 @@
-A number of gems provide additional Sidekiq functionality: (in alphabetical order)
+A number of 3rd party gems provide additional Sidekiq functionality.  Please note these gems (1) may not work with Sidekiq's commercial functionality; (2) may dramatically hurt Sidekiq's scalability and performance.
 
 ### Async Email & File Processing
 * [**Devise Async**](https://github.com/mhfs/devise-async): Send Devise's emails in background. Supports Resque, Sidekiq and Delayed::Job
@@ -18,8 +18,6 @@ A number of gems provide additional Sidekiq functionality: (in alphabetical orde
 * [**Sidekiq Superworker**](https://github.com/socialpandas/sidekiq-superworker): Chain together Sidekiq workers in parallel, serial, and batch configurations using an expressive DSL.
 * [**Sidekiq::Promise**](https://github.com/jamesotron/sidekick-promise): Turn individual workers into Async promises that can be coordinated using promise flows.
 * [**sidekiq-grouping**](https://github.com/gzigzigzeo/sidekiq-grouping): Lets you group similar tasks to run them all as a single task. Is useful to reduce number of similar counter update queries, grouping separate background indexing queries into a bulks, etc.
-* [**sidekiq-retries**](https://github.com/govdelivery/sidekiq-retries): a Retry middleware with more flexible retry handling.
-* [**sidekiq-enqueuer**](https://github.com/richfisher/sidekiq-enqueuer): A Sidekiq Web extension to enqueue/schedule jobs with custom perform params in Web UI. Support both Sidekiq::Worker and ActiveJob.
 
 ### Heroku
 * [**Sidekiq Heroku Autoscaler**](https://github.com/JustinLove/autoscaler): Autoscale your Sidekiq workers on Heroku, even down to zero, if there are no jobs to process.
@@ -80,9 +78,12 @@ A number of gems provide additional Sidekiq functionality: (in alphabetical orde
 * [**Sidekiq Middleware**](https://github.com/krasnoukhov/sidekiq-middleware): Unique jobs for Sidekiq
 * [**Sidekiq Unique Jobs**](https://github.com/mhenrixon/sidekiq-unique-jobs): Unique jobs for Sidekiq
 
-[**Add yours here!**](https://github.com/mperham/sidekiq/wiki/Related-Projects/_edit)
-
-### Remove scheduled Jobs
+### Misc
 * [**Sidekiq Remove Scheduled**](https://github.com/rohitjangid/sidekiq_remove_scheduled): Remove scheduled jobs easily
+* [**sidekiq-retries**](https://github.com/govdelivery/sidekiq-retries): a Retry middleware with more flexible retry handling.
+* [**sidekiq-enqueuer**](https://github.com/richfisher/sidekiq-enqueuer): A Sidekiq Web extension to enqueue/schedule jobs with custom perform params in Web UI. Support both Sidekiq::Worker and ActiveJob.
+
+
+[**Add yours here!**](https://github.com/mperham/sidekiq/wiki/Related-Projects/_edit)
 
 Previous: [[Testimonials]]
