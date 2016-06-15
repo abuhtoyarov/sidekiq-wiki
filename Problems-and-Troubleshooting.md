@@ -265,6 +265,20 @@ This is an excellent blog post about [using GDB with Ruby](http://blog.newrelic.
 
 Your application or various gems can leak memory.  Read [Sam Saffron's blog post about memory leaks](http://samsaffron.com/archive/2015/03/31/debugging-memory-leaks-in-ruby) for how to instrument and track down any leaks in your Sidekiq processes.
 
+## Fixed race condition in heartbeat which could rarely lead to lingering processes on the Busy tab. [#2982]
+
+to clean up lingering processes, modify this as necessary to connect to your Redis. After 60 seconds, lingering processes should disappear from the Busy page.
+
+    require 'redis'
+    r = Redis.new(url: "redis://localhost:6379/0")
+    # uncomment if you need a namespace
+    #require 'redis-namespace'
+    #r = Redis::Namespace.new("foo", redis: r)
+    r.smembers("processes").each do |pro|
+      r.expire(pro, 60)
+      r.expire("#{pro}:workers", 60)
+    end
+
 ## No leak issues please
 
 I don't accept generic memory leak issues for Sidekiq.  Memory leaks can be caused by any part of the stack or gem in your application.  Unless you can show evidence that Sidekiq is actually the root problem, please don't open an issue.
