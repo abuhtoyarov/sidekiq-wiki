@@ -329,7 +329,7 @@ gem 'sinatra'
 Change it to:
 
 ```ruby
-gem 'sinatra', require: nil
+gem 'sinatra', require: false
 ```
 
 This is because if you allow sinatra to be required, it makes the `sinatra/base` api, which Sidekiq uses, inaccessible.
