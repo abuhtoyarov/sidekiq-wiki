@@ -12,7 +12,7 @@ Sidekiq comes with a Sinatra application that can display the current state of a
 Add `sinatra` to your Gemfile:
 ```ruby
 # if you require 'sinatra' you get the DSL extended to Object
-gem 'sinatra', :require => nil
+gem 'sinatra', :require => false
 ```
 
 Add the following to your `config/routes.rb`:
