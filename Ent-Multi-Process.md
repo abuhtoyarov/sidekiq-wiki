@@ -58,9 +58,18 @@ Use the standard upstart and systemd tools to manage the service for your swarm,
 
 You can send the TERM and USR1 signals to the master process and it will pass those signals to the underlying children.  Once the master process has received USR1 or TERM, it will not spawn any more children; it must be restarted.  The master process does not handle the TTIN signal.
 
-## Limitations
+## Bundler Preload
 
 Sidekiq forks the worker processes after running `Bundler.require(:default)` but before booting the application so the workers can share the memory consumed by loading the gems.  Your Gemfile should eager load gems where possible; using `gem 'something', require: false` in your Gemfile will limit any memory savings.
+
+If you find that sidekiqswarm's default Bundler require is breaking your app on boot, you can control which groups get preloaded or disable preload completely:
+
+```
+# preload both the default and production groups
+SIDEKIQ_PRELOAD=default,production bin/sidekiqswarm ...
+# disable gem preload completely
+SIDEKIQ_PRELOAD= bin/sidekiqswarm ...
+```
 
 ## Memory Monitoring
 
