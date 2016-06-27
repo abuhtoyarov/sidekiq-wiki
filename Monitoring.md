@@ -27,8 +27,10 @@ mount Sidekiq::Web => '/sidekiq'
 If you receive a `Forbidden` error when trying to submit a form, you do not have a valid session configured.  A valid session is required to prevent CSRF attacks.  You must configure Sinatra to share the same session with Rails.  Try putting this in your routes.rb after the require:
 
 ```ruby
+# Rails < 4:
 Sidekiq::Web.set :session_secret, Rails.application.secrets[:secret_token]
-Sidekiq::Web.set :sessions, Rails.application.config.session_options
+# Rails >= 4:
+Sidekiq::Web.set :session_secret, Rails.application.secrets[:secret_key_base]
 ```
 
 ### Authentication
