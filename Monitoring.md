@@ -28,7 +28,7 @@ If you receive a `Forbidden` error when trying to submit a form, you do not have
 
 ```ruby
 # Rails < 4:
-Sidekiq::Web.set :session_secret, Rails.application.secrets[:secret_token]
+Sidekiq::Web.set :session_secret, Rails.configuration.secret_token
 # Rails >= 4:
 Sidekiq::Web.set :session_secret, Rails.application.secrets[:secret_key_base]
 ```
