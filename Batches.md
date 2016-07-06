@@ -80,6 +80,8 @@ batch.on(:complete, 'AnotherClass#method', 'uid' => current_user.id)
 
 Regarding success, if a job fails continually **it's possible the success event will never fire**.
 
+If you create a batch which has no jobs, the callbacks will never fire because no jobs were executed.  Your code should handle that empty case where necessary.
+
 ## Expiration
 
 Normally batches complete quickly and are removed from Redis upon success.  Pending batches expire in Redis after 30 days.  Callbacks won't trigger and you will have to deal with performing any cleanup work manually.
