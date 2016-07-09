@@ -141,7 +141,7 @@ Linux's OOM killer might kill Sidekiq if your machine is running low on memory a
 [102335.319388] Killed process 6567 (ruby) total-vm:1333004kB, anon-rss:355088kB, file-rss:688kB
 ```
 
-The solution is to get more memory or optimize your workers.  See Memory Bloat below for tips.
+The solution is to get more memory or optimize your workers.  See [Memory Bloat](#memory-bloat) below for tips.
 
 ## My Sidekiq process is crashing, what do I do?
 
