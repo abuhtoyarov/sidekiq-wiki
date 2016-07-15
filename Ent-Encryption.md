@@ -37,7 +37,6 @@ end
 
 ## Notes
 
-* Encryption adds about 75 bytes to the size of arguments.  My MBP can perform about 70,000 enc/dec
-  round trips per second.
+* The encryption header adds about 100 bytes to the size of arguments plus 30% Base64 encoding overhead. Arguments which are 1000 bytes in plaintext are about 1400 bytes when encrypted.  The Base64 encoding is necessary as JSON content must be valid UTF8 and the encrypted data is binary.
 * **ONLY** arguments are encrypted.  Any error message and backtrace will still be plaintext within a job.
-* The unique jobs feature will not work on encrypted jobs, since all encrypted arguments are unique.  If a Worker has both `encrypt` and `unique_for` options, Sidekiq will raise an error.
+* The unique jobs feature will not work on encrypted jobs, since encrypted arguments are always unique.  If a Worker has both `encrypt` and `unique_for` options, Sidekiq will raise an error.
