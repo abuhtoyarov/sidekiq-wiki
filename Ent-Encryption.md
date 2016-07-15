@@ -9,9 +9,10 @@ Sidekiq::Enterprise::Crypto.enable(active_version: 1) do |version|
   # this block should return the key for the version N
   #
   # every time you need to rotate the crypto key, you should bump
-  # the active_version and return the new key for the new version.
+  # the active_version. this block should always return the key for 
+  # the given version.
   #
-  # You can store the key in a file, in an ENV variable or on a remote
+  # You can store the key for each version in a file, in an ENV variable or on a remote
   # keystore - it's up to you how to do key management.
 end
 ```
