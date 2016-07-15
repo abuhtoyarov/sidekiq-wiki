@@ -25,6 +25,10 @@ File.open("/var/crypto/secret.1.key", "w") { |file| file.write(OpenSSL::Cipher.n
 
 ## Configure your Private Workers
 
+Sidekiq uses a special pattern to keep sensitive data private while also allowing some arguments to be cleartext to help with debugging job failures in the Web UI.  The **last** argument for an encrypted worker is the **secret bag** and will be encrypted - **all other arguments are cleartext**.
+
+This has one special side effect: all encrypted workers must take >= 2 arguments.  If you don't wish to have any cleartext, you can use `perform(nil, secret_bag)`.
+
 Tell Sidekiq to keep a Worker's arguments private:
 
 ```ruby
@@ -32,27 +36,23 @@ class PrivateWorker
   include Sidekiq::Worker
   sidekiq_options encrypt: true
 
-  def perform(x, y, z)
+  def perform(x, y, secret_bag)
   end
 end
 ```
 
-Now create a new job:
+Now create a new job with the secret bag as the last parameter:
 
 ```ruby
-SecretWorker.perform_async(1, 2, 3)
+SecretWorker.perform_async(1, 2, {"ssn" => "123-45-6789"})
 ```
 
 Within Redis, the job data will look something like this:
 
-> {"class"=>"SecretWorker",
->  "args"=> ["BAhTOhFTaWRla2lxOjpFbmMIOgdpdiIV88Nt6SIp_xce4kWyy0u3pDoGdmkGOglibG9iIhWRZol7rIEHTY6PC2JoabbI"],
->  "retry"=>true, "queue"=>"default", "encrypt"=>true, "jid"=>"8cdb56b54a1407d8211ce4db",
->  "created_at"=>1468556286.811311, "enqueued_at"=>1468556286.81137}
+> {"class"=>"SecretWorker", "args"=>[1, 2, "BAhTOhFTaWRla2lxOjpFbmMIOgdpdiIVo1mbHmnVxiOITRFamysuBzoGdmkGOglibG9iIjUsYKydz73NLUB952KmES-K2LURDF6I_dWTBtzOX6493OaqNl6KZta19vWTKRwX9KQ="], "retry"=>true, "queue"=>"default", "encrypt"=>true, "jid"=>"b5f7df591b368910db3fc2d2", "created_at"=>1468597911.397162, "enqueued_at"=>1468597911.3972108}
 
 ## Notes
 
 * The encryption header adds about 100 bytes to the size of arguments plus 30% Base64 encoding overhead. Arguments which are 1000 bytes in plaintext are about 1400 bytes when encrypted.  The Base64 encoding is necessary as JSON content must be valid UTF8 and the encrypted data is binary.
-* **ONLY** arguments are encrypted.  Any error message and backtrace will still be plaintext within a job.  Be careful not to expose any sensitive data when raising errors.
-* Job arguments are encrypted when displayed anywhere in the Web UI.  Debugging errors will be more difficult.
-* The unique jobs feature will not work on encrypted jobs, since encrypted arguments are always unique.  If a Worker has both `encrypt` and `unique_for` options, Sidekiq will raise an error.
+* **ONLY** the last argument is encrypted.  Any error message and backtrace will still be plaintext within a job.  Be careful not to expose any sensitive data when raising errors.
+* The unique jobs feature will not work on encrypted jobs, since the encrypted argument is always unique.  If a Worker has both `encrypt` and `unique_for` options, Sidekiq will raise an error.
