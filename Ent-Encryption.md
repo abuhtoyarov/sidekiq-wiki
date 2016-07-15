@@ -21,12 +21,12 @@ require 'openssl'
 File.open("/var/crypto/secret.1.key", "w") { |file| file.write(OpenSSL::Cipher.new("aes-256-cbc").random_key) }
 ```
 
-## Configure your Secret Workers
+## Configure your Private Workers
 
 Tell Sidekiq to keep a Worker's arguments private:
 
 ```ruby
-class SecretWorker
+class PrivateWorker
   include Sidekiq::Worker
   sidekiq_options encrypt: true
 
