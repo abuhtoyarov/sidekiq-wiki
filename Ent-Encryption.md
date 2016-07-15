@@ -35,6 +35,20 @@ class PrivateWorker
 end
 ```
 
+> SecretWorker.perform_async(1, 2, 3)
+
+Within Redis, it will look something like this:
+
+> {"class"=>"SecretWorker",
+>  "args"=>
+>   ["BAhTOhFTaWRla2lxOjpFbmMIOgdpdiIV88Nt6SIp_xce4kWyy0u3pDoGdmkGOglibG9iIhWRZol7rIEHTY6PC2JoabbI"],
+>   "retry"=>true,
+>   "queue"=>"default",
+>   "encrypt"=>true,
+>   "jid"=>"8cdb56b54a1407d8211ce4db",
+>   "created_at"=>1468556286.811311,
+>   "enqueued_at"=>1468556286.81137}
+
 ## Notes
 
 * The encryption header adds about 100 bytes to the size of arguments plus 30% Base64 encoding overhead. Arguments which are 1000 bytes in plaintext are about 1400 bytes when encrypted.  The Base64 encoding is necessary as JSON content must be valid UTF8 and the encrypted data is binary.
