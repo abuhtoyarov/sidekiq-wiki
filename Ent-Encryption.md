@@ -40,14 +40,9 @@ end
 Within Redis, it will look something like this:
 
 > {"class"=>"SecretWorker",
->  "args"=>
->   ["BAhTOhFTaWRla2lxOjpFbmMIOgdpdiIV88Nt6SIp_xce4kWyy0u3pDoGdmkGOglibG9iIhWRZol7rIEHTY6PC2JoabbI"],
->   "retry"=>true,
->   "queue"=>"default",
->   "encrypt"=>true,
->   "jid"=>"8cdb56b54a1407d8211ce4db",
->   "created_at"=>1468556286.811311,
->   "enqueued_at"=>1468556286.81137}
+>  "args"=> ["BAhTOhFTaWRla2lxOjpFbmMIOgdpdiIV88Nt6SIp_xce4kWyy0u3pDoGdmkGOglibG9iIhWRZol7rIEHTY6PC2JoabbI"],
+>  "retry"=>true, "queue"=>"default", "encrypt"=>true, "jid"=>"8cdb56b54a1407d8211ce4db",
+>  "created_at"=>1468556286.811311, "enqueued_at"=>1468556286.81137}
 
 ## Notes
 
