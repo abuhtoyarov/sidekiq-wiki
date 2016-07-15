@@ -37,9 +37,13 @@ class PrivateWorker
 end
 ```
 
-> SecretWorker.perform_async(1, 2, 3)
+Now create a new job:
 
-Within Redis, it will look something like this:
+```ruby
+SecretWorker.perform_async(1, 2, 3)
+```
+
+Within Redis, the job data will look something like this:
 
 > {"class"=>"SecretWorker",
 >  "args"=> ["BAhTOhFTaWRla2lxOjpFbmMIOgdpdiIV88Nt6SIp_xce4kWyy0u3pDoGdmkGOglibG9iIhWRZol7rIEHTY6PC2JoabbI"],
