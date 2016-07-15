@@ -7,14 +7,16 @@ In your initializer, activate the feature:
 ```ruby
 Sidekiq::Enterprise::Crypto.enable(active_version: 1) do |version|
   # this block should return the key for the version N
-  # every time you need to rotate the master key, you should bump
+  #
+  # every time you need to rotate the crypto key, you should bump
   # the active_version so it returns the new key for the new version.
+  #
   # You can store the key in a file, in an ENV variable or on a remote
   # keystore that is accessed upon startup.
 end
 ```
 
-You can can create a new random key in `irb` like so:
+You can create a new random key in `irb` like so:
 
 ```ruby
 require 'openssl'
