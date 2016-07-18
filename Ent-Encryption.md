@@ -26,7 +26,7 @@ File.open("/var/crypto/secret.1.key", "w") { |file| file.write(OpenSSL::Cipher.n
 
 ## Configure your Private Workers
 
-Sidekiq uses a special pattern to keep sensitive data private while also allowing some arguments to be cleartext to help with debugging job failures in the Web UI.  The **last** argument for an encrypted worker is the **secret bag** and will be encrypted - **all other arguments are cleartext**.
+Sidekiq uses a special pattern to keep sensitive data private while also allowing some arguments to be cleartext to help with debugging job failures in the Web UI.  The **last** argument for an encrypted worker is the **secret bag** and will be encrypted - **all other arguments are cleartext to aid with debugging**.  I recommend passing a Hash of as the last argument but anything can be passed.
 
 This has one special side effect: all encrypted workers must take >= 2 arguments.  If you don't wish to have any cleartext, you can use `perform(nil, secret_bag)`.
 
