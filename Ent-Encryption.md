@@ -2,7 +2,7 @@ Certain industries have strong regulation around the storage of personal data.  
 
 ## Enable Encryption
 
-In your initializer, activate the feature:
+In your initializer, activate the feature.  I recommend putting this as the last item in your initializer:
 
 ```ruby
 Sidekiq::Enterprise::Crypto.enable(active_version: 1) do |version|
@@ -55,6 +55,7 @@ Within Redis, the job data will look something like this:
 ## Notes
 
 * The implementation uses OpenSSL's `aes-256-cbc` Cipher.
+* The secret bag will be encrypted in the Web UI, when returned from the API, etc.
 * The encryption header adds about 100 bytes to the size of arguments plus 30% Base64 encoding overhead. Arguments which are 1000 bytes in plaintext are about 1400 bytes when encrypted.  The Base64 encoding is necessary as JSON content must be valid UTF8 and the encrypted data is binary.
 * **ONLY** the last argument is encrypted.  Any error message and backtrace will still be plaintext within a job.  Be careful not to expose any sensitive data when raising errors.
 * The unique jobs feature will not work on encrypted jobs, since the encrypted argument is always unique.  If a Worker has both `encrypt` and `unique_for` options, Sidekiq will raise an error.
