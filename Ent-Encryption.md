@@ -1,4 +1,4 @@
-Certain industries have strong regulation around the storage of personal data.  Private medical data, financial data, social security numbers, credit card numbers, all of these things are sensitive.  Sidekiq Enterprise v1.3.0+ supports transparent encryption of job arguments so job data at rest in Redis cannot be seen.
+Certain industries have strong regulation around the storage of personal data.  Private medical data, financial data, social security numbers, credit card numbers, all of these things are sensitive.  Sidekiq Enterprise v1.3.0+ supports transparent encryption of the **last** job arguments (aka the secret bag) so sensitive data at rest in Redis cannot be seen.
 
 ## Enable Encryption
 
