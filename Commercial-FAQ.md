@@ -71,4 +71,4 @@ If you purchased Sidekiq Pro with a credit card, log into [Plasso](https://plass
 
 ## Can I request a change to the license terms?
 
-Sidekiq Pro is sold as is, no change to terms.  Sidekiq Enterprise customers purchasing 500 threads or more can ask for changes to the terms and conditions.
+Sidekiq Pro is sold as is, no change to terms.  Sidekiq Enterprise customers purchasing 500 threads or more can ask for changes to the terms and conditions.  Email your concerns and we can negotiate something.
