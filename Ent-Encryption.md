@@ -21,12 +21,12 @@ You can create a new random key in `irb` like so:
 
 ```ruby
 require 'openssl'
-File.open("/var/crypto/secret.1.key", "w") { |file| file.write(OpenSSL::Cipher.new("aes-256-cbc").random_key) }
+File.open("/var/crypto/secret.1.key", "w") { |file| file.write(OpenSSL::Cipher.new("aes-256-gcm").random_key) }
 ```
 
 ## Configure your Private Workers
 
-Sidekiq uses a special pattern to keep sensitive data private while also allowing some arguments to be cleartext to help with debugging job failures in the Web UI.  The **last** argument for an encrypted worker is the **secret bag** and will be encrypted - **all other arguments are cleartext to aid with debugging**.  I recommend passing a Hash of as the last argument but anything can be passed.
+Sidekiq uses a special pattern to keep sensitive data private while also allowing some arguments to be cleartext to help with debugging job failures in the Web UI.  The **last** argument for an encrypted worker is the **secret bag** and will be encrypted - **all other arguments are cleartext to aid with debugging**.  I recommend passing a Hash as the last argument but anything can be passed.
 
 This has one special side effect: all encrypted workers must take >= 2 arguments.  If you don't wish to have any cleartext, you can use `perform(nil, secret_bag)`.
 
@@ -54,8 +54,8 @@ Within Redis, the job data will look something like this:
 
 ## Notes
 
-* The implementation uses OpenSSL's `aes-128-cbc` Cipher.
+* The implementation uses OpenSSL's `aes-256-gcm` Cipher, which is the strongest widely available cipher as of 2016.  This cipher requires OpenSSL 1.0.1; the code will fallback to using `aes-256-cbc` if running on an older OpenSSL version.
 * The secret bag will be encrypted in the Web UI, when returned from the API, etc.  Only when your job is actually executed will it be decrypted.
-* The encryption header adds about 100 bytes to the size of arguments plus 30% Base64 encoding overhead. Arguments which are 1000 bytes in plaintext are about 1400 bytes when encrypted.  The Base64 encoding is necessary as JSON content must be valid UTF8 and the encrypted data is binary.
+* The encryption header adds about 150 bytes to the size of arguments plus 30% Base64 encoding overhead. Arguments which are 1000 bytes in plaintext are about 1500 bytes when encrypted.  The Base64 encoding is necessary as JSON content must be valid UTF8 and the encrypted data is binary.
 * **ONLY** the last argument is encrypted.  Any error message and backtrace will still be plaintext within a job.  Be careful not to expose any sensitive data when raising errors.
 * The unique jobs feature will not work on encrypted jobs, since the encrypted argument is always unique.  If a Worker has both `encrypt` and `unique_for` options, Sidekiq will raise an error.
