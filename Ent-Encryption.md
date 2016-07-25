@@ -54,7 +54,7 @@ Within Redis, the job data will look something like this:
 
 ## Notes
 
-* The implementation uses OpenSSL's `aes-256-gcm` Cipher, which is the strongest widely available cipher as of 2016.  This cipher requires OpenSSL 1.0.1; the code will fallback to using `aes-256-cbc` if running on an older OpenSSL version.
+* The implementation uses OpenSSL's `aes-256-gcm` Cipher, which is the strongest widely available cipher as of 2016.  This cipher requires OpenSSL 1.0.1; the code will fallback to using `aes-256-cbc` if running on an older OpenSSL version.  The code can decrypt jobs using either cipher - you may upgrade without worry.
 * The secret bag will be encrypted in the Web UI, when returned from the API, etc.  Only when your job is actually executed will it be decrypted.
 * The encryption header adds about 150 bytes to the size of arguments plus 30% Base64 encoding overhead. Arguments which are 1000 bytes in plaintext are about 1500 bytes when encrypted.  The Base64 encoding is necessary as JSON content must be valid UTF8 and the encrypted data is binary.
 * **ONLY** the last argument is encrypted.  Any error message and backtrace will still be plaintext within a job.  Be careful not to expose any sensitive data when raising errors.
