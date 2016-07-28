@@ -2,6 +2,8 @@ Sidekiq Pro supports jobs which expire after a certain length of time.
 
 Jobs that are set to expire can run as long as they want, but an expiring job must _start_ executing before the expiration time.
 
+<a href="https://www.youtube.com/watch?v=y3eE451W9GY&list=PLjeHh2LSCFrWGT5uVjUuFKAcrcj5kSai1"><img  src="http://img.youtube.com/vi/y3eE451W9GY/0.jpg" /></a>
+
 ## Use Cases
 
 1. Perhaps you want to expire a cache which has a TTL of 30 minutes with a Sidekiq job.  If the job doesn't process successfully within 30 minutes, there's no point in continuing to execute the job.
