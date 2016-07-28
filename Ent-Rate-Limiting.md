@@ -148,7 +148,7 @@ end
 
 ### TTL
 
-By default, Limiter metadata expires after 90 days.  If you are creating lots of dynamic limiters and want to minimize the memory overhead of having millions of unused limiters, you can pass in a `ttl` option with the number of seconds to live.
+By default, Limiter metadata expires after 90 days.  If you are creating lots of dynamic limiters and want to minimize the memory overhead of having millions of unused limiters, you can pass in a `ttl` option with the number of seconds to live.  I don't recommend a value lower than 24 hours.
 
 ```ruby
 Sidekiq::Limiter.window("stripe-#{user_id}", 5, 30, ttl: 2.weeks)
