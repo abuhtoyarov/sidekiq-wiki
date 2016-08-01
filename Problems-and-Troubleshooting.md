@@ -218,6 +218,8 @@ In short, it is really easy to use ActiveRecord inefficiently.  Read through you
 
 ## Frozen Processes
 
+If your Sidekiq process is not performing any work, send it the TTIN signal to dump backtraces to the log.  That will show you where the threads are stuck.
+
 If your process "freezes" or no jobs seem to be finishing, it's possible a remote network call is pending forever.  This is common in two scenarios:
 
 * DNS lookup - resolving a hostname might hang.  This has a serious side effect in MRI of locking up **everything** because of the way MRI uses DNS by default.  A possible solution is to run `require 'resolv-replace'` in your initializer, which installs a pure Ruby DNS resolver that works concurrently.
