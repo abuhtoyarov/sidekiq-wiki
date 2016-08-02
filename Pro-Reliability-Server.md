@@ -47,3 +47,22 @@ This is a new algorithm introduced in Sidekiq Pro v3.1.  It stores jobs within a
 * New, unproven
 
 Good choice for anyone processing less than 50M jobs/day or wanting to use containers.  Jobs which crash the Ruby VM, "poison pills", are not retried until the timeout is up (default of one hour) so they can't crash Sidekiq non-stop, only one per hour.
+
+## super_fetch
+
+This is a new algorithm coming in Sidekiq Pro v3.4.  It stores jobs within a private queue.  If the process dies, its private queues are cleaned up with lingering jobs pushed back to the public queues for re-execution.
+
+#### Pros
+
+* No special configuration required
+* Works in every deployment environment, containers or not
+* Handles "poison pills" gracefully
+* Works well with autoscaling
+* Uses O(1) operations
+* Jobs can take any amount of time
+
+#### Cons
+
+* New, unproven
+
+Good choice for anyone brave.  Will replace reliable_fetch in Sidekiq Pro 4.0.
