@@ -44,7 +44,6 @@ This is a new algorithm introduced in Sidekiq Pro v3.1.  It stores jobs within a
 
 * Less scalable because it uses O(log N) operations
 * All jobs must finish within the global job timeout or they can be re-executed
-* New, unproven
 
 Good choice for anyone processing less than 50M jobs/day or wanting to use containers.  Jobs which crash the Ruby VM, "poison pills", are not retried until the timeout is up (default of one hour) so they can't crash Sidekiq non-stop, only one per hour.
 
