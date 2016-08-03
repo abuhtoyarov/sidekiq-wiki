@@ -87,13 +87,16 @@ Sidekiq::Logging.logger.level = Logger::WARN
 
 Log4r example
 
-    Sidekiq::Logging.logger = Log4r::Logger.new 'sidekiq'
-    Sidekiq::Logging.logger.level = Log4r::INFO
+```ruby
+Sidekiq::Logging.logger = Log4r::Logger.new 'sidekiq'
+Sidekiq::Logging.logger.level = Log4r::INFO
+```
 
 To output to syslog, add:
 
-    Sidekiq::Logging.logger.outputters = Log4r::SyslogOutputter.new 'sidekiq', ident: 'worker-name'
-
+```ruby
+Sidekiq::Logging.logger.outputters = Log4r::SyslogOutputter.new 'sidekiq', ident: 'worker-name'
+```
 
 ## Customize Logger Format
 
