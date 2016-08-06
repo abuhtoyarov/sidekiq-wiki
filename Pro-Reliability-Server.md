@@ -1,12 +1,13 @@
 Sidekiq does what it can to not lose jobs.  When it shuts down, it will push back any unfinished jobs to Redis.  99% of the time, that's sufficient.  But there are limits: jobs are stored in-process while executing so if the process crashes or network connectivity goes down, the job can be lost.
 
-To handle those edge cases, the job must remain in Redis while Sidekiq executes it.  Sidekiq Pro provides two different algorithms to do just that.  To activate one, add this to your initializer:
+To handle those edge cases, the job must remain in Redis while Sidekiq executes it.  Sidekiq Pro provides three different algorithms to do just that.  To activate one, add this to your initializer:
 
 ```ruby
 Sidekiq.configure_server do |config|
   # uncomment one!
   # config.reliable_fetch!
   # config.timed_fetch!
+  # config.super_fetch!
 end
 ```
 
@@ -45,7 +46,7 @@ This is a new algorithm introduced in Sidekiq Pro v3.1.  It stores jobs within a
 * Less scalable because it uses O(log N) operations
 * All jobs must finish within the global job timeout or they can be re-executed
 
-Good choice for anyone processing less than 50M jobs/day or wanting to use containers.  Jobs which crash the Ruby VM, "poison pills", are not retried until the timeout is up (default of one hour) so they can't crash Sidekiq non-stop, only one per hour.
+Good choice for anyone processing less than 50M jobs/day or wanting to use containers.  Jobs which crash the Ruby VM, "poison pills", are not retried until the timeout is up (default of one hour) so they can't crash Sidekiq non-stop, only once per hour.
 
 ## super_fetch
 
