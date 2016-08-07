@@ -27,7 +27,7 @@ Set the `REDIS_PROVIDER` env var to the **name** of the env var containing the R
 (Example with RedisGreen: set `REDIS_PROVIDER=REDISGREEN_URL` and Sidekiq will use the value of the `REDISGREEN_URL` env var when connecting to Redis.)
 
 ```
-heroku config:set REDIS_PROVIDER REDISTOGO_URL
+heroku config:set REDIS_PROVIDER=REDISTOGO_URL
 ```
 
 You may also use the generic `REDIS_URL` which may be set to your own private Redis server.
