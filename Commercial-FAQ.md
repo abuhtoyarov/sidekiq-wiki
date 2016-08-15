@@ -28,6 +28,8 @@ If you wish to expand your Sidekiq Enterprise thread count beyond your current l
 
 You must have an active subscription to run Sidekiq Pro or Enterprise.  After a one week grace period, you'll lose access to the gem server and priority support.  You won't get any more updates or bug fixes and 'bundle install' won't work anymore.
 
+Sidekiq Enterprise customers paying via invoice have 14 days to pay their bill.
+
 ### How do I buy Sidekiq Enterprise?
 
 Fill out the [quote form](https://enterprise.contribsys.com/quote.html) with your info.  A PDF quote will be emailed to you with the price and how to purchase.
