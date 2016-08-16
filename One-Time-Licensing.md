@@ -1,4 +1,4 @@
-**If you are reading this and wondering "What on earth is Sidekiq?", it's a development tool for your website.  Talk to your engineering team and visit http://sidekiq.org**
+**If you are reading this and wondering "What is Sidekiq?", it's a development tool for your website.  Talk to your engineering team and visit http://sidekiq.org.**
 
 I originally sold Sidekiq Pro for a one-time fee.  This was a mistake.  After a year, I realized this pricing model was unsustainable (customers and support costs accumulate but revenue does not) and switched to an annual subscription.  My first 150 customers or so paid one time and have been grandfathered in for the last three years so they can access the gem server without further payment but at some point this has to stop - I can't support this type of customer forever.
 
