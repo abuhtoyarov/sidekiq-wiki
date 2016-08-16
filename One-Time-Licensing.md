@@ -1,4 +1,4 @@
-The earliest Sidekiq Pro customers had to pay one-time for access rather than maintain an annual subscription.  After a year, I realized this pricing model was untenable: customers and support costs accumulate but revenue does not.  These 150 customers or so have been grandfathered in for the last three years so they can access the current gem server without further payment but at some point this has to stop - I can't support this type of customer forever.
+I originally sold Sidekiq Pro for a one-time free.  This was a mistake.  After a year, I realized this pricing model was unsustainable (customers and support costs accumulate but revenue does not) and switched to an annual subscription.  My first 150 customers or so paid one time and have been grandfathered in for the last three years so they can access the current gem server without further payment but at some point this has to stop - I can't support this type of customer forever.
 
 **Starting October 1st 2016, one-time Sidekiq Pro customers will lose access to the gem server.**  They have two choices:
 
