@@ -50,7 +50,7 @@ Good choice for anyone processing less than 50M jobs/day or wanting to use conta
 
 ## super_fetch
 
-This is a new algorithm coming in Sidekiq Pro v3.4.  It stores jobs within a private queue.  If the process dies, its private queues are cleaned up with lingering jobs pushed back to the public queues for re-execution.
+This is a new algorithm coming soon.  It stores jobs within a private queue.  If the process dies, its private queues are cleaned up with lingering jobs pushed back to the public queues for re-execution.
 
 #### Pros
 
