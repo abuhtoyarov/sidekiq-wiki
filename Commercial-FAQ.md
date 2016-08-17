@@ -74,3 +74,7 @@ If you purchased Sidekiq Pro with a credit card, log into [Plasso](https://plass
 ## Can I request a change to the license terms?
 
 Sidekiq Pro is sold as is, no change to terms.  Sidekiq Enterprise customers purchasing 500 threads or more can ask for changes to the terms and conditions.  Email your concerns and we can negotiate something.
+
+## Can I pay via invoice and purchase order?
+
+The base $1950/yr price for Sidekiq Enterprise is only available for credit card purchase.  If you want the more traditional purchase order with Net 30 payment terms, you must purchase 500 threads or more ($3900/yr and up).
