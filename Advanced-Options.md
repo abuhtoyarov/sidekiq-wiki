@@ -78,7 +78,7 @@ class ImportantWorker
 end
 ```
 
-I don't recommend having more than a handful of queues.  Sidekiq is not designed to work well with dozens of queues.
+I don't recommend having more than a handful of queues.  Lots of queues makes for a more complex system and [Sidekiq Pro cannot reliably](https://github.com/antirez/redis/issues/1785) handle multiple queues without polling.  M Sidekiq Pro processes polling N queues means O(M*N) operations per second slamming Redis.
 
 #### Reserved Queues
 
