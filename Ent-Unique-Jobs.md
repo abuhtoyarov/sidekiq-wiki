@@ -28,6 +28,7 @@ end
 ```
 
 This means that a second job can be pushed to Redis after 10 minutes or after the first job has successfully processed.  If your job retries for a while, 10 minutes can pass, thus allowing another copy of the same job to be pushed to Redis.  **Design your jobs so that uniqueness is considered best effort, not a 100% guarantee**
+A time limit is mandatory so that if a process crashes, any locks it is holding won't last forever.
 
 Jobs are considered unique based on `(class, args, queue)`, meaning a job with the same args can be pushed to different queues.
 
