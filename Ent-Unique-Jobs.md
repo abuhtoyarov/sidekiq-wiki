@@ -1,5 +1,9 @@
 If your application code creates duplicate jobs, the unique jobs feature in Sidekiq Enterprise makes it easy to ensure only a single copy of a job is in Redis.  For instance, perhaps you create a job to sync an address change with a 3rd party system every time a form is submitted.  If the form is submitted twice, you don't need to create the second job if the first job is still pending.
 
+See unique jobs in action here:
+
+[![Unique Jobs](http://img.youtube.com/vi/1ZFTul0AEjU/0.jpg)](https://www.youtube.com/watch?v=1ZFTul0AEjU&list=PLjeHh2LSCFrWGT5uVjUuFKAcrcj5kSai1)
+
 ## Enable
 
 To activate the feature, enable it in your initializer:
