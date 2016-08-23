@@ -44,6 +44,7 @@ A number of 3rd party gems provide additional Sidekiq functionality.  Please not
 * [**Sidekiq Priority**](https://github.com/socialpandas/sidekiq-priority): Prioritize Sidekiq jobs within queues.
 * [**sidekiq-apriori**](https://github.com/enova/sidekiq-apriori): Sidekiq middleware to prioritize jobs using the facilities built into sidekiq. Additional hooks to simplify active record & worker classes.
 * [**Sidekiq Prioritized Queues**](https://github.com/publitas/sidekiq-prioritized_queues): Adds numeric based priorities to your jobs.
+* [**Dynamic priority within a queue**](https://github.com/vireshas/sidekiq-addons): Dynamically change job priority with in the same queue.
 
 ### Queue control
 * [**Sidekiq Custom Queue**](https://github.com/evansagge/sidekiq-custom-queue): A Sidekiq plugin for allowing workers to define custom/dynamic queues based on the queued message.
