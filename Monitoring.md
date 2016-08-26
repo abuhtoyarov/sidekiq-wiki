@@ -266,9 +266,12 @@ Below is a collection of nagios checks that includes [check_sidekiq_queue](https
 
 # Scout
 
-[Scout](http://scoutapp.com), a Rails app monitoring service, provides (1) key metrics for each Sidekiq worker (mean and 95th percentile execution time, latency, error rate, etc) and (2) GitHub-enhanced transaction traces of both timing and memory allocations for individual jobs.
+[Scout](http://scoutapp.com), a Rails app monitoring service, provides:
 
-<a href="https://dl.dropboxusercontent.com/u/468982/sidekiq/sidekiq_screen.png" target="_blank"><img src="https://dl.dropboxusercontent.com/u/468982/sidekiq/sidekiq_screen.png" alt="Scout Sidekiq Monitoring" height="300px"/></a>
+1. Key metrics for each Sidekiq worker (mean and 95th percentile execution time, latency, error rate, etc). 
+2. GitHub-enhanced transaction traces of both timing and memory allocations for individual jobs.
+
+<a href="https://dl.dropboxusercontent.com/u/468982/sidekiq/sidekiq_screen.png" target="_blank"><img src="https://dl.dropboxusercontent.com/u/468982/sidekiq/sidekiq_screen.png" alt="Scout Sidekiq Monitoring" style="height:300px"/></a>
 
 # Monitoring Queue Backlog
 
