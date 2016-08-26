@@ -266,9 +266,9 @@ Below is a collection of nagios checks that includes [check_sidekiq_queue](https
 
 # Scout
 
-![scout sidekiq plugin](https://dl.dropbox.com/u/468982/plugin_urls/sidekiq.gif)
+[Scout](http://scoutapp.com), a Rails app monitoring service, provides (1) key metrics for each Sidekiq worker (mean and 95th percentile execution time, latency, error rate, etc) and (2) GitHub-enhanced transaction traces of both timing and memory allocations for individual jobs.
 
-The [Sidekiq Monitor plugin](https://scoutapp.com/plugin_urls/7111-sidekiq-monitor) for [Scout](http://scoutapp.com), a hosted server monitoring service, reports key metrics like enqueued, processed, and failed jobs. Triggers can be configured to alert when the metrics reach specified thresholds. A Scout account is required to use the plugin.
+<a href="https://dl.dropboxusercontent.com/u/468982/sidekiq/sidekiq_screen.png" target="_blank"><img src="https://dl.dropboxusercontent.com/u/468982/sidekiq/sidekiq_screen.png" alt="Scout Sidekiq Monitoring" height="300px"/></a>
 
 # Monitoring Queue Backlog
 
