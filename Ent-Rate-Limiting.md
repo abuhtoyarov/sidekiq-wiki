@@ -38,11 +38,11 @@ The concurrent rate limiter tracks the following metrics:
 
 Bucket means that each interval is a bucket: you can perform 5 operations at 12:42:51.999 and then another 5 operations at 12:42:52.000 because they are tracked in a different bucket.
 
-Here's an example using a bucket limiter of 30 per minute (notice how the name includes the user's ID, making it a user-specific limiter).  Let's say we want to call Stripe on behalf of a user:
+Here's an example using a bucket limiter of 30 per second (notice how the name includes the user's ID, making it a user-specific limiter).  Let's say we want to call Stripe on behalf of a user:
 
 ```ruby
 def perform(user_id)
-  user_throttle = Sidekiq::Limiter.bucket("stripe-#{user_id}", 30, :minute, wait_timeout: 5)
+  user_throttle = Sidekiq::Limiter.bucket("stripe-#{user_id}", 30, :second, wait_timeout: 5)
   user_throttle.within_limit do
     # call stripe with user's account creds
   end
