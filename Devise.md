@@ -1,3 +1,12 @@
+
+### Update on Sep 07, 2016
+
+When using **Devise** with **ActiveJob**, **devise-async** should not be applicable. You just need to follow the instructions [here for devise](https://github.com/plataformatec/devise#activejob-integration) and [here for sidekiq](https://github.com/mperham/sidekiq/wiki/Active-Job). Make sure that sidekiq is started with instruction to process the `mailers` queue because as per Sidekiq [here](https://github.com/mperham/sidekiq/wiki/Active-Job#action-mailer) 
+
+> Mailers are queued in the queue `mailers`
+
+-----------------
+
 If you use the [devise](https://github.com/plataformatec/devise) gem to manage authentication, you may have noticed that it's not easy to make devise send emails using sidekiq's delay helper. Here are two options on how you can easily reroute devise mail through sidekiq without any monkeypatching.
 
 ## Use `devise-async`
