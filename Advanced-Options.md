@@ -55,6 +55,8 @@ In the configuration file...
   - low
 ```
 
+This means that any job in the default queue will be processed only when the critical queue is empty.
+
 You can get random queue priorities by declaring each queue with a weight of 1, so each queue has an equal chance of being processed:
 
 ```yaml
