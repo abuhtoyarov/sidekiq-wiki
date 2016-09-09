@@ -59,7 +59,7 @@ Licenses are **not** transferrable to another company.  We will transfer the lic
 Your purchase gets you a unique access URL for downloading the Pro and/or Enterprise gems.  The license agreement requires you to keep this access URL private.  If we find your access URL is ever publicized:
 
 1. We'll send you a warning email with details.  You need to remove the content and send a new email address so we can generate a new access URL for you.  The old access URL will stop working immediately so you'll need to update your apps.
-2. If your access URL is publicized a second time, we reserve the right to permanently remove access.
+2. If your access URL is publicized a second time, we reserve the right to permanently remove access (but won't unless it's really egregious - sloppy contractors happen).
 
 ### Can I get a refund?
 
