@@ -23,8 +23,6 @@ end
 
 For example, with the schedule above Sidekiq will create a `SomeWorkerClass` job every minute in the `foo` queue to be processed like any normal job.  If the job raises an error, Sidekiq will retry it like any normal job.  Periodic job options will override any options set with `sidekiq_options` within the Worker class.
 
-Note that the step format `*/4` means divide the total time range (e.g. one hour) into four segments, which is different to the traditional crontab format. In the minute field, `*/4` runs a job every 15 minutes. See `parse_element` and `stepped_range` in `lib/sidekiq-ent/periodic/cron.rb` for more details. 
-
 ## Time Zones
 
 The cron expressions above implicitly use the Ruby process's Time Zone, which defaults to the system time zone.  You can set the TZ manually with something like `TZ=America/Los_Angeles bundle exec ...`.  There's no way to manually set the TZ in your cron expression.  If you have a machine set to Pacific time and want to run a job at 4am Eastern, you can set the cron expression to run at 1am since 1am Pacific == 4am Eastern.
