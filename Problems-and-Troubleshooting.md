@@ -29,6 +29,7 @@ Some gems can be troublesome:
 * RMagick (see [#338](../issues/338), try mini_magick instead)
 * libxml-ruby (see [#1174](../issues/1174))
 * aws-sdk (use [AWS.eager_autoload!](http://docs.aws.amazon.com/sdkforruby/api/Aws.html#eager_autoload%21-class_method) during initialization)
+* sidekiq-statistic - has a [major memory leak](https://github.com/davydovanton/sidekiq-statistic/issues/73)
 
 ## Writing thread-safe code
 
