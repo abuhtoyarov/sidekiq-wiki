@@ -5,15 +5,9 @@ I recommend using a tool to monitor your Sidekiq processes in production to ensu
 
 # Web UI
 
-Sidekiq comes with a Sinatra application that can display the current state of a Sidekiq installation.
+Sidekiq comes with a web application that can display the current state of a Sidekiq installation.
 
 ## Rails
-
-Add `sinatra` to your Gemfile:
-```ruby
-# if you require 'sinatra' you get the DSL extended to Object
-gem 'sinatra', :require => false
-```
 
 Add the following to your `config/routes.rb`:
 
@@ -24,7 +18,7 @@ mount Sidekiq::Web => '/sidekiq'
 
 ### Forbidden
 
-If you receive a `Forbidden` error when trying to submit a form, you do not have a valid session configured.  A valid session is required to prevent CSRF attacks.  You must configure Sinatra to share the same session with Rails.  Try putting this in your routes.rb after the require:
+If you receive a `Forbidden` error when trying to submit a form, you do not have a valid session configured.  A valid session is required to prevent CSRF attacks.  You must configure the webapp to share the same session with Rails.  Try putting this in your routes.rb after the require:
 
 ```ruby
 # Rails < 4:
@@ -166,7 +160,7 @@ require 'sidekiq/web'
 run Sidekiq::Web
 ```
 
-You can mount sidekiq to existing Rack (Sinatra) application as well:
+You can mount sidekiq to existing Rack application as well:
 
 ```ruby
 require 'your_app'
@@ -202,41 +196,6 @@ If you have wildcard domains with your Rails app and want to access the Web UI f
 If you do everything right, you should see this in your browser:
 
 ![Web UI](https://github.com/mperham/sidekiq/raw/master/examples/web-ui.png)
-
-## Standalone with GitHub OAuth
-
-This configuration will allow access only to members of your GitHub organization. Start by [creating a new OAuth application](https://github.com/settings/applications/new). You will also need to create a secure session cookie:
-
-```bash
-openssl rand -base64 48
-```
-
-```ruby
-require 'sinatra_auth_github'
-
-module Sidekiq
-  class Web
-    set :session_secret, ENV['RACK_SESSION_COOKIE']
-
-    set :github_options, {
-      :scopes    => "user",
-      :client_id => ENV['GITHUB_KEY'],
-      :secret    => ENV['GITHUB_SECRET']
-    }
-
-    register Sinatra::Auth::Github
-
-    before do
-      authenticate!
-      github_organization_authenticate!(ENV['GITHUB_ORG'])
-    end
-
-    get '/logout' do
-      logout!
-    end
-  end
-end
-```
 
 ## Standalone with Basic Auth
 
@@ -320,23 +279,5 @@ Sidekiq provides a JSON formatted dashboard at `/dashboard/stats`. You get this 
   }
 }
 ```
-
-# Troubleshooting
-
-## The /sidekiq route is not there even though I've added it to config/routes.rb
-
-If you have added the route to your application but run into a 'no route error' when trying to access it, it is likely that you have the following in your Gemfile:
-
-```ruby
-gem 'sinatra'
-```
-
-Change it to:
-
-```ruby
-gem 'sinatra', require: false
-```
-
-This is because if you allow sinatra to be required, it makes the `sinatra/base` api, which Sidekiq uses, inaccessible.
 
 Previous: [[Deployment]] Next: [[Internals]]
