@@ -264,10 +264,6 @@ You can get the Ruby backtrace of the current (hung) thread by running this in G
 
 This is an excellent blog post about [using GDB with Ruby](http://blog.newrelic.com/2013/04/29/debugging-stuck-ruby-processes-what-to-do-before-you-kill-9/).
 
-## Memory leaks
-
-Your application or various gems can leak memory.  Read [Sam Saffron's blog post about memory leaks](http://samsaffron.com/archive/2015/03/31/debugging-memory-leaks-in-ruby) for how to instrument and track down any leaks in your Sidekiq processes.
-
 ## Fixed race condition in heartbeat which could rarely lead to lingering processes on the Busy tab. [#2982]
 
 to clean up lingering processes, modify this as necessary to connect to your Redis. After 60 seconds, lingering processes should disappear from the Busy page.
@@ -284,6 +280,9 @@ to clean up lingering processes, modify this as necessary to connect to your Red
 
 ## No leak issues please
 
-I don't accept generic memory leak issues for Sidekiq.  Memory leaks can be caused by any part of the stack or gem in your application.  Unless you can show evidence that Sidekiq is actually the root problem, please don't open an issue.
+I don't accept generic memory leak issues for Sidekiq.  **Memory leaks can be caused by any part of the Ruby VM or gem in your application.**  Unless you can show evidence that Sidekiq is actually the root problem, please don't open an issue.
+
+Read [Sam Saffron's blog post about memory leaks](http://samsaffron.com/archive/2015/03/31/debugging-memory-leaks-in-ruby) for how to instrument and track down any leaks in your Sidekiq processes.
+
 
 Previous: [[Sharding]] Next: [[Testimonials]]
