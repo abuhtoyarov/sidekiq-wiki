@@ -2,23 +2,6 @@ Sidekiq uses Redis to store all of its job and operational data.
 
 By default, Sidekiq tries to connect to Redis at `localhost:6379`.  This typically works great during development but needs tuning in production.
 
-It is important to note that to configure the location of Redis, you must define *both* the `Sidekiq.configure_server` and `Sidekiq.configure_client` blocks. To do this put the following code into `config/initializers/sidekiq.rb`.  
-
-```ruby
-Sidekiq.configure_server do |config|
-  config.redis = { url: 'redis://redis.example.com:7372/12' }
-end
-
-Sidekiq.configure_client do |config|
-  config.redis = { url: 'redis://redis.example.com:7372/12' }
-end
-```
-**NOTE:** The configuration hash *must* have symbolized keys. 
-
-**NOTE:** Replace "7372" with the port you're using for Redis.
-
-**NOTE:** To use UNIX socket rather than TCP port, specify the URL like this: `unix://#{Rails.root}/tmp/sockets/redis.sock`.
-
 ## Using an ENV variable
 
 You can also set the Redis url using environment variables.  This makes configuring Sidekiq on Heroku dead simple.
@@ -31,6 +14,27 @@ heroku config:set REDIS_PROVIDER=REDISTOGO_URL
 ```
 
 You may also use the generic `REDIS_URL` which may be set to your own private Redis server.
+
+## Using an initializer
+
+It is important to note that to configure the location of Redis, you must define *both* the `Sidekiq.configure_server` and `Sidekiq.configure_client` blocks. To do this put the following code into `config/initializers/sidekiq.rb`.  
+
+```ruby
+Sidekiq.configure_server do |config|
+  config.redis = { url: 'redis://redis.example.com:7372/12' }
+end
+
+Sidekiq.configure_client do |config|
+  config.redis = { url: 'redis://redis.example.com:7372/12' }
+end
+```
+**NOTE:** Unknown parameters are passed to the underlying Redis client so any parameters supported by the driver can go in the Hash.
+
+**NOTE:** The configuration hash *must* have symbolized keys. 
+
+**NOTE:** Replace "7372" with the port you're using for Redis.
+
+**NOTE:** To use UNIX socket rather than TCP port, specify the URL like this: `unix://#{Rails.root}/tmp/sockets/redis.sock`.
 
 ## Complete Control
 
