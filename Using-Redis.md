@@ -4,7 +4,7 @@ By default, Sidekiq tries to connect to Redis at `localhost:6379`.  This typical
 
 ## Using an ENV variable
 
-You can also set the Redis url using environment variables.  This makes configuring Sidekiq on Heroku dead simple.
+You can set the Redis url using environment variables.  This makes configuring Sidekiq on Heroku dead simple.
 
 Set the `REDIS_PROVIDER` env var to the **name** of the env var containing the Redis server url. 
 (Example with RedisGreen: set `REDIS_PROVIDER=REDISGREEN_URL` and Sidekiq will use the value of the `REDISGREEN_URL` env var when connecting to Redis.)
