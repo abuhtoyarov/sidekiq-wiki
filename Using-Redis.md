@@ -32,10 +32,6 @@ end
 
 **NOTE:** The configuration hash *must* have symbolized keys. 
 
-**NOTE:** Replace "7372" with the port you're using for Redis.
-
-**NOTE:** To use UNIX socket rather than TCP port, specify the URL like this: `unix://#{Rails.root}/tmp/sockets/redis.sock`.
-
 ## Complete Control
 
 If you need complete control when creating the Redis connection, e.g. if you are using redis-failover or Redis Sentinel, you can provide Sidekiq with a pre-built connection pool:
