@@ -138,6 +138,8 @@ end
 # config/routes.rb
 require "sidekiq/web"
 Sidekiq::Web.use Rack::Auth::Basic do |username, password|
+  # remember that naive password comparisons are susceptible to timing attacks
+  # https://codahale.com/a-lesson-in-timing-attacks/
   username == ENV["SIDEKIQ_USERNAME"] && password == ENV["SIDEKIQ_PASSWORD"]
 end if Rails.env.production?
 mount Sidekiq::Web, at: "/sidekiq"
@@ -210,6 +212,8 @@ end
 require 'sidekiq/web'
 map '/sidekiq' do
   use Rack::Auth::Basic, "Protected Area" do |username, password|
+    # remember that naive password comparisons are susceptible to timing attacks
+    # https://codahale.com/a-lesson-in-timing-attacks/
     username == 'sidekiq' && password == 'sidekiq'
   end
 
