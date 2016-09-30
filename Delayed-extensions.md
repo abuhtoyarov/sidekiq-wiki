@@ -1,5 +1,7 @@
 Delayed extensions provide a very easy and simple way to make method calls asynchronous. By default, all class methods and ActionMailer deliveries can be performed asynchronously.
 
+The delayed extensions **DO NOT WORK** in Rails 5 development mode.  These extensions were first added to Sidekiq as a migration path for people using delayed_job and are not recommended for long-term use.
+
 ## ActionMailer
 
 Use `delay` to deliver your emails asynchronously.  Use `delay_for(interval)` or `delay_until(time)` to deliver the email at some point in the future.
