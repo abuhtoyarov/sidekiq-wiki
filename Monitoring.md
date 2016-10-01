@@ -138,9 +138,11 @@ end
 # config/routes.rb
 require "sidekiq/web"
 Sidekiq::Web.use Rack::Auth::Basic do |username, password|
-  # remember that naive password comparisons are susceptible to timing attacks
-  # https://codahale.com/a-lesson-in-timing-attacks/
-  username == ENV["SIDEKIQ_USERNAME"] && password == ENV["SIDEKIQ_PASSWORD"]
+  # Protect against timing attacks: (https://codahale.com/a-lesson-in-timing-attacks/)
+  # - Use & (do not use &&) so that it doesn't short circuit.
+  # - Use `variable_size_secure_compare` to stop length information leaking
+  ActiveSupport::SecurityUtils.variable_size_secure_compare(username, ENV["SIDEKIQ_USERNAME"]) &
+    ActiveSupport::SecurityUtils.variable_size_secure_compare(password, ENV["SIDEKIQ_PASSWORD"])
 end if Rails.env.production?
 mount Sidekiq::Web, at: "/sidekiq"
 ```
