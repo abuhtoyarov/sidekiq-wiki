@@ -50,7 +50,7 @@ Read for more info:
 * [Leader Election](wiki/Ent-Leader-Election)
 * [Historical Metrics](wiki/Ent-Historical-Metrics)
 * [Multi-Process](wiki/Ent-Multi-Process)
-* [Encryption](wiki/Ent-Encryption) **BETA** 
+* [Encryption](wiki/Ent-Encryption)
 
 ## Commercial Aspects
 
