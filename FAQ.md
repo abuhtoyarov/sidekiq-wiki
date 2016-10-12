@@ -157,6 +157,4 @@ class MyWorker
 end
 ```
 
-PS.: This solution isn't reliable to be used at production systems because the way Redis EXPIRE command works. More details here: http://redis.io/commands/expire#expires-and-persistence
-
 Previous: [[Signals]] Next: [[Testing]]
