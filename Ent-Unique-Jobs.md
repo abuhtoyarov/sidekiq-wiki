@@ -36,6 +36,10 @@ Jobs are considered unique based on `(class, args, queue)`, meaning a job with t
 
 The uniqueness period for a scheduled job includes the delay time.  If you use `MyWorker.perform_in(1.hour, ...)`, the uniqueness for this job will last 70 minutes (1.hour + the 10.minutes unique_for TTL).  You won't be able to push the same job until it runs successfully or 70 minutes have passed.
 
+## Retries
+
+A job that is pending retry will still hold the unique lock and prevent further jobs from being enqueued until the retry succeeds or the timeout passes.  Manually removing the job from the retry queue will not remove the lock.
+
 ## Bypassing Uniqueness
 
 If you really want to push a job and bypass the uniqueness check, pass false as the `unique_for` option:
