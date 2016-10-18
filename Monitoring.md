@@ -142,7 +142,7 @@ Sidekiq::Web.use Rack::Auth::Basic do |username, password|
   # - Use & (do not use &&) so that it doesn't short circuit.
   # - Use `variable_size_secure_compare` to stop length information leaking
   ActiveSupport::SecurityUtils.variable_size_secure_compare(username, ENV["SIDEKIQ_USERNAME"]) &
-    ActiveSupport::SecurityUtils.variable_size_secure_compare(password, ENV["SIDEKIQ_PASSWORD"])
+    ActiveSupport::SecurityUtils.secure_compare(password, ENV["SIDEKIQ_PASSWORD"])
 end if Rails.env.production?
 mount Sidekiq::Web, at: "/sidekiq"
 ```
