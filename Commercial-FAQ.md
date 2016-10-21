@@ -16,7 +16,7 @@ See [COMM-LICENSE](https://github.com/mperham/sidekiq/blob/master/COMM-LICENSE) 
 
 ### How does Pro licensing work?
 
-Every organization running Sidekiq Pro on its own servers must have a license.  There's no limit to the amount of servers or environments used by that organization.
+Every organization running Sidekiq Pro on its own servers must have a license.  There's no limit to the number of servers or environments used by that organization.
 
 ### How does Enterprise licensing work?
 
