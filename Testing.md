@@ -14,7 +14,7 @@ require 'sidekiq/testing'
 Sidekiq::Testing.fake! # fake is the default mode
 Sidekiq::Testing.inline!
 Sidekiq::Testing.disable!
-```
+```.
 
 Each of the above methods also accepts a block.
 An example:
