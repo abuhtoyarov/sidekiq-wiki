@@ -35,7 +35,7 @@ Here's an example [Upstart config](https://github.com/mperham/sidekiq/tree/maste
 
 ## Capistrano
 
-Use the `capistrano-sidekiq` gem ([github](https://github.com/seuros/capistrano-sidekiq)).  Integrated support has been removed.  Warning: Capistrano uses daemonization by default so if the process crashes, it will not restart automatically.
+Use the `capistrano-sidekiq` gem ([github](https://github.com/seuros/capistrano-sidekiq)).  Integrated support has been removed.  Warning: Capistrano uses daemonization by default so if the Sidekiq process crashes, it will not restart automatically.
 
 ## Events
 
