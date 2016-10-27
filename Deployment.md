@@ -12,10 +12,6 @@ To safely shut down Sidekiq, you need to send it the USR1 signal as **early** as
 
 If any jobs are still running when the timeout is up, Sidekiq **will** push those jobs back to Redis so they can be rerun later.
 
-## Capistrano
-
-Use the `capistrano-sidekiq` gem ([github](https://github.com/seuros/capistrano-sidekiq)).  Integrated support has been removed.
-
 ## Heroku
 
 Using sidekiq with Heroku is simple, add a `Procfile` to your Rails app to start a sidekiq worker process:
@@ -36,6 +32,10 @@ See [this page](http://devcenter.heroku.com/articles/procfile) for more details 
 I strongly recommend people not to use the `-d` flag but instead use a process supervisor like `systemd` or `upstart` to manage Sidekiq (or any other server daemon).  This ensures Sidekiq will immediately restart if it crashes for some reason.
 
 Here's an example [Upstart config](https://github.com/mperham/sidekiq/tree/master/examples/upstart) used to manage Sidekiq instances.  These files go in `/etc/init` and will automatically startup Sidekiq when the machine is booted.  The Sidekiq process group can be very simply managed with `[start | stop | restart] workers`.
+
+## Capistrano
+
+Use the `capistrano-sidekiq` gem ([github](https://github.com/seuros/capistrano-sidekiq)).  Integrated support has been removed.  Warning: Capistrano uses daemonization by default so if the process crashes, it will not restart automatically.
 
 ## Events
 
