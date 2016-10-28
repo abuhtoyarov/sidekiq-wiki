@@ -77,4 +77,8 @@ Sidekiq Pro is sold as is, no change to terms.  Sidekiq Enterprise customers pur
 
 ## Can I pay via invoice and purchase order?
 
-The base $1950/yr price for Sidekiq Enterprise is only available for credit card purchase.  If you want the more traditional purchase order with Net 30 payment terms, you must purchase 500 threads or more ($3900/yr and up).
+Sidekiq Pro is credit card only, no exceptions.
+
+The base price for Sidekiq Enterprise is credit card only.  Only exception is for legacy invoice customers who remain in good standing by paying within the NET15 terms.
+
+Customers who purchase 500 threads or more ($3900/yr+) can pay via invoice and get NET30 payment terms.
