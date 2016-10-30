@@ -21,7 +21,7 @@ You can create a new random key in `irb` like so:
 
 ```ruby
 require 'openssl'
-File.open("/var/crypto/secret.1.key", "w") { |file| file.write(OpenSSL::Cipher.new("aes-256-gcm").random_key) }
+File.open("/var/crypto/secret.1.key", "w:ASCII-8BIT") { |file| file.write(OpenSSL::Cipher.new("aes-256-gcm").random_key) }
 ```
 
 ## Configure your Private Workers
