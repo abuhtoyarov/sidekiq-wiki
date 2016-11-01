@@ -24,6 +24,8 @@ Every organization running Sidekiq Enterprise on its own servers must have a lic
 
 If you wish to expand your Sidekiq Enterprise thread count beyond your current license, email [support&#64;contribsys.com](mailto:support&#64;contribsys.com) so we can update your account and let you know how we will bill you.
 
+A site license (unlimited usage for your organization) for Sidekiq Enterprise is available for $6,000/mo.  Please email [support&#64;contribsys.com](mailto:support&#64;contribsys.com) to purchase.
+
 ### What happens if my subscription lapses?
 
 You must have an active subscription to run Sidekiq Pro or Enterprise.  After a one week grace period, you'll lose access to the gem server and priority support.  You won't get any more updates or bug fixes and 'bundle install' won't work anymore.
