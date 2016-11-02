@@ -1,6 +1,6 @@
 Sidekiq Enterprise 1.2.0+ has the ability to start and manage multiple Sidekiq worker processes, a la Unicorn or Puma.  With multi-process mode, you get several advantages:
 
-1. significant memory savings by sharing memory between processes
+1. modest memory savings by sharing memory between processes
 2. running multiple processes on a single Heroku dyno, allowing you to minimize your dyno costs
 3. easy to create a single service in Upstart or Systemd which scales to all machine cores
 4. automated memory monitoring and restart for bloated child processes
