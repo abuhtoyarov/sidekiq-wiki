@@ -38,6 +38,7 @@ A number of 3rd party gems provide additional Sidekiq functionality.  Please not
 * [**Sidekiq Monitor**](https://github.com/socialpandas/sidekiq_monitor): Advanced monitoring for Sidekiq that lets you filter, search, and sort jobs by many attributes, view error backtraces, set job completion metadata, and more.
 * [**Sidekiq Spy**](https://github.com/tiredpixel/sidekiq-spy): Sidekiq monitoring in the console. A bit like Sidekiq::Web. But without the web.
 * [**Sidekiq Monitor Stats**](https://github.com/harvesthq/sidekiq-monitor-stats): Add a json endpoint with useful metrics for monitor scripts. Here are [some sensu scripts](https://github.com/sensu/sensu-community-plugins/tree/master/plugins/sidekiq) to consume this api and raise warnings when Sidekiq is having problems and track useful metrics.
+* [**Attentive Sidekiq**](https://github.com/twonegatives/attentive_sidekiq): A Sidekiq extension for monitoring/logging lost jobs (the ones started but not finished and disappeared from redis).
 
 ### Prioritization
 * [**Sidekiq Priority**](https://github.com/socialpandas/sidekiq-priority): Prioritize Sidekiq jobs within queues.
@@ -82,7 +83,6 @@ A number of 3rd party gems provide additional Sidekiq functionality.  Please not
 * [**Sidekiq Remove Scheduled**](https://github.com/rohitjangid/sidekiq_remove_scheduled): Remove scheduled jobs easily
 * [**sidekiq-retries**](https://github.com/govdelivery/sidekiq-retries): a Retry middleware with more flexible retry handling.
 * [**sidekiq-enqueuer**](https://github.com/richfisher/sidekiq-enqueuer): A Sidekiq Web extension to enqueue/schedule jobs with custom perform params in Web UI. Support both Sidekiq::Worker and ActiveJob.
-
 
 [**Add yours here!**](https://github.com/mperham/sidekiq/wiki/Related-Projects/_edit)
 
