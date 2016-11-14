@@ -114,7 +114,7 @@ You have two options:
 
 1. Use a 3rd-party plugin to track the status of a given job; see the [[Related Projects]] page. If you want to surface the status of a job in your app's UI, have your page poll the server every few seconds, and then leverage the functionality of one of these plugins to send the status back via JSON.
  
-2. [Sidekiq Pro](http://sidekiq.org/pro)'s [[Batches]] feature can fire a callback in your code when one or more jobs has completed.  See [[Notifications]] for examples.
+2. [Sidekiq Pro](http://sidekiq.org/pro)'s [[Batches]] feature can fire a callback in your code when one or more jobs has completed.
 
 ## What happens to long-running jobs when Sidekiq restarts?
 
