@@ -173,20 +173,6 @@ require 'sidekiq/web'
 run Rack::URLMap.new('/' => Sinatra::Application, '/sidekiq' => Sidekiq::Web)
 ```
 
-Or if you want to use Sidekiq::Web with Rakefiles:
-
-```ruby
-task :monitor do
-  # optional: Process.daemon (and take care of Process.pid to kill process later on)
-  require 'sidekiq/web'
-  app = Sidekiq::Web
-  app.set :environment, :production
-  app.set :bind, '0.0.0.0'
-  app.set :port, 9494
-  app.run!
-end
-```
-
 ### Rack session and protection against web attacks
 
 Note that Sidekiq::Web requires a valid Rack session to work.  If you see a `Forbidden` error when clicking a button in the Web UI, it's because the Rack session is not configured correctly.  Sidekiq cannot configure a session for you.  If you do not know how to set up a valid session in your system, your best option is to search StackOverflow or post a question there with the code you are using to run the Web UI.
