@@ -75,8 +75,8 @@ example where I'm selecting all jobs of a certain type
 and deleting them from the scheduled queue.
 
 ```ruby
-r = Sidekiq::ScheduledSet.new
-jobs = r.select {|retri| retri.klass == 'SomeWorker' }
+ss = Sidekiq::ScheduledSet.new
+jobs = ss.select {|retri| retri.klass == 'SomeWorker' }
 jobs.each(&:delete)
 ```
 
