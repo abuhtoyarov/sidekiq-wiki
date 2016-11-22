@@ -63,6 +63,4 @@ This is the newest algorithm and attempts to solve all the existing drawbacks.  
 
 #### Cons
 
-* New, unproven - introduced in Sidekiq Pro 3.4.
-
-Good choice for anyone brave.  Will replace reliable_fetch in Sidekiq Pro 4.0.
+* Young - introduced in Sidekiq Pro 3.4, will replace reliable_fetch in Sidekiq Pro 4.0.
