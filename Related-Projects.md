@@ -61,6 +61,7 @@ A number of 3rd party gems provide additional Sidekiq functionality.  Please not
 * [**Sidekiq Cron**](https://github.com/ondrejbartas/sidekiq-cron): Schedule recurring jobs for sidekiq workers using cron notation.
 * [**Sidekiq Scheduler**](https://github.com/Moove-it/sidekiq-scheduler)
 * [**Sidekiq TIP**](https://github.com/zzet/sidekiq-tip): Perform sidekiq worker in allowed time interval 
+* [**Sidecloq**](https://github.com/mattyr/sidecloq): Recurring / Periodic / Scheduled / Cron job extension for Sidekiq
 
 ### Ruby
 * [**Rubykiq**](https://github.com/karlfreeman/rubykiq): Sidekiq agnostic enqueuing using Redis.
