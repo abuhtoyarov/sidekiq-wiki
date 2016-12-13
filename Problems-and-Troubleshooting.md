@@ -268,15 +268,17 @@ This is an excellent blog post about [using GDB with Ruby](http://blog.newrelic.
 
 to clean up lingering processes, modify this as necessary to connect to your Redis. After 60 seconds, lingering processes should disappear from the Busy page.
 
-    require 'redis'
-    r = Redis.new(url: "redis://localhost:6379/0")
-    # uncomment if you need a namespace
-    #require 'redis-namespace'
-    #r = Redis::Namespace.new("foo", redis: r)
-    r.smembers("processes").each do |pro|
-      r.expire(pro, 60)
-      r.expire("#{pro}:workers", 60)
-    end
+```ruby
+require 'redis'
+r = Redis.new(url: "redis://localhost:6379/0")
+# uncomment if you need a namespace
+#require 'redis-namespace'
+#r = Redis::Namespace.new("foo", redis: r)
+r.smembers("processes").each do |pro|
+  r.expire(pro, 60)
+  r.expire("#{pro}:workers", 60)
+end
+```
 
 ## No leak issues please
 
