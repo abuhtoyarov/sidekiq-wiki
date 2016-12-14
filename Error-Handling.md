@@ -105,7 +105,7 @@ After retrying so many times, Sidekiq will call the `sidekiq_retries_exhausted` 
 class FailingWorker
   include Sidekiq::Worker
 
-  sidekiq_retries_exhausted do |msg|
+  sidekiq_retries_exhausted do |msg, e|
     Sidekiq.logger.warn "Failed #{msg['class']} with #{msg['args']}: #{msg['error_message']}"
   end
   
@@ -118,7 +118,7 @@ end
 The exhausted block executes outside of the ActiveRecord middleware so there is an edge case where you can run out of connections if you use AR in the block.  Use `with_connection` to ensure this doesn't happen:
 
 ```ruby
-sidekiq_retries_exhausted do |msg|
+sidekiq_retries_exhausted do |msg, e|
   SomeModel.connection_pool.with_connection do |conn|
     SomeModel.find(some_id)
   end
