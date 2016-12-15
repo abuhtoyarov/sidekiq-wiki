@@ -73,7 +73,7 @@ class DeviseBackgrounder
     @method, @record, @opts = method, record, opts
   end
   
-  def deliver
+  def deliver_later
     # You need to hardcode the class of the Devise mailer that you
     # actually want to use. The default is Devise::Mailer.
     Devise::Mailer.delay.send(@method, @record, @opts)
@@ -106,7 +106,7 @@ class DeviseBackgrounder
     @method, @record, @token, @opts = method, record, token, opts
   end
  
-  def deliver
+  def deliver_later
     # You need to hardcode the class of the Devise mailer that you
     # actually want to use. The default is Devise::Mailer.
     Devise::Mailer.delay.send(@method, @record, @token, @opts)
@@ -115,6 +115,13 @@ class DeviseBackgrounder
 end
 ```
 
+Be sure to autoload the lib folder in your app
+```ruby
+# config/application.rb
+  # ..
+  config.autoload_paths += %W(#{config.root}/lib)
+  # ..
+```
 That's it! Boot your app, and devise will send mail in the background. I had some trouble with my tests where the DeviseBackgrounder would choke on mocks, so I also added this line to my `spec_helper.rb`.
 
 ```ruby
