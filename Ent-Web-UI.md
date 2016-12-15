@@ -1,4 +1,4 @@
-Sidekiq Enterprise 1.5.0+ allow for user-defined authorization within the Web UI.  This allows you to define rules for whether a given request is allowed to proceed or not.
+Sidekiq Enterprise 1.5.0+ allows for user-defined authorization within the Web UI; you can define rules for whether a given request is allowed to proceed or not.
 
 ## Authorization
 
