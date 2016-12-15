@@ -13,6 +13,8 @@ Sidekiq::Web.authorization do |env,method,path|
   # path == env['PATH_INFO']
 
   user = nil # you'll need to define how you get access to the current user
+
+  # non-admins only allowed read-only GET operations
   method == 'GET' || user.admin?
 end
 ...
