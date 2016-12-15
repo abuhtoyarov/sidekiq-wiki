@@ -51,6 +51,7 @@ Read for more info:
 * [Historical Metrics](wiki/Ent-Historical-Metrics)
 * [Multi-Process](wiki/Ent-Multi-Process)
 * [Encryption](wiki/Ent-Encryption)
+* [Web UI Authorization](wiki/Ent-Web-UI)
 
 ## Commercial Aspects
 
