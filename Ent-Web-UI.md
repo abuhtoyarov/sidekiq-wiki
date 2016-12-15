@@ -1,0 +1,21 @@
+Sidekiq Enterprise 1.5.0+ allow for user-defined authorization within the Web UI.  This allows you to define rules for whether a given request is allowed to proceed or not.
+
+## Authorization
+
+You define custom authorization logic at the top of your `config/routes.rb`, like so:
+
+```ruby
+require 'sidekiq-ent/web'
+
+Sidekiq::Web.authorization do |env,method,path|
+  # env == the Rack env for this request
+  # method == 'GET', 'POST', 'DELETE', etc
+  # path == env['PATH_INFO']
+
+  user = nil # you'll need to define how you get access to the current user
+  method == 'GET' || user.admin?
+end
+...
+```
+
+Your authentication library will determine how you get access to the current user.  If you use a popular authentication library like Devise, Warden, Sorcery, etc, feel free to update this wiki page with how you access the current user.
