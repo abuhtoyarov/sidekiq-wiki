@@ -2,20 +2,20 @@ Follow these rules to improve your Sidekiq experience:
 
 ## 1. Make your job parameters small and simple
 
-Sidekiq persists the arguments to `perform_later` to Redis.  I see a lot of people do this:
+Sidekiq persists the arguments to `perform_async` to Redis.  I see a lot of people do this:
 
 ```ruby
 quote = Quote.find(quote_id)
-SomeWorker.perform_later(quote)
+SomeWorker.perform_async(quote)
 ```
 
 What you are doing here is serializing the entire Quote object to Redis.  What if your queue backs up and that quote object changes in the meantime?  **Don't save state to Sidekiq, save simple identifiers**.  Look up the objects once you actually need them in your perform method.
 
 ```ruby
-SomeWorker.perform_later(quote_id)
+SomeWorker.perform_async(quote_id)
 ```
 
-The arguments you pass to `perform_later` **must** be composed of simple JSON datatypes: string, integer, float, boolean, null, array and hash.  The Sidekiq client API uses `JSON.dump` to send the data to Redis.  The Sidekiq server pulls that JSON data from Redis and uses `JSON.load` to convert the data back into Ruby types to pass to your perform method.  Don't pass symbols, named parameters or complex Ruby objects (like Date or Time!) as those will not survive the dump/load round trip correctly.
+The arguments you pass to `perform_async` **must** be composed of simple JSON datatypes: string, integer, float, boolean, null, array and hash.  The Sidekiq client API uses `JSON.dump` to send the data to Redis.  The Sidekiq server pulls that JSON data from Redis and uses `JSON.load` to convert the data back into Ruby types to pass to your perform method.  Don't pass symbols, named parameters or complex Ruby objects (like Date or Time!) as those will not survive the dump/load round trip correctly.
 
 ## 2. Make your job idempotent and transactional
 
@@ -39,4 +39,4 @@ You can use a [connection pool](https://github.com/mperham/sidekiq/wiki/Advanced
 
 Sidekiq will not provide features which hack around a lack of concurrency in your jobs.
 
-Previous: [[The Basics]] Next: [[Using Redis]]
+Next: [[Error Handling]]
