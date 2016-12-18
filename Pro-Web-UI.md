@@ -18,6 +18,9 @@ Sidekiq Pro allows you to filter the jobs in the Dead, Retry and Scheduled queue
 
 Type any substring that can be found in the job data: the worker class, a snippet of the arguments, etc.
 
+Note that some aspects of the Web UI, such as the retry, scheduled and dead sets are sorted sets and can be scanned. See [Redis SCAN Notes](https://redis.io/commands/scan). 
+ 
+
 ## Sharding
 
 Sidekiq Pro can monitor multiple Sidekiq shards in a single web process.  You must create a different connection pool for each shard and mount a different copy of the Web UI for each shard:
