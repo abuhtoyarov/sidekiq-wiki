@@ -27,11 +27,13 @@ a USR1 signal so restarting Sidekiq gracefully when running long running jobs is
 
 See [this page](http://devcenter.heroku.com/articles/procfile) for more details about Procfiles, Foreman and Heroku.
 
-## Daemonization
+## Running your own Process
 
-I strongly recommend people not to use the `-d` flag but instead use a process supervisor like `systemd` or `upstart` to manage Sidekiq (or any other server daemon).  This ensures Sidekiq will immediately restart if it crashes for some reason.
+If you want to run Sidekiq on your own server, use Upstart or Systemd to start Sidekiq as a system service.  This will ensure the process is restarted if Sidekiq crashes.
 
 Here's an example [Upstart config](https://github.com/mperham/sidekiq/tree/master/examples/upstart) used to manage Sidekiq instances.  These files go in `/etc/init` and will automatically startup Sidekiq when the machine is booted.  The Sidekiq process group can be very simply managed with `[start | stop | restart] workers`.
+
+Here's an example [systemd unit file](https://github.com/mperham/sidekiq/tree/master/examples/systemd).
 
 ## Capistrano
 
