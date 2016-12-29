@@ -30,6 +30,7 @@ Some gems can be troublesome:
 * libxml-ruby (see [#1174](../issues/1174))
 * aws-sdk (use [AWS.eager_autoload!](http://docs.aws.amazon.com/sdkforruby/api/Aws.html#eager_autoload%21-class_method) during initialization)
 * sidekiq-statistic - has a [major memory leak](https://github.com/davydovanton/sidekiq-statistic/issues/73)
+* mail (use `Mail.eager_autoload!` per https://github.com/mikel/mail/issues/912)
 
 ## Writing thread-safe code
 
