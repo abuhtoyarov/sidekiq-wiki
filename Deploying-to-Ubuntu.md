@@ -28,7 +28,7 @@ Now that we have Sidekiq set up and running as a system service, we'll create so
 namespace :sidekiq do
   task :quiet do
     on roles(:app) do
-      puts capture("pgrep -f 'workers' | xargs kill -USR1") 
+      puts capture("pgrep -f 'sidekiq' | xargs kill -USR1") 
     end
   end
   task :restart do
