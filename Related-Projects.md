@@ -9,6 +9,9 @@ A number of 3rd party gems provide additional Sidekiq functionality.  Please not
 ### Benchmark
 * [**Sidekiq Benchmark**](https://github.com/kosmatov/sidekiq-benchmark): Adds benchmarking methods to Sidekiq workers, keeps metrics and adds tab to Web UI to let you browse them
 
+### Bulk
+* [**Sidekiq Bulk**](https://github.com/aprescott/sidekiq-bulk): Bulk enqueue for sidekiq jobs
+
 ### Capistrano & Deployment
 * [**Sidekiq Capistrano**](https://github.com/seuros/capistrano-sidekiq): Sidekiq integration for Capistrano
 
@@ -79,9 +82,6 @@ A number of 3rd party gems provide additional Sidekiq functionality.  Please not
 * [**Sidekiq Enterprise**](https://github.com/mperham/sidekiq/wiki/Ent-Unique-Jobs)
 * [**Sidekiq Middleware**](https://github.com/krasnoukhov/sidekiq-middleware): Unique jobs for Sidekiq
 * [**Sidekiq Unique Jobs**](https://github.com/mhenrixon/sidekiq-unique-jobs): Unique jobs for Sidekiq
-
-### Bulk
-* [**Sidekiq Bulk**](https://github.com/aprescott/sidekiq-bulk): Bulk enqueue for sidekiq jobs
 
 ### Misc
 * [**Sidekiq Remove Scheduled**](https://github.com/rohitjangid/sidekiq_remove_scheduled): Remove scheduled jobs easily
