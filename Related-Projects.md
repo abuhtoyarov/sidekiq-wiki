@@ -80,6 +80,9 @@ A number of 3rd party gems provide additional Sidekiq functionality.  Please not
 * [**Sidekiq Middleware**](https://github.com/krasnoukhov/sidekiq-middleware): Unique jobs for Sidekiq
 * [**Sidekiq Unique Jobs**](https://github.com/mhenrixon/sidekiq-unique-jobs): Unique jobs for Sidekiq
 
+### Bulk
+* [**Sidekiq Bulk**](https://github.com/aprescott/sidekiq-bulk): Bulk enqueue for sidekiq jobs
+
 ### Misc
 * [**Sidekiq Remove Scheduled**](https://github.com/rohitjangid/sidekiq_remove_scheduled): Remove scheduled jobs easily
 * [**sidekiq-retries**](https://github.com/govdelivery/sidekiq-retries): a Retry middleware with more flexible retry handling.
