@@ -127,7 +127,7 @@ end
 
 ## Process Crashes
 
-If the Sidekiq process segfaults or crashes the Ruby VM, any jobs that were being processed are lost.  [Sidekiq Pro](http://sidekiq.org/pro) offers a [reliable queueing](Reliability) feature which does not lose those jobs.
+If the Sidekiq process segfaults or crashes the Ruby VM, any jobs that were being processed are lost.  [Sidekiq Pro](http://sidekiq.org/products/pro) offers a [reliable queueing](Reliability) feature which does not lose those jobs.
 
 ## No More Bike Shedding
 
