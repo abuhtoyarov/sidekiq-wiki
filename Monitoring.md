@@ -166,6 +166,9 @@ require 'sidekiq/web'
 run Sidekiq::Web
 ```
 
+One click standalone app deploy on Heroku: [![Heroku Deploy](https://www.herokucdn.com/deploy/button.svg)](https://heroku.com/deploy?template=https://github.com/honeypotio/sidekiq_dashboard)
+
+
 You can mount sidekiq to existing Rack application as well:
 
 ```ruby
