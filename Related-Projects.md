@@ -61,7 +61,7 @@ A number of 3rd party gems provide additional Sidekiq functionality.  Please not
 * [**Sidekiq::Throttled**](https://github.com/sensortower/sidekiq-throttled): Concurrency and threshold throttling.
 
 ### Recurring jobs
-* [**Sidetiq**](https://github.com/tobiassvn/sidetiq): Sidetiq provides a simple API for defining recurring workers for Sidekiq.
+* [**Sidetiq**](https://github.com/tobiassvn/sidetiq): Sidetiq provides a simple API for defining recurring workers for Sidekiq. (No longer maintained)
 * [**Sidekiq Cron**](https://github.com/ondrejbartas/sidekiq-cron): Schedule recurring jobs for sidekiq workers using cron notation.
 * [**Sidekiq Scheduler**](https://github.com/Moove-it/sidekiq-scheduler)
 * [**Sidekiq TIP**](https://github.com/zzet/sidekiq-tip): Perform sidekiq worker in allowed time interval 
