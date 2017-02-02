@@ -1,6 +1,4 @@
-**This feature is only available in Sidekiq Pro**
-
-Sidekiq will send runtime metrics to Statsd for distribution to Graphite, Librato Metrics, etc.  Just add it to the server middleware like so:
+Sidekiq Pro can send runtime metrics to Statsd for distribution to Graphite, Librato Metrics, etc.  Create a statsd client and hand it to the server middleware in your initializer, like so:
 
 ```ruby
 METRICS = Statsd.new(statsd_host, 8125)
