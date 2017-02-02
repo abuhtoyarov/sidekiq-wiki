@@ -35,8 +35,8 @@ Read for more info:
 * [[Reliability]]
   - [Server-side](wiki/Pro-Reliability-Server)
   - [Client-side](wiki/Pro-Reliability-Client)
-* [[Metrics]]
-* [[Expiring Jobs]]
+* [Metrics](wiki/Pro-Metrics)
+* [Expiring Jobs](wiki/Pro-Expiring-Jobs)
 * [Web UI extensions](wiki/Pro-Web-UI)
 * [API extensions](wiki/Pro-API)
 
