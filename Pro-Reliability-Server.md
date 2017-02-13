@@ -5,15 +5,32 @@ To handle those edge cases, the job must remain in Redis while Sidekiq executes 
 ```ruby
 Sidekiq.configure_server do |config|
   # uncomment one!
+  # config.super_fetch!
   # config.reliable_fetch!
   # config.timed_fetch!
-  # config.super_fetch!
 end
 ```
 
+## super_fetch
+
+This is the newest algorithm and attempts to solve all the existing drawbacks.  It stores jobs within a private queue.  If the process dies, its private queues are cleaned up with lingering jobs pushed back to the public queues for re-execution.
+
+#### Pros
+
+* No special configuration required
+* Works in every deployment environment, containers or not
+* Handles "poison pills" gracefully
+* Works well with autoscaling
+* Uses O(1) operations
+* Jobs can take any amount of time
+
+#### Cons
+
+* Young - introduced in Sidekiq Pro 3.4, will replace reliable_fetch in Sidekiq Pro 4.0.
+
 ## reliable_fetch
 
-This is the algorithm that Sidekiq Pro has provided from Day 1.  It uses the `rpoplpush` command and stores jobs within a private queue for each process while executing.
+[Deprecated](https://github.com/mperham/sidekiq/blob/master/Pro-Changes.md#341) in Sidekiq Pro 3.4.1. This is the algorithm that Sidekiq Pro has provided from Day 1.  It uses the `rpoplpush` command and stores jobs within a private queue for each process while executing.
 
 #### Pros
 
@@ -47,20 +64,3 @@ This is a new algorithm introduced in Sidekiq Pro v3.1.  It stores jobs within a
 * All jobs must finish within the global job timeout or they can be re-executed
 
 Good choice for anyone processing less than 50M jobs/day or wanting to use containers.  Jobs which crash the Ruby VM, "poison pills", are not retried until the timeout is up (default of one hour) so they can't crash Sidekiq non-stop, only once per hour.
-
-## super_fetch
-
-This is the newest algorithm and attempts to solve all the existing drawbacks.  It stores jobs within a private queue.  If the process dies, its private queues are cleaned up with lingering jobs pushed back to the public queues for re-execution.
-
-#### Pros
-
-* No special configuration required
-* Works in every deployment environment, containers or not
-* Handles "poison pills" gracefully
-* Works well with autoscaling
-* Uses O(1) operations
-* Jobs can take any amount of time
-
-#### Cons
-
-* Young - introduced in Sidekiq Pro 3.4, will replace reliable_fetch in Sidekiq Pro 4.0.
