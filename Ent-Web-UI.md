@@ -7,7 +7,7 @@ You define custom authorization logic at the top of your `config/routes.rb`, lik
 ```ruby
 require 'sidekiq-ent/web'
 
-Sidekiq::Web.authorization do |env,method,path|
+Sidekiq::Web.authorize do |env,method,path|
   # env == the Rack env for this request
   # method == 'GET', 'POST', 'DELETE', etc
   # path == env['PATH_INFO']
