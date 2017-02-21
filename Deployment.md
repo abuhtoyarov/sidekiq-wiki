@@ -12,6 +12,28 @@ To safely shut down Sidekiq, you need to send it the USR1 signal as **early** as
 
 If any jobs are still running when the timeout is up, Sidekiq **will** push those jobs back to Redis so they can be rerun later.
 
+## Nanobox
+
+To use sidekiq with [Nanobox](https://nanobox.io/), add a `boxfile.yml` to your Rails app with the Ruby engine specified. Add a web and a worker with start commands for sidekiq. Also include a Redis data component.
+
+```yaml
+run.config:
+  engine: ruby
+  
+web:
+  start: bundle exec puma ...
+
+worker:
+  start: bundle exec sidekiq ...
+
+data.redis:
+  image: nanobox/redis:3.0
+```
+
+To connect to Redis, use the `DATA_REDIS_HOST` environment variable in your connection config.
+
+See [this page](https://docs.nanobox.io/boxfile/) for more details about the `boxfile.yml` and Nanobox.
+
 ## Heroku
 
 Using sidekiq with Heroku is simple, add a `Procfile` to your Rails app to start a sidekiq worker process:
