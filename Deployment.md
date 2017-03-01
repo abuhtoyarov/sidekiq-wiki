@@ -23,7 +23,7 @@ To connect to your Redis addon, you'll need to tell Sidekiq which environment va
 `heroku config:set REDIS_PROVIDER=REDISTOGO_URL` env variable for it to work.
 
 Keep in mind that Heroku puts a hard limit of 10 seconds on a process restart.  You cannot send
-the USR1 signal but you can use `Sidekiq::Processes.new.each {|pro| pro.quiet! }` in a pre-deploy Rakefile task.  Sidekiq will push any unfinished jobs back to Redis; make sure your jobs are [idempotent](Best-Practices) so it can restart them when the process starts back up.
+the USR1 signal but you can use `Sidekiq::ProcessSet.new.each(&:quiet!)` in a pre-deploy Rakefile task.  Sidekiq will push any unfinished jobs back to Redis; make sure your jobs are [idempotent](Best-Practices) so it can restart them when the process starts back up.
 
 See [this page](http://devcenter.heroku.com/articles/procfile) for more details about Procfiles, Foreman and Heroku.
 
