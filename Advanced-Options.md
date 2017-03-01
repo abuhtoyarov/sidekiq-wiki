@@ -154,8 +154,6 @@ As of Rails 3.2, `ActiveRecord`'s initialization code will _prefer_ a `DATABASE_
 
 ```ruby
 Sidekiq.configure_server do |config|
-  config.redis = { url: 'redis://redis.example.com:7372/12', namespace: 'mynamespace' }
-
   database_url = ENV['DATABASE_URL']
   if database_url
     ENV['DATABASE_URL'] = "#{database_url}?pool=25"
@@ -168,14 +166,6 @@ end
 ```
 
 When we detect a `DATABASE_URL` environment variable we tack the new pool size onto it (this __only__ affects the current process's environment variable). Then we force `ActiveRecord::Base` to re-establish a new connection with the database using the new pool size.
-
-##### Rails 3.1 and older
-
-If you're running an older (before 3.2) version of Rails you'll need to _hack_ your `DATABASE_URL` environment variable so that the pool size is properly set when Heroku generates the new `database.yml` file:
-
-```bash
-heroku config -s | awk '/^DATABASE_URL=/{print $0 "?pool=25"}' | xargs heroku config:add
-```
 
 ## Connection Pooling
 
