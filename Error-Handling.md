@@ -125,6 +125,8 @@ sidekiq_retries_exhausted do |msg, e|
 end
 ```
 
+This edge case is fixed in Sidekiq 5.0.
+
 ## Process Crashes
 
 If the Sidekiq process segfaults or crashes the Ruby VM, any jobs that were being processed are lost.  [Sidekiq Pro](http://sidekiq.org/products/pro) offers a [reliable queueing](Reliability) feature which does not lose those jobs.
