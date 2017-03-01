@@ -203,4 +203,4 @@ s.failed # => { "2012-12-03" => 10, "2012-12-02" => 24, "2012-12-01" => 4 }
 s.processed # => { "2012-12-03" => 124, "2012-12-02" => 345, "2012-12-01" => 355 }
 ```
 
-Previous: [[Internals]] Next: [[Middleware]]
+Previous: [[Monitoring]] Next: [[Middleware]]
