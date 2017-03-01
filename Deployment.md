@@ -35,7 +35,7 @@ Here's an example [Upstart config](https://github.com/mperham/sidekiq/tree/maste
 
 Here's an example [systemd unit file](https://github.com/mperham/sidekiq/tree/master/examples/systemd).
 
-Sidekiq Enterprise's `sidekiqswarm` binary makes it trivial to start N Sidekiq processes with a single Upstart/Systemd service.
+Sidekiq Enterprise's `sidekiqswarm` binary makes it trivial to start N Sidekiq processes with a single Upstart/Systemd service.  Take a look at [Foreman](https://github.com/ddollar/foreman) for a useful tool to automate your application processes in development and production. 
 
 ## Capistrano
 
