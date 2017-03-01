@@ -13,7 +13,6 @@ Read for more info:
 * [[Active Job]]
 * [[Deployment]]
 * [[Monitoring]]
-* [[Internals]]
 * [[API]]
 * [[Middleware]]
 * [[Resque Compatibility]]
