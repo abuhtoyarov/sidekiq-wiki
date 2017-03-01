@@ -35,6 +35,8 @@ Here's an example [Upstart config](https://github.com/mperham/sidekiq/tree/maste
 
 Here's an example [systemd unit file](https://github.com/mperham/sidekiq/tree/master/examples/systemd).
 
+Sidekiq Enterprise's `sidekiqswarm` binary makes it trivial to start N Sidekiq processes with a single Upstart/Systemd service.
+
 ## Capistrano
 
 Use the `capistrano-sidekiq` gem ([github](https://github.com/seuros/capistrano-sidekiq)).  Integrated support has been removed.  Warning: Capistrano uses daemonization by default so if the Sidekiq process crashes, it will not restart automatically.
