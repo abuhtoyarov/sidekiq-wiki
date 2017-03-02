@@ -6,7 +6,7 @@ require 'sidekiq/api'
 
 The Web UI uses the API exclusively - **anything you can do in the UI can be scripted with the API**.
 
-> **WARNING** the API exposes some operations which are **not** scalable and should not be used in an automated fashion or in bulk as part of your application functionality.  You should not be scanning through queues and deleting jobs unless something has gone wrong and you need to repair data manually.
+> **WARNING** the API exposes some operations which are **not** scalable and should not be used in an automated fashion or in bulk as part of your application functionality.  You should not be scanning through queues/sets and deleting jobs unless something has gone wrong and you need to repair data manually.
 
 ## Queue
 
@@ -74,7 +74,7 @@ ss.clear
 Allows enumeration of scheduled jobs within Sidekiq.
 Based on this, you can search/filter for jobs.  Here's an
 example where I'm selecting all jobs of a certain type
-and deleting them from the scheduled queue.
+and deleting them from the scheduled queue (**inefficient**).
 
 ```ruby
 ss = Sidekiq::ScheduledSet.new
@@ -95,7 +95,7 @@ rs.clear
 Allows enumeration of retries within Sidekiq.
 Based on this, you can search/filter for jobs.  Here's an
 example where I'm selecting all jobs of a certain type
-and deleting them from the retry queue.
+and deleting them from the retry queue (**inefficient**).
 
 ```ruby
 query = Sidekiq::RetrySet.new
