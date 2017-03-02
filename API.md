@@ -6,6 +6,8 @@ require 'sidekiq/api'
 
 The Web UI uses the API exclusively - **anything you can do in the UI can be scripted with the API**.
 
+> **WARNING** the API exposes some operations which are **not** scalable and should not be used in an automated fashion or in bulk as part of your application functionality.  You should not be scanning through queues and deleting jobs unless something has gone wrong and you need to repair data manually.
+
 ## Queue
 
 Get all queues
