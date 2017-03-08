@@ -159,3 +159,7 @@ ActiveJob has its own Job ID which means nothing to Sidekiq.  In **Rails 5** and
 job = SomeJob.perform_later
 jid = job.provider_job_id
 ```
+
+## Commercial Features
+
+Many of Sidekiq Pro and Sidekiq Enterprise's features will break in unpredictable ways if you try to use ActiveJob with those features.  For instance, creating ActiveJobs within a Batch will work in the base case but fail if you use ActiveJob's retry mechanism in those jobs.  When in doubt, don't mix your use of AJ with Sidekiq's native APIs.
