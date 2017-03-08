@@ -66,7 +66,14 @@ You can also selectively retry depending on the exception type or exception argu
     # do what you wish with the exception here  
   end
 ```
- 
+
+**Warning**: by doing job retry through ActiveJob, you lose a lot of Sidekiq functionality:
+
+1. Web UI visibility (the Retries tab will be empty)
+2. You cannot iterate through retries with the `Sidekiq::RetrySet` API.
+3. Sidekiq's log will not contain any failures or backtraces.
+4. Errors will not be reported to Sidekiq's global error handlers
+5. Many advanced Sidekiq features (e.g. Batches) will not work with AJ retries.
 
 ## Action Mailer
 
