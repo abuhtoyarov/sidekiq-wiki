@@ -59,14 +59,6 @@ class ExampleJob < ActiveJob::Base
 end
 ```
 
-You can also selectively retry depending on the exception type or exception arguments:
-
-```ruby
-  rescue_from(ErrorLoadingSite) do |exception|
-    # do what you wish with the exception here  
-  end
-```
-
 **Warning**: by doing job retry through ActiveJob, you lose a lot of Sidekiq functionality:
 
 1. Web UI visibility (the Retries tab will be empty)
