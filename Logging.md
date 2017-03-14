@@ -73,6 +73,8 @@ require 'sidekiq/testing'
 Sidekiq::Logging.logger = nil
 ```
 
+If you're using `RSpec` and `Rails` make sure to require `'rspec/rails'` prior to requiring `'sidekiq/testing'`
+
 ## Default logger and verboseness
 
 Sidekiq defaults to using Ruby's standard library [`Logger`](http://www.ruby-doc.org/stdlib/libdoc/logger/rdoc/Logger.html). Log levels thus follow the [stdlib documentation](http://www.ruby-doc.org/stdlib/libdoc/logger/rdoc/Logger.html).
