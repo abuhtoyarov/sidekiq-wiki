@@ -92,4 +92,9 @@ The Web UI exposes a "Cron" tab with any registered jobs.  You can see an overvi
 
 ## Notes
 
-* The `perform` method for periodic workers must take **NO** parameters (or have default values for all parameters).
+* The `perform` method for periodic workers should take **NO** parameters, have default values for all parameters, or you can register a static set of arguments like this:
+
+```ruby
+mgr.register('0 * * * *', PostalEventBatchJob, 'args' => ["zero"])
+mgr.register('1 * * * *', PostalEventBatchJob, 'args' => ["one"])
+```
