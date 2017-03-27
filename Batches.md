@@ -217,4 +217,4 @@ end
 
 ## Complex Workflows
 
-Learn how Batches can enable some [complex workflows](https://github.com/mperham/sidekiq/wiki/Complex-Job-Workflows-with-Batches) and [really complex workflows](https://github.com/mperham/sidekiq/wiki/Complex-Job-Workflows-with-Batches).
+Learn how Batches can enable some [complex workflows](https://github.com/mperham/sidekiq/wiki/Complex-Job-Workflows-with-Batches) and [really complex workflows](https://github.com/mperham/sidekiq/wiki/Really-Complex-Workflows-with-Batches).
