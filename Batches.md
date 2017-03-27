@@ -214,3 +214,7 @@ Sidekiq.redis do |conn|
   end
 end
 ```
+
+## Complex Workflows
+
+Learn how Batches can enable some [complex and dynamic workflows](https://github.com/mperham/sidekiq/wiki/Complex-Job-Workflows-with-Batches).
