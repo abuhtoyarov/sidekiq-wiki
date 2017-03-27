@@ -60,8 +60,8 @@ status.data # a hash of data about the batch which can easily be converted to JS
 
 Sidekiq can notify you when a Batch is complete or successful with `batch.on(event, klass, options={})`:
 
-1. success - when all jobs in the batch have completed **successfully**.
 1. complete - when all jobs in the batch have run once, successful or not.
+1. success - when all jobs in the batch have completed **successfully**.
 
 ```ruby
 class SomeClass
@@ -80,7 +80,7 @@ batch.on(:complete, 'AnotherClass#method', 'uid' => current_user.id)
 
 Regarding success, if a job fails continually **it's possible the success event will never fire**.
 
-If you create a batch which has no jobs, the callbacks will never fire because no jobs were executed.  Your code should handle that empty case where necessary.
+Do not create a batch with no jobs as it will never fire callbacks or finish.  Your code should explicitly handle that empty case to avoid creating a Batch unnecessarily.
 
 ## Expiration
 
@@ -90,7 +90,7 @@ Normally batches complete quickly and are removed from Redis upon success.  Pend
 
 Say you have a batch `b` with three jobs, `j1`, `j2` and `j3`. Suppose `b` has a success callback. `j1` and `j2` complete successfully but `j3` fails for some reason. If you delete the job `j3` manually, then the batch callback will _never automatically complete_. (It is recommended that you allow jobs to [intelligently cancel themselves](FAQ#how-do-i-cancel-a-sidekiq-job).)
 
-In this case, the batch data will remain in Redis until it expires. The Web UI will show the batch as waiting on a job that has now been deleted.
+In this case, the batch data will remain in Redis until it expires. The Web UI will show the batch as waiting on a job that has now been deleted.  This is another reason to avoid directly deleting jobs -- cancellation does not suffer from this problem.
 
 ## Callback Details
 
