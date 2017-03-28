@@ -218,3 +218,8 @@ end
 ## Complex Workflows
 
 Learn how Batches can enable some [complex workflows](https://github.com/mperham/sidekiq/wiki/Complex-Job-Workflows-with-Batches) and [really complex workflows](https://github.com/mperham/sidekiq/wiki/Really-Complex-Workflows-with-Batches).
+
+## Notes
+
+- If you find that batches are stuck with Pending jobs, especially right around a deployment, verify you are gracefully restarting Sidekiq as designed: send TSTP as early as possible, TERM as late as possible, and never use `kill -9`.
+- You can dynamically add jobs to a Batch but **only** by another job within that batch (or child batch).  It is not safe to modify a Batch outside of the batch or within its callbacks.
