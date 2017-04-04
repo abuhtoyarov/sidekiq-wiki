@@ -20,13 +20,13 @@ Do not provide `-i` as sidekiqswarm will automatically generate it.
 
 You may not use the `-d`, `-L` or `-P` options.
 
-Use the COUNT and INDEX environment variables to control sidekiqswarm.
+Use the SIDEKIQ_COUNT and SIDEKIQ_INDEX environment variables to control sidekiqswarm.
 
-COUNT	Number of Sidekiq processes to start, defaults to number of cores
-INDEX	Starting index for Sidekiq Pro's reliable fetch, defaults to 0
+SIDEKIQ_COUNT	Number of Sidekiq processes to start, defaults to number of cores
+SIDEKIQ_INDEX	Starting index for Sidekiq Pro's reliable fetch, defaults to 0
 
 Example:
-COUNT=5 bundle exec sidekiqswarm -r ./myworker.rb
+SIDEKIQ_COUNT=5 bundle exec sidekiqswarm -r ./myworker.rb
 ```
 
 ## Running via init
@@ -37,7 +37,7 @@ Sidekiq has a [sample systemd unit file here](/mperham/sidekiq/blob/master/examp
 
 ```
 # if you want to override the default number of processes
-Environment=COUNT=2
+Environment=SIDEKIQ_COUNT=2
 ExecStart=/usr/local/bin/bundle exec sidekiqswarm -e production
 ```
 
@@ -47,7 +47,7 @@ Sidekiq has a [sample upstart conf file here](/mperham/sidekiq/blob/master/examp
 
 ```
 # if you want to override the default number of processes
-env COUNT=2
+env SIDEKIQ_COUNT=2
 
 exec bundle exec sidekiqswarm -e production
 ```
@@ -73,7 +73,7 @@ SIDEKIQ_PRELOAD= bin/sidekiqswarm ...
 
 ## Memory Monitoring
 
-The master process can watch all children and restart any that get above a certain memory usage.  Set the `MAXMEM_KB` environment variable with the maximum memory in kilobytes.  If a child goes over that limit, the master will detect it and do the following:
+The master process can watch all children and restart any that get above a certain memory usage.  Set the `SIDEKIQ_MAXMEM_KB` environment variable with the maximum memory in kilobytes.  If a child goes over that limit, the master will detect it and do the following:
 
 1. Send USR1
 2. Wait 60 seconds
@@ -81,7 +81,7 @@ The master process can watch all children and restart any that get above a certa
 4. Fork a new child
 
 ```
-$ MAXMEM_KB=30000 COUNT=1 bundle exec sidekiqswarm -r ./test.rb
+$ SIDEKIQ_MAXMEM_KB=30000 COUNT=1 bundle exec sidekiqswarm -r ./test.rb
 2016-03-02T21:12:08.802Z 18308 TID-8nnh4 INFO: Running in ruby 2.0.0p598 (2014-11-13) [x86_64-linux]
 2016-03-02T21:12:08.846Z 18308 TID-8nnh4 INFO: Starting processing, hit Ctrl-C to stop
 Process 18308 too large at 31184KB, stopping it...
