@@ -81,7 +81,7 @@ The master process can watch all children and restart any that get above a certa
 4. Fork a new child
 
 ```
-$ SIDEKIQ_MAXMEM_KB=30000 COUNT=1 bundle exec sidekiqswarm -r ./test.rb
+$ SIDEKIQ_MAXMEM_KB=30000 SIDEKIQ_COUNT=1 bundle exec sidekiqswarm -r ./test.rb
 2016-03-02T21:12:08.802Z 18308 TID-8nnh4 INFO: Running in ruby 2.0.0p598 (2014-11-13) [x86_64-linux]
 2016-03-02T21:12:08.846Z 18308 TID-8nnh4 INFO: Starting processing, hit Ctrl-C to stop
 Process 18308 too large at 31184KB, stopping it...
