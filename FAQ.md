@@ -98,7 +98,20 @@ If you are integrating two different systems, you might want to kick off a job w
 ```ruby
 require 'securerandom'
 redis = Redis.new(:url => 'redis://hostname:port/db')
-msg = { 'class' => 'MyWorker', 'args' => [1, 2, 3], 'jid' => SecureRandom.hex(12), 'retry' => true, 'enqueued_at' => Time.now.to_f }
+msg = {
+        "class" => 'ActiveJob::QueueAdapters::SidekiqAdapter::JobWrapper',
+        "wrapped" => 'MyWorker',
+        "queue" => 'namespace:queue:default',
+        "args" => [{
+          'job_class' => 'MyWorker',
+          'job_id' => SecureRandom.hex(),
+          'queue_name' => 'namespace:queue:default',
+          'arguments' => [1, 2, 3],
+          'locale'=>'en'}], 
+        'retry' => true,
+        'jid' => SecureRandom.hex(12),
+        'created_at' => Time.now.to_f,
+        'enqueued_at' => Time.now.to_f }
 redis.lpush("namespace:queue:default", JSON.dump(msg))
 ```
 
