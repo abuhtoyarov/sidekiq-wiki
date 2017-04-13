@@ -97,3 +97,39 @@ end
 ```
 
 In this manner, we can implement serial steps in the workflow, with the jobs in each step executing in parallel.
+
+## Tips
+
+Using the Batch API can be complex, these tips can help you avoid some of the more insideous gotchas:
+
+* Once a batch is created, you cannot edit it except to add more jobs to it.
+* Jobs can only be dynamically added to a Batch within another job in that Batch.
+
+Adding more jobs to the current batch:
+
+```ruby
+def perform(...)
+  if ...
+    # Sidekiq::Worker#batch is a method which gives you access 
+    # to the current batch for this job
+    batch.jobs do
+      AnotherWorker.perform_async(...)
+    end
+  end
+end
+```
+
+Once a step in a workflow is complete, it's idiomatic to reopen the parent batch within a callback and add another step to that workflow.
+
+```ruby
+def step1_done(status, options)
+  b = Sidekiq::Batch.new(status.parent_bid)
+  b.description = "Step 2"
+  b.on(:success, 'SomeClass#step2_done', options)
+  b.jobs do
+    MoreWork.perform_async(...)
+  end
+end
+```
+
+**Rule of thumb: jobs only open their own batch, callbacks only open their parent batch.**
