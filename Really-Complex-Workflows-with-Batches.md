@@ -119,7 +119,7 @@ def perform(...)
 end
 ```
 
-Once a step in a workflow is complete, it's idiomatic to reopen the parent batch within a callback and add another step to that workflow.
+Once a step in a workflow is complete, it's idiomatic to reopen the parent batch within a callback and add another step to that workflow.  This is how we get sequential execution ("don't execute this job until these 3 jobs are complete").
 
 ```ruby
 def step1_done(status, options)
