@@ -123,11 +123,16 @@ Once a step in a workflow is complete, it's idiomatic to reopen the parent batch
 
 ```ruby
 def step1_done(status, options)
-  b = Sidekiq::Batch.new(status.parent_bid)
-  b.description = "Step 2"
-  b.on(:success, 'SomeClass#step2_done', options)
-  b.jobs do
-    MoreWork.perform_async(...)
+  parent = Sidekiq::Batch.new(status.parent_bid)
+  parent.jobs do
+    # add a new child batch which represents all the jobs
+    # necessary for Step 2
+    b = Sidekiq::Batch.new
+    b.description = "Step 2"
+    b.on(:success, 'SomeClass#step2_done', options)
+    b.jobs do
+      MoreWork.perform_async(...)
+    end
   end
 end
 ```
