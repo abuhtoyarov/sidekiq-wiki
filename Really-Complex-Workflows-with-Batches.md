@@ -102,8 +102,8 @@ In this manner, we can implement serial steps in the workflow, with the jobs in 
 
 Using the Batch API can be complex, these tips can help you avoid some of the more insideous gotchas:
 
-* Once a batch is created, you cannot edit it except to add more jobs to it.
-* Jobs can only be dynamically added to a Batch within another job in that Batch.
+* Once a batch is created, you cannot edit it except to add more jobs to it.  Jobs can only be dynamically added to a Batch within another job in that Batch.
+* Callbacks should never, ever change the associated batch.  Notably you cannot add more jobs to the Batch once its callbacks are running.  Callbacks are fired when all jobs have executed, what does it mean to add more jobs now?
 
 Adding more jobs to the current batch:
 
@@ -119,14 +119,15 @@ def perform(...)
 end
 ```
 
-Once a step in a workflow is complete, it's idiomatic to reopen the parent batch within a callback and add another step to that workflow.  This is how we get sequential execution ("don't execute this job until these 3 jobs are complete").
+Once a step in a workflow is complete, it's idiomatic to reopen the **parent** batch within a callback and add another step to that workflow.  This is how we get sequential execution ("don't execute this job until these 3 jobs are complete").
 
 ```ruby
 def step1_done(status, options)
   parent = Sidekiq::Batch.new(status.parent_bid)
   parent.jobs do
     # add a new child batch which represents all the jobs
-    # necessary for Step 2
+    # necessary for Step 2, the batch picks up its parent 
+    # automatically since it is defined within the parent's `jobs`.
     b = Sidekiq::Batch.new
     b.description = "Step 2"
     b.on(:success, 'SomeClass#step2_done', options)
