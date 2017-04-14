@@ -26,11 +26,15 @@ This is the newest algorithm and attempts to solve all the existing drawbacks.  
 
 #### Cons
 
-* Young - introduced in Sidekiq Pro 3.4, will replace reliable_fetch in Sidekiq Pro 4.0.
+* None.
 
-## reliable_fetch
+## Older algorithms
 
-[Deprecated](https://github.com/mperham/sidekiq/blob/master/Pro-Changes.md#341) in Sidekiq Pro 3.4.1. This is the algorithm that Sidekiq Pro has provided from Day 1.  It uses the `rpoplpush` command and stores jobs within a private queue for each process while executing.
+These algorithms will be removed in Sidekiq Pro 4.0.
+
+### reliable_fetch
+
+This is the algorithm that Sidekiq Pro has provided from Day 1.  It uses the `rpoplpush` command and stores jobs within a private queue for each process while executing.
 
 #### Pros
 
@@ -45,11 +49,11 @@ This is the newest algorithm and attempts to solve all the existing drawbacks.  
 * Susceptible to "poison pill" jobs
 * Not easy to autoscale
 
-Good choice if you are running in the traditional manner on your own servers, virtual or physical.  Avoid if you are using containers or a PaaS like Heroku.  If a job can crash the Ruby VM, this "poison pill" can crash your processes non-stop until the job is removed manually because jobs are retried when the process restarts.
+Useful if you are running in the traditional manner on your own servers, virtual or physical.  Avoid if you are using containers or a PaaS like Heroku.  If a job can crash the Ruby VM, this "poison pill" can crash your processes non-stop until the job is removed manually because jobs are retried when the process restarts.
 
-## timed_fetch
+### timed_fetch
 
-This is a new algorithm introduced in Sidekiq Pro v3.1.  It stores jobs within a "pending" area with a timeout.  If the job execution is not finished and acknowledged by the Sidekiq process within that timeout period, the job can be pushed back onto the queue for another process to pick up.
+Introduced in Sidekiq Pro v3.1.  It stores jobs within a "pending" area with a timeout.  If the job execution is not finished and acknowledged by the Sidekiq process within that timeout period, the job can be pushed back onto the queue for another process to pick up.
 
 #### Pros
 
@@ -63,4 +67,4 @@ This is a new algorithm introduced in Sidekiq Pro v3.1.  It stores jobs within a
 * Less scalable because it uses O(log N) operations
 * All jobs must finish within the global job timeout or they can be re-executed
 
-Good choice for anyone processing less than 50M jobs/day or wanting to use containers.  Jobs which crash the Ruby VM, "poison pills", are not retried until the timeout is up (default of one hour) so they can't crash Sidekiq non-stop, only once per hour.
+Useful for anyone processing less than 50M jobs/day or wanting to use containers.  Jobs which crash the Ruby VM, "poison pills", are not retried until the timeout is up (default of one hour) so they can't crash Sidekiq non-stop, only once per hour.
