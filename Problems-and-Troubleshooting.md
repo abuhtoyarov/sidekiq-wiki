@@ -283,7 +283,7 @@ end
 
 ## No leak issues please
 
-I don't accept generic memory leak issues for Sidekiq.  **Memory leaks can be caused by any part of the Ruby VM or gem in your application.**  Unless you can show evidence that Sidekiq is actually the root problem, please don't open an issue.
+I don't accept generic memory leak issues for Sidekiq.  **Memory leaks can be caused by any part of the Ruby VM or gem in your application.**  Unless you can show evidence that Sidekiq is actually the root problem, please don't open an issue.  Things like ActiveRecord's [query cache](https://github.com/rails/rails/issues/27002#issuecomment-260086170) have been shown to cause bloat.
 
 Read [Sam Saffron's blog post about memory leaks](http://samsaffron.com/archive/2015/03/31/debugging-memory-leaks-in-ruby) for how to instrument and track down any leaks in your Sidekiq processes.
 
