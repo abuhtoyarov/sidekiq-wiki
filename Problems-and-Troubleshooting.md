@@ -80,6 +80,16 @@ Limit the number of redis connections per process in config/sidekiq.yml. For exa
 
 See [#117](https://github.com/mperham/sidekiq/issues/117) for a discussion on the topic.
 
+## Sidekiq Web is not reachable, and Rails returns an ActionController::RoutingError
+
+Sidekiq::Web is built over Rack::Builder. It uses Rack::URLMap to map endpoints.
+URLMap performs a [check](https://github.com/rack/rack/blob/master/lib/rack/urlmap.rb#L54) between SERVER_NAME and HTTP_HOST headers.
+
+You must be sure that your webserver send you the same value in SERVER_NAME and HTTP_HOST.
+Nginx, for example may be using the [catch-all](http://nginx.org/en/docs/http/server_names.html) config instead of setting SERVER_NAME to $http_host.
+Heroku is already sending the good header.
+
+
 ## Sidekiq Web does not render correctly in production but works fine in development
 
 Sidekiq Web wants to serve CSS/JS assets out of the gem.  Your production web server is not forwarding CSS/JS requests to your app so Sidekiq Web can serve them but instead returning a 404 if they aren't found on the filesystem.
