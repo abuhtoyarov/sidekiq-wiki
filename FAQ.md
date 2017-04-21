@@ -183,4 +183,18 @@ class MyWorker
 end
 ```
 
+## How do I safely rename a Worker?
+
+If you have jobs in Redis it is **not safe** to rename a Worker since the name is serialized into the job payload.  Here's *one weird trick they don't want you to know* to rename Workers safely:
+
+```ruby
+class MyNewWorker
+  ...
+end
+# XXX Delete this alias in a few weeks when old jobs are safely gone
+MyOldWorker = MyNewWorker
+```
+
+It's that easy!
+
 Previous: [[Signals]] Next: [[Testing]]
