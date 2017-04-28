@@ -1,20 +1,22 @@
 Sidekiq has a similar notion of middleware to Rack: these are small bits of code that can implement functionality.  Sidekiq breaks middleware into client-side and server-side.
 
-* **Server-side middleware** runs 'around' job processing.  [Sidekiq's retry feature is implemented as a simple middleware](https://github.com/mperham/sidekiq/blob/master/lib/sidekiq/middleware/server/retry_jobs.rb).
+* **Server-side middleware** runs 'around' job processing.
 * **Client-side middleware** runs before the pushing of the job to Redis and allows you to modify/stop the job before it gets pushed.
 
 ## Writing your own middleware
 
 ### Server-side middleware
 
-Here is [the server-side middleware built into Sidekiq](https://github.com/mperham/sidekiq/blob/master/lib/sidekiq/middleware/server/active_record.rb) which ensures that ActiveRecord connections are closed after each job is processed:
+Here is a simple server-side middleware which does something upon any exception from any job:
 
 ```ruby
-class Sidekiq::Middleware::Server::ActiveRecord
+class Sidekiq::Middleware::Server::ErrorLogger
   def call(worker, job, queue)
-    yield
-  ensure
-    ::ActiveRecord::Base.clear_active_connections! if defined?(::ActiveRecord)
+    begin
+      yield
+    rescue => ex
+      puts ex.message
+    end
   end
 end
 ```
@@ -47,7 +49,7 @@ I'd suggest putting this code in `config/initializers/sidekiq.rb` in your Rails 
 
 ### Client-side middleware
 
-Here is an example of some client-side middleware. Client middleware may receive the class argument as a Class object *or* a String containing the name of the class.  You can use client-side middleware to add job metadata to the job before pushing it to Redis.  The same job data will be available to the server-side middleware before the job is executed, if you need to set up some global state, e.g. current locale, current tenant in a multi-tentant app, etc.
+Here is an example of some client-side middleware. Client middleware may receive the class argument as a Class object *or* a String containing the name of the class.  You can use client-side middleware to add job metadata to the job before pushing it to Redis.  The same job data will be available to the server-side middleware before the job is executed, if you need to set up some global state, e.g. current locale, current tenant in a multi-tenant app, etc.
 
 ```ruby
 class AcmeCo::MyClientMiddleware
@@ -83,32 +85,20 @@ Sidekiq.configure_server do |config|
 end
 ```
 
-## Default Middleware
+## Notes
 
-By default, Sidekiq's server middleware includes the following:
-
-```ruby
-def self.default_middleware
-  Sidekiq::Middleware::Chain.new do |m|
-    m.add Sidekiq::Middleware::Server::Logging
-    m.add Sidekiq::Middleware::Server::RetryJobs
-    m.add Sidekiq::Middleware::Server::ActiveRecord
-  end
-end
-```
-
-* **Logging** - logs the start and finish of job processing
-* **RetryJobs** - puts the job in the retry queue if it raises an exception
-* **ActiveRecord** - closes active connections associated with the worker thread
+Sidekiq 5+ ships with no middleware out of the box.  Various gems and services will install middleware to track jobs or provide additional features.
 
 If you need to remove a middleware for some reason, you can do this in your configuration:
 
 ```ruby
 Sidekiq.configure_server do |config|
   config.server_middleware do |chain|
-    chain.remove Sidekiq::Middleware::Server::RetryJobs
+    chain.remove Some::Middleware
   end
 end
 ```
+
+Sidekiq will print out the configured client and server middlewares when you start it with `-v`.
 
 Previous: [[API]] Next: [[Resque Compatibility]]
