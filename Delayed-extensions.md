@@ -1,12 +1,6 @@
 Delayed extensions provide a very easy and simple way to make method calls asynchronous. By default, all class methods and ActionMailer deliveries can be performed asynchronously.
 
-
-The extensions have two drawbacks:
-
-* they use YAML to serialize arguments so the job payload can become very large easily if passing complex Ruby objects.
-* they add methods to `Class`
-
-For this reason, they are disabled by default in Sidekiq 5+.  Use `Sidekiq::Extensions.enable_delay!` to turn them on.
+They are disabled by default in Sidekiq 5+.  Use `Sidekiq::Extensions.enable_delay!` to turn them on.
 
 ## ActionMailer
 
@@ -53,5 +47,14 @@ MyClass.delay(:retry => false).some_method(1, 2, 3)
 MyClass.delay(:queue => 'low').some_method(1, 2, 3)
 MyClass.delay_for(10.minutes, :retry => false).some_method(1, 2, 3)
 ```
+
+## Notes
+
+The extensions have two drawbacks:
+
+* they use YAML to serialize arguments so the job payload can become very large easily if passing complex Ruby objects.
+* they add methods to `Class`
+
+For these reasons, they are disabled by default.
 
 Previous: [[Scheduled Jobs]] Next: [[Deployment]]
