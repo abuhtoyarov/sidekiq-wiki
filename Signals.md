@@ -8,21 +8,21 @@ Sidekiq will respond to SIGTTIN by printing backtraces for all threads in the pr
 kill -TTIN [worker_pid]
 ```
 
-## USR1
+## TSTP
 
-USR1 tells Sidekiq it will be shutting down at some point in the near future.  It will stop accepting new work but continue working on current messages.  Use USR1+TERM to guarantee shutdown within a time period.  Best practice is to send USR1 at the start of a deploy and TERM at the end of a deploy.
+TSTP tells Sidekiq it will be shutting down at some point in the near future.  It will stop accepting new work but continue working on current messages.  Use TSTP + TERM to guarantee shutdown within a time period.  Best practice is to send TSTP at the start of a deploy and TERM at the end of a deploy.
 
 ## USR2
 
-Sidekiq will reopen all logfiles that have been rotated using `logrotate` (without `copytruncate`) or similar tools. This behavior is the same behavior as Unicorn's `USR1` response.
+Sidekiq will reopen all logfiles that have been rotated using `logrotate` (without `copytruncate`) or similar tools. This behavior is the same behavior as Unicorn's `USR1` response. I do not recommend using this, your daemon should be logging to stdout and letting upstart/systemd handle your logs for you.
 
 ## TERM
 
-TERM signals that Sidekiq should shut down within the `-t` timeout option given at start-up.  It will stop accepting new work, but continue working on current messages (as with USR1).  Any workers that do not finish within the timeout are forcefully terminated and their messages are pushed back to Redis to be executed again when Sidekiq starts up.  The timeout defaults to 8 seconds since all Heroku processes must exit within 10 seconds.
+TERM signals that Sidekiq should shut down within the `-t` timeout option given at start-up.  It will stop accepting new work, but continue working on current messages (as with TSTP).  Any workers that do not finish within the timeout are forcefully terminated and their messages are pushed back to Redis to be executed again when Sidekiq starts up.  The timeout defaults to 8 seconds since all Heroku processes must exit within 10 seconds.
 
 ## Capistrano
 
-The capistrano integration sends USR1 at the very start of the deploy and sends TERM at the end of the deploy in order to give the maximum amount of time for Sidekiq workers to finish their work.  Since a Capistrano deploy might take 60 seconds or more, often the timeout defaults are fine because all the workers have finished their current job by the time TERM is signalled.
+The capistrano integration sends TSTP at the very start of the deploy and sends TERM at the end of the deploy in order to give the maximum amount of time for Sidekiq workers to finish their work.  Since a Capistrano deploy might take 60 seconds or more, often the timeout defaults are fine because all the workers have finished their current job by the time TERM is signalled.
 
 The Sidekiq TERM timeout is set in `config/sidekiq.yml` or with the `-t` parameter.  Sidekiq will do its best to exit by this timeout when it receives TERM.
 
@@ -39,7 +39,7 @@ Sidekiq ships with a control executable for shutting it down.
 The Capistrano integration does this:
 
     # start of deploy
-    # quiet sends USR1
+    # quiet sends TSTP
     sidekiqctl quiet [pidfile]
     # ... deploy happens ...
     # stop sends TERM with a hard deadline to kill -9
