@@ -82,7 +82,7 @@ class DeviseBackgrounder
 end
 ```
 
-##For devise >= 3.1
+## For devise >= 3.1
 
 ```ruby
 # lib/devise_backgrounder.rb
