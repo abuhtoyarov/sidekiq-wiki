@@ -26,6 +26,13 @@ Sidekiq::Web.set :session_secret, Rails.configuration.secret_token
 # Rails >= 4:
 Sidekiq::Web.set :session_secret, Rails.application.secrets[:secret_key_base]
 ```
+If the above does not work the following can help you debug which portion of `rack-protection` is causing the problems.  Right after where you set the session, add the following:
+
+```ruby
+Sidekiq::Web.use(::Rack::Protection, { use: :authenticity_token, logging: true, message: "Didn't work!" })
+```
+You should now see "Didn't Work" instead of "Forbidden" when `rack-protection` prevents an action.  If not, make sure the `Sidekiq::Web.use` call is added as early in the boot process as possible for your app. The log will go to your app server's stderr, by default. You can add the `:logger` option for more control over that. See https://github.com/sinatra/rack-protection/blob/pre-merge/lib/rack/protection/base.rb for further information.
+
 
 ### Authentication
 
