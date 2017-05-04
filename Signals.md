@@ -12,6 +12,12 @@ kill -TTIN [worker_pid]
 
 TSTP tells Sidekiq it will be shutting down at some point in the near future.  It will stop accepting new work but continue working on current messages.  Use TSTP + TERM to guarantee shutdown within a time period.  Best practice is to send TSTP at the start of a deploy and TERM at the end of a deploy.
 
+## USR1
+
+USR1 tells Sidekiq it will be shutting down at some point in the near future. It will stop accepting new work but continue working on current messages.
+
+Note you still need to send QUIT or TERM to actually exit the Sidekiq process.
+
 ## USR2
 
 Sidekiq will reopen all logfiles that have been rotated using `logrotate` (without `copytruncate`) or similar tools. This behavior is the same behavior as Unicorn's `USR1` response. I do not recommend using this, your daemon should be logging to stdout and letting upstart/systemd handle your logs for you.
