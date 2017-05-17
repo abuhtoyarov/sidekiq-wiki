@@ -115,18 +115,6 @@ class FailingWorker
 end
 ```
 
-The exhausted block executes outside of the ActiveRecord middleware so there is an edge case where you can run out of connections if you use AR in the block.  Use `with_connection` to ensure this doesn't happen:
-
-```ruby
-sidekiq_retries_exhausted do |msg, e|
-  SomeModel.connection_pool.with_connection do |conn|
-    SomeModel.find(some_id)
-  end
-end
-```
-
-This edge case is fixed in Sidekiq 5.0.
-
 ## Process Crashes
 
 If the Sidekiq process segfaults or crashes the Ruby VM, any jobs that were being processed are lost.  [Sidekiq Pro](http://sidekiq.org/products/pro) offers a [reliable queueing](Reliability) feature which does not lose those jobs.
