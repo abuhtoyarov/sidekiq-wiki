@@ -40,6 +40,18 @@ The uniqueness period for a scheduled job includes the delay time.  If you use `
 
 A job that is pending retry will still hold the unique lock and prevent further jobs from being enqueued until the retry succeeds or the timeout passes.  Manually removing the job from the retry queue will not remove the lock.
 
+## Unlock Policy
+
+The `unique_until` option allows you to control when the unique lock is removed.  The default value is `success`: the job will not unlock until it executes successfully, it will remain locked even if it raises an error and goes into the retry queue.
+
+The alternative value is `start`: the job will unlock right before it starts executing.  This fixes the possibility of a race condition for some unique jobs between the finish of the job and unlocking: read [#3471](/mperham/sidekiq/issues/3471) for detail.
+
+```ruby
+sidekiq_options unique_for: 20.minutes, unique_until: :start
+```
+
+If the job raises an error, it will **not** try to retake the lock and may be duplicate enqueued.  I recommend avoiding the `start` policy unless you know your job is affected by the race condition.
+
 ## Bypassing Uniqueness
 
 If you really want to push a job and bypass the uniqueness check, pass false as the `unique_for` option:
