@@ -44,7 +44,7 @@ A job that is pending retry will still hold the unique lock and prevent further 
 
 The `unique_until` option allows you to control when the unique lock is removed.  The default value is `success`: the job will not unlock until it executes successfully, it will remain locked even if it raises an error and goes into the retry queue.
 
-The alternative value is `start`: the job will unlock right before it starts executing.  This fixes the possibility of a race condition for some unique jobs between the finish of the job and unlocking: read [#3471](/mperham/sidekiq/issues/3471) for detail.
+The alternative value is `start`: the job will unlock right before it starts executing.  This fixes the possibility of a race condition for some unique jobs between the finish of the job and unlocking: read [#3471](/mperham/sidekiq/issues/3471#issuecomment-300866335) for detail.
 
 ```ruby
 sidekiq_options unique_for: 20.minutes, unique_until: :start
