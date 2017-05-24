@@ -29,7 +29,6 @@ Sidekiq does its best to never lose jobs but it can't guarantee it; the only way
 
 Sidekiq Pro offers an alternative fetch strategy, super_fetch, for job processing using Redis' [RPOPLPUSH](http://redis.io/commands/rpoplpush) command which keeps jobs in Redis.  To enable super_fetch:
 
-**Require the super_fetch code:**
 ```ruby
 Sidekiq.configure_server do |config|
   # This needs to be within the configure_server block
@@ -54,14 +53,14 @@ super_fetch supports the same two queue prioritization mechanisms as Sidekiq's b
 
 #### Strict queue ordering
 ```
-sidekiq -e production -i 0 -q critical -q default -q bulk
+sidekiq -e production -q critical -q default -q bulk
 ```
 
 Beware that strict prioritization can lead to starvation: `bulk` jobs will only be processed once the `critical` and `default` queues are empty.  You can switch priorities for different processes to ensure everyone gets processed:
 
 ```
-sidekiq -e production -i 0 -q critical -q default -q bulk
-sidekiq -e production -i 1 -q bulk -q default -q critical
+sidekiq -e production -q critical -q default -q bulk
+sidekiq -e production -q bulk -q default -q critical
 ```
 
 #### Weighted random algorithm
@@ -83,3 +82,8 @@ end
 ```
 
 This feature is optional but highly recommended to enable.  **It is not safe to enable if you are running Redis Cluster.**
+
+
+### Notes
+
+Older versions of Sidekiq Pro offered `reliable_fetch` and `timed_fetch`.  These algorithms are now deprecated and no longer documented.
