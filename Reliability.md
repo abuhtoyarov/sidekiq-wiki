@@ -21,62 +21,36 @@ Read on for more detail.  This screencast gives a quick overview:
 
 [![Reliability](http://img.youtube.com/vi/3HY6lcAvuhU/0.jpg)](https://www.youtube.com/watch?v=3HY6lcAvuhU&list=PLjeHh2LSCFrWGT5uVjUuFKAcrcj5kSai1 "Reliability")
 
-## Using reliable_fetch
+## Using super_fetch
 
-Sidekiq uses BRPOP to pop a job off the queue in Redis.  This is very efficient and simple but it has one drawback: the job is now removed from Redis.  If Sidekiq crashes while processing that job, it is lost forever.  This is not a problem for many but some businesses need absolute reliability when processing jobs.
+Sidekiq uses BRPOP to fetch a job from the queue in Redis.  This is very efficient and simple but it has one drawback: the job is now removed from Redis.  If Sidekiq crashes while processing that job, it is lost forever.  This is not a problem for many but some businesses need absolute reliability when processing jobs.
 
 Sidekiq does its best to never lose jobs but it can't guarantee it; the only way to guarantee job durability is to **not remove it from Redis until it is complete**.  For instance, if Sidekiq is restarted mid-job, it will try to push the unfinished jobs back to Redis but networking issues can prevent this.
 
-Sidekiq Pro offers an alternative strategy for job processing using Redis' [RPOPLPUSH](http://redis.io/commands/rpoplpush) command which keeps jobs in Redis.  To enable reliable_fetch you must tag each process on a machine with a unique index and enable the strategy:
+Sidekiq Pro offers an alternative fetch strategy, super_fetch, for job processing using Redis' [RPOPLPUSH](http://redis.io/commands/rpoplpush) command which keeps jobs in Redis.  To enable super_fetch:
 
-**Start Sidekiq with a unique index for each process on the machine:**
-```
-sidekiq -e production -i 0
-sidekiq -e production -i 1
-sidekiq -e production -i 2
-```
-
-**Require the reliable fetch code:**
+**Require the super_fetch code:**
 ```ruby
 Sidekiq.configure_server do |config|
   # This needs to be within the configure_server block
-  config.reliable_fetch!
+  config.super_fetch!
 end
 ```
 
-When Sidekiq starts, you should see ReliableFetch activated:
+When Sidekiq starts, you should see SuperFetch activated:
 
 ```
-INFO: Booting Sidekiq 2.6.2 with Redis at redis://localhost:6379/0
-INFO: Running in ruby 1.9.3p327 (2012-11-10 revision 37606) [x86_64-darwin11.4.2]
-INFO: Sidekiq Pro 0.9.0, commercially licensed.  Thanks for your support!
-INFO: ReliableFetch activated
+INFO: Sidekiq Pro 3.5.0, commercially licensed.  Thanks for your support!
+INFO: Booting Sidekiq 5.0.0 with redis options {:url=>nil}
 INFO: Starting processing, hit Ctrl-C to stop
+INFO: SuperFetch activated
 ```
 
 Any jobs which are not fully processed (e.g. due to a segfault or network failure) are restarted upon process restart.
 
-#### Limitations
-
-Sidekiq Pro's reliable fetch does not work well with Docker, Amazon's Elastic Beanstalk and Container Services, etc.  These services might not allow any way to send a unique index per process or use stable hostnames.  In this case, use `timed_fetch`.
-
-You must ensure that any old process using reliable_fetch is shut down before starting up a new process to replace it during deploy.  If old and new processes are running at the same time, it's possible for jobs to be processed twice.
-
-The (queue, hostname, index) tuple **must** be unique for each Sidekiq process.  If multiple processes share the same private queue, jobs can be duplicated or executed multiple times.
-
-## Using timed_fetch
-
-Timed fetch is an alternative algorithm to reliable_fetch which doesn't require any configuration or process customization, so it works well in containers and PaaS environments but does not scale as well as reliable_fetch.  See the [server reliability](Pro-Reliability-Server) page for a rundown on each and their pros and cons.
-
-```ruby
-Sidekiq.configure_server do |config|
-  config.timed_fetch!
-end
-```
-
 ### Fetch algorithms
 
-Reliable and timed fetch support the same two queue prioritization mechanisms as Sidekiq's basic fetch: strict priority and weighted random.
+super_fetch supports the same two queue prioritization mechanisms as Sidekiq's basic fetch: strict priority and weighted random.
 
 #### Strict queue ordering
 ```
