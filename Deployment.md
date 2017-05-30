@@ -1,6 +1,6 @@
 ## Overview
 
-To safely shut down Sidekiq, you need to send it the USR1 signal as **early** as possible in your deploy process and the TERM signal as **late** as possible.  USR1 tells Sidekiq to stop pulling new work and finish all current work.  TERM tells Sidekiq to exit within N seconds, where N is set by the `-t` timeout option and defaults to 8.  Using USR1+TERM in your deploy process gives your jobs the maximum amount of time to finish before exiting.
+To safely shut down Sidekiq, you need to send it the TSTP signal as **early** as possible in your deploy process and the TERM signal as **late** as possible.  TSTP tells Sidekiq to stop pulling new work and finish all current work.  TERM tells Sidekiq to exit within N seconds, where N is set by the `-t` timeout option and defaults to 8.  Using TSTP+TERM in your deploy process gives your jobs the maximum amount of time to finish before exiting.
 
 If any jobs are still running when the timeout is up, Sidekiq **will** push those jobs back to Redis so they can be rerun later.
 
@@ -23,7 +23,7 @@ To connect to your Redis addon, you'll need to tell Sidekiq which environment va
 `heroku config:set REDIS_PROVIDER=REDISTOGO_URL` env variable for it to work.
 
 Keep in mind that Heroku puts a hard limit of 10 seconds on a process restart.  You cannot send
-the USR1 signal but you can use `Sidekiq::ProcessSet.new.each(&:quiet!)` in a pre-deploy Rakefile task.  Sidekiq will push any unfinished jobs back to Redis; make sure your jobs are [idempotent](Best-Practices) so it can restart them when the process starts back up.
+the TSTP signal but you can use `Sidekiq::ProcessSet.new.each(&:quiet!)` in a pre-deploy Rakefile task.  Sidekiq will push any unfinished jobs back to Redis; make sure your jobs are [idempotent](Best-Practices) so it can restart them when the process starts back up.
 
 See [this page](http://devcenter.heroku.com/articles/procfile) for more details about Procfiles, Foreman and Heroku.
 
@@ -78,7 +78,7 @@ Sidekiq.configure_server do |config|
     make_some_singleton
   end
   config.on(:quiet) do
-    puts "Got USR1, stopping further job processing..."
+    puts "Got TSTP, stopping further job processing..."
   end
   config.on(:shutdown) do
     puts "Got TERM, shutting down process..."
