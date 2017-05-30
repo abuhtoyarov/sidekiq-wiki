@@ -1,7 +1,5 @@
 The most common deployment scenario is using Capistrano to deploy Sidekiq to an Ubuntu server.  This page explains how I would do this.  Note these directions will 99% work for CentOS 6.x too.
 
-NOTE: If you come across a typo, feel free to click Edit and fix it.  This is community documentation.
-
 ## Using Upstart
 
 Upstart is Ubuntu's init system which controls all critical system services.  When the machine reboots, Upstart will restart these services.  Services are configured in `/etc/init/*.conf` and controlled via `initctl <verb> <service>`.  Assuming you want to start a single Sidekiq process, you'll use [this script](https://github.com/mperham/sidekiq/blob/master/examples/upstart/sidekiq.conf).
@@ -20,7 +18,7 @@ usermod -a -G sudo deploy
 
 Now that we have Sidekiq set up and running as a system service, we'll create some simple Capistrano hooks to control the process as part of the deploy process.  We want to do two things:
 
-1. Send the USR1 signal at the very start of the deploy to tell Sidekiq to stop processing new jobs.  This allows the process to "quiet" down so it can terminated cleanly.
+1. Send the TSTP signal at the very start of the deploy to tell Sidekiq to stop processing new jobs.  This allows the process to "quiet" down so it can terminated cleanly.
 2. Use Upstart to restart the process at the very end of the deploy so it picks up the new source code.
 
 ```
@@ -28,7 +26,7 @@ Now that we have Sidekiq set up and running as a system service, we'll create so
 namespace :sidekiq do
   task :quiet do
     on roles(:app) do
-      puts capture("pgrep -f 'sidekiq' | xargs kill -USR1") 
+      puts capture("pgrep -f 'sidekiq' | xargs kill -TSTP") 
     end
   end
   task :restart do
