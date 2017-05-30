@@ -16,17 +16,17 @@ sidekiqswarm [options]
 
 Start and supervise a swarm of Sidekiq processes.
 All arguments are passed to each Sidekiq instance.
-Do not provide `-i` as sidekiqswarm will automatically generate it.
 
 You may not use the `-d`, `-L` or `-P` options.
 
-Use the SIDEKIQ_COUNT and SIDEKIQ_INDEX environment variables to control sidekiqswarm.
+Use the SIDEKIQ_* environment variables to control sidekiqswarm.
 
-SIDEKIQ_COUNT	Number of Sidekiq processes to start, defaults to number of cores
-SIDEKIQ_INDEX	Starting index for Sidekiq Pro's reliable fetch, defaults to 0
+SIDEKIQ_COUNT	Number of Sidekiq child processes to start, defaults to number of cores
+SIDEKIQ_MAXMEM_MB	Max RSS size in MB of child process before the parent will restart it
+SIDEKIQ_PRELOAD	Comma-separated list of Bundler groups to preload before forking
 
 Example:
-SIDEKIQ_COUNT=5 bundle exec sidekiqswarm -r ./myworker.rb
+SIDEKIQ_COUNT=5 SIDEKIQ_MAXMEM_MB=300 bundle exec bin/sidekiqswarm -r ./myworker.rb
 ```
 
 ## Running via init
@@ -56,7 +56,7 @@ exec bundle exec sidekiqswarm -e production
 
 Use the standard upstart and systemd tools to manage the service for your swarm, e.g. `systemctl restart sidekiq`.
 
-You can send the TERM and USR1 signals to the master process and it will pass those signals to the underlying children.  Once the master process has received USR1 or TERM, it will not spawn any more children; it must be restarted.  The master process does not handle the TTIN signal.
+You can send the TERM and TSTP signals to the master process and it will pass those signals to the underlying children.  Once the master process has received TSTP or TERM, it will not spawn any more children; it must be restarted.  The master process does not handle the TTIN signal.
 
 ## Bundler Preload
 
@@ -73,15 +73,15 @@ SIDEKIQ_PRELOAD= bin/sidekiqswarm ...
 
 ## Memory Monitoring
 
-The master process can watch all children and restart any that get above a certain memory usage.  Set the `SIDEKIQ_MAXMEM_KB` environment variable with the maximum memory in kilobytes.  If a child goes over that limit, the master will detect it and do the following:
+The master process can watch all children and restart any that get above a certain memory usage.  Set the `SIDEKIQ_MAXMEM_MB` environment variable with the maximum memory in megabytes.  If a child goes over that limit, the master will detect it and do the following:
 
-1. Send USR1
+1. Send TSTP
 2. Wait 60 seconds
 3. Send TERM
 4. Fork a new child
 
 ```
-$ SIDEKIQ_MAXMEM_KB=30000 SIDEKIQ_COUNT=1 bundle exec sidekiqswarm -r ./test.rb
+$ SIDEKIQ_MAXMEM_MB=30 SIDEKIQ_COUNT=1 bundle exec sidekiqswarm -r ./test.rb
 2016-03-02T21:12:08.802Z 18308 TID-8nnh4 INFO: Running in ruby 2.0.0p598 (2014-11-13) [x86_64-linux]
 2016-03-02T21:12:08.846Z 18308 TID-8nnh4 INFO: Starting processing, hit Ctrl-C to stop
 Process 18308 too large at 31184KB, stopping it...
