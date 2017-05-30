@@ -10,13 +10,11 @@ kill -TTIN [worker_pid]
 
 ## TSTP
 
-TSTP tells Sidekiq it will be shutting down at some point in the near future.  It will stop accepting new work but continue working on current messages.  Use TSTP + TERM to guarantee shutdown within a time period.  Best practice is to send TSTP at the start of a deploy and TERM at the end of a deploy.
+TSTP tells Sidekiq to "quiet" as it will be shutting down at some point in the near future.  It will stop fetching new jobs but continue working on current jobs.  Use TSTP + TERM to guarantee shutdown within a time period.  Best practice is to send TSTP at the start of a deploy and TERM at the end of a deploy.
 
-## USR1
+Note you still need to send TERM to actually exit the Sidekiq process.
 
-USR1 tells Sidekiq it will be shutting down at some point in the near future. It will stop accepting new work but continue working on current messages.
-
-Note you still need to send QUIT or TERM to actually exit the Sidekiq process.
+The quiet signal used to be USR1 but was changed to TSTP in Sidekiq 5.0.
 
 ## USR2
 
