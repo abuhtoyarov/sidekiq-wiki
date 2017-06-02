@@ -85,10 +85,13 @@ If you have a large processing farm and are running Redis < 3.0.3, you may need 
 
 Redis runs best when all data fits in memory.  Many people use [Redis as a cache](http://redis.io/topics/lru-cache) but it's important that Sidekiq be run against a Redis instance that is **not** configured as a cache but as a persistent store.  You should set `maxmemory-policy noeviction` in redis.conf so Redis doesn't drop Sidekiq's data silently.  I recommend using two separate Redis instances, each configured appropriately, if you wish to use Redis for caching and Sidekiq.
 
+## Monitoring
+
+My [Monitoring Redis](http://www.mikeperham.com/2017/04/20/monitoring-redis/) blog post covers the most important things you should monitor when using Redis.
+
 ## Tools
 
 * `redis-cli --help` shows several useful options, including `--latency-history` and `--bigkeys`.
 * [redis-rdb-tools](https://github.com/sripathikrishnan/redis-rdb-tools) has a few options to introspect a dumped RDB file.
-* [Monitoring Redis](http://www.mikeperham.com/2017/04/20/monitoring-redis/)
 
 Previous: [[Best Practices]] Next: [[Error Handling]]
