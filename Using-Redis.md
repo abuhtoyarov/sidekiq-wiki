@@ -89,5 +89,6 @@ Redis runs best when all data fits in memory.  Many people use [Redis as a cache
 
 * `redis-cli --help` shows several useful options, including `--latency-history` and `--bigkeys`.
 * [redis-rdb-tools](https://github.com/sripathikrishnan/redis-rdb-tools) has a few options to introspect a dumped RDB file.
+* [Monitoring Redis](http://www.mikeperham.com/2017/04/20/monitoring-redis/)
 
 Previous: [[Best Practices]] Next: [[Error Handling]]
