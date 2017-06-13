@@ -14,13 +14,25 @@ overall = Sidekiq::Batch.new
 overall.on(:success, 'FulfillmentCallbacks#shipped', 'oid' => order.id)
 overall.description = "Fulfillment for Order #{order.id}"
 overall.jobs do
-  step1 = Sidekiq::Batch.new
-  step1.on(:success, 'FulfillmentCallbacks#step1_done', 'oid' => order.id)
-  step1.jobs do
-    A.perform_async(order.id)
-  end
+  StartWorkflow.perform_async(order.id)
 end
 
+class StartWorkflow
+  def perform
+    batch.jobs do
+      step1 = Sidekiq::Batch.new
+      step1.on(:success, 'FulfillmentCallbacks#step1_done', 'oid' => order.id)
+      step1.jobs do
+        A.perform_async(order.id)
+      end
+    end
+  end
+end
+```
+
+Note that we create a StartWorkflow job in the overall batch which creates Step 1 batch.  This is because all batches **must** have one job to be valid, otherwise their behavior is not defined.  That one job can create further child batches with their own jobs.
+
+```ruby
 class FulfillmentCallbacks
   def step1_done(status, options)
     oid = options['oid']
