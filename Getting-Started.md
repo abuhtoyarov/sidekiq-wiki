@@ -23,7 +23,7 @@ Sidekiq makes every effort to make usage with modern Rails applications as simpl
   end
   ```
 
-4. Create a job to be processed asynchronously:
+3. Create a job to be processed asynchronously:
 
   ```ruby
   HardWorker.perform_async('bob', 5)
@@ -42,7 +42,7 @@ Sidekiq makes every effort to make usage with modern Rails applications as simpl
   User.delay.do_some_stuff(current_user.id, 20)
   ```
 
-5. Start sidekiq from the root of your Rails application so the jobs will be processed:
+4. Start sidekiq from the root of your Rails application so the jobs will be processed:
 
   ```
   bundle exec sidekiq
