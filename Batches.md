@@ -221,8 +221,8 @@ Learn how Batches can enable some [complex workflows](https://github.com/mperham
 
 ## Notes
 
+- A Batch with zero jobs is invalid, its behavior is undefined.  **Every batch must contain a job.**
 - If you find that batches are stuck with Pending jobs, especially right around a deployment, verify you are gracefully restarting Sidekiq as designed: send TSTP as early as possible, TERM as late as possible, and never use `kill -9`.
 - You can dynamically add jobs to a Batch but **only** by another job within that batch (or child batch).  It is not safe to modify a Batch outside of the batch or within its callbacks.
 - Batches don't work with ActiveJob; it has edge cases which break the job tracking.  Please use native Sidekiq Workers.
 - Don't ever disable retries in a batch job.  If the job fails, it disappears and the batch will never finish.  You need retries to diagnose and fix the job so the batch finishes.
-- A Batch with zero jobs is invalid, its behavior is undefined.  If you define a child Batch with jobs, the parent Batch must also have at least one job in order to get well-defined behavior.
