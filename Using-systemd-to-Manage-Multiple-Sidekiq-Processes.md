@@ -8,7 +8,7 @@ So, I set about finding a way to simply do what workers.conf does in the Upstart
 3. start processes
  - sudo systemctl start sidekiq.target
 4. quiet processes
- - sudo pgrep -u <process owner> -f 'sidekiq' | xargs kill -USR1 | exit 0
+ - sudo pgrep -u <process owner> -f 'sidekiq' | xargs kill -TSTP | exit 0
 5. stop processes
  - sudo systemctl stop -- $(systemctl show -p Wants sidekiq.target|cut -d= -f2)"
 
