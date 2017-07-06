@@ -132,7 +132,7 @@ ps.each do |process|
   p process['hostname'] # => 'myhost.local'
   p process['pid']      # => 16131
 end
-ps.each(&:quiet!) # equivalent to the USR1 signal
+ps.each(&:quiet!) # equivalent to the TSTP signal (USR1 for version < 5)
 ps.each(&:stop!) # equivalent to the TERM signal
 ```
 
