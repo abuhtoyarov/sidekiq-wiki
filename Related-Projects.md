@@ -1,5 +1,8 @@
 A number of 3rd party gems provide additional Sidekiq functionality.  Please note these gems (1) may not work with Sidekiq's commercial functionality; (2) may dramatically hurt Sidekiq's scalability and performance.
 
+### ActiveRecord
+* [**Sidekiq::Activerecord**](http://sidekiq-orm.github.io): Encapsulates common patterns and various interactions between Sidekiq and ActiveRecord.
+
 ### Async Email & File Processing
 * [**Devise Async**](https://github.com/mhfs/devise-async): Send Devise's emails in background. Supports Resque, Sidekiq and Delayed::Job
 * [**Carrierwave Backgrounder**](https://github.com/lardawge/carrierwave_backgrounder): Offload CarrierWave's image processing and storage to a background process using Delayed Job, Resque, Sidekiq, Qu, Queue Classic or Girl Friday
@@ -9,8 +12,11 @@ A number of 3rd party gems provide additional Sidekiq functionality.  Please not
 ### Benchmark
 * [**Sidekiq Benchmark**](https://github.com/kosmatov/sidekiq-benchmark): Adds benchmarking methods to Sidekiq workers, keeps metrics and adds tab to Web UI to let you browse them
 
+### Batch status
+* [**Sidekiq::TrackableBatch**](https://github.com/darrhiggs/sidekiq-trackable_batch#usage): Access detailed, up-to-date information about a Sidekiq::Batch as it runs. (Requires [Sidekiq Pro](http://sidekiq.org/products/pro))
+
 ### Bulk
-* [**Sidekiq Bulk**](https://github.com/aprescott/sidekiq-bulk): Bulk enqueue for sidekiq jobs
+* [**Sidekiq Bulk**](https://github.com/aprescott/sidekiq-bulk): Bulk enqueue for Sidekiq jobs
 
 ### Capistrano & Deployment
 * [**Sidekiq Capistrano**](https://github.com/seuros/capistrano-sidekiq): Sidekiq integration for Capistrano
@@ -35,9 +41,6 @@ A number of 3rd party gems provide additional Sidekiq functionality.  Please not
 ### Mongoid
 * [**Kiqstand** by Mongoid](https://github.com/mongoid/kiqstand): Kiqstand is a middleware for Sidekiq for use with Mongoid 3
 
-### ActiveRecord
-* [**Sidekiq::Activerecord**](http://sidekiq-orm.github.io): Encapsulates common patterns and various interactions between Sidekiq and ActiveRecord.
-
 ### Monitoring
 * [**Sidekiq Monitor**](https://github.com/socialpandas/sidekiq_monitor): Advanced monitoring for Sidekiq that lets you filter, search, and sort jobs by many attributes, view error backtraces, set job completion metadata, and more.
 * [**Sidekiq Spy**](https://github.com/tiredpixel/sidekiq-spy): Sidekiq monitoring in the console. A bit like Sidekiq::Web. But without the web.
@@ -52,19 +55,19 @@ A number of 3rd party gems provide additional Sidekiq functionality.  Please not
 
 ### Queue control
 * [**Sidekiq Custom Queue**](https://github.com/evansagge/sidekiq-custom-queue): A Sidekiq plugin for allowing workers to define custom/dynamic queues based on the queued message.
-* [**Sidekiq Canary**](https://github.com/dmathieu/sidekiq-canary): A sidekiq plugin for doing canary deployments
+* [**Sidekiq Canary**](https://github.com/dmathieu/sidekiq-canary): A Sidekiq plugin for doing canary deployments
 
 ### Queue limits
-* [**Sidekiq Limit Fetch**](https://github.com/brainopia/sidekiq-limit_fetch): Restrict number of workers which are able to run specified queues simultaneously. You can pause queues and resize queue distribution dynamically. Also tracks number of active workers per queue. Supports global mode (multiple sidekiq processes). There is an additional blocking queue mode.
+* [**Sidekiq Limit Fetch**](https://github.com/brainopia/sidekiq-limit_fetch): Restrict number of workers which are able to run specified queues simultaneously. You can pause queues and resize queue distribution dynamically. Also tracks number of active workers per queue. Supports global mode (multiple Sidekiq processes). There is an additional blocking queue mode.
 * [**Sidekiq Throttler**](https://github.com/gevans/sidekiq-throttler): Sidekiq::Throttler is a middleware for Sidekiq that adds the ability to rate limit job execution on a per-worker basis.
 * [**sidekiq-rate-limiter**](https://github.com/enova/sidekiq-rate-limiter): Redis backed, per worker rate limits for job processing.
 * [**Sidekiq::Throttled**](https://github.com/sensortower/sidekiq-throttled): Concurrency and threshold throttling.
 
 ### Recurring jobs
 * [**Sidekiq Enterprise**](https://github.com/mperham/sidekiq/wiki/Ent-Periodic-Jobs): the official Sidekiq solution for cron jobs
-* [**Sidekiq Cron**](https://github.com/ondrejbartas/sidekiq-cron): Schedule recurring jobs for sidekiq workers using cron notation.
+* [**Sidekiq Cron**](https://github.com/ondrejbartas/sidekiq-cron): Schedule recurring jobs for Sidekiq workers using cron notation.
 * [**Sidekiq Scheduler**](https://github.com/Moove-it/sidekiq-scheduler)
-* [**Sidekiq TIP**](https://github.com/zzet/sidekiq-tip): Perform sidekiq worker in allowed time interval 
+* [**Sidekiq TIP**](https://github.com/zzet/sidekiq-tip): Perform Sidekiq worker in allowed time interval 
 * [**Sidecloq**](https://github.com/mattyr/sidecloq): Recurring / Periodic / Scheduled / Cron job extension for Sidekiq
 
 ### Ruby
@@ -75,8 +78,8 @@ A number of 3rd party gems provide additional Sidekiq functionality.  Please not
 * [**sidekiq-job-php**](https://github.com/spinx/sidekiq-job-php): PHP library that enqueues/schedules jobs to Sidekiq.
 
 ### Task status
-* [**Sidekiq-Status**](https://github.com/utgarda/sidekiq-status): Resque-Status-like functionality for sidekiq, allow you to track job status.
-* [**sidekiq_status**](https://github.com/cryo28/sidekiq_status): Yet another rewrite from scratch of resque_status for sidekiq.
+* [**Sidekiq-Status**](https://github.com/utgarda/sidekiq-status): Resque-Status-like functionality for Sidekiq, allows you to track job status.
+* [**sidekiq_status**](https://github.com/cryo28/sidekiq_status): Yet another rewrite from scratch of resque_status for Sidekiq.
 
 ### Unique Jobs
 
