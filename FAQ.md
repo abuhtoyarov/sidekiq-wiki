@@ -36,16 +36,7 @@ Also note you can use third-party extensions for sidekiq to achieve that goal.
 
 ## Why doesn't Sidekiq autoload my Rails application code?
 
-Rails has two features which are relevant here: eager loading and autoloading.  Autoloading is only active in development mode and is **not** thread-safe so Sidekiq disables it and uses eager loading only.  Eager loading loads your code only once when starting the server - it does not reload your code between jobs.  If you have code located outside of the standard Rails directories (e.g. app/models, app/controllers, etc), Sidekiq will not see it unless you add the path to `eager_load_paths` in your Rails application configuration:
-
-```ruby
-# in config/application.rb
-module AcmeCorp
-  class Application < Rails::Application
-    config.eager_load_paths += ["#{config.root}/lib/workers"]
-  end
-end
-```
+Sidekiq 4.2.0+ will reload code in Rails 5+ when running in development.
 
 ## Why don't CSS/JS/IMG assets load properly when I go to Sidekiq's Web UI?
 
