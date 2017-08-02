@@ -49,9 +49,9 @@ def perform(user_id)
 end
 ```
 
-The limiter will try to perform the operation once per second until `wait_timeout` is passed or the rate limit is satisfied.  It calls `sleep` to achieve this so the worker thread is paused during that sleep time.
+The limiter will try to perform the operation once per second until `wait_timeout` is passed or the rate limit is satisfied.  It calls `sleep` to achieve this so the worker thread is paused during that sleep time. If the `wait_timeout` is passed, the limiter will raise `Sidekiq::Limiter::OverLimit`—which is caught in middleware and automatically reschedules the job in the future based on the limiter's `config.backoff` result.
 
-You can also use `:minute`, `:hour` or `:day` buckets but they will not sleep until the next interval and retry the operation.  They immediately raise `Sidekiq::Limiter::OverLimit`.
+You can also use `:minute`, `:hour` or `:day` buckets but they will not sleep until the next interval and retry the operation.  They immediately raise `Sidekiq::Limiter::OverLimit` and reschedule.
 
 You can see recent usage history for bucket limiters in the Web UI.
 
