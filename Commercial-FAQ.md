@@ -38,11 +38,9 @@ Fill out the [quote form](https://enterprise.contribsys.com/quote.html) with you
 
 ### Can I upgrade from Sidekiq Pro?
 
-Yes!  Current subscribers can upgrade by [requesting a quote](https://enterprise.contribsys.com/quote.html).  **Please note that you are an existing Pro subscriber.**  The quote **will not** include any Sidekiq Pro credit.  If you purchase via a credit card, I will manually refund your card for the amount of Pro credit remaining within one business day.  If you purchase via invoice, I will add a one-time discount on your first invoice to reflect any remaining Pro subscription credit.  If you purchased Sidekiq Pro 6 months ago for $950, you'd get $475 in credit.
+Yes!  Current subscribers can upgrade by [requesting a quote](https://enterprise.contribsys.com/quote.html).  **Please note that you are an existing Pro subscriber.**  The quote **will not** include any Sidekiq Pro credit.  If you purchase via a credit card, I will manually refund your card for the amount of Pro credit remaining at the end of your 14 day refund period.  If you purchase via invoice, I will add a one-time discount on your first invoice to reflect any remaining Pro subscription credit.  If you purchased Sidekiq Pro 6 months ago for $950, you'd get $475 in credit.
 
 Enterprise customers also have access to Sidekiq Pro 2.x and greater so the upgrade is as simple as changing the Gemfile source URL.  Your application code does not need to change at all.
-
-Customers who are still on Sidekiq Pro 1.x are urged to upgrade to Pro 2.x before upgrading to Enterprise.
 
 You will lose access to the Pro gem repository two weeks after you gain access to the Enterprise gem repository so you do need to change your URL promptly.  Any applications which access the gems via an Enterprise URL count in the Enterprise subscription thread count.  If you wish to continue using Sidekiq Pro in some applications without counting against your Enterprise thread count, you must maintain a separate Pro subscription.
 
@@ -58,10 +56,10 @@ Licenses are **not** transferrable to another company.  We will transfer the lic
 
 ### What does the license require me to do?
 
-Your purchase gets you a unique access URL for downloading the Pro and/or Enterprise gems.  The license agreement requires you to keep this access URL private.  If we find your access URL is ever publicized:
+Your purchase gets you unique access credentials for downloading the Pro and/or Enterprise gems.  The license agreement requires you to keep these access credentials private.  If we find your access credentials are ever publicized:
 
-1. We'll send you a warning email with details.  You need to remove the content and send a new email address so we can generate a new access URL for you.  The old access URL will stop working immediately so you'll need to update your apps.
-2. If your access URL is publicized a second time, we reserve the right to permanently remove access (but won't unless it's really egregious - sloppy contractors happen).
+1. We'll send you a warning email with details.  You need to remove the content and send a new email address so we can generate new credentials for you.  The old credentials will stop working immediately so you'll need to update your apps.
+2. If your credentials are publicized a second time, we reserve the right to permanently remove access (but won't unless it's really egregious - sloppy contractors happen).
 
 ### Can I get a refund?
 
