@@ -24,7 +24,7 @@ Every organization running Sidekiq Enterprise on its own servers must have a lic
 
 If you wish to expand your Sidekiq Enterprise thread count beyond your current license, email [support&#64;contribsys.com](mailto:support&#64;contribsys.com) so we can update your account and let you know how we will bill you.
 
-A site license (unlimited usage for your organization) for Sidekiq Enterprise is available for $6,000/mo.  Please email [support&#64;contribsys.com](mailto:support&#64;contribsys.com) to purchase.
+A site license (unlimited usage for your organization) for Sidekiq Enterprise is available for $60,000/yr.  Please email [support&#64;contribsys.com](mailto:support&#64;contribsys.com) to purchase.
 
 ### What happens if my subscription lapses?
 
