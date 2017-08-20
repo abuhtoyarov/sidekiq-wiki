@@ -35,6 +35,15 @@ You should now see "Didn't Work" instead of "Forbidden" when `rack-protection` p
 
 **Tip**: If you have a load balancer -> reverse proxy -> web application server setup, make sure you're setting the `X-Forwarded-Proto` header properly.  If your load balancer is your SSL termination point you need to make sure it's set to the value forwarded from the load balancer, not the internal value (otherwise rack-protection will see the request as coming via `http`, not `https`).
 
+### Sessions being lost
+
+If, when using the Web UI, [your sessions are being overwritten](https://github.com/redis-store/redis-rails/issues/34), you can [disable Sidekiq's sessions completely](https://github.com/mperham/sidekiq/pull/3183) with an initializer:
+
+```ruby
+require 'sidekiq/web'
+Sidekiq::Web.set :sessions, false
+```
+
 ### Authentication
 
 In a production application you'll likely want to protect access to this information. You can use the constraints feature of routing (in the _config/routes.rb_ file) to accomplish this:
