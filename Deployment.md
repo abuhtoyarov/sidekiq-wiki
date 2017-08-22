@@ -47,6 +47,10 @@ Configure Sidekiq to connect to Redis using the auto-generated environment varia
 Sidekiq.configure_client do |config|
   config.redis = { url: "redis://#{ENV['DATA_QUEUE_HOST']}:6379/5" }
 end
+
+Sidekiq.configure_server do |config|                                                                                
+    config.redis = { url: "redis://#{ENV['DATA_QUEUE_HOST']}:6379/5" }                 
+end
 ```
 
 Similar to Heroku, you can use a [deploy hook](https://docs.nanobox.io/boxfile/deploy-config/) with a `Sidekiq::ProcessSet.new.each(&:quiet!)` Rakefile task to push any unfinished jobs back to Redis.
