@@ -87,7 +87,7 @@ Redis runs best when all data fits in memory.  Many people use [Redis as a cache
 
 ## Monitoring
 
-My [Monitoring Redis](http://www.mikeperham.com/2017/04/20/monitoring-redis/) blog post covers the most important things you should monitor when using Redis.
+My [Monitoring Redis](http://www.mikeperham.com/2017/04/20/monitoring-redis/) blog post covers the most important things you should monitor when using Redis.  [Datadog has a nice whitepaper on Redis internals and monitoring](https://www.datadoghq.com/pdf/Understanding-the-Top-5-Redis-Performance-Metrics.pdf).
 
 ## Tools
 
