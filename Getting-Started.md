@@ -36,10 +36,17 @@ Sidekiq makes every effort to make usage with modern Rails applications as simpl
   HardWorker.perform_in(5.minutes, 'bob', 5)
   ```
 
-  You can also create jobs by calling the `delay` method on a class method:
+  You can also create jobs by calling the `delay` method on a class method for versions < 5.0:
 
   ```ruby
   User.delay.do_some_stuff(current_user.id, 20)
+  ```
+
+  For versions 5.0+, you will need to add this line to your initializer to re-enable and get the old behavior:
+  (https://github.com/mperham/sidekiq/blob/master/5.0-Upgrade.md)
+ 
+  ```ruby
+  Sidekiq::Extensions.enable_delay!
   ```
 
 4. Start sidekiq from the root of your Rails application so the jobs will be processed:
