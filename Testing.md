@@ -167,7 +167,7 @@ You can run Sidekiq workers inline in your tests by requiring the `sidekiq/testi
 require 'sidekiq/testing'
 Sidekiq::Testing.inline!
 
-# or use block mode to avoid switching global state
+# or use block mode to avoid leaking the setting into other tests
 Sidekiq::Testing.inline! do
   HardWorker.perform_async
   assert_worked_hard
