@@ -17,13 +17,13 @@ Running separate machines for Sidekiq or using many different queues adds comple
 Using sidekiq with Heroku is simple, add a `Procfile` to your Rails app to start a sidekiq worker process:
 
     web: bundle exec puma ...
-    worker: bundle exec sidekiq ...
+    worker: bundle exec sidekiq -t 25 ...
 
 To connect to your Redis addon, you'll need to tell Sidekiq which environment variable name to use.  Set
 `heroku config:set REDIS_PROVIDER=REDISTOGO_URL` env variable for it to work.
 
-Keep in mind that Heroku puts a hard limit of 10 seconds on a process restart.  You cannot send
-the TSTP signal but you can use `Sidekiq::ProcessSet.new.each(&:quiet!)` in a pre-deploy Rakefile task.  Sidekiq will push any unfinished jobs back to Redis; make sure your jobs are [idempotent](Best-Practices) so it can restart them when the process starts back up.
+Keep in mind that Heroku puts a hard limit of 30 seconds on a process restart, the `-t 25` tells Sidekiq to give the jobs 25 seconds to finish before starting the "force shutdown" procedure.  You cannot send
+the TSTP signal but you can optionally use `Sidekiq::ProcessSet.new.each(&:quiet!)` in a pre-deploy hook to give your jobs even more time to finish.  After that 25 second limit, Sidekiq will push any unfinished jobs back to Redis; make sure your jobs are [idempotent](Best-Practices) so it can restart them when the process starts back up.
 
 See [this page](http://devcenter.heroku.com/articles/procfile) for more details about Procfiles, Foreman and Heroku.
 
