@@ -27,36 +27,6 @@ the TSTP signal but you can optionally use `Sidekiq::ProcessSet.new.each(&:quiet
 
 See [this page](http://devcenter.heroku.com/articles/procfile) for more details about Procfiles, Foreman and Heroku.
 
-## Nanobox
-To use sidekiq with [Nanobox](http://nanobox.io), add a `boxfile.yml` to your app with a `worker` component that will run a sidekiq worker process and a `data` component for the redis queue.
-
-```yaml
-run.config:
-  engine: ruby
-
-worker.sidekiq:
-  start: bundle exec sidekiq
-
-data.queue:
-  image: nanobox/redis
-```
-
-Configure Sidekiq to connect to Redis using the auto-generated environment variables.
-
-```ruby
-Sidekiq.configure_client do |config|
-  config.redis = { url: "redis://#{ENV['DATA_QUEUE_HOST']}:6379/5" }
-end
-
-Sidekiq.configure_server do |config|                                                                                
-    config.redis = { url: "redis://#{ENV['DATA_QUEUE_HOST']}:6379/5" }                 
-end
-```
-
-Similar to Heroku, you can use a [deploy hook](https://docs.nanobox.io/boxfile/deploy-config/) with a `Sidekiq::ProcessSet.new.each(&:quiet!)` Rakefile task to push any unfinished jobs back to Redis.
-
-See [this page](https://docs.nanobox.io/boxfile/) for more details about boxfiles and Nanobox.
-
 ## Running your own Process
 
 If you want to run Sidekiq on your own server, use Upstart or Systemd to start Sidekiq as a system service.  This will ensure the process is restarted if Sidekiq crashes.
