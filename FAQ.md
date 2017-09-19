@@ -88,29 +88,26 @@ If you are integrating two different systems, you might want to kick off a job w
 
 ```ruby
 require 'securerandom'
+require 'json'
+
 redis = Redis.new(:url => 'redis://hostname:port/db')
-msg = {
-        "class" => 'ActiveJob::QueueAdapters::SidekiqAdapter::JobWrapper',
-        "wrapped" => 'MyWorker',
-        "queue" => 'namespace:queue:default',
-        "args" => [{
-          'job_class' => 'MyWorker',
-          'job_id' => SecureRandom.hex(),
-          'queue_name' => 'namespace:queue:default',
-          'arguments' => [1, 2, 3],
-          'locale'=>'en'}], 
+msg = { "class" => 'MyWorker',
+        "queue" => 'default',
+        "args" => [1, 2, 3],
         'retry' => true,
         'jid' => SecureRandom.hex(12),
         'created_at' => Time.now.to_f,
         'enqueued_at' => Time.now.to_f }
-redis.lpush("namespace:queue:default", JSON.dump(msg))
+redis.lpush("queue:default", JSON.dump(msg))
 ```
 
 To get the queue to show up under the "Queues" tab and the "Enqueued" count to be correct, you must also add the queue name to the `queues` set:
 
 ```ruby
-redis.sadd("namespace:queues", "default")
+redis.sadd("queues", "default")
 ```
+
+This is the simplest setup.  Adding support for namespaces or ActiveJob is more complicated.
 
 ## How can I tell when a job has finished?
 
