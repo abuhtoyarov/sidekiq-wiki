@@ -233,7 +233,7 @@ Sidekiq::Testing.inline! do
     SomeWorker.perform_async
   end
   # now simulate the callback
-  Something.new.done(Sidekiq::Batch::Status.new(b.bid, {"foo" => "bar"})
+  Something.new.done(Sidekiq::Batch::Status.new(b.bid), {"foo" => "bar"})
 end
 ```
 
