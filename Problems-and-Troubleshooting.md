@@ -28,7 +28,7 @@ Some gems can be troublesome:
 * pg (the postgres driver, make sure `PG::Connection.isthreadsafe` returns true)
 * RMagick (see [#338](../issues/338), try mini_magick instead)
 * libxml-ruby (see [#1174](../issues/1174))
-* aws-sdk (use [AWS.eager_autoload!](http://docs.aws.amazon.com/sdkforruby/api/Aws.html#eager_autoload%21-class_method) during initialization)
+* aws-sdk v1 (use [AWS.eager_autoload!](http://docs.aws.amazon.com/sdkforruby/api/Aws.html#eager_autoload%21-class_method) during initialization)
 * sidekiq-statistic - has a [major memory leak](https://github.com/davydovanton/sidekiq-statistic/issues/73)
 * mail (use `Mail.eager_autoload!` per https://github.com/mikel/mail/issues/912)
 
