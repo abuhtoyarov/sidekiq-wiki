@@ -6,7 +6,7 @@ Note that more advanced Sidekiq features (`sidekiq_options`) cannot be controlle
 
 ## Active Job Setup
 
-The Active Job adapter must be set to `:sidekiq` or it will simply use the default `:inline`. This can be done in `config/application.rb` like this:
+The Active Job adapter must be set to `:sidekiq` or it will simply use the default `:inline` (`:async` from Rails 5). This can be done in `config/application.rb` like this:
 
 ```ruby
 class Application < Rails::Application
