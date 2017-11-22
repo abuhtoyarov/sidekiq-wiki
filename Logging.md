@@ -31,7 +31,7 @@ If you have an error and need to examine the logs, you can use awk/grep/ack to f
 
 Example - Display all log messages for the `HardWorker` class:
 
-`awk '{ if ($5 == "HardWorker") print $0 }' sidekiq.log`
+`awk '{ if ($4 == "HardWorker") print $0 }' sidekiq.log`
 
 ## Log File
 
