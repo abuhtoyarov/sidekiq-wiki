@@ -46,6 +46,7 @@ A number of 3rd party gems provide additional Sidekiq functionality.  Please not
 * [**Sidekiq Spy**](https://github.com/tiredpixel/sidekiq-spy): Sidekiq monitoring in the console. A bit like Sidekiq::Web. But without the web.
 * [**Sidekiq Monitor Stats**](https://github.com/harvesthq/sidekiq-monitor-stats): Add a json endpoint with useful metrics for monitor scripts. Here are [some sensu scripts](https://github.com/sensu/sensu-community-plugins/tree/master/plugins/sidekiq) to consume this api and raise warnings when Sidekiq is having problems and track useful metrics.
 * [**Attentive Sidekiq**](https://github.com/twonegatives/attentive_sidekiq): A Sidekiq extension for monitoring/logging lost jobs (the ones started but not finished and disappeared from redis).
+* [**Sidekiq InfluxDB**](https://github.com/vassilevsky/sidekiq-influxdb): Sidekiq server middleware that pushes executed job metrics to an [InfluxDB](https://www.influxdata.com/time-series-platform/influxdb/) database.
 
 ### Prioritization
 * [**Sidekiq Priority**](https://github.com/socialpandas/sidekiq-priority): Prioritize Sidekiq jobs within queues.
@@ -67,7 +68,7 @@ A number of 3rd party gems provide additional Sidekiq functionality.  Please not
 * [**Sidekiq Enterprise**](https://github.com/mperham/sidekiq/wiki/Ent-Periodic-Jobs): the official Sidekiq solution for cron jobs
 * [**Sidekiq Cron**](https://github.com/ondrejbartas/sidekiq-cron): Schedule recurring jobs for Sidekiq workers using cron notation.
 * [**Sidekiq Scheduler**](https://github.com/Moove-it/sidekiq-scheduler)
-* [**Sidekiq TIP**](https://github.com/zzet/sidekiq-tip): Perform Sidekiq worker in allowed time interval 
+* [**Sidekiq TIP**](https://github.com/zzet/sidekiq-tip): Perform Sidekiq worker in allowed time interval
 * [**Sidecloq**](https://github.com/mattyr/sidecloq): Recurring / Periodic / Scheduled / Cron job extension for Sidekiq
 
 ### Ruby
@@ -82,7 +83,6 @@ A number of 3rd party gems provide additional Sidekiq functionality.  Please not
 * [**sidekiq_status**](https://github.com/cryo28/sidekiq_status): Yet another rewrite from scratch of resque_status for Sidekiq.
 
 ### Unique Jobs
-
 * [**Sidekiq Enterprise**](https://github.com/mperham/sidekiq/wiki/Ent-Unique-Jobs)
 * [**Sidekiq Middleware**](https://github.com/krasnoukhov/sidekiq-middleware): Unique jobs for Sidekiq
 * [**Sidekiq Unique Jobs**](https://github.com/mhenrixon/sidekiq-unique-jobs): Unique jobs for Sidekiq
