@@ -47,7 +47,7 @@ Read for more info:
 * [Unique Jobs](wiki/Ent-Unique-Jobs)
 * [Leader Election](wiki/Ent-Leader-Election)
 * [Historical Metrics](wiki/Ent-Historical-Metrics)
-* [Multi-Process](wiki/Ent-Multi-Process)
+* [Multi-Process](wiki/Ent-Multi-Process) with Systemd or Upstart
 * [Encryption](wiki/Ent-Encryption)
 * [Web UI Authorization](wiki/Ent-Web-UI)
 
