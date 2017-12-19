@@ -230,9 +230,9 @@ In short, it is really easy to use ActiveRecord inefficiently.  Read through you
 
 ## Frozen Processes
 
-If your Sidekiq process is not performing any work, send it the TTIN signal to dump backtraces to the log.  That will show you where the threads are stuck.  Most commonly it's a remote network call is pending forever:
+If your Sidekiq process is not performing any work, send it the TTIN signal to dump backtraces to the log.  That will show you where the threads are stuck.  Most commonly a remote network call is hanging:
 
-* DNS lookup - resolving a hostname might hang.
+* DNS lookup - resolving a hostname might stall.
 * Net::HTTP - unresponsive remote servers can cause a Net::HTTP call to hang and worker threads to pause for long periods.  Set `open_timeout` to ensure your code raises an exception rather than hanging forever.
 
 Rule of thumb: use TTIN to find where the threads are blocked and ensure those calls have proper timeouts set.
