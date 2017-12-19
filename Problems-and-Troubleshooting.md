@@ -230,12 +230,12 @@ In short, it is really easy to use ActiveRecord inefficiently.  Read through you
 
 ## Frozen Processes
 
-If your Sidekiq process is not performing any work, send it the TTIN signal to dump backtraces to the log.  That will show you where the threads are stuck.
+If your Sidekiq process is not performing any work, send it the TTIN signal to dump backtraces to the log.  That will show you where the threads are stuck.  Most commonly it's a remote network call is pending forever:
 
-If your process "freezes" or no jobs seem to be finishing, it's possible a remote network call is pending forever.  This is common in two scenarios:
+* DNS lookup - resolving a hostname might hang.
+* Net::HTTP - unresponsive remote servers can cause a Net::HTTP call to hang and worker threads to pause for long periods.  Set `open_timeout` to ensure your code raises an exception rather than hanging forever.
 
-* DNS lookup - resolving a hostname might hang.  This has a serious side effect in MRI of locking up **everything** because of the way MRI uses DNS by default.  A possible solution is to run `require 'resolv-replace'` in your initializer, which installs a pure Ruby DNS resolver that works concurrently.
-* Net::HTTP - unresponsive remote servers can cause a Net::HTTP call to hang and lock up your threads.  Set `open_timeout` to ensure your code raises an exception rather than hanging forever.
+Rule of thumb: use TTIN to find where the threads are blocked and ensure those calls have proper timeouts set.
 
 If the Sidekiq process is not responding to signals at all (nothing appears in the logs when you send TTIN), you can use GDB to dump backtraces for all threads:
 
