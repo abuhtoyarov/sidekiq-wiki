@@ -1,11 +1,11 @@
-Sidekiq Enterprise 1.2.0+ has the ability to start and manage multiple Sidekiq worker processes, a la Unicorn or Puma.  With multi-process mode, you get several advantages:
+Sidekiq Enterprise 1.2.0+ has the ability to start and manage multiple Sidekiq child processes, a la Unicorn or Puma.  With multi-process mode, you get several advantages:
 
 1. modest memory savings by sharing memory between processes
 2. running multiple processes on a single Heroku dyno, allowing you to minimize your dyno costs
 3. easy to create a single service in Upstart or Systemd which scales to all machine cores
 4. automated memory monitoring and restart for bloated child processes
 
-The term for running multi-process is **swarm**.  A swarm has a master process and N worker processes.
+The term for running multi-process is **swarm**.  A swarm has a parent process and N child processes.
 
 ## Starting a Swarm
 
@@ -56,11 +56,11 @@ exec bundle exec sidekiqswarm -e production
 
 Use the standard upstart and systemd tools to manage the service for your swarm, e.g. `systemctl restart sidekiq`.
 
-You can send the TERM and TSTP signals to the master process and it will pass those signals to the underlying children.  Once the master process has received TSTP or TERM, it will not spawn any more children; it must be restarted.  The master process does not handle the TTIN signal.
+You can send the TERM and TSTP signals to the parent process and it will pass those signals to the underlying children.  Once the parent process has received TSTP or TERM, it will not spawn any more children; it must be restarted.  The parent process does not handle the TTIN signal.
 
 ## Bundler Preload
 
-Sidekiq forks the worker processes after running `Bundler.require(:default)` but before booting the application so the workers can share the memory consumed by loading the gems.  Your Gemfile should eager load gems where possible; using `gem 'something', require: false` in your Gemfile will limit any memory savings.
+Sidekiq forks the child processes after running `Bundler.require(:default)` but before booting the application so the children can share the memory consumed by loading the gems.  Your Gemfile should eager load gems where possible; using `gem 'something', require: false` in your Gemfile will limit any memory savings.
 
 If you find that sidekiqswarm's default Bundler require is breaking your app on boot, you can control which groups get preloaded or disable preload completely:
 
@@ -73,7 +73,7 @@ SIDEKIQ_PRELOAD= bin/sidekiqswarm ...
 
 ## Memory Monitoring
 
-The master process can watch all children and restart any that get above a certain memory usage.  Set the `SIDEKIQ_MAXMEM_MB` environment variable with the maximum memory in megabytes.  If a child goes over that limit, the master will detect it and do the following:
+The parent process can watch all children and restart any that get above a certain memory usage.  Set the `SIDEKIQ_MAXMEM_MB` environment variable with the maximum memory in megabytes.  If a child goes over that limit, the parent will detect it and do the following:
 
 1. Send TSTP
 2. Wait 60 seconds
@@ -85,7 +85,7 @@ $ SIDEKIQ_MAXMEM_MB=30 SIDEKIQ_COUNT=1 bundle exec sidekiqswarm -r ./test.rb
 2016-03-02T21:12:08.802Z 18308 TID-8nnh4 INFO: Running in ruby 2.0.0p598 (2014-11-13) [x86_64-linux]
 2016-03-02T21:12:08.846Z 18308 TID-8nnh4 INFO: Starting processing, hit Ctrl-C to stop
 Process 18308 too large at 31184KB, stopping it...
-2016-03-02T21:12:43.893Z 18308 TID-8nnh4 INFO: Received USR1, no longer accepting new work
+2016-03-02T21:12:43.893Z 18308 TID-8nnh4 INFO: Received TSTP, no longer accepting new work
 2016-03-02T21:12:43.893Z 18308 TID-8nnh4 INFO: Terminating quiet workers
 2016-03-02T21:12:43.898Z 18308 TID-9xw6k INFO: Scheduler exiting...
 2016-03-02T21:13:43.909Z 18308 TID-8nnh4 INFO: Shutting down
