@@ -74,6 +74,12 @@ HardWorker.drain
 assert_equal 0, HardWorker.jobs.size
 ```
 
+To execute all workers' queued jobs:
+
+```ruby
+Sidekiq::Worker.drain_all
+```
+
 If you would like to remove jobs from the queue without actually performing them:
 
 ```ruby
