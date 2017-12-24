@@ -7,6 +7,10 @@ MyWorker.perform_at(3.hours.from_now, 'mike', 1)
 
 This is useful for example if you want to send the user an email 3 hours after they sign up.  Jobs which are scheduled in the past are enqueued for immediate execution.
 
+## Timezones
+
+Sidekiq's scheduling is time zone independent. Sidekiq just calls `.to_f` on the timestamp argument, which avoids time zone confusion. See [this issue](https://github.com/mperham/sidekiq/issues/1689) for more details.  
+
 ## Checking for New Jobs
 
 Sidekiq's scheduler is **not** meant to be second-precise.  It checks for scheduled jobs **approximately** every 15 seconds by default.  You can adjust this interval:
