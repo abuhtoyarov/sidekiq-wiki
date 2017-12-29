@@ -90,5 +90,5 @@ PO Box 247
 Lake Oswego, OR 97034
 
 All billing/support inquiries: info@contribsys.com
-Phone: <not available>
+Phone: not available
 FEIN: 47-1292117
