@@ -85,6 +85,7 @@ Customers who purchase 500 threads or more ($3900/yr+) can pay via invoice and g
 
 ## Contact Info
 
+```
 Contributed Systems LLC
 PO Box 247
 Lake Oswego, OR 97034
@@ -92,3 +93,4 @@ Lake Oswego, OR 97034
 All billing/support inquiries: info@contribsys.com
 Phone: not available
 FEIN: 47-1292117
+```
