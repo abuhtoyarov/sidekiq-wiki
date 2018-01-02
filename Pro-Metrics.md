@@ -12,7 +12,9 @@ Sidekiq.configure_server do |config|
 end
 ```
 
-Other metrics systems will have ingesters for consuming Statsd metric data:
+## Importing Statsd
+
+Other metrics systems will have ingesters for importing Statsd metric data into their native format:
 
 * [Prometheus](https://github.com/prometheus/statsd_exporter)
 * [InfluxDB](https://github.com/influxdata/telegraf/tree/master/plugins/inputs/statsd)
