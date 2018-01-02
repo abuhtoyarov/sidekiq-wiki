@@ -1,4 +1,4 @@
-Sidekiq Pro can send runtime metrics to Statsd for distribution to Graphite, Librato Metrics, etc.  Set up a global metrics handler and add the middleware to track job execution.
+Sidekiq Pro can send runtime metrics to Statsd for distribution.  Set up a global metrics handler and add the middleware to track job execution.
 
 ```ruby
 require 'dogstatsd-ruby'
@@ -11,6 +11,11 @@ Sidekiq.configure_server do |config|
   end
 end
 ```
+
+Other metrics systems will have ingesters for consuming Statsd metric data:
+
+* [Prometheus](https://github.com/prometheus/statsd_exporter)
+* [InfluxDB](https://github.com/influxdata/telegraf/tree/master/plugins/inputs/statsd)
 
 ## Metrics
 
