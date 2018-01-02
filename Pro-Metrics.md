@@ -1,17 +1,16 @@
-Sidekiq Pro can send runtime metrics to Statsd for distribution to Graphite, Librato Metrics, etc.  Create a statsd client and hand it to the server middleware in your initializer, like so:
+Sidekiq Pro can send runtime metrics to Statsd for distribution to Graphite, Librato Metrics, etc.  Set up a global metrics handler and add the middleware to track job execution.
 
 ```ruby
-METRICS = Statsd.new(statsd_host, 8125)
+require 'dogstatsd-ruby'
+Sidekiq::Pro.dogstatsd = ->{ Datadog::Statsd.new("metrics.example.com", 8125) }
 
 Sidekiq.configure_server do |config|
   config.server_middleware do |chain|
     require 'sidekiq/middleware/server/statsd'
-    chain.add Sidekiq::Middleware::Server::Statsd, :client => METRICS
+    chain.add Sidekiq::Middleware::Server::Statsd
   end
 end
 ```
-
-where METRICS is your [statsd-ruby](https://github.com/reinh/statsd) client instance.
 
 ## Metrics
 
@@ -28,3 +27,14 @@ jobs.failure => counter
 ```
 
 i.e. `count` will always be incremented.  `success` or `failure` will be incremented based on the outcome.  `perform` tracks the amount of time spent in the worker.
+
+Several other metrics are sent for various Pro and Enterprise features:
+
+```
+jobs.expired - when a job is expired
+jobs.recovered.push - when a job is recovered by reliable_push after network outage
+jobs.recovered.fetch - when a job is recovered by super_fetch after process crash
+batch.created - when a batch is created
+batch.complete - when a batch is completed
+batch.success - when a batch is successful
+```
