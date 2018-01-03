@@ -5,16 +5,15 @@ The Sidekiq configuration file is a YAML file that Sidekiq server uses to config
 ```yaml
 ---
 :concurrency: 5
-:pidfile: tmp/pids/sidekiq.pid
 staging:
   :concurrency: 10
 production:
   :concurrency: 20
 :queues:
+  - critical
   - default
-  - [myqueue, 2]
+  - low
 ```
-> **Note:**: In heroku you might encounter this error ` No such file or directory @ rb_sysopen - /app/tmp/pids/sidekiq.pid`; remove the line [:pidfile: tmp/pids/sidekiq.pid](https://stackoverflow.com/a/26009922/3437900). [See this for more info](https://stackoverflow.com/a/26009922/3437900)
 
 Note the use of environment-specific subsections.  These values will override top-level values.  If you don't use the default location, use the `-C` flag to tell Sidekiq where the file is:
 
@@ -39,7 +38,6 @@ In the configuration file...
   - [critical, 2]
   - default
 ```
-
 
 If you want queues always processed in a specific order, just declare them in order without weights:
 
