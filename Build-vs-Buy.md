@@ -6,7 +6,7 @@ A senior developer is typically $10,000/mo or more.  The price of Sidekiq Pro is
 
 Baremetrics has a [Build vs Buy calculator](https://baremetrics.com/calculator).  Here's some **extremely** optimistic projections, now let the numbers speak for themselves:
 
-![Build vs Buy](https://dl.dropboxusercontent.com/u/3425424/Buy-Build.png)
+![Build vs Buy](https://www.dropbox.com/s/80qlxuozz01x304/Buy-Build.png?dl=0)
 
 
 ## Features
