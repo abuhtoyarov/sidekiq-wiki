@@ -49,9 +49,9 @@ def perform(user_id)
 end
 ```
 
-The limiter will try to perform the operation once per second until `wait_timeout` is passed or the rate limit is satisfied.  It calls `sleep` to achieve this so the worker thread is paused during that sleep time. If the `wait_timeout` is passed, the limiter will raise `Sidekiq::Limiter::OverLimit`—which is caught in middleware and automatically reschedules the job in the future based on the limiter's `config.backoff` result.
+The limiter will try to perform the operation once per second until `wait_timeout` is passed or the rate limit is satisfied.  It calls `sleep` to achieve this so the worker thread is paused during that sleep time. If the `wait_timeout` duration is passed, the limiter will raise `Sidekiq::Limiter::OverLimit` — that exception is caught in middleware and automatically reschedules the job in the future based on the limiter's `config.backoff` result. If an individual job is scheduled by the limiter more than 20 times, the `OverLimit` will be re-`raise`d as if it were a job failure, then the job will be retried as usual.
 
-You can also use `:minute`, `:hour` or `:day` buckets but they will not sleep until the next interval and retry the operation.  They immediately raise `Sidekiq::Limiter::OverLimit` and reschedule.
+You can also use `:minute`, `:hour` or `:day` buckets but they will not sleep until the next interval and retry the operation. They immediately raise `Sidekiq::Limiter::OverLimit` and the job will be rescheduled as above, subject to the limit of 20 reschedules.
 
 You can see recent usage history for bucket limiters in the Web UI.
 
@@ -70,9 +70,9 @@ def perform(user_id)
 end
 ```
 
-A :second limiter will try to perform the operation every half second until `wait_timeout` is passed or the rate limit is satisfied.  It calls `sleep` to achieve this so the worker thread is paused during that sleep time.
+In addition to `:second`, you can also use `:minute`, `:hour`, or `:day` intervals. No matter which interval is used, `sleep(0.5)` will be called until `wait_timeout` is passed or the rate limiter is satisfied. Because it calls `sleep` to achieve this, the worker thread is paused during that sleep time. If the `wait_timeout` duration is passed, the limiter will raise `Sidekiq::Limiter::OverLimit` — that exception is caught in middleware and automatically reschedules the job in the future based on the limiter's `config.backoff` result. If an individual job is scheduled by the limiter more than 20 times, the `OverLimit` will be re-`raise`d as if it were a job failure, then the job will be retried as usual.
 
-You can also use `:minute`, `:hour` or `:day` buckets but they will not sleep until the next interval and retry the operation.  They immediately raise `Sidekiq::Limiter::OverLimit`.
+Note that if the `wait_timeout` value is longer than the interval in seconds, the limiter will immediately raise `Sidekiq::Limiter::OverLimit` and the job will be rescheduled as above, subject to the limit of 20 reschedules.
 
 In addition to the `:second`, `:minute`, `:hour` and `:day` symbols, window limiters can accept an arbitrary amount of seconds for the window:
 
