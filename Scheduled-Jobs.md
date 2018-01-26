@@ -9,7 +9,7 @@ This is useful for example if you want to send the user an email 3 hours after t
 
 ## Timezones
 
-Sidekiq's scheduling is time zone independent. Sidekiq just calls `.to_f` on the timestamp argument, which avoids time zone confusion. See [this issue](https://github.com/mperham/sidekiq/issues/1689) for more details.  
+Sidekiq's scheduling is time zone independent. Sidekiq calls `.to_f` on the timestamp argument, which avoids time zone confusion. See [this issue](https://github.com/mperham/sidekiq/issues/1689) for more details.  
 
 ## Checking for New Jobs
 
@@ -21,7 +21,7 @@ Sidekiq.configure_server do |config|
 end
 ```
 
-### Periodic Jobs
+## Periodic Jobs
 
 Sidekiq Enterprise supports [periodic jobs](Ent-Periodic-Jobs).  Other 3rd party gems also offer cron-like functionality.
 
