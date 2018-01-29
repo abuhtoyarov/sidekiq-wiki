@@ -244,3 +244,4 @@ end
 - You can dynamically add jobs to a Batch but **only** by another job within that batch (or child batch).  It is not safe to modify a Batch outside of the batch or within its callbacks.
 - Batches don't work well with ActiveJob; it has edge cases which break the job tracking.  Please use native Sidekiq Workers.
 - Don't ever disable retries in a batch job.  If the job fails, it disappears and the batch will never succeed.  You need retries to diagnose and fix the job so the batch succeeds.
+- Avoid using job uniqueness with a batch.  If an error is raised while defining the batch jobs, the lock will remain in Redis but the job will never be pushed to Redis. See [mperham/sidekiq#3662](/mperham/sidekiq/issue/3662) for details.
