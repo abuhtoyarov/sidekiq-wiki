@@ -17,14 +17,11 @@ If the new Sidekiq process fails within 10 seconds (i.e. if the new codebase is 
 
 ## Integration
 
-I recommend you update your systemd/upstart integration so that `reload` triggers a rolling restart.  Modern init systems implement `restart` as explicit `start` and `stop` operations.  You'll want to keep those available for situations where a rolling restart is not possible, like major database migrations.
+Modern init systems implement `restart` as explicit `start` and `stop` operations.  You'll want to keep start and stop available for situations where a rolling restart is not possible, like major database migrations.
 
-Ideally you'll have two types of deploys: the default, "minor" deploy which rolls Sidekiq and a "major" deploy which stops Sidekiq completely.
+I recommend you update your systemd/upstart integration so that `reload` triggers a rolling restart.
 
-```
-servicectl reload sidekiq
-initctl reload sidekiq
-```
+Ideally you'll have two types of deploys: the default, "minor" deploy which reloads Sidekiq and a "major" deploy which stops Sidekiq completely, runs any migrations and then starts it back up.
 
 ```
 # For Upstart users
@@ -36,6 +33,15 @@ reload signal USR2
 # For systemd users
 # /etc/systemd/system/sidekiq.service
 ExecReload=kill -USR2 $MAINPID
+```
+
+Then a rolling restart is as simple as:
+
+```
+# systemd
+servicectl reload sidekiq
+# upstart
+initctl reload sidekiq
 ```
 
 ## Notes
