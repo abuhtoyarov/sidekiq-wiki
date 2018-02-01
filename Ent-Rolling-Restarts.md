@@ -13,8 +13,6 @@ einhorn -m10 -- bundle exec sidekiqswarm -q critical -q default -q low
 
 Send the USR2 signal to the einhorn process **after** deploying your new codebase to trigger a rolling restart.  If the deploy fails, don't send the signal; the old processes will keep running as normal.
 
-If the new Sidekiq process fails within 10 seconds (i.e. if the new codebase is buggy), einhorn will not stop the old process.
-
 ## Integration
 
 Modern init systems implement `restart` as explicit `start` and `stop` operations.  You'll want to keep start and stop available for situations where a rolling restart is not possible, like major database migrations.
