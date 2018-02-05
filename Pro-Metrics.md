@@ -1,7 +1,7 @@
 Sidekiq Pro can send runtime metrics to Statsd for distribution.  Set up a global metrics handler and add the middleware to track job execution.
 
 ```ruby
-require 'dogstatsd-ruby'
+require 'datadog/statsd' # gem 'dogstatsd-ruby'
 Sidekiq::Pro.dogstatsd = ->{ Datadog::Statsd.new("metrics.example.com", 8125) }
 
 Sidekiq.configure_server do |config|
