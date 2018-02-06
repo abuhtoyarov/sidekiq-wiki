@@ -8,29 +8,27 @@ Upon signalling a rolling restart, a new process will be started to pick up new 
 einhorn is a special process manager which manages the rolling restart.  Use it to run `sidekiq` or `sidekiqswarm`:
 
 ```
-einhorn -m10 -- bundle exec sidekiqswarm -q critical -q default -q low
+einhorn -m10 -- bundle exec sidekiqswarm [...cli args...]
 ```
 
-Send the USR2 signal to the einhorn process **after** deploying your new codebase to trigger a rolling restart.  If the deploy fails, don't send the signal; the old processes will keep running as normal.
+To trigger a rolling restart, you tell einhorn to upgrade the binary after deploying the new code:
+
+```
+einhornsh --execute upgrade
+```
+
+If the new process is still running after 10 seconds, the old process will get USR2 and gracefully shutdown.
 
 ## Integration
 
-Modern init systems implement `restart` as explicit `start` and `stop` operations.  You'll want to keep start and stop available for situations where a rolling restart is not possible, like major database migrations.
-
-I recommend you update your systemd/upstart integration so that `reload` triggers a rolling restart.
+Modern init systems implement `restart` as explicit `start` and `stop` operations.  You can use `reload` to trigger a rolling restart.
 
 Ideally you'll have two types of deploys: the default, "minor" deploy which reloads Sidekiq and a "major" deploy which stops Sidekiq completely, runs any migrations and then starts it back up.
 
 ```
-# For Upstart users
-# /etc/init/sidekiq.conf
-reload signal USR2
-```
-
-```
-# For systemd users
-# /etc/systemd/system/sidekiq.service
-ExecReload=kill -USR2 $MAINPID
+# For Ubuntu systemd users
+# /lib/systemd/system/sidekiq.service
+ExecReload=/usr/local/bin/bundle exec einhornsh --execute upgrade
 ```
 
 Then a rolling restart is as simple as:
@@ -38,8 +36,6 @@ Then a rolling restart is as simple as:
 ```
 # systemd
 servicectl reload sidekiq
-# upstart
-initctl reload sidekiq
 ```
 
 ## Notes
