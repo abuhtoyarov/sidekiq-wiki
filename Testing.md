@@ -84,7 +84,7 @@ If you would like to remove jobs from the queue without actually performing them
 
 ```ruby
 HardWorker.perform_async(1, 2)
-HardWorker.jobs.clear
+HardWorker.clear
 assert_equal 0, HardWorker.jobs.size
 ```
 
