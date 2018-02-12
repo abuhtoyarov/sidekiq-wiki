@@ -237,6 +237,21 @@ Sidekiq::Testing.inline! do
 end
 ```
 
+## Death
+
+If any job within a batch dies, the Batch will never run its success callback and will be considered "dead" also.  As of Sidekiq Pro 4.0, you can enumerate all dead batches via API:
+
+```ruby
+bds = Sidekiq::Batch::DeadSet.new
+bds.each do |status|
+  status.dead_jobs # => ["{job hash}", ...]
+  # ...recover somehow...
+  status.delete # removes the batch from Redis
+end
+```
+
+and perform any necessary manual repair.  This API is still pretty rudimentary; suggestions for improvement are welcome.
+
 ## Notes
 
 - A Batch with zero jobs is invalid, its behavior is undefined.  **Every batch must contain a job.**
