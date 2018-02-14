@@ -47,6 +47,7 @@ A number of 3rd party gems provide additional Sidekiq functionality.  Please not
 * [**Sidekiq Monitor Stats**](https://github.com/harvesthq/sidekiq-monitor-stats): Add a json endpoint with useful metrics for monitor scripts. Here are [some sensu scripts](https://github.com/sensu/sensu-community-plugins/tree/master/plugins/sidekiq) to consume this api and raise warnings when Sidekiq is having problems and track useful metrics.
 * [**Attentive Sidekiq**](https://github.com/twonegatives/attentive_sidekiq): A Sidekiq extension for monitoring/logging lost jobs (the ones started but not finished and disappeared from redis).
 * [**Sidekiq InfluxDB**](https://github.com/vassilevsky/sidekiq-influxdb): Sidekiq server middleware that pushes executed job metrics to an [InfluxDB](https://www.influxdata.com/time-series-platform/influxdb/) database.
+* [**Sidekiq Prometheus exporter**](https://github.com/Strech/sidekiq-prometheus-exporter): A Sidekiq extension for exposing Prometheus formatted stats to be scrapped.
 
 ### Prioritization
 * [**Sidekiq Priority**](https://github.com/socialpandas/sidekiq-priority): Prioritize Sidekiq jobs within queues.
