@@ -40,5 +40,6 @@ servicectl reload sidekiq
 
 ## Notes
 
-* Old and new processes will be running at the same time.  You will need to consider compatibility and take care around database migrations.
+* Old and new processes will be running at the same time so memory usage will increase.
+* Consider compatibility between old and new code versions; take care around database migrations.
 * Rolling restarts work with both the `sidekiq` and `sidekiqswarm` binaries.
