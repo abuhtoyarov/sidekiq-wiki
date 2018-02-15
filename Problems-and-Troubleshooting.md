@@ -228,6 +228,16 @@ User.find_each { |u| u.something }
 
 In short, it is really easy to use ActiveRecord inefficiently.  Read through your queries and make sure you understand exactly what each will do.
 
+## ActiveRecord query cache
+
+Even when performing batched reads correctly, as above, the ActiveRecord query cache can cause memory leaks. Since Rails 5.0, this is enabled by default for background jobs, including Sidekiq workers. If your job performs a large number of batched reads and is still leaking memory, try [disabling the query cache](http://api.rubyonrails.org/classes/ActiveRecord/QueryCache/ClassMethods.html):
+
+```ruby
+ActiveRecord::Base.uncached do
+  User.find_each { |u| u.something }
+end
+```
+
 ## Frozen Processes
 
 If your Sidekiq process is not performing any work, send it the TTIN signal to dump backtraces to the log.  That will show you where the threads are stuck.  Most commonly a remote network call is hanging:
@@ -294,6 +304,8 @@ end
 ## No leak issues please
 
 I don't accept generic memory leak issues for Sidekiq.  **Memory leaks can be caused by any part of the Ruby VM or gem in your application.**  Unless you can show evidence that Sidekiq is actually the root problem, please don't open an issue.  Things like ActiveRecord's [query cache](https://github.com/rails/rails/issues/27002#issuecomment-260086170) have been shown to cause bloat.
+
+Note that since Rails 5.0, Rails enables the ActiveRecord query cache by default for background jobs. If your job performs batched reads using `SomeModel.find_each` or `.find_in_batches`, disabling the query cache by wrapping your job in `ActiveRecord::Base.uncached { ... }` may prevent memory leaks.
 
 Read [Sam Saffron's blog post about memory leaks](http://samsaffron.com/archive/2015/03/31/debugging-memory-leaks-in-ruby) for how to instrument and track down any leaks in your Sidekiq processes.
 
