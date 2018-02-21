@@ -1,6 +1,6 @@
 Often 3rd party APIs will enforce a **rate limit**, meaning you cannot call them faster than your SLA allows.  Sidekiq Enterprise contains a rate limiting API with three styles of rate limiting: concurrent, window and bucket.  **This feature requires Redis 2.8+.**
 
-Note: limiters are somewhat heavyweight to create, requiring a round-trip to Redis.  If possible, create limiters once during startup and reuse them (as with `ERP_THROTTLE` below).  They are thread-safe and designed to be shared.
+Note: create limiters once during startup and reuse them (as with `ERP_THROTTLE` below).  They are thread-safe and designed to be shared.
 
 ## Concurrent
 
