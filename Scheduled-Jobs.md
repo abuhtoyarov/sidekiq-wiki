@@ -13,7 +13,7 @@ Sidekiq's scheduling is time zone independent. Sidekiq calls `.to_f` on the time
 
 ## Checking for New Jobs
 
-Sidekiq's scheduler is **not** meant to be second-precise.  It checks for scheduled jobs **approximately** every 15 seconds by default.  You can adjust this interval:
+Sidekiq's scheduler is **not** meant to be second-precise.  It checks for scheduled jobs **approximately** every 5 seconds by default (15 seconds before Sidekiq 5.1).  You can adjust this interval:
 
 ```ruby
 Sidekiq.configure_server do |config|
