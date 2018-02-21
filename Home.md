@@ -42,6 +42,7 @@ Read for more info:
 
 [Purchase Sidekiq Enterprise](https://enterprise.contribsys.com/quote.html)
 
+* [Rolling Restarts and Long-Running Jobs](wiki/Ent-Rolling-Restarts)
 * [Rate Limiting](wiki/Ent-Rate-Limiting)
 * [Periodic Jobs](wiki/Ent-Periodic-Jobs)
 * [Unique Jobs](wiki/Ent-Unique-Jobs)
