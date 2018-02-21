@@ -91,7 +91,7 @@ Rate limiters do **not** slow down Sidekiq's job processing.  If you push 1000 j
 end
 ```
 
-Remember that Sidekiq's [scheduler checks every 15 seconds on average](https://github.com/mperham/sidekiq/wiki/Scheduled-Jobs#checking-for-new-jobs) so you can get a small clump of jobs running concurrently.
+Remember that Sidekiq's [scheduler checks every 5 seconds on average](https://github.com/mperham/sidekiq/wiki/Scheduled-Jobs#checking-for-new-jobs) so you can get a small clump of jobs running concurrently.
 
 ## Take it to the Limit
 
