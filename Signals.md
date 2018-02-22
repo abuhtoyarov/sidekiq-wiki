@@ -20,6 +20,8 @@ The quiet signal used to be USR1 but was changed to TSTP in Sidekiq 5.0.
 
 Sidekiq will reopen all logfiles that have been rotated using `logrotate` (without `copytruncate`) or similar tools. This behavior is the same behavior as Unicorn's `USR1` response. I do not recommend using this, your daemon should be logging to stdout and letting upstart/systemd handle your logs for you.
 
+Sidekiq Enterprise uses USR2 as the trigger for a rolling restart.
+
 ## TERM
 
 TERM signals that Sidekiq should shut down within the `-t` timeout option given at start-up.  It will stop accepting new work, but continue working on current messages (as with TSTP).  Any workers that do not finish within the timeout are forcefully terminated and their messages are pushed back to Redis to be executed again when Sidekiq starts up.  The timeout defaults to 8 seconds since all Heroku processes must exit ~~within 10 seconds~~.
