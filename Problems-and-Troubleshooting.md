@@ -78,7 +78,7 @@ Limit the number of redis connections per process in config/sidekiq.yml. For exa
 :concurrency:  3
 ```
 
-See [#117](https://github.com/mperham/sidekiq/issues/117) for a discussion on the topic.
+See [#117](https://github.com/mperham/sidekiq/issues/117) for a discussion on the topic.  See [this calculator](http://manuelvanrijn.nl/sidekiq-heroku-redis-calc/) which can help you determine the right sizing for you.
 
 ## Sidekiq Web is not reachable, and Rails returns an ActionController::RoutingError
 
