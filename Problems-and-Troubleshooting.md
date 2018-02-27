@@ -74,7 +74,8 @@ module Foo
   class Bar
 ```
 * Don't configure extra paths in autoload_paths or eager_load_paths.  That's a hack; follow the conventions!
-* A `lib/` directory will only cause pain.  Move the code to `app/lib/` and make sure it follows the class/filename conventions.
+  Any directory underneath `app/` may contain Ruby code, you don't need to explicitly configure anything.
+* A `lib/` directory will only cause pain.  Move the code to `app/lib/` and make sure the code inside follows the class/filename conventions.
 * See [common gotchas](http://guides.rubyonrails.org/autoloading_and_reloading_constants.html#common-gotchas).
 
 Please don't open a Sidekiq issue for a code loading problem unless you can point to a bug in Sidekiq.
