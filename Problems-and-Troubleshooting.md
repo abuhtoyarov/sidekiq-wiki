@@ -68,6 +68,11 @@ Rails autoloading and eager loading is a frequent cause of problems but remember
 
 Some tips:
 
+0. `Foo::Bar` goes in app/models/foo/bar.rb and should be defined in expanded form like:
+```ruby
+module Foo
+  class Bar
+```
 1. Don't configure extra paths in autoload_paths or eager_load_paths.  That's a hack; follow the conventions!
 2. A `lib/` directory will only cause pain.  Move the code to `app/lib/` and make sure it follows the class/filename conventions.
 3. See [common gotchas](http://guides.rubyonrails.org/autoloading_and_reloading_constants.html#common-gotchas).
