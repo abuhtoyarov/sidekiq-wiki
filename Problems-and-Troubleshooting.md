@@ -62,6 +62,18 @@ MyWorker.perform_in(5.seconds, 1, 2, 3)
 
 Either way, Sidekiq's retry mechanism's got your back.  The first time might fail with RecordNotFound but the retry will succeed.
 
+## Autoloading
+
+Rails autoloading and eager loading is a frequent cause of problems but remember that all Sidekiq does is boot Rails.  If you have a problem, it's between **your code and Rails** and Rails is about **convention over configuration**.  If you follow the Rails code loading conventions in laying out your classes, your code should load correctly.  **[Read and learn the Rails conventions](http://guides.rubyonrails.org/autoloading_and_reloading_constants.html)** for code loading and follow them.
+
+Some tips:
+
+1. Don't configure extra paths in autoload_paths or eager_load_paths.  That's a hack; follow the conventions!
+2. A `lib/` directory will only cause pain.  Move the code to `app/lib/` and make sure it follows the class/filename conventions.
+3. See [common gotchas](http://guides.rubyonrails.org/autoloading_and_reloading_constants.html#common-gotchas).
+
+Please don't open a Sidekiq issue for a code loading problem unless you can point to a bug in Sidekiq.
+
 ### Job status polling works in development, not in production
 
 If you poll your model periodically (say, from an ajax request) to determine when your background job has completed, and your background completes in less than a second, you may run into an issue where your job polling logic works in development mode but sporadically in production.
