@@ -48,7 +48,7 @@ Sidekiq.configure_server do |config|
 end
 ```
 
-Note the size tuning.  You'll want to ensure you have plenty of connections for the threads running in each process.  Connections are created on demand so it's ok to specify a larger size (e.g. 20-30) if you aren't sure.  A Sidekiq server process requires at least (concurrency + 2) connections.
+Note the size tuning.  You'll want to ensure you have plenty of connections for the threads running in each process.  Connections are created on demand so it's ok to specify a larger size (e.g. 20-30) if you aren't sure.  A Sidekiq server process requires at least (concurrency + 5) connections.
 
 ## Life in the Cloud
 
