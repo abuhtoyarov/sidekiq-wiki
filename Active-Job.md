@@ -59,13 +59,7 @@ class ExampleJob < ActiveJob::Base
 end
 ```
 
-**Warning**: by doing job retry through ActiveJob, you lose a lot of Sidekiq functionality:
-
-1. Web UI visibility (the Retries tab will be empty)
-2. You cannot iterate through retries with the `Sidekiq::RetrySet` API.
-3. Sidekiq's log will not contain any failures or backtraces.
-4. Errors will not be reported to Sidekiq's global error handlers
-5. Many advanced Sidekiq features (e.g. Batches) will not work with AJ retries.
+The default AJ retry scheme is 3 retries, 5 seconds apart.  Once this is done (after 15-30 seconds), AJ will kick the job back to Sidekiq, where Sidekiq's retries with exponential backoff will take over.
 
 ## Action Mailer
 
@@ -105,7 +99,7 @@ UserMailer.welcome_email(@user).deliver_later(wait_until: 10.hours.from_now)
 
 ## Limitations
 
-GlobalID, which ActiveJob uses, allows serializing full ActiveRecord objects as an argument to `#perform`, so that
+Rails's GlobalID feature allows serializing full ActiveRecord objects as an argument to `#perform`, so that
 
 ```ruby
 def perform(user_id)
@@ -152,7 +146,7 @@ end
 
 ## Job ID
 
-ActiveJob has its own Job ID which means nothing to Sidekiq.  In **Rails 5** and later, you will be able to get Sidekiq's JID, by using `provider_job_id`:
+ActiveJob has its own Job ID which means nothing to Sidekiq.  As of **Rails 5** you can get Sidekiq's JID by using `provider_job_id`:
 
 ```ruby
 job = SomeJob.perform_later
@@ -161,7 +155,7 @@ jid = job.provider_job_id
 
 ## Performance
 
-ActiveJob is 2-20x times slower pushing jobs to Redis and has roughly 3x the processing overhead (with Rails 5.1.4 and Sidekiq 5.1.1).  See issue #3782 for discussion.
+Benchmarks show that ActiveJob is 2-20x times slower pushing jobs to Redis and has roughly 3x the processing overhead (with Rails 5.1.4 and Sidekiq 5.1.1).  See issue #3782 for discussion.
 
 ## Commercial Features
 
