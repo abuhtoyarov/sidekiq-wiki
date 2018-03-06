@@ -159,6 +159,10 @@ job = SomeJob.perform_later
 jid = job.provider_job_id
 ```
 
+## Performance
+
+ActiveJob is 2-20x times slower pushing jobs to Redis and has roughly 3x the processing overhead (with Rails 5.1.4 and Sidekiq 5.1.1).  See issue #3782 for discussion.
+
 ## Commercial Features
 
 Many of Sidekiq Pro and Sidekiq Enterprise's features will break in unpredictable ways if you try to use ActiveJob with those features.  For instance, creating ActiveJobs within a Batch will work in the base case but fail if you use ActiveJob's retry mechanism in those jobs.  When in doubt, don't mix your use of AJ with Sidekiq's native APIs.
