@@ -61,7 +61,9 @@ Sidekiq.configure_server do |config|
 end
 ```
 
-This can be extremely useful if you want to start/stop your own threads/actors or signal to long-running jobs that they need to prepare for an upcoming restart.  Here's one approach:
+This can be extremely useful if you want to start/stop your own threads/actors or signal.
+
+Sidekiq Pro users can use `:quiet` to signal long-running jobs that they need to prepare for an upcoming restart (this requires super_fetch to be enabled).
 
 ```ruby
 # config/initializers/sidekiq.rb
@@ -80,7 +82,7 @@ def perform
   # where it left off.
   big_list_of_items.find_each do |item|
     process(item)
-    # Sidekiq will restart job immediately on process restart
+    # Sidekiq Pro will restart job immediately on process restart
     raise Sidekiq::Shutdown if $shutdown_pending
   end
 end
