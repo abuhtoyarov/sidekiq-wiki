@@ -26,12 +26,13 @@ class User < ActiveRecord::Base
 end
 ```
 
-And finally tell DeviseAsync to use Sidekiq to enqueue the emails.
+And finally enable DeviseAsync.
 
 ```ruby
 # config/initializers/devise_async.rb
-Devise::Async.backend = :sidekiq
-Devise::Async.queue = :default
+Devise::Async.setup do |config|
+  config.enabled = true
+end
 ```
 
 ## Do it yourself
