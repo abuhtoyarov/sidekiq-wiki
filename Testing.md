@@ -229,8 +229,6 @@ end
 
 See the [rspec-sidekiq](https://github.com/philostler/rspec-sidekiq) gem.
 
-Previous: [[FAQ]] Next: [[Sharding]]
-
 ### Capybara feature tests, with backend running in parallel
 From https://makandracards.com/makandra/28125-perform-sidekiq-jobs-immediately-in-development
 
@@ -242,3 +240,5 @@ config.active_job.queue_adapter = :sidekiq
 require 'sidekiq/testing'
 Sidekiq::Testing.inline!
 ...
+
+Previous: [[FAQ]] Next: [[Sharding]]
