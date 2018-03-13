@@ -240,5 +240,6 @@ config.active_job.queue_adapter = :sidekiq
 require 'sidekiq/testing'
 Sidekiq::Testing.inline!
 ...
+```
 
 Previous: [[FAQ]] Next: [[Sharding]]
