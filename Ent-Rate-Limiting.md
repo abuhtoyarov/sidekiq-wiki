@@ -1,16 +1,16 @@
 Often 3rd party APIs will enforce a **rate limit**, meaning you cannot call them faster than your SLA allows.  Sidekiq Enterprise contains a rate limiting API with three styles of rate limiting: concurrent, window and bucket.  **This feature requires Redis 2.8+.**
 
-Note: create limiters once during startup and reuse them (as with `ERP_THROTTLE` below).  They are thread-safe and designed to be shared.
+Note: create limiters once during startup and reuse them (as with `ERP_LIMIT` below).  They are thread-safe and designed to be shared.
 
 ## Concurrent
 
 The concurrent style means that only N concurrent operations can happen at any moment in time.  For instance, I've used an ERP SaaS which limited each customer to 50 concurrent operations.  Use a concurrent rate limiter to ensure your processes stay within that rate limit:
 
 ```ruby
-ERP_THROTTLE = Sidekiq::Limiter.concurrent('erp', 50, wait_timeout: 5, lock_timeout: 30)
+ERP_LIMIT = Sidekiq::Limiter.concurrent('erp', 50, wait_timeout: 5, lock_timeout: 30)
 
 def perform(...)
-  ERP_THROTTLE.within_limit do
+  ERP_LIMIT.within_limit do
     # call ERP
   end
 end
