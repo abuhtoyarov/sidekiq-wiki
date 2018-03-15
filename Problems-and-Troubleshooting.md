@@ -187,10 +187,6 @@ You can get a list of all native gems in your app with this command:
 bundle exec ruby -e 'puts Gem.loaded_specs.values.select{ |i| !i.extensions.empty? }.map{ |i| i.name }'
 ```
 
-## Sidekiq tries to use a connection from a child process without reconnecting
-
-Since 2.9.0, Sidekiq assumes you don't touch redis until the app is booted and forked. Therefore, you'll get `Redis::InheritedError` if your code or a gem uses the Sidekiq client API before the app server has forked.  For example: enqueuing a job upon app startup.
-
 ## Jobs are mysteriously disappearing or failing without anything in the logs!
 
 Often this is due to an old, left-over Sidekiq process that is still running.  Make sure old processes are killed.
@@ -208,7 +204,7 @@ Be sure to boot the gems in your application by adding:
 Bundler.require(:default)
 ```
 
-to the top of your main Sinatra file.  Read more about [booting Bundler](http://bundler.io/v1.6/bundler_setup.html) on the Bundler site.
+to the top of your main Sinatra file.  Read more about [booting Bundler](https://bundler.io/v1.16/guides/bundler_setup.html) on the Bundler site.
 
 # Memory bloat
 
