@@ -155,7 +155,7 @@ jid = job.provider_job_id
 
 ## Performance
 
-Benchmarks show that ActiveJob is 2-20x times slower pushing jobs to Redis and has roughly 3x the processing overhead (with Rails 5.1.4 and Sidekiq 5.1.1).  See issue #3782 for discussion.
+Benchmarks show that ActiveJob is 2-20x times slower pushing jobs to Redis and has roughly 3x the processing overhead (with Rails 5.1.4 and Sidekiq 5.1.1).  See issue [#3782](https://github.com/mperham/sidekiq/issues/3782) for discussion.
 
 ## Commercial Features
 
