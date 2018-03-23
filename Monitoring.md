@@ -33,6 +33,8 @@ Sidekiq::Web.use(::Rack::Protection, { use: :authenticity_token, logging: true, 
 ```
 You should now see "Didn't Work" instead of "Forbidden" when `rack-protection` prevents an action.  If not, make sure the `Sidekiq::Web.use` call is added as early in the boot process as possible for your app. The log will go to your app server's stderr, by default. You can add the `:logger` option for more control over that. See https://github.com/sinatra/rack-protection/blob/pre-merge/lib/rack/protection/base.rb for further information.
 
+**Tip**: If it used to work and it suddenly stopped to work after an upgrade, try **clearing your cookies**. The incompatible CSRF token might actually just come from an older version of rack-protection. By clearing the session, it will generate a new valid token.
+
 **Tip**: If you have a load balancer -> reverse proxy -> web application server setup, make sure you're setting the `X-Forwarded-Proto` header properly.  If your load balancer is your SSL termination point you need to make sure it's set to the value forwarded from the load balancer, not the internal value (otherwise rack-protection will see the request as coming via `http`, not `https`).
 
 ### Sessions being lost
