@@ -5,6 +5,7 @@ Read for more info:
 * [[Getting Started]]
 * [[The Basics]]
 * [[Best Practices]]
+* [[Job Lifecycle]]
 * [[Using Redis]]
 * [[Error Handling]]
 * [[Advanced Options]]
