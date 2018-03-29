@@ -37,6 +37,16 @@ jobs.failure => counter
 
 i.e. `count` will always be incremented.  `success` or `failure` will be incremented based on the outcome.  `perform` tracks the amount of time spent in the worker.
 
+## Tags
+
+Sidekiq Pro sends several tags with each perform metric.  Some Statsd platforms will accept these tags and allow you to visualize/report the `perform` metrics based on these additional dimensions:
+
+```
+tags: ["worker:#{w}", "queue:#{queue}"] 
+```
+
+## Commercial Metrics
+
 Several other metrics are sent for various Pro and Enterprise features:
 
 ```
