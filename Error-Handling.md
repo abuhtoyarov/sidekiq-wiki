@@ -35,6 +35,12 @@ You should use caution when enabling `backtrace` by limiting it to a couple of l
 
 Sidekiq will retry failures with an exponential backoff using the formula `(retry_count ** 4) + 15 + (rand(30) * (retry_count + 1))` (i.e. 15, 16, 31, 96, 271, ... seconds + a [random amount of time](https://github.com/mperham/sidekiq/issues/480)).  It will perform 25 retries over approximately 21 days.  Assuming you deploy a bug fix within that time, the job will get retried and successfully processed.  After 25 times, Sidekiq will move that job to the Dead Job queue, assuming that it will need manual intervention to work.
 
+The maximum number of retries can be globally configured by adding the following to your `sidekiq.yml`:
+
+```yaml
+max_retries: 1
+```
+
 <details>
 <summary>This table contains approximate retry waiting times (click to expand).</summary>
 <pre>
