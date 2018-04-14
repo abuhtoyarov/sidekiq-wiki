@@ -35,7 +35,7 @@ Then a rolling restart is as simple as:
 
 ```
 # systemd
-servicectl reload sidekiq
+systemctl reload sidekiq
 ```
 
 ## Notes
