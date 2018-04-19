@@ -1,1 +1,1 @@
-сосиска в контексте
+![](http://weknowmemes.com/wp-content/uploads/2012/03/what-if-i-told-you-friendzone.jpg)
