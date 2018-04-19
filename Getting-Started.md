@@ -1,4 +1,4 @@
-Sidekiq makes every effort to make usage with modern Rails applications as simple as possible.  Please see the [ActiveJob page](https://github.com/mperham/sidekiq/wiki/Active+Job) if you want to use Sidekiq with ActiveJob.
+SSidekiq makes every effort to make usage with modern Rails applications as simple as possible.  Please see the [ActiveJob page](https://github.com/mperham/sidekiq/wiki/Active+Job) if you want to use Sidekiq with ActiveJob.
 
 # Rails
 
