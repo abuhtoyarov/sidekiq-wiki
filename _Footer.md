@@ -1,1 +1,1 @@
-![](http://weknowmemes.com/wp-content/uploads/2012/03/what-if-i-told-you-dr-dre.jpg)
+![](http://weknowmemes.com/wp-content/uploads/2014/11/batman-cat-1.jpg)
