@@ -27,9 +27,17 @@ Note that error handlers are only relevant to the Sidekiq server process.  They 
 
 ## Backtrace Logging
 
-Enabling `backtrace` logging for a job will cause the backtrace to be persisted throughout the lifetime of the job. This can cause your Redis memory usage to grow without new jobs being added if a large quantity of jobs are failing repeatedly and being requeued.
+Enabling `backtrace` logging for a job will cause the backtrace to be persisted throughout the lifetime of the job. **Beware**: backtraces can take 1-4k of memory in Redis each so large amounts of failing jobs can significantly increase your Redis memory usage.
 
-You should use caution when enabling `backtrace` by limiting it to a couple of lines, or use an error service to keep track of failures.
+```ruby
+sidekiq_options backtrace: true
+```
+
+You should use caution when enabling `backtrace` by limiting it to a couple of lines, or use an error service to keep track of failures and associated backtraces.
+
+```ruby
+sidekiq_options backtrace: 20 # top 20 lines
+```
 
 ## Automatic job retry
 
@@ -112,7 +120,7 @@ end
 You can disable a job going to the DJQ:
 
 ```ruby
-class NonRetryableWorker
+class NoDeathWorker
   include Sidekiq::Worker
   sidekiq_options :retry => 5, :dead => false
 
@@ -129,7 +137,8 @@ class WorkerWithCustomRetry
   sidekiq_options :retry => 5
 
   # The current retry count is yielded. The return value of the block must be 
-  # an integer. It is used as the delay, in seconds. 
+  # an integer. It is used as the delay, in seconds. A return value of nil will
+  # use the default.
   sidekiq_retry_in do |count|
     10 * (count + 1) # (i.e. 10, 20, 30, 40, 50)
   end
@@ -145,7 +154,7 @@ After retrying so many times, Sidekiq will call the `sidekiq_retries_exhausted` 
 class FailingWorker
   include Sidekiq::Worker
 
-  sidekiq_retries_exhausted do |msg, e|
+  sidekiq_retries_exhausted do |msg, ex|
     Sidekiq.logger.warn "Failed #{msg['class']} with #{msg['args']}: #{msg['error_message']}"
   end
   
