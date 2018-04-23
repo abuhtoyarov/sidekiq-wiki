@@ -164,6 +164,21 @@ class FailingWorker
 end
 ```
 
+## Death Notification
+
+The `sidekiq_retries_exhausted` callback is specific to a Worker class.  Starting in v5.1, Sidekiq can also fire a global callback when a job dies:
+
+```ruby
+# this goes in your initializer
+Sidekiq.configure_server do |config|
+  config.death_handlers << ->(job, ex) do
+    puts "Uh oh, #{job['class']} #{job["jid"]} just died with error #{ex.message}."
+  end
+end
+```
+
+With this callback, you can email yourself, send a Slack message, etc so you know there is something wrong.
+
 ## Process Crashes
 
 If the Sidekiq process segfaults or crashes the Ruby VM, any jobs that were being processed are lost.  [Sidekiq Pro](https://sidekiq.org/products/pro.html) offers a [reliable queueing](Reliability) feature which does not lose those jobs.
