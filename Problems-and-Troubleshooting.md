@@ -44,7 +44,7 @@ Sidekiq is so fast that it is quite easy to get transactional race conditions wh
 
 ```ruby
 class User < ActiveRecord::Base
-  after_commit :greet, :on => :create
+  after_commit :greet, on: :create
 
   def greet
     UserMailer.delay.send_welcome_email(self.id)
