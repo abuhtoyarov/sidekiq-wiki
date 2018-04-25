@@ -208,7 +208,11 @@ to the top of your main Sinatra file.  Read more about [booting Bundler](https:/
 
 # Memory bloat
 
-If you have a memory bloating and your Sidekiq process goes from X MB to BIG MB over time, much of the time the cause is unoptimized ActiveRecord queries.  Something in your Workers might be querying the database and loading tens or hundreds of thousands of ActiveRecord instances.  Example:
+If you have a memory bloating and your Sidekiq process goes from X MB to BIG MB over time, there are many different possible causes.  Here's a few I've seen.
+
+### ActiveRecord queries
+
+It's very easy to write an inefficient query in ActiveRecord which loads 1000s of items unnecessarily.  Example:
 
 ```ruby
 # See if product search returns no results
@@ -242,15 +246,19 @@ User.find_each { |u| u.something }
 
 In short, it is really easy to use ActiveRecord inefficiently.  Read through your queries and make sure you understand exactly what each will do.
 
-## ActiveRecord query cache
+### ActiveRecord query cache
 
-Even when performing batched reads correctly, as above, the ActiveRecord query cache can cause memory leaks. Since Rails 5.0, this is enabled by default for background jobs, including Sidekiq workers. If your job performs a large number of batched reads and is still leaking memory, try [disabling the query cache](http://api.rubyonrails.org/classes/ActiveRecord/QueryCache/ClassMethods.html):
+Even when performing batched reads correctly, as above, the ActiveRecord query cache can cause memory bloat by storing query resultsets unnecessarily. Since Rails 5.0, the query cache is enabled by default for background jobs, including Sidekiq workers. If your job performs a large number of batched reads and is still using lots of memory, try [disabling the query cache](http://api.rubyonrails.org/classes/ActiveRecord/QueryCache/ClassMethods.html):
 
 ```ruby
 ActiveRecord::Base.uncached do
   User.find_each { |u| u.something }
 end
 ```
+
+### Memory Fragmentation
+
+On Linux, Ruby uses the default glibc implementation for allocating all memory.  This implementation is very prone to memory fragmentation and can lead to huge bloat.  **The simplest thing to do is set `MALLOC_MAX_ARENAS=2` for your Ruby processes.**  A more complete solution requires you to switch to jemalloc.  See [my blog post](https://www.mikeperham.com/2018/04/25/taming-rails-memory-bloat/) and [Nate Berkopec's blog post](https://www.speedshop.co/2017/12/04/malloc-doubles-ruby-memory.html) on the subject.
 
 ## Frozen Processes
 
