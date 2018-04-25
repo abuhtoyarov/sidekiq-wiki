@@ -258,7 +258,7 @@ end
 
 ### Memory Fragmentation
 
-On Linux, Ruby uses the default glibc implementation for allocating all memory.  This implementation is very prone to memory fragmentation and can lead to huge bloat.  **The simplest thing to do is set `MALLOC_MAX_ARENAS=2` for your Ruby processes.**  A more complete solution requires you to switch to jemalloc.  See [my blog post](https://www.mikeperham.com/2018/04/25/taming-rails-memory-bloat/) and [Nate Berkopec's blog post](https://www.speedshop.co/2017/12/04/malloc-doubles-ruby-memory.html) on the subject.
+On Linux, Ruby uses the default glibc implementation for allocating all memory.  This implementation is very prone to memory fragmentation and can lead to huge bloat.  **The simplest thing to do is set `MALLOC_ARENA_MAX=2` for your Ruby processes.**  A more complete solution requires you to switch to jemalloc.  See [my blog post](https://www.mikeperham.com/2018/04/25/taming-rails-memory-bloat/) and [Nate Berkopec's blog post](https://www.speedshop.co/2017/12/04/malloc-doubles-ruby-memory.html) on the subject.
 
 ## Frozen Processes
 
