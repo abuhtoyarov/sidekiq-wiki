@@ -27,6 +27,12 @@ the TSTP signal but you can optionally use `Sidekiq::ProcessSet.new.each(&:quiet
 
 See [this page](http://devcenter.heroku.com/articles/procfile) for more details about Procfiles, Foreman and Heroku.
 
+Setting this environment variable will greatly [reduce Sidekiq's memory usage](https://www.mikeperham.com/2018/04/25/taming-rails-memory-bloat/) and is highly recommended:
+
+```
+heroku config:set MALLOC_ARENA_MAX=2
+```
+
 ## Running your own Process
 
 If you want to run Sidekiq on your own server, use Upstart or Systemd to start Sidekiq as a system service.  This will ensure the process is restarted if Sidekiq crashes.
