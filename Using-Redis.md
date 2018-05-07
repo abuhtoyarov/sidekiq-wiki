@@ -75,6 +75,16 @@ min: 0, max: 1, avg: 0.19 (1357 samples) -- 15.01 seconds range
 
 This says my average latency to localhost is 0.2ms or 200 microseconds: excellent.  With users seeing odd Redis behavior, I regularly see setups with latency over 5 seconds: terrible.  You can move to a different Redis provider or run your own Redis server on a dedicated machine but there's nothing Sidekiq can do if the network performance is terrible.  Contact your Redis provider and ask about your available options.
 
+## Architecture
+
+Redis offers many different topologies:
+
+* Single node -- offers no fault tolerence
+* Redis Sentinel -- offers fault tolerence, fails over to a replica in case of primary failure
+* Redis Cluster -- multi-master keyspace spread across many instances
+
+Cluster is designed for large-scale datasets, like caches, that can spread evenly across machines.  **Cluster is NOT appropriate for Sidekiq** as Sidekiq has a few very hot keys which are constantly changing (aka queues). I recommend using Sentinel or use a Redis SaaS which has built-in support for failover.
+
 ## Tuning
 
 You can see Redis's config variables with the command `redis-cli info`.
