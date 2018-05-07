@@ -60,25 +60,25 @@ In summary, super_fetch might recover jobs in 5 minutes or 3 hours, there's no g
 
 super_fetch supports the same two queue prioritization mechanisms as Sidekiq's basic fetch: strict priority and weighted random.
 
-#### Strict queue ordering
+#### Strict ordering
 ```
 sidekiq -e production -q critical -q default -q bulk
 ```
 
-Beware that strict prioritization can lead to starvation: `bulk` jobs will only be processed once the `critical` and `default` queues are empty.  You can switch priorities for different processes to ensure everyone gets processed:
+Beware that strict ordering can lead to starvation: `bulk` jobs will only be processed once the `critical` and `default` queues are empty.  You can switch ordering for different processes to ensure everyone gets processed:
 
 ```
 sidekiq -e production -q critical -q default -q bulk
 sidekiq -e production -q bulk -q default -q critical
 ```
 
-#### Weighted random algorithm
+#### Weighted random
 
 ```
-sidekiq -e production -i 0 -q critical,3 -q default,2 -q bulk,1
+sidekiq -e production -q critical,3 -q default,2 -q bulk,1
 ```
 
-When using weighted queues, sidekiq will randomly choose a queue to check, without blocking, using weighted random choice. For example, in the command given above, sidekiq will `sample` from the array `["critical", "critical", "critical", "default", "default", "bulk"]`
+When using weighted ordering, sidekiq will randomly choose a queue to check, without blocking, using weighted random choice. For example, in the command given above, sidekiq will `sample` from the array `["critical", "critical", "critical", "default", "default", "bulk"]` so critical will be checked first 50% of the time.
 
 ## Scheduler
 
@@ -90,7 +90,7 @@ Sidekiq.configure_server do |config|
 end
 ```
 
-This feature is optional but highly recommended to enable.  **It is not safe to enable if you are running Redis Cluster.**
+This feature is optional but highly recommended to enable.  **It is not safe to enable if you are running Redis Cluster.**  [More detail](https://github.com/mperham/sidekiq/wiki/Using-Redis#architecture)
 
 
 ### Notes
