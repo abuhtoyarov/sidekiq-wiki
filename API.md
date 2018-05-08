@@ -142,9 +142,7 @@ Remote control can be useful in situations where signals are not supported: Wind
 
 Programmatic access to the current active worker set for all Sidekiq processes.  A 'worker' is defined as a thread currently processing a job.
 
-**WARNING:**
-
-This data changes asynchronously, updating every 5 seconds.  It is not millisecond-precise.
+Note: This data changes asynchronously, updating every 5 seconds.  It is not millisecond-precise.
 
 ```ruby
 workers = Sidekiq::Workers.new
