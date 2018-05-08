@@ -144,10 +144,7 @@ Programmatic access to the current active worker set for all Sidekiq processes. 
 
 **WARNING:**
 
-This is live data that changes every millisecond.
-If you call #size => 5 and then expect #each to be
-called 5 times, you're going to have a bad time.
-
+This data changes asynchronously, updating every 5 seconds.  It is not millisecond-precise.
 
 ```ruby
 workers = Sidekiq::Workers.new
