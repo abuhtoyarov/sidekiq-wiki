@@ -94,5 +94,5 @@ This feature is optional but highly recommended to enable.  **It is not safe to 
 
 ### Notes
 
-* super_fetch is more sensitive to Redis network latency than Sidekiq's default basic_fetch, especially if you have lots of queues and high concurrency.  Check out [[Using Redis]] for tips on Redis latency.
+* super_fetch is more sensitive to Redis network latency than Sidekiq's default basic_fetch, especially if you have lots of queues and high concurrency.  This can result in idle processor threads, starved for jobs.  Check out [[Using Redis]] for tips on measuring Redis latency.
 * Older versions of Sidekiq Pro offered `reliable_fetch` and `timed_fetch`.  These algorithms are now deprecated and no longer documented.
