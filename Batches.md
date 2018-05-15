@@ -130,6 +130,39 @@ Then you can query the server to get a JSON blob of data about a batch by passin
 {"complete":true,"bid":"bc7f822afbb40747","total":10,"pending":0,"description":null,"failures":0,"created_at":1367700200.1111438,"fail_info":[]}
 ```
 
+## Huge Batches
+
+Batches can contain hundreds of thousands of jobs but loading all those jobs in serial can take a long time.  There's no reason why you can't parallelize the loading of a batch by first creating a batch with an initial set of jobs whose only purpose is to *load other jobs into the batch*, perhaps 1000 each:
+
+```ruby
+b = Sidekiq::Batch.new
+b.on(:success, ...)
+b.jobs do
+  200.times do |idx|
+    # each loader job will push 1000 jobs of some other type
+    Loader.perform_async(idx)
+  end
+end
+
+class Loader
+  include Sidekiq::Worker
+  SIZE = 1000
+
+  def perform(idx)
+    # assume we want to create a job for each of 200,000 database records
+    # query for our set of 1000 records
+    results = SomeModel.limit(SIZE).offset(idx*SIZE).select(:id)
+    # reopen our own batch to add more jobs to it
+    batch.jobs do
+      # push 1000 jobs in one network call to Redis, saves 999 round trips
+      Sidekiq::Client.push_bulk(:class => SomeJob, :args => results.map{|x| [x.id]})
+    end
+  end
+end
+```
+
+By parallelizing the load and using `push_bulk`, creating large batches should go from minutes to seconds!
+
 ## Canceling a Batch
 
 If a batch of jobs is no longer valid, can you cancel them or remove them from Redis?
@@ -188,7 +221,7 @@ batch.delete
 
 Deleting a batch will break Sidekiq if there are still jobs associated with that batch in Redis.
 
-# Pub/Sub
+## Pub/Sub
 
 The result of every batch and batch job is sent to the `batch-#{bid}` channel in Redis.  If you want to follow the progress of a batch **in real-time**, your code can subscribe to that channel and update the user.  Sidekiq sends the following tokens:
 
