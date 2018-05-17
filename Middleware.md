@@ -101,6 +101,11 @@ Sidekiq.configure_server do |config|
 end
 ```
 
+A job can be stopped by not yielding to the remaining middleware chain. Not yielding to the Client-side middleware chain will not push a job to the queue, likewise Server-side middleware will not execute a job's perform method. Please note any middleware in the chain after the non-yielded block will not run. And depending on the middleware you may need to pay particular attention the middleware ordering.
+
+https://stackoverflow.com/questions/39780767/sidekiq-delete-or-kill-job-inside-a-middleware?rq=1
+
+#### Inspect your middleware ordering on sidekiq boot 
 Sidekiq will print out the configured client and server middlewares when you start it with `-v`.
 
 Previous: [[API]] Next: [[Resque Compatibility]]
