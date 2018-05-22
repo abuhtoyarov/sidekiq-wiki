@@ -4,9 +4,9 @@ By default, Sidekiq tries to connect to Redis at `localhost:6379`.  This typical
 
 ## Using an ENV variable
 
-You can set the Redis url using environment variables.  This makes configuring Sidekiq on Heroku dead simple.
+You can set the Redis URL using environment variables.  This makes configuring Sidekiq on Heroku dead simple.
 
-Set the `REDIS_PROVIDER` env var to the **name** of the env var containing the Redis server url. 
+Set the `REDIS_PROVIDER` env var to the **name** of the env var containing the Redis server URL. 
 (Example with RedisGreen: set `REDIS_PROVIDER=REDISGREEN_URL` and Sidekiq will use the value of the `REDISGREEN_URL` env var when connecting to Redis.)
 
 ```
@@ -40,9 +40,11 @@ If you need complete control when creating the Redis connection, e.g. if you are
 redis_conn = proc {
   Redis.new # do anything you want here
 }
+
 Sidekiq.configure_client do |config|
   config.redis = ConnectionPool.new(size: 5, &redis_conn)
 end
+
 Sidekiq.configure_server do |config|
   config.redis = ConnectionPool.new(size: 25, &redis_conn)
 end
@@ -60,7 +62,7 @@ config.redis = { url: 'redis://...', network_timeout: 5 }
 
 **REMEMBER: THIS IS A BANDAID**  You are not solving the actual cause of the slow performance.
 
-If you are seeing Redis timeout errors, you should check your Redis latency by using the `redis-cli` --latency and --latency-history flags:
+If you are seeing Redis timeout errors, you should check your Redis latency by using the `redis-cli` `--latency` and `--latency-history` flags:
 
 ```
 $ redis-cli --latency-history localhost
@@ -74,6 +76,14 @@ min: 0, max: 1, avg: 0.19 (1357 samples) -- 15.01 seconds range
 ```
 
 This says my average latency to localhost is 0.2ms or 200 microseconds: excellent.  With users seeing odd Redis behavior, I regularly see setups with latency over 5 seconds: terrible.  You can move to a different Redis provider or run your own Redis server on a dedicated machine but there's nothing Sidekiq can do if the network performance is terrible.  Contact your Redis provider and ask about your available options.
+
+## Disabled CLIENT command
+
+Some Redis servers have all CLIENT commands disabled for security purposes (to avoid accidental CLIENT KILLs, etc). In this case, you may disable Sidekiq's CLIENT SETNAME command by setting `id` option to `nil`:
+
+```ruby
+config.redis = { url: 'redis://...', id: nil }
+```
 
 ## Architecture
 
