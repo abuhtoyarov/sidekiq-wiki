@@ -155,7 +155,7 @@ class Loader
     # reopen our own batch to add more jobs to it
     batch.jobs do
       # push 1000 jobs in one network call to Redis, saves 999 round trips
-      Sidekiq::Client.push_bulk(:class => SomeJob, :args => results.map{|x| [x.id]})
+      Sidekiq::Client.push_bulk('class' => SomeJob, 'args' => results.map{|x| [x.id]})
     end
   end
 end
