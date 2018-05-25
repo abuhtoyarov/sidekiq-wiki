@@ -110,13 +110,12 @@ The most common reasons for Redis networking timeouts are:
 1. swapping - you are running out of RAM and disk swapping is causing massive latency spikes.  Using Redis to hold cache data can take a lot of RAM, configure Sidekiq to use a separate Redis instance if necessary.
 2. command latency - you are running a Redis command which is taking a large amount of time.  Read the Monitoring blog post below.
 
-## Monitoring
-
-My [Monitoring Redis](http://www.mikeperham.com/2017/04/20/monitoring-redis/) blog post covers the most important things you should monitor when using Redis.  [Datadog has a nice whitepaper on Redis internals and monitoring](https://www.datadoghq.com/pdf/Understanding-the-Top-5-Redis-Performance-Metrics.pdf).
-
-## Tools
+## Notes
 
 * `redis-cli --help` shows several useful options, including `--latency-history` and `--bigkeys`.
 * [redis-rdb-tools](https://github.com/sripathikrishnan/redis-rdb-tools) has a few options to introspect a dumped RDB file.
+* [Monitoring Redis](http://www.mikeperham.com/2017/04/20/monitoring-redis/) covers the most important things you should monitor when using Redis.
+* [Datadog has a nice whitepaper on Redis internals and monitoring](https://www.datadoghq.com/pdf/Understanding-the-Top-5-Redis-Performance-Metrics.pdf).
+* BRPOPLPUSH and other B* commands are **blocking**; large latency spikes with them are **normal** and not a cause for concern.
 
 Previous: [[Best Practices]] Next: [[Error Handling]]
