@@ -89,7 +89,7 @@ Sidekiq.configure_server do |config|
 end
 ```
 
-This feature is optional but highly recommended to enable.  **It is not safe to enable if you are running Redis Cluster.**  [More detail](https://github.com/mperham/sidekiq/wiki/Using-Redis#architecture)
+This feature is optional but highly recommended to enable.  It does have the drawback that client-side middleware is not invoked when enqueuing the scheduled jobs, since the entire operation takes place within Redis.  **It is not safe to enable if you are running Redis Cluster.**  [More detail](https://github.com/mperham/sidekiq/wiki/Using-Redis#architecture)
 
 
 ### Notes
