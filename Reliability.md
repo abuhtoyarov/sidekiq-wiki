@@ -12,7 +12,8 @@ TL;DR To use the Reliability features in Sidekiq Pro, add this to your initializ
 Sidekiq::Client.reliable_push! unless Rails.env.test?
 
 Sidekiq.configure_server do |config|
-  config.reliable!
+  config.super_fetch!
+  config.reliable_scheduler!
 end
 ```
 
