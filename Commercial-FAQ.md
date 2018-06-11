@@ -81,7 +81,7 @@ Sidekiq Pro is credit card only, no exceptions.
 
 The base price for Sidekiq Enterprise is credit card only.  Only exception is for legacy invoice customers who remain in good standing by paying within the NET15 terms.
 
-Customers who purchase more than 200 threads ($3900/yr+) can pay via invoice and get NET30 payment terms or make monthly payments on a credit card.
+Customers who purchase more than 200 threads ($5000/yr+) can pay via invoice, get better payment terms or make monthly payments on a credit card.
 
 ## Contact Info
 
@@ -91,6 +91,5 @@ PO Box 247
 Lake Oswego, OR 97034
 
 All billing/support inquiries: info@contribsys.com
-Phone: not available
 FEIN: 47-1292117
 ```
