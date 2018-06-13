@@ -101,7 +101,11 @@ You can see Redis's config variables with the command `redis-cli info`.
 
 ## Memory
 
-Redis runs best when all data fits in memory.  Many people use [Redis as a cache](http://redis.io/topics/lru-cache) but it's important that Sidekiq be run against a Redis instance that is **not** configured as a cache but as a persistent store.  You should set `maxmemory-policy noeviction` in redis.conf so Redis doesn't drop Sidekiq's data silently.  I recommend using two separate Redis instances, each configured appropriately, if you wish to use Redis for caching and Sidekiq.
+Redis runs best when all data fits in memory.  You should set `maxmemory-policy noeviction` in redis.conf so Redis doesn't drop Sidekiq's data silently.
+
+## Multiple Redis instances
+
+Many people use [Redis as a cache](http://redis.io/topics/lru-cache) (it works great as a [Rails cache store](http://guides.rubyonrails.org/caching_with_rails.html#activesupport-cache-rediscachestore)) but it's important that Sidekiq be run against a Redis instance that is **not** configured as a cache but as a persistent store.  I recommend using two separate Redis instances, each configured appropriately, if you wish to use Redis for caching and Sidekiq. Redis namespaces do not allow for this configuration and come with [many other problems](http://www.mikeperham.com/2015/09/24/storing-data-with-redis/), so using discrete Redis instances is always preferred.
 
 ## Timeouts
 
