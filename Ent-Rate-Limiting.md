@@ -136,6 +136,18 @@ end
 
 By default, the Sidekiq::Limiter API uses Sidekiq's default Redis pool so you don't need to configure anything.
 
+### Testing
+
+It can be very useful to inject a rate limiter which has no limit in various cases: tests, conditional rate limiting, etc. It's quite easy for a test suite to trigger an unintended rate limit and cause mysterious test failures. Here's an example of a test case injecting an unlimited limiter:
+
+```def test_myworker
+  my = MyWorker.new
+  my.limiter = Sidekiq::Limiter.unlimited
+  my.perform(...)
+end
+```
+This is useful if your tests covering limiters raise "Redis::CommandError" or "Redis::CannotConnectError" to avoid attempted connection to a non-existent redis server.
+
 ### Custom Errors
 
 If you have a library which raises a custom exception to signify a rate limit failure, you can add it to the list of errors which trigger backoff:
