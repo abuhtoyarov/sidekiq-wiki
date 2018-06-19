@@ -140,7 +140,8 @@ By default, the Sidekiq::Limiter API uses Sidekiq's default Redis pool so you do
 
 It can be very useful to inject a rate limiter which has no limit in various cases: tests, conditional rate limiting, etc. It's quite easy for a test suite to trigger an unintended rate limit and cause mysterious test failures. Here's an example of a test case injecting an unlimited limiter:
 
-```def test_myworker
+```
+def test_myworker
   my = MyWorker.new
   my.limiter = Sidekiq::Limiter.unlimited
   my.perform(...)
