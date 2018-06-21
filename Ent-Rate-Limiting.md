@@ -93,7 +93,7 @@ ERP = Sidekiq::Limiter.concurrent("erp", 10)
 def perform(...)
   lmtr = current_user.admin? ? Sidekiq::Limiter.unlimited : ERP
   lmtr.within_limit do
-    # always executes
+    # always executes for admins
   end
 end
 ```
