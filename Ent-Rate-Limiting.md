@@ -157,7 +157,7 @@ By default, the Sidekiq::Limiter API uses Sidekiq's default Redis pool so you do
 
 The unlimited limiter does not use Redis so you can conditionally use it anywhere (like a test suite) where you don't want to require Redis or accidentally trip rate limits.
 
-```
+```ruby
 def test_myworker
   my = MyWorker.new
   my.limiter = Sidekiq::Limiter.unlimited
