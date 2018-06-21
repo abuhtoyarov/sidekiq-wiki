@@ -83,6 +83,21 @@ In addition to the `:second`, `:minute`, `:hour` and `:day` symbols, window limi
 Sidekiq::Limiter.window("stripe-#{user_id}", 5, 30)
 ```
 
+## Unlimited
+
+The `unlimited` limiter is a rate limiter which always executes its block.  This useful for conditional rate limiting -- for example, admin users or customers at a certain tier of service don't have a rate limit.
+
+```ruby
+ERP = Sidekiq::Limiter.concurrent("erp", 10)
+
+def perform(...)
+  lmtr = current_user.admin? ? Sidekiq::Limiter.unlimited : ERP
+  lmtr.within_limit do
+    # always executes
+  end
+end
+```
+
 ## Limiting is not Throttling
 
 Rate limiters do **not** slow down Sidekiq's job processing.  If you push 1000 jobs to Redis, Sidekiq will run those jobs as fast as possible which may cause many of those jobs to fail with an OverLimit error.  If you want to trickle jobs into Sidekiq slowly, the only way to do that is with manual scheduling.  Here's how you can schedule 1 job per second to ensure that Sidekiq doesn't run all jobs immediately:
@@ -140,7 +155,7 @@ By default, the Sidekiq::Limiter API uses Sidekiq's default Redis pool so you do
 
 ### Testing
 
-It can be very useful to inject a rate limiter which has no limit in various cases: tests, conditional rate limiting, etc. It's quite easy for a test suite to trigger an unintended rate limit and cause mysterious test failures. Here's an example of a test case injecting an unlimited limiter:
+The unlimited limiter does not use Redis so you can conditionally use it anywhere (like a test suite) where you don't want to require Redis or accidentally trip rate limits.
 
 ```
 def test_myworker
@@ -149,8 +164,6 @@ def test_myworker
   my.perform(...)
 end
 ```
-
-The unlimited limiter does not use Redis so you can conditionally use it anywhere (like a test suite) where you don't want to require Redis.
 
 ### Custom Errors
 
