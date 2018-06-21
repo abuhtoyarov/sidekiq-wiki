@@ -149,7 +149,8 @@ def test_myworker
   my.perform(...)
 end
 ```
-This is useful if your tests covering limiters raise "Redis::CommandError" or "Redis::CannotConnectError" to avoid attempted connection to a non-existent redis server.
+
+The unlimited limiter does not use Redis so you can conditionally use it anywhere (like a test suite) where you don't want to require Redis.
 
 ### Custom Errors
 
