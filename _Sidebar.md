@@ -1,1 +1,1 @@
-https://github.com/mperham/sidekiq/wiki
+![](https://sidekiq.org/assets/kicker.svg)
