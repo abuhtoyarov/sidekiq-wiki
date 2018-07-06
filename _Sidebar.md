@@ -1,1 +1,1 @@
-v
+https://github.com/mperham/sidekiq/wiki
