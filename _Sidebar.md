@@ -1,1 +1,1 @@
-![](https://sidekiq.org/assets/kicker.svg)
+v
