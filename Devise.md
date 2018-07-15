@@ -1,3 +1,34 @@
+### Update on Jul 15, 2018
+
+New versions of devise_async doesn't support anything except ActiveJob which basically renders the gem useless since devise already allows you to override the method `send_devise_notifications`. This is how I (@mhenrixon) suggests you setup devise these days.
+
+```ruby
+# app/models/user.rb
+class User < ApplicationRecord
+  devise :database_authenticatable, :registerable,
+         :recoverable, :rememberable, :trackable, :validatable,
+         :confirmable, :lockable, :omniauthable
+
+  def send_devise_notification(notification, *args)
+    DeviseWorker.perform_async(devise_mailer, notification, id, *args)
+  end
+end
+
+
+# app/workers/devise_worker.rb
+class DeviseWorker
+  include Sidekiq::Worker
+  sidekiq_options queue: :mailer
+
+  def perform(devise_mailer, method, user_id, *args)
+    user = User.find(user_id)
+    devise_mailer.send(method, user, *args).deliver_now
+  end
+end
+``` 
+
+I find this approach simpler and more concise than meddling with initialisers and extra gems.
+
 ### Update on Sep 07, 2016(2016?)
 
 When using **Devise** with **ActiveJob**, **devise-async** should not be applicable. You just need to follow the instructions [here for devise](https://github.com/plataformatec/devise#activejob-integration) and [here for sidekiq](https://github.com/mperham/sidekiq/wiki/Active-Job). Make sure that sidekiq is started with instruction to process the `mailers` queue because as per Sidekiq [here](https://github.com/mperham/sidekiq/wiki/Active-Job#action-mailer) 
