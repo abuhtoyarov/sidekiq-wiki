@@ -5,7 +5,7 @@ Read below for tips.  If you still need help, you can:
 * Ask your question in [The Sidekiq Google Group](https://groups.google.com/forum/#!forum/sidekiq)
 * [Open a GitHub issue](../issues/new).  (Don't be afraid to open an issue, even if it's not a Sidekiq bug.  An issue is just a conversation, not an accusation!)
 
-You **should not** email any Sidekiq commmitter privately.  Please respect our time and efforts by sticking to one of the two above.  Remember also that Sidekiq is free, open source software: support is not guaranteed, it's best effort according to the availability of the Sidekiq committers.  Sidekiq Pro customers get guaranteed support.
+You **should not** email any Sidekiq committer privately.  Please respect our time and efforts by sticking to one of the two above.  Remember also that Sidekiq is free, open source software: support is not guaranteed, it's best effort according to the availability of the Sidekiq committers.  Sidekiq Pro customers get guaranteed support.
 
 # Threading
 
