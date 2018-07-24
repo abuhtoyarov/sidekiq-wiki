@@ -1,1 +1,1 @@
-![test](https://sidekiq.org/assets/kicker.)
+![test](https://sidekiq.org/assets/kicker.svg)
