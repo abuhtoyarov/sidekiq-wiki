@@ -59,3 +59,7 @@ If you really want to push a job and bypass the uniqueness check, pass false as 
 ```ruby
 MyWorker.set(unique_for: false).perform_async(1,2,3)
 ```
+
+## Reliability
+
+The uniqueness feature makes an extra call to Redis before pushing the job.  This network call is not protected by `reliable_push` so uniqueness can raise network errors in your webapp and cause the push to Redis to fail.  This is a trait of any client middleware that makes a network call and not specific to uniqueness.
