@@ -232,10 +232,10 @@ See the [rspec-sidekiq](https://github.com/philostler/rspec-sidekiq) gem.
 ### Capybara feature tests, with backend running in parallel
 From https://makandracards.com/makandra/28125-perform-sidekiq-jobs-immediately-in-development
 
-```rb
-# config/envirnment/test.rb
+```ruby
+# config/environment/test.rb
 
-# perform jobs immidiatelly
+# perform jobs immediately
 config.active_job.queue_adapter = :sidekiq
 require 'sidekiq/testing'
 Sidekiq::Testing.inline!
