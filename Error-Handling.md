@@ -160,7 +160,7 @@ class WorkerWithCustomRetry
 end
 ```
 
-After retrying so many times, Sidekiq will call the `sidekiq_retries_exhausted` hook on your Worker **if you've defined it**. The hook receives the queued message as an argument.  This hook is called right before Sidekiq moves the job to the DJQ.
+After retrying so many times, Sidekiq will call the `sidekiq_retries_exhausted` hook on your Worker **if you've defined it**. The hook receives the queued message as an argument.  This hook is called right before Sidekiq moves the job to the Dead set.
 
 ```ruby
 class FailingWorker
