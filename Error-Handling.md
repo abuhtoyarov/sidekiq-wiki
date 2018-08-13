@@ -110,7 +110,7 @@ You can disable retry support for a particular worker.  Note with retry disabled
 ```ruby
 class NonRetryableWorker
   include Sidekiq::Worker
-  sidekiq_options :retry => false # job will be discarded immediately if failed
+  sidekiq_options :retry => false # job will go straight to the dead queue if it fails
 
   def perform(...)
   end
@@ -122,7 +122,7 @@ You can disable a job going to the DJQ:
 ```ruby
 class NoDeathWorker
   include Sidekiq::Worker
-  sidekiq_options :retry => 5, :dead => false
+  sidekiq_options :retry => 5, :dead => false # will retry 5 times and then disappear
 
   def perform(...)
   end
