@@ -105,7 +105,7 @@ class LessRetryableWorker
 end
 ```
 
-You can disable retry support for a particular worker.  Note with retry disabled, Sidekiq will not track or save **any** error data for the worker's jobs.
+You can disable retry support for a particular worker.
 
 ```ruby
 class NonRetryableWorker
@@ -117,7 +117,7 @@ class NonRetryableWorker
 end
 ```
 
-You can disable a job going to the DJQ:
+You can disable a job going to the Dead set:
 
 ```ruby
 class NoDeathWorker
@@ -128,6 +128,8 @@ class NoDeathWorker
   end
 end
 ```
+
+If you set both `retry` and `dead` to false, the job will try once and be discarded no matter what the result.
 
 The retry delay can be customized using `sidekiq_retry_in`, if needed.
 
