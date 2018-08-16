@@ -81,6 +81,8 @@ end
 
 I don't recommend having more than a handful of queues.  Lots of queues makes for a more complex system and [Sidekiq Pro cannot reliably](https://github.com/antirez/redis/issues/1785) handle multiple queues without polling.  M Sidekiq Pro processes polling N queues means O(M*N) operations per second slamming Redis.
 
+If you use the sidekiq web interface, newly added queues will first appear there when a job has been enqueued for this queue.
+
 #### Reserved Queues
 
 If you'd like to "reserve" a queue so it only handles certain jobs, the easiest way is to run two sidekiq runners each handling different queues:
