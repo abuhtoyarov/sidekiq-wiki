@@ -293,3 +293,4 @@ and perform any necessary manual repair.  This API is still pretty rudimentary; 
 - Batches don't work well with ActiveJob; it has edge cases which break the job tracking.  Please use native Sidekiq Workers.
 - Don't ever disable retries in a batch job.  If the job fails, it disappears and the batch will never succeed.  You need retries to diagnose and fix the job so the batch succeeds.
 - Avoid using job uniqueness with a batch.  If an error is raised while defining the batch jobs, the lock will remain in Redis but the job will never be pushed to Redis. See [mperham/sidekiq#3662](/mperham/sidekiq/issues/3662) for details.
+- I've heard from multiple customers using batches with millions of jobs.  It is not known how high Batches scale but I recommend verifying your Redis instance sizing before pushing the envelope.
