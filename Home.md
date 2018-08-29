@@ -27,7 +27,7 @@ Read for more info:
 
 ## Sidekiq Pro
 
-[Purchase Sidekiq Pro](https://plasso.co/s/YSeEjhi5ga)
+[Purchase Sidekiq Pro](https://billing.contribsys.com/spro/new.cgi)
 
 * [[Batches]]
   - [Complex Workflows](wiki/Complex-Job-Workflows-with-Batches)
