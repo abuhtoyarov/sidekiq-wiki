@@ -28,6 +28,7 @@ A number of 3rd party gems provide additional Sidekiq functionality.  Please not
 * [**Sidekiq::Promise**](https://github.com/jamesotron/sidekick-promise): Turn individual workers into Async promises that can be coordinated using promise flows.
 * [**sidekiq-grouping**](https://github.com/gzigzigzeo/sidekiq-grouping): Lets you group similar tasks to run them all as a single task. Is useful to reduce number of similar counter update queries, grouping separate background indexing queries into a bulks, etc.
 * [**sidekiq-merger**](https://github.com/dtaniwaki/sidekiq-merger): Merge tasks occurring before the execution time. Useful especially for bulk notifications.
+* [**sidekiq_workflows**](https://github.com/easymarketing/sidekiq_workflows): Adding a workflow API on top of Sidekiq. Unlike other gems, this one has been created specifically to integrate with Sidekiq Pro's batches.
 
 ### Heroku
 * [**Sidekiq Heroku Autoscaler**](https://github.com/JustinLove/autoscaler): Autoscale your Sidekiq workers on Heroku, even down to zero, if there are no jobs to process.
