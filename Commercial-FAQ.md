@@ -22,6 +22,8 @@ Every organization running Sidekiq Pro on its own servers must have a license.  
 
 Every organization running Sidekiq Enterprise on its own servers must have a license.  The price is based on the number of worker threads running in production environment in processes using the Sidekiq Pro or Sidekiq Enterprise gems.  You can use Sidekiq Enterprise with any number of apps and processes and machines as long as their total worker thread count **in production** is <= the licensed amount.  Development and staging environments are free and unlimited.
 
+For autoscaling and one-off processing tasks, you are allowed to double your licensed count for up to one hour per day, e.g. to handle a temporary spike in traffic.
+
 If you wish to expand your Sidekiq Enterprise thread count beyond your current license, email [support&#64;contribsys.com](mailto:support&#64;contribsys.com) so we can update your account and let you know how we will bill you.
 
 A site license (unlimited usage for your organization) for Sidekiq Enterprise is available for $60,000/yr.  Please email [support&#64;contribsys.com](mailto:support&#64;contribsys.com) to purchase.
