@@ -34,6 +34,8 @@ You must have an active subscription to run Sidekiq Pro or Enterprise.  After a 
 
 Sidekiq Enterprise customers paying via invoice have 14 days to pay their bill.
 
+**Please note that pricing can change.**  Once you purchase a subscription, you get that price forever **as long as you continue to pay on time**.  If your subscription expires for non-payment, you will lose that pricing and need to repurchase at current pricing.
+
 ### How do I buy Sidekiq Enterprise?
 
 Fill out the [quote form](https://enterprise.contribsys.com/quote.html) with your info.  A PDF quote will be emailed to you with the price and how to purchase.
