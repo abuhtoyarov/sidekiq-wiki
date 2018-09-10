@@ -8,7 +8,7 @@ There's no free trial but we do offer a 14 day period with full refund if it doe
 
 ### Can I get a discount?
 
-I'm sure you're very nice but no.  Everyone pays the same price.
+For Sidekiq Pro, there are no discounts or deals.  For Sidekiq Enterprise, discounts are available for larger volumes and payment periods.  The [Sidekiq Enterprise purchase page](https://billing.contribsys.com/sent/new.cgi) will show you those discounts as you select larger options.
 
 ### What is the license?
 
