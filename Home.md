@@ -41,7 +41,7 @@ Read for more info:
 
 ## Sidekiq Enterprise
 
-[Purchase Sidekiq Enterprise](https://enterprise.contribsys.com/quote.html)
+[Purchase Sidekiq Enterprise](https://billing.contribsys.com/sent/new.cgi)
 
 * [Rolling Restarts and Long-Running Jobs](wiki/Ent-Rolling-Restarts)
 * [Rate Limiting](wiki/Ent-Rate-Limiting)
