@@ -38,11 +38,11 @@ Sidekiq Enterprise customers paying via invoice have 14 days to pay their bill.
 
 ### How do I buy Sidekiq Enterprise?
 
-Fill out the [quote form](https://enterprise.contribsys.com/quote.html) with your info.  A PDF quote will be emailed to you with the price and how to purchase.
+You can get a quote on the [Sidekiq Enterprising purchase page](https://billing.contribsys.com/sent/new.cgi) and purchase in seconds.
 
 ### Can I upgrade from Sidekiq Pro?
 
-Yes!  Current subscribers can upgrade by [requesting a quote](https://enterprise.contribsys.com/quote.html).  **Please note that you are an existing Pro subscriber.**  The quote **will not** include any Sidekiq Pro credit.  If you purchase via a credit card, I will manually refund your card for the amount of Pro credit remaining at the end of your 14 day refund period.  If you purchase via invoice, I will add a one-time discount on your first invoice to reflect any remaining Pro subscription credit.  If you purchased Sidekiq Pro 6 months ago for $950, you'd get $475 in credit.
+Yes!  Current subscribers can upgrade by [purchasing a Sidekiq Enterprise subscription](https://billing.contribsys.com/sent/new.cgi).  The subscription **will not** include any Sidekiq Pro credit, email support@contribsys.com and let us know that you are upgrading.  If you purchase via a credit card, we will manually refund your card for the amount of Pro credit remaining at the end of your 14 day refund period.  If you purchase via invoice, we will add a one-time discount on your first invoice to reflect any remaining Pro subscription credit.  If you purchased Sidekiq Pro 6 months ago for $950, you'd get $475 in credit.
 
 Enterprise customers also have access to Sidekiq Pro 2.x and greater so the upgrade is as simple as changing the Gemfile source URL.  Your application code does not need to change at all.
 
@@ -73,9 +73,11 @@ Yes, up to two weeks after purchase.  Let us know the reason and maybe we can he
 
 If you purchased Sidekiq Enterprise via invoice, each annual invoice is paid separately so you'll enter your CC info each time.  Email support@contribsys.com if you need to update the email or other info.
 
-If you purchased Sidekiq Pro ([login](https://plasso.co/s/YSeEjhi5ga/login)) or Sidekiq Enterprise ([login](https://plasso.com/s/tzb1BKIoSW/login)) with a credit card, log into Plasso with your account's email address.  You should be able to update your email address or click the Billing tab to update your card info.  **Use an email list so employee turnover doesn't cause your subscription to lapse**.
+If you purchased Sidekiq Pro ([Plasso login](https://plasso.co/s/YSeEjhi5ga/login)) or Sidekiq Enterprise ([Plasso login](https://plasso.com/s/tzb1BKIoSW/login)) with a credit card, log into Plasso with your account's email address.  You should be able to update your email address or click the Billing tab to update your card info.
 
 I can't provide support for the Plasso website and **don't have the ability to edit customer info** - if you can't log in or change your credit card, you can always let your current subscription expire and purchase a new subscription.
+
+As of September 2018, all new customers purchase via the [Contributed Systems billing portal](https://billing.contribsys.com/).  You can update your info there or email us if you need help.
 
 ## Can I request a change to the license terms?
 
@@ -85,9 +87,7 @@ Sidekiq Pro is sold as is, no change to terms.  Sidekiq Enterprise customers pur
 
 Sidekiq Pro is credit card only, no exceptions.
 
-The base price for Sidekiq Enterprise is credit card only.  Only exception is for legacy invoice customers who remain in good standing by paying within the NET15 terms.
-
-Customers who purchase more than 200 threads ($5000/yr+) can pay via invoice, get better payment terms or make monthly payments on a credit card.
+See the [purchase page](https://billing.contribsys.com/sent/new.cgi) for Sidekiq Enterprise billing options.
 
 ## Contact Info
 
