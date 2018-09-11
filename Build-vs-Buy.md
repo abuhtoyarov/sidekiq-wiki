@@ -2,7 +2,7 @@ Open Source software is great, why should you pay money for Sidekiq Pro or Enter
 
 ## Pricing
 
-A senior developer is typically $10,000/mo or more.  The price of Sidekiq Pro is roughly $80/mo and Sidekiq Enterprise is roughly $160/mo.  Is your business building infrastructure or user functionality?  How many days or weeks will it take your team to piece together similar functionality?  How long will they spend fixing bugs in production?  **Paying money for good infrastructure means you have more time to focus on user-facing features.**
+A senior developer is typically $10,000/mo or more.  The price of Sidekiq Pro is roughly $80/mo and Sidekiq Enterprise starts at $179/mo.  Is your business building infrastructure or user functionality?  How many days or weeks will it take your team to piece together similar functionality?  How long will they spend fixing bugs in production?  **Paying money for good infrastructure means you have more time to focus on user-facing features.**
 
 Baremetrics has a [Build vs Buy calculator](https://baremetrics.com/calculator).  Here's some **extremely** optimistic projections, now let the numbers speak for themselves:
 
@@ -28,6 +28,6 @@ From Jonas Chevalier, pusher.com:
 
 You can scale your Rails application easily with background jobs.  At that point Sidekiq is a major piece of your business's infrastructure so a dedicated support policy becomes insurance: three years from now, after many on your engineering team have moved on, **who will help you if a problem suddenly develops**?  It's very common for issues to OSS projects to linger for weeks or months.  During business hours, I typically respond to emails and issues within hours.
 
-Upgrades months or years from now are as simple as `bundle update sidekiq-pro`.  The upgrade path between major versions is always well documented.  So why pay?  Because it's my business to make your life as simple and easy as possible.
+Upgrades months or years from now are as simple as `bundle up sidekiq-pro`.  The upgrade path between major versions is always well documented.  So why pay?  Because it's my business to make your life as simple and easy as possible.
 
-Buy [Sidekiq Pro](https://plasso.co/s/YSeEjhi5ga) or [Sidekiq Enterprise](https://enterprise.contribsys.com/quote.html).
+Buy [Sidekiq Pro](https://billing.contribsys.com/spro/new.cgi) or [Sidekiq Enterprise](https://billing.contribsys.com/sent/new.cgi).
