@@ -6,7 +6,7 @@ Sidekiq is a multi-threaded system which means you have a lot of things happenin
     2012-03-02T19:40:55Z 32515 TID-oveahmcxw INFO: HardWorker JID-oveaivtrg done: 10.003 sec
     2012-03-02T19:40:55Z 32515 TID-oveajt7ro INFO: HardWorker JID-oveaish94 done: 10.002 sec
 
-By default, the Sidekiq logger logs to STDOUT.
+By default, the Sidekiq logger logs only to STDOUT.
 
 All timestamps are in UTC. Timezones suck.
 
