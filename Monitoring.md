@@ -106,6 +106,19 @@ end
 require "admin_constraint"
 mount Sidekiq::Web => '/sidekiq', :constraints => AdminConstraint.new
 ```
+##### Authlogic 4+
+Since Authlogic 4.0.0 turned on secure cookies then AdminConstraint reading 'user_credentials' from cookies will fail in default developer setup. Instead you can read it from session directly.
+```ruby
+# lib/admin_constraint.rb
+class AdminConstraint
+  def matches?(request)
+    return false unless request.session.has_key?(:user_credentials)
+
+    user = User.find_by_persistence_token(request.session.fetch(:user_credentials)).user
+    user && user.admin?
+  end
+end
+```
 
 #### Restful Authentication or Sorcery
 
