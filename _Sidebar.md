@@ -1,1 +1,0 @@
-![test](https://sidekiq.org/assets/kicker.png)
