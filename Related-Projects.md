@@ -91,7 +91,7 @@ A number of 3rd party gems provide additional Sidekiq functionality.  Please not
 * [**Sidekiq Unique Jobs**](https://github.com/mhenrixon/sidekiq-unique-jobs): Unique jobs for Sidekiq
 
 ### Kubernetes
-* [Sidekiq Alive](https://github.com/arturictus/sidekiq_alive) Liveness probe for Sidekiq in Kubernetes deployments
+* [**Sidekiq Alive**](https://github.com/arturictus/sidekiq_alive) Liveness probe for Sidekiq in Kubernetes deployments
 
 ### Misc
 * [**Sidekiq Remove Scheduled**](https://github.com/rohitjangid/sidekiq_remove_scheduled): Remove scheduled jobs easily
