@@ -21,11 +21,11 @@ It is important to note that to configure the location of Redis, you must define
 
 ```ruby
 Sidekiq.configure_server do |config|
-  config.redis = { url: 'redis://redis.example.com:7372/12' }
+  config.redis = { url: 'redis://redis.example.com:7372/0' }
 end
 
 Sidekiq.configure_client do |config|
-  config.redis = { url: 'redis://redis.example.com:7372/12' }
+  config.redis = { url: 'redis://redis.example.com:7372/0' }
 end
 ```
 **NOTE:** Unknown parameters are passed to the underlying Redis client so any parameters supported by the driver can go in the Hash.
