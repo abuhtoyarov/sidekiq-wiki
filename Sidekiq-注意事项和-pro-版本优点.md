@@ -196,6 +196,5 @@ queue.delete_by_class(MyWorker)
 ```
 ### Batches
 [官方文档](https://github.com/mperham/sidekiq/wiki/Batches)
- You can create a set of jobs to execute in parallel and then execute a callback when all the jobs are finished.
 
-@(西瓜创客)
+You can create a set of jobs to execute in parallel and then execute a callback when all the jobs are finished.
