@@ -18,6 +18,8 @@ def perform(...)
 end
 ```
 
+Each limiter must have a name, consisting only of letters, numbers, hyphens and underscores. `name` can be static (e.g. `"erp"`) for a global limiter or dynamic (e.g. `"stripe-#{userid}"`) to create multiple context-sensitive limiters.
+
 Since concurrent access has to hold a lock, the `lock_timeout` option ensures a crashed Ruby process does not hold a lock forever.  You must ensure that your operations take less than this number of seconds.  After `lock_timeout` seconds, the lock can be reclaimed by another thread wanting to perform an operation.
 
 You can use a concurrent limiter of size 1 to make a distributed mutex, ensuring that only one process can execute a block at a time.
