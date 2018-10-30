@@ -77,6 +77,7 @@ module Foo
   Any directory underneath `app/` may contain Ruby code, you don't need to explicitly configure anything.
 * A `lib/` directory will only cause pain.  Move the code to `app/lib/` and make sure the code inside follows the class/filename conventions.
 * See [common gotchas](http://guides.rubyonrails.org/autoloading_and_reloading_constants.html#common-gotchas).
+* See [more details about the issues with autoloading and thread-safety in Rails](https://stackoverflow.com/a/37412823/6962).
 
 Please don't open a Sidekiq issue for a code loading problem unless you can point to a bug in Sidekiq.
 
