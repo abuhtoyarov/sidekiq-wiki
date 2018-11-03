@@ -10,11 +10,14 @@ Sidekiq provides the following three testing modes:
 Sidekiq allows you to dynamically configure the testing harness with the following methods:
 
 ```ruby
-require 'sidekiq/testing'
+require 'sidekiq/testing' 
 Sidekiq::Testing.fake! # fake is the default mode
 Sidekiq::Testing.inline!
 Sidekiq::Testing.disable!
 ```
+
+> Warning: Requiring `sidekiq/testing` will automatically call `Sidekiq::Testing.fake!`,
+> so your jobs will not go to Redis. Don't require `sidekiq/testing` in any production code.
 
 Each of the above methods also accepts a block.
 An example:
