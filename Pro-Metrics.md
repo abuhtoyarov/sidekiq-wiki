@@ -1,4 +1,4 @@
-Sidekiq Pro can send runtime metrics to Statsd for distribution.  Set up a global metrics handler and add the middleware to track job execution.
+Sidekiq Pro can send runtime metrics to Statsd for distribution.  Set up a global metrics handler and add the [[middleware]] to track job execution.
 
 ```ruby
 require 'datadog/statsd' # gem 'dogstatsd-ruby'
