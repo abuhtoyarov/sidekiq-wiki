@@ -185,4 +185,16 @@ MyOldWorker = MyNewWorker
 
 It's that easy!
 
+## How to calcultate the number or Redis connection used by Sidekiq?
+
+```
+web_connections = (web_dynos * (client_conn * web_threads))
+concurrency  = (max_connections - web_connections - (redis_reserved * worker_dynos)) / worker_dynos
+server_connections  = concurrency + redis_reserved
+```
+
+source: https://github.com/mperham/sidekiq/issues/117
+tool: http://manuelvanrijn.nl/sidekiq-heroku-redis-calc/
+additionnal resource: https://medium.com/appaloosa-store-engineering/you-should-revise-your-redis-max-connections-setting-8136f063c916
+
 Previous: [[Signals]] Next: [[Testing]]
