@@ -43,3 +43,4 @@ systemctl reload sidekiq
 * Old and new processes will be running at the same time so memory usage will increase.
 * Consider compatibility between old and new code versions; take care around database migrations.
 * Rolling restarts work with both the `sidekiq` and `sidekiqswarm` binaries.
+* Einhorn has [lots of options](https://github.com/stripe/einhorn#overview) which might be useful for various edge cases, e.g. if your app uses Capistrano to deploy.
