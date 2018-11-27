@@ -114,7 +114,7 @@ class AdminConstraint
   def matches?(request)
     return false unless request.session.has_key?(:user_credentials)
 
-    user = User.find_by_persistence_token(request.session.fetch(:user_credentials)).user
+    user = User.find_by_persistence_token(request.session.fetch(:user_credentials))
     user && user.admin?
   end
 end
