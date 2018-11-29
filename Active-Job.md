@@ -33,6 +33,29 @@ class ExampleJob < ActiveJob::Base
 end
 ```
 
+Note that ActiveJob lets you add a prefix to each queue, this can be helpful to add the Rails environment to separate the queues appropriately. 
+
+```ruby
+# config/application.rb
+config.active_job.queue_name_prefix = "my_application_name_#{Rails.env}"
+```
+
+But if you transform the queue names this way via ActiveJob, you'll have to change the queue names accordingly in your `sidekiq.yml`, per-environment. Or alternatively, you can transform the queue names when loading Sidekiq
+
+```ruby
+# config/initializers/sidekiq.rb
+Sidekiq.configure_server do |config|
+  queue_name_prefix = ::ActiveJob::Base.queue_name_prefix
+  queue_name_delimiter = ::ActiveJob::Base.queue_name_delimiter
+
+  config.options[:queues] = config.options[:queues].map do |queue_name|
+    [queue_name_prefix, queue_name].compact.join(queue_name_delimiter)
+  end
+end
+```
+
+SO your sidekiq.yml can remain clean with just the base queue name
+
 ## Usage 
 
 Jobs can be added to the job queue from anywhere. We can add a job to the queue by:
