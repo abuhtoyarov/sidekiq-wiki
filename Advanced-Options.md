@@ -98,14 +98,14 @@ Sidekiq offers a number of options for worker behavior.
 
   - queue : use a named queue for this Worker, default 'default'
   - retry : enable the RetryJobs middleware for this Worker, default *true*. Alternatively, you can specify
-            the max. number of times a job is retried (ie. :retry => 3)
+            the max. number of times a job is retried (ie. retry: 3)
   - backtrace : whether to save any error backtrace in the retry payload to display in web UI,
                 can be true, false or an integer number of lines to save, default *false*. Be careful, backtraces are big and can take up a lot of space in Redis if you have a large number of retries.
 
 ```ruby
 class HardWorker
   include Sidekiq::Worker
-  sidekiq_options :queue => :crawler, :retry => false, :backtrace => true
+  sidekiq_options queue: :crawler, retry: false, backtrace: true
   
   def perform(name, count)
   end
@@ -120,7 +120,7 @@ Sidekiq.default_worker_options = { 'backtrace' => true }
 Options can also be overridden per call:
 
 ```ruby
-HardWorker.set(:queue => :critical).perform_async(name, count)
+HardWorker.set(queue: :critical).perform_async(name, count)
 ```
 
 ## Concurrency
@@ -181,7 +181,7 @@ sidekiq includes the [connection_pool gem](/mperham/connection_pool) which your 
 class HardWorker
   include Sidekiq::Worker
 
-  MEMCACHED_POOL = ConnectionPool.new(:size => 10, :timeout => 3) { Dalli::Client.new }
+  MEMCACHED_POOL = ConnectionPool.new(size: 10, timeout: 3) { Dalli::Client.new }
   def perform(args)
     MEMCACHED_POOL.with do |dalli|
       dalli.set('foo', 'bar')
