@@ -89,7 +89,7 @@ The Sidekiq Web UI has a "Retries" and "Dead" tab which lists failed jobs and al
 
 ## Dead set
 
-The Dead set is a holding pen for jobs which have failed all their retries.  Sidekiq will not retry those jobs, you must manually retry them via the UI.  The Dead set is limited by default to 10,000 jobs or 6 months so it doesn't grow infinitely.  **Only jobs configured with 0 or greater retries will go to the Dead set.**  Use `:retry => false` if you want a particular type of job to be executed only once, no matter what happens.
+The Dead set is a holding pen for jobs which have failed all their retries.  Sidekiq will not retry those jobs, you must manually retry them via the UI.  The Dead set is limited by default to 10,000 jobs or 6 months so it doesn't grow infinitely.  **Only jobs configured with 0 or greater retries will go to the Dead set.**  Use `retry: false` if you want a particular type of job to be executed only once, no matter what happens.
 
 ## Configuration
 
@@ -98,7 +98,7 @@ You can specify the number of retries for a particular worker if 25 is too many:
 ```ruby
 class LessRetryableWorker
   include Sidekiq::Worker
-  sidekiq_options :retry => 5 # Only five retries and then to the Dead Job Queue
+  sidekiq_options retry: 5 # Only five retries and then to the Dead Job Queue
 
   def perform(...)
   end
@@ -110,7 +110,7 @@ You can disable retry support for a particular worker.
 ```ruby
 class NonRetryableWorker
   include Sidekiq::Worker
-  sidekiq_options :retry => false # job will be discarded if it fails
+  sidekiq_options retry: false # job will be discarded if it fails
 
   def perform(...)
   end
@@ -122,7 +122,7 @@ Skip retries, send a failed job straight to the Dead set:
 ```ruby
 class NonRetryableWorker
   include Sidekiq::Worker
-  sidekiq_options :retry => 0
+  sidekiq_options retry: 0
 
   def perform(...)
   end
@@ -134,7 +134,7 @@ You can disable a job going to the Dead set:
 ```ruby
 class NoDeathWorker
   include Sidekiq::Worker
-  sidekiq_options :retry => 5, :dead => false # will retry 5 times and then disappear
+  sidekiq_options retry: 5, dead: false # will retry 5 times and then disappear
 
   def perform(...)
   end
@@ -146,7 +146,7 @@ The retry delay can be customized using `sidekiq_retry_in`, if needed.
 ```ruby
 class WorkerWithCustomRetry
   include Sidekiq::Worker
-  sidekiq_options :retry => 5
+  sidekiq_options retry: 5
 
   # The current retry count is yielded. The return value of the block must be 
   # an integer. It is used as the delay, in seconds. A return value of nil will
