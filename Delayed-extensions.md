@@ -43,8 +43,8 @@ Just remember to keep the method arguments simple, don't pass complex Ruby objec
 You can tune the options used with a `.delay` call by passing in options:
 
 ```ruby
-MyClass.delay(:retry => false).some_method(1, 2, 3)
-MyClass.delay(:queue => 'low').some_method(1, 2, 3)
+MyClass.delay(retry: false).some_method(1, 2, 3)
+MyClass.delay(queue: 'low').some_method(1, 2, 3)
 MyClass.delay_for(10.minutes, :retry => false).some_method(1, 2, 3)
 ```
 
