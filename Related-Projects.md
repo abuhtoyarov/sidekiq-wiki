@@ -98,6 +98,7 @@ A number of 3rd party gems provide additional Sidekiq functionality.  Please not
 * [**Sidekiq Remove Scheduled**](https://github.com/rohitjangid/sidekiq_remove_scheduled): Remove scheduled jobs easily
 * [**sidekiq-retries**](https://github.com/govdelivery/sidekiq-retries): a Retry middleware with more flexible retry handling.
 * [**sidekiq-enqueuer**](https://github.com/richfisher/sidekiq-enqueuer): A Sidekiq Web extension to enqueue/schedule jobs with custom perform params in Web UI. Support both Sidekiq::Worker and ActiveJob.
+* [**sidekiq-worker-killer**](https://github.com/klaxit/sidekiq-worker-killer): Memory leaks are very hard to tackle in Ruby and we often find ourselves with growing memory consumption. Instead of spending herculean efforts fixing them, why not kill your processes when they got to be too large ?
 
 [**Add yours here!**](https://github.com/mperham/sidekiq/wiki/Related-Projects/_edit)
 
