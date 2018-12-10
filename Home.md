@@ -1,7 +1,7 @@
 Sidekiq is a full-featured background processing framework for Ruby.  It aims to be simple to integrate with any modern Rails application and much higher performance than other existing solutions.
 
 Read for more info:
-
+ 
 * [[Getting Started]]
 * [[The Basics]]
 * [[Best Practices]]
