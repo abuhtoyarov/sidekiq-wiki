@@ -56,7 +56,7 @@ exec bundle exec sidekiqswarm -e production
 
 Use the standard upstart and systemd tools to manage the service for your swarm, e.g. `systemctl restart sidekiq`.
 
-You can send the TERM and TSTP signals to the parent process and it will pass those signals to the underlying children.  Once the parent process has received TSTP or TERM, it will not spawn any more children; it must be restarted.  The parent process does not handle the TTIN signal.
+You can send the USR2, TERM and TSTP signals to the parent process and it will pass those signals to the underlying children.  Once the parent process has received USR2, TSTP or TERM, it will not spawn any more children; it must be restarted.  The parent process does not handle the TTIN signal.
 
 ## Bundler Preload
 
@@ -75,22 +75,8 @@ SIDEKIQ_PRELOAD= bin/sidekiqswarm ...
 
 The parent process can watch all children and restart any that get above a certain memory usage.  Set the `SIDEKIQ_MAXMEM_MB` environment variable with the maximum memory in megabytes.  If a child goes over that limit, the parent will detect it and do the following:
 
-1. Send TSTP
-2. Wait 60 seconds
-3. Send TERM
-4. Fork a new child
-
-```
-$ SIDEKIQ_MAXMEM_MB=30 SIDEKIQ_COUNT=1 bundle exec sidekiqswarm -r ./test.rb
-2016-03-02T21:12:08.802Z 18308 TID-8nnh4 INFO: Running in ruby 2.0.0p598 (2014-11-13) [x86_64-linux]
-2016-03-02T21:12:08.846Z 18308 TID-8nnh4 INFO: Starting processing, hit Ctrl-C to stop
-Process 18308 too large at 31184KB, stopping it...
-2016-03-02T21:12:43.893Z 18308 TID-8nnh4 INFO: Received TSTP, no longer accepting new work
-2016-03-02T21:12:43.893Z 18308 TID-8nnh4 INFO: Terminating quiet workers
-2016-03-02T21:12:43.898Z 18308 TID-9xw6k INFO: Scheduler exiting...
-2016-03-02T21:13:43.909Z 18308 TID-8nnh4 INFO: Shutting down
-2016-03-02T21:13:44.014Z 18308 TID-8nnh4 INFO: Bye!
-Child exited, PID 18308, code 0, restarting...
-```
+1. Send USR2 to child
+2. Child will stop pulling new jobs, finish existing jobs and exit (this is the rolling restart feature)
+4. Parent waits for the child to exit and forks a new child
 
 Please see the [[Problems and Troubleshooting]] page for more tips on taming process RSS.
