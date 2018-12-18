@@ -119,7 +119,7 @@ Sidekiq.configure_server do |config|
   config.options[:job_logger] = MyJobLogger
 end
 
-class MyJobLogger
+class MyJobLogger < Sidekiq::JobLogger
   def call(item, queue)
     #
     # Optionally add context to all log lines of a given job, in addition to
@@ -136,16 +136,6 @@ class MyJobLogger
         raise
       end
     end
-  end
-
-  private
-
-  def elapsed(start)
-    (Time.now - start).round(3)
-  end
-
-  def logger
-    Sidekiq.logger
   end
 end
 ```
