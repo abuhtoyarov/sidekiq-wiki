@@ -36,7 +36,14 @@ Also note you can use third-party extensions for sidekiq to achieve that goal.
 
 ## Why doesn't Sidekiq autoload my Rails application code?
 
-Sidekiq 4.2.0+ will reload code in Rails 5+ when running in development.
+🎉Sidekiq 4.2.0+ will reload code in Rails 5+ when running in development 🎉.
+
+### But I'm using an older version of Sidekiq!
+It's super easy with [rerun](https://github.com/alexch/rerun) gem:
+
+```
+bundle exec rerun --background --dir app,db,lib --pattern '{**/*.rb}' -- bundle exec sidekiq --verbose
+```
 
 ## Why don't CSS/JS/IMG assets load properly when I go to Sidekiq's Web UI?
 
@@ -139,14 +146,6 @@ Alternatively tell each Sidekiq process to listen to a queue named after the mac
 Sidekiq runs the YAML file through ERB automatically so you can easily add the queue dynamically.
 
 In your worker, configure jobs to go to the hostname-specific queue: `sidekiq_options :queue => Socket.gethostname`.  Just make sure that `hostname` returns the same value as `Socket.gethostname`.
-
-## How can I get Sidekiq workers to reload automatically when I change the source code?
-
-It's super easy with the [rerun](https://github.com/alexch/rerun) gem:
-
-```
-bundle exec rerun --background --dir app,db,lib --pattern '{**/*.rb}' -- bundle exec sidekiq --verbose
-```
 
 ## How do I cancel a Sidekiq job?
 
