@@ -1,7 +1,6 @@
 See the [[Monitoring]] page for basics on setting up Sidekiq's Web UI.  To activate the Sidekiq Pro web features, you must require it in your `config/routes.rb`:
 
 ```ruby
-require 'sidekiq-pro'
 require 'sidekiq/pro/web'
 
 Your::Application.routes.draw do
