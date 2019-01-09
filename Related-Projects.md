@@ -66,6 +66,8 @@ A number of 3rd party gems provide additional Sidekiq functionality.  Please not
 * [**Sidekiq Throttler**](https://github.com/gevans/sidekiq-throttler): Sidekiq::Throttler is a middleware for Sidekiq that adds the ability to rate limit job execution on a per-worker basis.
 * [**sidekiq-rate-limiter**](https://github.com/enova/sidekiq-rate-limiter): Redis backed, per worker rate limits for job processing.
 * [**Sidekiq::Throttled**](https://github.com/sensortower/sidekiq-throttled): Concurrency and threshold throttling.
+* [**Sidekiq Worker Limiter**](https://github.com/blacklee/sidekiq_worker_limiter): An extremely simple way to limit the 
+ concurrency of specified workers.
 
 ### Recurring jobs
 * [**Sidekiq Enterprise**](https://github.com/mperham/sidekiq/wiki/Ent-Periodic-Jobs): the official Sidekiq solution for cron jobs
