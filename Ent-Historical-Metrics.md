@@ -30,3 +30,20 @@ Sidekiq Enterprise sends the following metrics:
 * sidekiq.enqueued.#{x} - Current Size of queue x
 
 The statsd namespace will be prepended to each metric, e.g. "myapp.sidekiq.enqueued".
+
+## Custom
+
+You can add custom history metrics by passing a block to save_history which collects more metrics.  Here we are adding the latency for the `bulk` and `critical` queues:
+
+```ruby
+Sidekiq.configure_server do |config|
+  config.save_history(statsd, 30) do |s|
+    s.batch do
+      %w(bulk critical).each do |qname|
+        q = Sidekiq::Queue.new(qname)
+        s.gauge("sidekiq.latency.#{q.name}", q.latency)
+      end
+    end
+  end
+end
+```
