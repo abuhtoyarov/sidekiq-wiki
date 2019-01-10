@@ -47,3 +47,5 @@ Sidekiq.configure_server do |config|
   end
 end
 ```
+
+The block will be passed a Statsd instance which quacks like the normal statsd client, e.g. [dogstatsd-ruby](https://github.com/DataDog/dogstatsd-ruby).
