@@ -324,6 +324,12 @@ r.smembers("processes").each do |pro|
 end
 ```
 
+## Bundler cannot fetch specs
+
+If you are using the commercial versions of Sidekiq, you might get `Bundler::HTTPError Could not fetch specs from https://<hostname>`.  This is usually due to your commercial subscription expiring.  The easy solution is to purchase a new subscription at [the billing site](https://billing.contribsys.com).
+
+If you believe your subscription is still in good standing, ensure you don't have firewall rules blocking access and enable Bundler debugging to get more data with `DEBUG=1 bundle install`.
+
 ## No leak issues please
 
 I don't accept generic memory leak issues for Sidekiq.  **Memory leaks can be caused by any part of the Ruby VM or gem in your application.**  Unless you can show evidence that Sidekiq is actually the root problem, please don't open an issue.  Things like ActiveRecord's [query cache](https://github.com/rails/rails/issues/27002#issuecomment-260086170) have been shown to cause bloat ([see above](#activerecord-query-cache)).
