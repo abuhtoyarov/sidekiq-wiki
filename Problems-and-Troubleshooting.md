@@ -328,7 +328,7 @@ end
 
 If you are using the commercial versions of Sidekiq, you might get `Bundler::HTTPError Could not fetch specs from https://<hostname>`.  This is usually due to your commercial subscription expiring.  The easy solution is to purchase a new subscription at [the billing site](https://billing.contribsys.com).
 
-If you believe your subscription is still in good standing, ensure you don't have firewall rules blocking access and enable Bundler debugging to get more data with `DEBUG=1 bundle install`.
+If you believe your subscription is still in good standing, ensure you don't have firewall rules blocking access and enable Bundler debugging to get more data with `DEBUG=1 bundle install`.  You can also verify that the gem servers are available via the [Sidekiq status page](https://status.sidekiq.org).
 
 ## No leak issues please
 
