@@ -34,6 +34,7 @@ Sidekiq makes every effort to make usage with modern Rails applications as simpl
 
   ```ruby
   HardWorker.perform_in(5.minutes, 'bob', 5)
+  HardWorker.perform_at(5.minutes.from_now, 'bob', 5)
   ```
   NOTE: If you are testing this out in Rails console and you use spring you may need to stop spring so that you can access the new worker.
 
