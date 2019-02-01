@@ -101,6 +101,7 @@ Sidekiq offers a number of options for worker behavior.
             the max. number of times a job is retried (ie. retry: 3)
   - backtrace : whether to save any error backtrace in the retry payload to display in web UI,
                 can be true, false or an integer number of lines to save, default *false*. Be careful, backtraces are big and can take up a lot of space in Redis if you have a large number of retries.
+  - pool : use the given Redis connection pool to push this type of job to a given shard.
 
 ```ruby
 class HardWorker
