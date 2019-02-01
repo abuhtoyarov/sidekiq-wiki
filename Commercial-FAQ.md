@@ -89,6 +89,10 @@ Sidekiq Pro is credit card only, no exceptions.
 
 See the [purchase page](https://billing.contribsys.com/sent/new.cgi) for Sidekiq Enterprise billing options.
 
+## Privacy and Information Usage
+
+Contributed Systems only collects enough customer information to fill out a standard invoice for billing purposes.  Customer information is never shared or sold to anyone.
+
 ## Contact Info
 
 ```
