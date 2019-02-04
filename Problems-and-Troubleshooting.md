@@ -52,7 +52,7 @@ class User < ActiveRecord::Base
 end
 ```
 
-Note: `after_commit` will not be invoked in your tests if you have `use_transactional_fixtures` enabled, but [test_after_commit](https://github.com/grosser/test_after_commit) has been written to help out in this case.
+Note: pre-Rails v5.0, `after_commit` will not be invoked in your tests if you have `use_transactional_fixtures` enabled. [test_after_commit](https://github.com/grosser/test_after_commit) has been written to help out in this case. This is not needed in Rails v5.0+
 
 If you aren't using ActiveRecord models, use a scheduled perform to run after you can be sure the transaction has committed:
 
