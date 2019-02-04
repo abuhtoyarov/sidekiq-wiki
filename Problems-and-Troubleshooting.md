@@ -195,17 +195,7 @@ Also, you can have this issue on multi-app server, if you don't properly set [re
 
 ## Why isn't Sidekiq using all of the available cores?
 
-Each Sidekiq process running on MRI will only use one core, regardless of the number of threads. To get the benefit of multiple cores, you should run several Sidekiq processes.
-
-# Sinatra 
-
-Be sure to boot the gems in your application by adding:
-
-```ruby
-Bundler.require(:default)
-```
-
-to the top of your main Sinatra file.  Read more about [booting Bundler](https://bundler.io/v1.16/guides/bundler_setup.html) on the Bundler site.
+Each Sidekiq process running on MRI will only use one core, regardless of the number of threads. To get the benefit of multiple cores, you should run several Sidekiq processes. Sidekiq Enterprise will do this automatically with the multi-process feature.
 
 # Memory bloat
 
