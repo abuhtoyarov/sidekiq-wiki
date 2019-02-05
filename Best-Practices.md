@@ -2,14 +2,14 @@ Follow these rules to improve your Sidekiq experience:
 
 ## 1. Make your job parameters small and simple
 
-Sidekiq persists the arguments to `perform_async` to Redis.  I see a lot of people do this:
+Sidekiq persists the arguments to `perform_async` to Redis as JSON.  I see a lot of people do this:
 
 ```ruby
 quote = Quote.find(quote_id)
 SomeWorker.perform_async(quote)
 ```
 
-What you are doing here is serializing the entire Quote object to Redis.  What if your queue backs up and that quote object changes in the meantime?  **Don't save state to Sidekiq, save simple identifiers**.  Look up the objects once you actually need them in your perform method.
+Complex Ruby objects do not convert to JSON, by default it will convert with `to_s` and look like `#<Quote:0x0000000006e57288>`.  Even if they did serialize correctly, what happens if your queue backs up and that quote object changes in the meantime?  **Don't save state to Sidekiq, save simple identifiers**.  Look up the objects once you actually need them in your perform method.
 
 ```ruby
 SomeWorker.perform_async(quote_id)
