@@ -267,6 +267,12 @@ Below is a collection of nagios checks that includes [check_sidekiq_queue](https
 
 <a href="https://dl.dropboxusercontent.com/u/468982/sidekiq/sidekiq_screen.png" target="_blank"><img src="https://dl.dropboxusercontent.com/u/468982/sidekiq/sidekiq_screen.png" alt="Scout Sidekiq Monitoring" style="height:300px"/></a>
 
+# Pingdom Server Monitoring
+
+[Pingdom Server Monitoring](http://server-monitor.pingdom.com/) has a [plugin](https://server-monitor.pingdom.com/plugin_urls/7111-sidekiq-monitor) for monitoring Sidekiq workers.
+
+This plugin monitors enqueued, failed, and processed job counts, as well as scheduled jobs and retries. You can also set up alerts for the available metrics.
+
 # Monitoring Queue Backlog
 
 You can use a simple HTTP endpoint with Pingdom to check the size of your Sidekiq 'default' queue backlog.  Put this in `config/routes.rb`:
