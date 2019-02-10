@@ -166,6 +166,10 @@ end
 
 @jonhyman breaks down [how Appboy uses Google to protect access to Sidekiq](https://github.com/mperham/sidekiq/issues/2460#issuecomment-125694743).
 
+#### Github authentication with `warden/github`
+
+See [Gist](https://gist.github.com/badosu/5a6bb42cc0c0a7ae6e9b01313c61a5b9) from the creator of the rack-based `Sidekiq::Web` UI (since Sidekiq 4.2.0)
+
 #### Rails HTTP Basic Auth from Routes
 
 ```ruby
