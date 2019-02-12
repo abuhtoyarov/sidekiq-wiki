@@ -71,17 +71,13 @@ Yes, up to two weeks after purchase.  Let us know the reason and maybe we can he
 
 ### How do I update my info?
 
-If you purchased Sidekiq Enterprise via invoice, each annual invoice is paid separately so you'll enter your CC info each time.  Email support@contribsys.com if you need to update the email or other info.
+For the vast majority of customers, you will use the [Contributed Systems billing portal](https://billing.contribsys.com/).
 
-If you purchased Sidekiq Pro ([Plasso login](https://plasso.com/s/YSeEjhi5ga/login)) or Sidekiq Enterprise ([Plasso login](https://plasso.com/s/tzb1BKIoSW/login)) with a credit card, log into Plasso with your account's email address.  You should be able to update your email address or click the Billing tab to update your card info.
-
-I can't provide support for the Plasso website and **don't have the ability to edit customer info** - if you can't log in or change your credit card, you can always let your current subscription expire and purchase a new subscription.
-
-As of September 2018, all new customers purchase via the [Contributed Systems billing portal](https://billing.contribsys.com/).  You can update your info there or email us if you need help.
+If you purchased Sidekiq Enterprise years ago via Quickbooks invoice, each annual invoice is paid separately so you'll enter your CC info each time.  Email support@contribsys.com if you need to update the email or other info.
 
 ## Can I request a change to the license terms?
 
-Sidekiq Pro is sold as is, no change to terms.  Sidekiq Enterprise customers purchasing 200 threads or more can ask for changes to the terms and conditions.  Email your concerns and we can negotiate something.
+Sidekiq Pro is sold as is, no change to terms.  Sidekiq Enterprise customers purchasing 300 threads or more can ask for changes to the terms and conditions.  Email your concerns and we can negotiate something.
 
 ## Can I pay via invoice and purchase order?
 
@@ -101,5 +97,5 @@ PO Box 247
 Lake Oswego, OR 97034
 
 All billing/support inquiries: info@contribsys.com
-FEIN: 47-1292117
+Federal EIN: 47-1292117
 ```
