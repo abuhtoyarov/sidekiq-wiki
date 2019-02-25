@@ -126,7 +126,7 @@ You have two options:
 
 ## What happens to long-running jobs when Sidekiq restarts?
 
-By default, Sidekiq gives workers 8 seconds to shut down.  This is carefully chosen because Heroku gives a process 10 seconds to shutdown before killing it.  After 8 seconds, any remaining jobs still in progress are pushed back onto Redis so they can be immediately restarted when Sidekiq starts back up.  Remember that Sidekiq will run your jobs AT LEAST once so they need to be [idempotent](Best-Practices).  This is one example of how a job can be run twice.
+By default, Sidekiq 6+ gives workers 25 seconds to shut down.  (Run Sidekiq <6 with `-t 25`.)  This is carefully chosen because Heroku and AWS ECS give a process 30 seconds to shutdown before killing it.  After 25 seconds, any remaining jobs still in progress are pushed back onto Redis so they can be immediately restarted when Sidekiq starts back up.  Remember that Sidekiq will run your jobs AT LEAST once so they need to be [idempotent](Best-Practices).  This is one example of how a job can be run twice.
 
 ## How do I ensure a job processes on a given machine?
 
