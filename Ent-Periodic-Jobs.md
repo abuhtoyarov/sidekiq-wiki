@@ -99,3 +99,4 @@ The Web UI exposes a "Cron" tab with any registered jobs.  You can see an overvi
 mgr.register('0 * * * *', PostalEventBatchJob, 'args' => ["zero"])
 mgr.register('1 * * * *', PostalEventBatchJob, 'args' => ["one"])
 ```
+* If you need a job to run in a local timezone, you can use a [tool like this](https://github.com/acima-credit/cron_zone_converter) to convert the cron expression into UTC.
