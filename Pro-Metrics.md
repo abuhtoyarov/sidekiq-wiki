@@ -28,14 +28,12 @@ jobs.Foo.BarWorker.count => counter
 jobs.Foo.BarWorker.success => counter
 jobs.Foo.BarWorker.failure => counter
 jobs.Foo.BarWorker.perform => gauge (time)
-jobs.Foo.BarWorker.perform_count => counter
-jobs.Foo.BarWorker.perform_sum => counter
 jobs.count => counter
 jobs.success => counter
 jobs.failure => counter
 ```
 
-i.e. `count` will always be incremented.  `success` or `failure` will be incremented based on the outcome.  `perform` tracks the amount of time spent in the worker.
+i.e. `count` will always be incremented.  `success` or `failure` will be incremented based on the outcome.  `perform` tracks the amount of time spent in the worker. Your Statsd system may provide additional metrics based on these explicit ones.
 
 ## Tags
 
