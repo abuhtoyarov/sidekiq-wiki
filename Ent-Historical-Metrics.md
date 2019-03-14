@@ -2,17 +2,18 @@ Sidekiq Enterprise v1.1+ has the ability to send queue processing metrics to Sta
 
 ## Configuration
 
+### Configure a Statsd client
+
+See the [[Pro Metrics]] page for how to tell Sidekiq about your Statsd server.
+
+### Enable History
+
 In your initializer, add this:
 
 ```ruby
-# gem install statsd-ruby
-statsd = Statsd.new('127.0.0.1', 8125)
-statsd.namespace = 'myapp'
-
 Sidekiq.configure_server do |config|
-  # statsd must be something which quacks like a statsd-ruby instance
   # history is captured every 30 seconds by default
-  config.save_history(statsd, 30)
+  config.save_history(30)
 end
 ```
 
