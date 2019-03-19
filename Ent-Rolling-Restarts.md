@@ -1,6 +1,6 @@
 Do you have long-running jobs which might take minutes or hours to finish?  Do you like to deploy frequently?  Sidekiq's traditional TSTP+TERM shutdown process can cause jobs to rerun, especially if they are long-running.
 
-Sidekiq Enterprise 1.7.0 adds support for rolling restarts.  In this mode, a Sidekiq process will quit immediately but will not exit until all jobs are complete.  There is no limit to the time it can continue running.
+Sidekiq Enterprise 1.7.0 adds support for rolling restarts.  In this mode, a Sidekiq process will stop fetching  jobs immediately but will not exit until all jobs are complete.  There is no limit to the time it can continue running.
 Upon signalling a rolling restart, a new process will be started to pick up new jobs.
 
 ## How
