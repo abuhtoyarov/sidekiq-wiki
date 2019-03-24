@@ -20,7 +20,7 @@ We can use the generator to create a new job.
 ```bash
 rails generate job Example
 ```
-This above command will create `/app/jobs/example_job.rb`
+This above command will create `app/jobs/example_job.rb`
 
 ```ruby
 class ExampleJob < ActiveJob::Base
