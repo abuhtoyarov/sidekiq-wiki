@@ -6,6 +6,16 @@ They are disabled by default in Sidekiq 5+.  Use `Sidekiq::Extensions.enable_del
 
 Use `delay` to deliver your emails asynchronously.  Use `delay_for(interval)` or `delay_until(time)` to deliver the email at some point in the future.
 
+### Rails 5 
+
+```ruby
+UserMailer.delay.with(user_id: @user.id).welcome_email
+UserMailer.delay_for(5.days).with(user_id: @user.id).find_more_friends_email
+UserMailer.delay_until(5.days.from_now).with(user_id: @user.id).find_more_friends_email
+```
+
+### Rails 4 and earlier
+
 ```ruby
 UserMailer.delay.welcome_email(@user.id)
 UserMailer.delay_for(5.days).find_more_friends_email(@user.id)
