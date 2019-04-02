@@ -13,7 +13,7 @@ In your initializer, add this:
 ```ruby
 Sidekiq.configure_server do |config|
   # history is captured every 30 seconds by default
-  config.save_history(30)
+  config.retain_history(30)
 end
 ```
 
@@ -38,7 +38,7 @@ You can add custom history metrics by passing a block to save_history which coll
 
 ```ruby
 Sidekiq.configure_server do |config|
-  config.save_history(statsd, 30) do |s|
+  config.retain_history(30) do |s|
     s.batch do
       %w(bulk critical).each do |qname|
         q = Sidekiq::Queue.new(qname)
