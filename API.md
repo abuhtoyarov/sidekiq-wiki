@@ -8,7 +8,7 @@ The Web UI uses the API exclusively - **anything you can do in the UI can be scr
 
 > **WARNING** the API exposes some operations which are **not** scalable and should not be used in an automated fashion or in bulk as part of your application functionality.  You should not be scanning through queues/sets and deleting jobs unless something has gone wrong and you need to repair data manually.
 
-> **WARNING 2** When accessing more than 50 jobs at a time via they API, they are retrieved in pages of 50. The retrieval process is not thread-safe, meaning that you could have duplicate records or skip records between batches. For example `Sidekiq::Queue.new.each { |job| puts job.id }` may skip jobs or print the same job(s) multiple times if other processes are updating the queue at the same time. See [issue #4147](https://github.com/mperham/sidekiq/issues/4147) for discussion.
+> **WARNING 2** When accessing more than 50 jobs at a time via the API, they are retrieved in pages of 50. The retrieval process is not thread-safe, meaning that you could have duplicate records or skip records between batches. For example `Sidekiq::Queue.new.each { |job| puts job.id }` may skip jobs or print the same job(s) multiple times if other processes are updating the queue at the same time at the queue has more than 50 jobs in it. See [issue #4147](https://github.com/mperham/sidekiq/issues/4147) for discussion.
 
 scalable and should not be used in an automated fashion or in bulk as part of your application functionality.  You should not be scanning through queues/sets and deleting jobs unless something has gone wrong and you need to repair data manually. 
 
