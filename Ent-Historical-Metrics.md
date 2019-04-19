@@ -39,10 +39,10 @@ You can add custom history metrics by passing a block to save_history which coll
 ```ruby
 Sidekiq.configure_server do |config|
   config.retain_history(30) do |s|
-    s.batch do
+    s.batch do |b|
       %w(bulk critical).each do |qname|
         q = Sidekiq::Queue.new(qname)
-        s.gauge("sidekiq.latency.#{q.name}", q.latency)
+        b.gauge("sidekiq.latency.#{q.name}", q.latency)
       end
     end
   end
