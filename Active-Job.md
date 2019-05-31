@@ -6,7 +6,7 @@ Note that more advanced Sidekiq features (`sidekiq_options`) cannot be controlle
 
 ## Active Job Setup
 
-The Active Job adapter must be set to `:sidekiq` or it will simply use the default `:inline` (`:async` from Rails 5). This can be done in `config/application.rb` like this:
+The Active Job adapter must be set to `:sidekiq` or it will simply use the default `:async`. This can be done in `config/application.rb`:
 
 ```ruby
 class Application < Rails::Application
@@ -66,6 +66,7 @@ The default AJ retry scheme is 3 retries, 5 seconds apart.  Once this is done (a
 Action Mailer now comes with a method named #deliver_later which will send emails asynchronously (your emails send in a background job). As long as Active Job is setup to use Sidekiq we can use #deliver_later. Unlike Sidekiq, using Active Job will serialize any activerecord instance with Global ID. Later the instance will be deserialized.
 
 Mailers are queued in the queue *mailers*. Remember to start sidekiq processing that queue: 
+
 ```
 bundle exec sidekiq -q default -q mailers
 ```
@@ -75,6 +76,7 @@ To send a basic message to the Job Queue we can use:
 ```ruby
 UserMailer.welcome_email(@user).deliver_later
 ```
+
 If you would like to bypass the job queue and perform the job synchronously you can use:
 
 ```ruby
@@ -97,9 +99,9 @@ UserMailer.welcome_email(@user).deliver_later(wait: 1.hour)
 UserMailer.welcome_email(@user).deliver_later(wait_until: 5.days.from_now)
 ```
 
-## Limitations
+## Using Global ID
 
-Rails's GlobalID feature allows serializing full ActiveRecord objects as an argument to `#perform`, so that
+Rails's Global ID feature allows serializing full ActiveRecord objects as an argument to `#perform`, so that
 
 ```ruby
 def perform(user_id)
@@ -108,7 +110,7 @@ def perform(user_id)
 end
 ```
 
-can be replaced with
+can be replaced with:
 
 ```ruby
 def perform(user)
@@ -146,7 +148,7 @@ end
 
 ## Job ID
 
-ActiveJob has its own Job ID which means nothing to Sidekiq.  As of **Rails 5** you can get Sidekiq's JID by using `provider_job_id`:
+ActiveJob has its own Job ID which means nothing to Sidekiq.  You can get Sidekiq's JID by using `provider_job_id`:
 
 ```ruby
 job = SomeJob.perform_later
@@ -156,6 +158,10 @@ jid = job.provider_job_id
 ## Performance
 
 Benchmarks show that ActiveJob is 2-20x times slower pushing jobs to Redis and has roughly 3x the processing overhead (with Rails 5.1.4 and Sidekiq 5.1.1).  See issue [#3782](https://github.com/mperham/sidekiq/issues/3782) for discussion.
+
+## Queue Prefixes
+
+Active Job allows you to configure a queue prefix. Don't use environment-specific prefixes. Each environment should use a separate Redis database altogether, otherwise all of your environments will share the same retry and scheduled sets and chaos will likely ensue.
 
 ## Commercial Features
 
