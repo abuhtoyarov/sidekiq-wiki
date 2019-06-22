@@ -205,3 +205,4 @@ Bucket limiters track recent history so you can see a graph of recent usage.
 ## Notes
 
 * Limiters are clock-sensitive.  All your machines running Sidekiq should use NTP to sync their clocks. (Redis can't be used as a definitive source of time as Lua functions cannot access the clock.)
+* The same Limiter (based on the name) may be used with different `lock_timeout` values which allows for different blocks of code to lock on the same resource with a different `lock_timeout`.
