@@ -157,9 +157,7 @@ Related stackoverflow question can be found at [http://stackoverflow.com/a/17065
 If your ActiveRecord connection pool size is smaller than Sidekiq's concurrency, you can easily get connection checkout timeouts.  You need to make sure your `config/database.yml`'s `pool` attribute is equal to Sidekiq's concurrency.  Remember that database.yml may contain ERB so you can do this:
 
 ```
-postgresql:
-  ...
-  pool: <%= ENV['RAILS_MAX_THREADS'] || Sidekiq.options[:concurrency] %>
+pool: <%= ENV['RAILS_MAX_THREADS'] || Sidekiq.options[:concurrency] %>
 ```
 
 Here's a great Youtube video from @adamlogic on how to resolve these errors:
