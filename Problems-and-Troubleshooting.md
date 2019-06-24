@@ -164,7 +164,7 @@ postgresql:
 
 Here's a great Youtube video from @adamlogic on how to resolve these errors:
 
-[![Connection Errors](http://img.youtube.com/vi/XOfELjqm188/0.jpg)](https://www.youtube.com/watch?v= XOfELjqm188 "Connection Errors")
+[![Connection Errors](http://img.youtube.com/vi/XOfELjqm188/0.jpg)](https://www.youtube.com/watch?v=XOfELjqm188 "Connection Errors")
 
 ## Postgres connection corruption
 
