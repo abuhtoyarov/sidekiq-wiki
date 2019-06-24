@@ -152,9 +152,19 @@ end
 
 Related stackoverflow question can be found at [http://stackoverflow.com/a/17065723/1965817](http://stackoverflow.com/a/17065723/1965817)
 
-## Too many connections to MongoDB
+## Cannot get database connection within 5.00 seconds
 
-If you are using [Mongoid](http://mongoid.org/) you'll also want to use the [kiqstand](https://github.com/mongoid/kiqstand) middleware to properly disconnect workers so your connections aren't overloaded.
+If your ActiveRecord connection pool size is smaller than Sidekiq's concurrency, you can easily get connection checkout timeouts.  You need to make sure your `config/database.yml`'s `pool` attribute is equal to Sidekiq's concurrency.  Remember that database.yml may contain ERB so you can do this:
+
+```
+postgresql:
+  ...
+  pool: <%= ENV['RAILS_MAX_THREADS'] || Sidekiq.options[:concurrency] %>
+```
+
+Here's a great Youtube video from @adamlogic on how to resolve these errors:
+
+[![Connection Errors](http://img.youtube.com/vi/XOfELjqm188/0.jpg)](https://www.youtube.com/watch?v= XOfELjqm188 "Connection Errors")
 
 ## Postgres connection corruption
 
