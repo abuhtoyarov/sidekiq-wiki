@@ -10,7 +10,7 @@ Sidekiq makes every effort to make usage with modern Rails applications as simpl
 
 2. Add a worker in `app/workers` to process jobs asynchronously:
 
-  ```bash
+  ```console
   rails g sidekiq:worker Hard # will create app/workers/hard_worker.rb
   ```
 
