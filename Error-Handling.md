@@ -46,7 +46,7 @@ Sidekiq will retry failures with an exponential backoff using the formula `(retr
 The maximum number of retries can be globally configured by adding the following to your `sidekiq.yml`:
 
 ```yaml
-max_retries: 1
+:max_retries: 1
 ```
 
 <details>
