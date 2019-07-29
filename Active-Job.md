@@ -1,7 +1,5 @@
 Rails 4.2 introduced Active Job. Active Job is a standard interface for interacting with job runners. Active Job can be configured to work with Sidekiq.
 
-Note that more advanced Sidekiq features (`sidekiq_options`) cannot be controlled or configured via ActiveJob, e.g. saving backtraces.
-
 ## Active Job Setup
 
 The Active Job adapter must be set to `:sidekiq` or it will simply use the default `:async`. This can be done in `config/application.rb`:
@@ -41,9 +39,11 @@ ExampleJob.perform_later args
 
 At this point, Sidekiq will run the job for us. If the job for some reason fails, Sidekiq will retry as normal.
 
+
+
 ## Customizing error handling
 
-Activejob does not support the full richness of Sidekiq's `retry` feature. Instead it has a simple abstraction for encoding retries upon encountering specific exceptions.
+Active Job does not support the full richness of Sidekiq's `retry` feature out of the box. Instead, it has a simple abstraction for encoding retries upon encountering specific exceptions.
 
 ```ruby
 class ExampleJob < ActiveJob::Base
@@ -58,6 +58,19 @@ end
 ```
 
 The default AJ retry scheme is 3 retries, 5 seconds apart.  Once this is done (after 15-30 seconds), AJ will kick the job back to Sidekiq, where Sidekiq's retries with exponential backoff will take over.
+
+Include `Sidekiq::Worker::Options` (available in Sidekiq 6+) to use the standard Sidekiq retry mechanism.
+
+```ruby
+class ExampleJob < ActiveJob::Base
+  include Sidekiq::Worker::Options
+  sidekiq_options retry: 5
+
+  def perform(*args)
+    # Perform Job
+  end
+end
+```
 
 ## Action Mailer
 
