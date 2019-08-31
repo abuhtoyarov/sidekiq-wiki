@@ -1,10 +1,13 @@
 Sidekiq is a multi-threaded system which means you have a lot of things happening concurrently.  To make for easier debugging in that type of environment, Sidekiq uses a custom logger which outputs additional information:
 
-    UTC Timestamp------- PID-- ThreadID----- LLvl  YourKlass- JobID--------
-    2012-03-02T19:40:45Z 32515 TID-oveahmcxw INFO: HardWorker JID-oveaivtrg start
-    2012-03-02T19:40:45Z 32515 TID-oveajt7ro INFO: HardWorker JID-oveaish94 start    
-    2012-03-02T19:40:55Z 32515 TID-oveahmcxw INFO: HardWorker JID-oveaivtrg done: 10.003 sec
-    2012-03-02T19:40:55Z 32515 TID-oveajt7ro INFO: HardWorker JID-oveaish94 done: 10.002 sec
+    UTC Timestamp----------- PID------ Thread----- JobType--------- JID------------------------- More...
+    2019-08-31T15:36:07.569Z pid=82859 tid=11cy9br class=HardWorker jid=528f1b0ddc4a9d0690464fe4 INFO: start
+    2019-08-31T15:36:07.573Z pid=82859 tid=119pz7z class=HardWorker jid=b7f805c545c78770d30dc1fd elapsed=0.089 INFO: done
+    2019-08-31T15:36:07.573Z pid=82859 tid=119pz7z class=HardWorker jid=16925b0f545a15a75d391f3b INFO: start
+    2019-08-31T15:36:07.576Z pid=82859 tid=119py7b class=HardWorker jid=398d4bc5563b1f1b4cce846d elapsed=0.089 INFO: done
+    2019-08-31T15:36:07.585Z pid=82859 tid=11cy98z class=HardWorker jid=fe849e00b8371b33a1e8f16f elapsed=0.081 INFO: done
+    2019-08-31T15:36:07.586Z pid=82859 tid=119puzr class=HardWorker jid=7cdac3a6c25d13233bfb3f00 elapsed=0.076 INFO: done
+    2019-08-31T15:36:07.587Z pid=82859 tid=11cy8t7 class=HardWorker jid=ec7e77e8b1013659469d96fa elapsed=0.072 INFO: done
 
 The Sidekiq process logs only to STDOUT. [This is the way modern daemons should work](https://www.mikeperham.com/2014/09/22/dont-daemonize-your-daemons/).
 
@@ -25,13 +28,9 @@ class YourWorker
 end
 ```
 
-## Log File
+## Log Redirection
 
-As of Sidekiq 6.0, Sidekiq does not directly support log redirection.  Your process manager should have a way to redirect log output or you can use redirection via shell.
-
-## Syslog
-
-Redirect Sidekiq's output to the `logger` UNIX command to send it to syslog with a 'sidekiq' tag.
+As of Sidekiq 6.0, Sidekiq does not directly support log redirection.  Your process manager should have a way to redirect log output or you can use redirection via shell, for instance to redirect Sidekiq's output to the `logger` UNIX command to send it to syslog with a 'sidekiq' tag (ideally this should be done via systemd instead).
 
 ```
 bundle exec sidekiq 2>&1 | logger -t sidekiq
@@ -39,19 +38,14 @@ bundle exec sidekiq 2>&1 | logger -t sidekiq
 
 This will not work correctly with Upstart.  If using Upstart, [take a look at this issue](https://github.com/mperham/sidekiq/issues/2957).
 
-**Notes**
-* If you're running the command inside a rake task, also don't forget to add an "&" at the end of the line, otherwise the command won't return to the shell
-
 ## Turning Off Logging In The Test Environment
 
-Sidekiq's `logger=` defaults to a null Logger, so this is all you have to do:
+Sidekiq's `logger=` defaults to a null Logger, so this is all you have to do in your testing setup:
 
 ```ruby
 require 'sidekiq/testing'
 Sidekiq.logger = nil
 ```
-
-If you're using `RSpec` and `Rails` make sure to require `'rspec/rails'` prior to requiring `'sidekiq/testing'`
 
 ## Default logger and verboseness
 
@@ -64,5 +58,9 @@ Sidekiq.configure_server do |config|
   config.logger.level = Logger::WARN
 end
 ```
+
+## API Changes
+
+The old `Sidekiq::Logging` class was removed in Sidekiq 6.0.  You should not be accessing any Sidekiq internal classes to use the logger.  Use `logger` directly in your Worker or use `Sidekiq.logger` elsewhere.
 
 Previous: [[Resque Compatibility]] Next: [[Signals]]
