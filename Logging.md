@@ -59,6 +59,18 @@ Sidekiq.configure_server do |config|
 end
 ```
 
+## Output Format
+
+Sidekiq's logger has configurable formatters; you can enable the optional JSON format if, for example, you are sending log output to Elasticache for indexing:
+
+```ruby
+Sidekiq.configure_server do |config|
+  config.log_formatter = Sidekiq::Logger::Formatters::JSON.new
+end
+```
+
+See `sidekiq/logger` for implementation details.
+
 ## API Changes
 
 The old `Sidekiq::Logging` class was removed in Sidekiq 6.0.  You should not be accessing any Sidekiq internal classes to use the logger.  Use `logger` directly in your Worker or use `Sidekiq.logger` elsewhere.
