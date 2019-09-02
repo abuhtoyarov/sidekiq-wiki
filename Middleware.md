@@ -130,16 +130,8 @@ Sidekiq.configure_server do |config|
 end
 ```
 
-### Inspecting middleware ordering on sidekiq boot 
+### Middleware Ordering
 
-Sidekiq will print out the configured client and server middlewares when you start it with `-v`.
-
-Please note any middleware in the chain after the non-yielded block will not run. And depending on the middleware you may need to pay particular attention the middleware ordering.
-
-### Miscellaneous 
-
-Obscure Scenario: If you share a single redis instance between multiple services, and use client middleware on your Sidekiq server, be warned that it might have to deal with workers from unexpected queues. Sidekiq uses a single redis set to handle scheduled workers, and any server might requeue a worker that's due to be processed, even if it's not for a queue it was configured to process. When it does so, your middleware might be passed a worker name that does not exist in the current ruby context and you might see `uninitialized constant` exceptions or similar errors.
-
-https://stackoverflow.com/questions/39780767/sidekiq-delete-or-kill-job-inside-a-middleware?rq=1
+Sidekiq will print out the configured client and server middleware chains when started with `-v`.  Ordering can be critical at times.
 
 Previous: [[API]] Next: [[Resque Compatibility]]
