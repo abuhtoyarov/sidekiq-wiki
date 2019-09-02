@@ -132,6 +132,6 @@ end
 
 ### Middleware Ordering
 
-Sidekiq will print out the configured client and server middleware chains when started with `-v`.  Ordering can be critical at times.
+Sidekiq will print out the configured client and server middleware chains when started with `-v`.  Ordering can be critical if multiple middleware can conflict somehow.
 
 Previous: [[API]] Next: [[Resque Compatibility]]
