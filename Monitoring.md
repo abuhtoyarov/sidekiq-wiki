@@ -325,4 +325,15 @@ Sidekiq provides a JSON formatted dashboard at `/dashboard/stats`. You get this 
 }
 ```
 
+## `sidekiqmon`
+
+Sidekiq 6.0 ships with a new `sidekiqmon` binary which will print out basic stats to your terminal.  Use REDIS_URL to point `sidekiqmon` to your Redis instance.
+
+```
+> sidekiqmon # uses localhost:6379
+...
+> REDIS_URL=redis://redis.example.com:6380/5 sidekiqmon
+...
+```
+
 Previous: [[Deployment]] Next: [[API]]
