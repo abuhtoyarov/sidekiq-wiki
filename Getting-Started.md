@@ -10,18 +10,17 @@ Sidekiq makes every effort to make usage with modern Rails applications as simpl
 
 2. Add a worker in `app/workers` to process jobs asynchronously:
 
-  ```console
-  rails g sidekiq:worker Hard # will create app/workers/hard_worker.rb
-  ```
-
   ```ruby
   class HardWorker
     include Sidekiq::Worker
+
     def perform(name, count)
       # do something
     end
   end
   ```
+
+Your `perform` method arguments must be simple, basic types like String, integer, boolean that are supported by JSON.  Complex Ruby objects will not work.
 
 3. Create a job to be processed asynchronously:
 
@@ -36,7 +35,6 @@ Sidekiq makes every effort to make usage with modern Rails applications as simpl
   HardWorker.perform_in(5.minutes, 'bob', 5)
   HardWorker.perform_at(5.minutes.from_now, 'bob', 5)
   ```
-  NOTE: If you are testing this out in Rails console and you use spring you may need to stop spring so that you can access the new worker.
 
 4. Start sidekiq from the root of your Rails application so the jobs will be processed:
 
@@ -44,11 +42,11 @@ Sidekiq makes every effort to make usage with modern Rails applications as simpl
   bundle exec sidekiq
   ```
 
-That's it. You probably should tune your Active Record pool size if your workers are using Active Record.  See [Advanced Options](Advanced-Options) for more detail.
+That's it.
 
 ## Plain Ruby
 
-There are some non-Rails examples in [`examples/`](https://github.com/mperham/sidekiq/tree/master/examples). `por.rb` is a "Plain Old Ruby" example, and `sinkiq.rb` is a Sinatra integration.
+`por.rb` in [`examples/`](https://github.com/mperham/sidekiq/tree/master/examples) is a "Plain Old Ruby" example.
 
 Watch an overview:
 
