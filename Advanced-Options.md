@@ -133,7 +133,7 @@ bundle exec sidekiq -c 5
 RAILS_MAX_THREADS=3 bundle exec sidekiq
 ```
 
-I don't recommend setting concurrency higher than 50.  STarting in Rails 5, the `RAILS_MAX_THREADS` can be used to configure Rails and Sideiq.  Note that ActiveRecord has a connection pool which needs to be properly configured in `config/database.yml` to work well with heavy concurrency.  Set the `pool` setting to something close or equal to the number of threads:
+I don't recommend setting concurrency higher than 50.  Starting in Rails 5, `RAILS_MAX_THREADS` can be used to configure Rails and Sidekiq concurrency.  Note that ActiveRecord has a connection pool which needs to be properly configured in `config/database.yml` to work well with heavy concurrency.  Set `pool` equal to the number of threads:
 
 ```yaml
 production:
