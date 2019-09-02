@@ -14,8 +14,6 @@ UserMailer.delay_until(5.days.from_now).find_more_friends_email(@user.id)
 
 **It is recommended to avoid passing an object instance to mailer methods.** Instead, pass an object id and then re-instantiate the object in the mailer method, per [[Best Practices]].
 
-You can also easily extend the devise gem to [send emails using sidekiq](devise).
-
 ## ActiveRecord
 
 Use `delay`, `delay_for(interval)`, or `delay_until(time)` to asynchronously execute arbitrary methods on your ActiveRecord classes.
@@ -36,7 +34,7 @@ Any class method can be delayed via the same methods as above:
 MyClass.delay.some_method(1, 'bob', true)
 ```
 
-Just remember to keep the method arguments simple, don't pass complex Ruby objects.
+Remember to keep method arguments simple, don't pass complex Ruby objects.
 
 ## Advanced Options
 
