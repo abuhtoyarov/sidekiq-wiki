@@ -34,17 +34,6 @@ Note you can create a Sidekiq process dedicated to processing a queue with a sin
 
 Also note you can use third-party extensions for sidekiq to achieve that goal.
 
-## Why doesn't Sidekiq autoload my Rails application code?
-
-🎉Sidekiq 4.2.0+ will reload code in Rails 5+ when running in development 🎉.
-
-### But I'm using an older version of Sidekiq!
-It's super easy with [rerun](https://github.com/alexch/rerun) gem:
-
-```
-bundle exec rerun --background --dir app,db,lib --pattern '{**/*.rb}' -- bundle exec sidekiq --verbose
-```
-
 ## Why don't CSS/JS/IMG assets load properly when I go to Sidekiq's Web UI?
 
 ### Issue with Static Asset Serving
@@ -128,7 +117,7 @@ You have two options:
 
 By default, Sidekiq 6+ gives workers 25 seconds to shut down.  (Run Sidekiq <6 with `-t 25`.)  This is carefully chosen because Heroku and AWS ECS give a process 30 seconds to shutdown before killing it.  After 25 seconds, any remaining jobs still in progress are pushed back onto Redis so they can be immediately restarted when Sidekiq starts back up.  Remember that Sidekiq will run your jobs AT LEAST once so they need to be [idempotent](Best-Practices).  This is one example of how a job can be run twice.
 
-Sidekiq Enterprise supports [rolling restarts](https://github.com/mperham/sidekiq/wiki/Ent-Rolling-Restarts) where Sidekiq will wait as long as necessary for jobs to finish, hours if necessary.
+Sidekiq Enterprise supports [rolling restarts](Ent-Rolling-Restarts) where Sidekiq will wait as long as necessary for jobs to finish, hours if necessary.
 
 ## How do I ensure a job processes on a given machine?
 
