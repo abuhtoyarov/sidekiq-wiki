@@ -1,6 +1,6 @@
 ## Overview
 
-To safely shut down Sidekiq, you need to send it the TSTP signal as **early** as possible in your deploy process and the TERM signal as **late** as possible.  TSTP tells Sidekiq to stop pulling new work and finish all current work.  TERM tells Sidekiq to exit within N seconds, where N is set by the `-t` timeout option and defaults to 8.  Using TSTP+TERM in your deploy process gives your jobs the maximum amount of time to finish before exiting.
+To safely shut down Sidekiq, you need to send it the TSTP signal as **early** as possible in your deploy process and the TERM signal as **late** as possible.  TSTP tells Sidekiq to stop pulling new work and finish all current work.  TERM tells Sidekiq to exit within N seconds, where N is set by the `-t` timeout option and defaults to 25.  Using TSTP+TERM in your deploy process gives your jobs the maximum amount of time to finish before exiting.
 
 If any jobs are still running when the timeout is up, Sidekiq **will** push those jobs back to Redis so they can be rerun later.
 
