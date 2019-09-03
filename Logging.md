@@ -38,13 +38,13 @@ bundle exec sidekiq 2>&1 | logger -t sidekiq
 
 This will not work correctly with Upstart.  If using Upstart, [take a look at this issue](https://github.com/mperham/sidekiq/issues/2957).
 
-## Turning Off Logging In The Test Environment
+## Quieting Logging In The Test Environment
 
-Sidekiq's `logger=` defaults to a null Logger, so this is all you have to do in your testing setup:
+If you'd like to quiet Sidekiq's logging in your test suite, set the level to ERROR or FATAL in your test setup:
 
 ```ruby
 require 'sidekiq/testing'
-Sidekiq.logger = nil
+Sidekiq.logger.level = Logger::ERROR
 ```
 
 ## Default logger and verboseness
