@@ -17,7 +17,7 @@ Client middleware may receive the class argument as a Class object *or* a String
 Not calling `yield` or returning `false` or `nil` will result in no further middleware being called and the job will not be pushed to the queue.
 
 ```ruby
-class Middleware::Sidekiq::Client::CustomerJobAttribute
+class Sidekiq::Middleware::Client::CustomerJobAttribute
   # @param [String, Class] worker_class the string or class of the worker class being enqueued
   # @param [Hash] job the full job payload
   #   * @see https://github.com/mperham/sidekiq/wiki/Job-Format
@@ -43,7 +43,8 @@ You can use server middleware to do something around the execution of any job. T
 Not calling `yield` will result in no further middleware being call and the job's `perform` method will not be called.
 
 ```ruby
-class Middleware::Sidekiq::Server::ErrorLogger
+# lib/sidekiq/middleware/server/error_logger
+class Sidekiq::Middleware::Server::ErrorLogger
   # @param [Object] worker the worker instance
   # @param [Hash] job the full job payload
   #   * @see https://github.com/mperham/sidekiq/wiki/Job-Format
@@ -63,7 +64,8 @@ end
 You may also pass options to the Middleware initializer when you register the middleware:
 
 ```ruby
-class Middleware::Sidekiq::Server::ErrorLogger
+# lib/sidekiq/middleware/server/error_logger
+class Sidekiq::Middleware::Server::ErrorLogger
   def initialize(options=nil)
     # options == { :foo => 1, :bar => 2 }
   end
