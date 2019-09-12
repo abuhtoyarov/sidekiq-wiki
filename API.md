@@ -78,6 +78,10 @@ and deleting them from the scheduled queue (**inefficient**).
 
 ```ruby
 ss = Sidekiq::ScheduledSet.new
+# Use `scan` to filter elements in Redis, much faster
+# This will return any job payloads that match "*SomeWorker*"
+jobs = ss.scan("SomeWorker").select {|retri| retri.klass == 'SomeWorker' }
+# slower, pulls everything into Ruby
 jobs = ss.select {|retri| retri.klass == 'SomeWorker' }
 jobs.each(&:delete)
 ```
@@ -108,6 +112,17 @@ query.select do |job|
     klass == User &&
     method == :setup_new_subscriber
 end.map(&:delete)
+
+# a better approach using 6.0's `scan` to pre-filter
+query.scan("setup_new_subscriber").select do |job|
+  job.klass == 'Sidekiq::Extensions::DelayedClass' &&
+    # For Sidekiq::Extensions (e.g., Foo.delay.bar(*args)),
+    # the context is serialized to YAML, and must
+    # be deserialized to get to the original args
+    ((klass, method, args) = YAML.load(job.args[0])) &&
+    klass == User &&
+    method == :setup_new_subscriber
+end.map(&:delete)
 ```
 
 ### Dead
@@ -119,6 +134,16 @@ ds = Sidekiq::DeadSet.new
 ds.size
 ds.clear
 ```
+
+### Scan
+
+Sidekiq 6.0 adds support for scanning the named sets by regexp, allowing you to filter out irrelevant jobs within Redis, much faster than doing it in Ruby. Scanning operates on the raw JSON payload so you need to ensure you are using an accurate regexp:
+
+```ruby
+ss = Sidekiq::ScheduledSet.new
+ss.scan("*\"class\":\"HardWorker\"*")
+
+Note that if you include a *, you must wrap the string in *s yourself, like `*regexp*`. [Redis docs here](https://redis.io/commands/scan).
 
 ## Processes
 
