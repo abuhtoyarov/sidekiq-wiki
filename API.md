@@ -142,11 +142,13 @@ Sidekiq 6.0 adds support for scanning the named sets by regexp, allowing you to 
 ```ruby
 ss = Sidekiq::ScheduledSet.new
 # match jobs of the given class
-ss.scan("\"class\":\"HardWorker\"")
+ss.scan("\"class\":\"HardWorker\"") { |job| ... }
 
 # cleaner but not quite the same: "HardWorker" might appear in arguments or other elements of the job payload
-ss.scan("HardWorker")
+ss.scan("HardWorker") { |job| ... }
 ```
+
+If you don't pass a block, scan returns an Enumerator.
 
 Note that if you include a *, you must wrap the string in *s yourself, like `*regexp*`. [Redis docs here](https://redis.io/commands/scan).
 
