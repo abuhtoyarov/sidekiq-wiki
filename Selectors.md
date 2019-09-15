@@ -20,7 +20,7 @@ Depending on the settings of a `Selector` and other `Occupiable` and `OnlineRese
 * A record with only `guests_count_selector_id` and null `customer_group_id`  sets restaurant default selector.
 * A record with only `customer_group_id` and null `guests_count_selector_id` stores #is_locked value for the given `#customer_group`.
 
-## Updating locked state
+## Updating locked states
 
 `UpdateSelectorStatesJob` should run every time there is a change in an `Occupiable` or  an `OnlineStockable`. As there is potentially dependency between a `SelectorState` and an `Occupiable` or an `OnlineStockable`, (daily limit of a `CourseOption` etc.), `UpdateSelectorStatesJob` updates all `SelectorStates` in the given day.
 
