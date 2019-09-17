@@ -59,11 +59,10 @@ end
 
 The default AJ retry scheme is 3 retries, 5 seconds apart.  Once this is done (after 15-30 seconds), AJ will kick the job back to Sidekiq, where Sidekiq's retries with exponential backoff will take over.
 
-Include `Sidekiq::Worker::Options` (available in Sidekiq 6+) to use the standard Sidekiq retry mechanism.
+As of Sidekiq 6.0.1 you can `sidekiq_options` in your ActiveJobs and configure the standard Sidekiq retry mechanism.
 
 ```ruby
 class ExampleJob < ActiveJob::Base
-  include Sidekiq::Worker::Options
   sidekiq_options retry: 5
 
   def perform(*args)
@@ -143,7 +142,7 @@ def perform(user_id)
 end
 ```
 
-With `ActiveJob`, the `perform(user)` will instead `raise` for a missing record exception as part of deserializing the `User` instance.
+With ActiveJob, the `perform(user)` will instead `raise` for a missing record exception as part of deserializing the `User` instance.
 
 You can work around this with
 
@@ -176,4 +175,4 @@ Active Job allows you to configure a queue prefix. Don't use environment-specifi
 
 ## Commercial Features
 
-Many of Sidekiq Pro and Sidekiq Enterprise's features will break in unpredictable ways if you try to use ActiveJob with those features.  For instance, creating ActiveJobs within a Batch will work in the base case but fail if you use ActiveJob's retry mechanism in those jobs.  When in doubt, don't mix your use of AJ with Sidekiq's native APIs.
+Some of Sidekiq Pro and Sidekiq Enterprise's features will break in unpredictable ways if you try to use ActiveJob with those features.  For instance, creating ActiveJobs within a Batch will work in the base case but fail if you use ActiveJob's retry mechanism in those jobs.  When in doubt, don't mix your use of AJ with Sidekiq's native APIs.
