@@ -49,7 +49,7 @@ ExecStart=/usr/local/bin/einhorn --reexec-as /usr/local/bin/einhorn-myapp -- bun
 einhorn-myapp file:
 #!/bin/bash
 
-cd /var/www/myapp/current # change this!
+cd /var/www/myapp/current # change this to your app's current symlink
 exec /usr/local/bin/einhorn "$@"
 ```
 
