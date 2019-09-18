@@ -38,9 +38,23 @@ Then a rolling restart is as simple as:
 systemctl reload sidekiq
 ```
 
+## Capistrano
+
+If you are using Capistrano to deploy, rolling restarts will not pick up the change to the `current` symlink.  You need to use Einhorn's `--reexec-as` option:
+
+```
+Sidekiq service file:
+ExecStart=/usr/local/bin/einhorn --reexec-as /usr/local/bin/einhorn-myapp -- bundle exec sidekiqswarm
+
+einhorn-myapp file:
+#!/bin/bash
+
+cd /var/www/myapp/current # change this!
+exec /usr/local/bin/einhorn "$@"
+```
+
 ## Notes
 
 * Old and new processes will be running at the same time so memory usage will increase.
 * Consider compatibility between old and new code versions; take care around database migrations.
 * Rolling restarts work with both the `sidekiq` and `sidekiqswarm` binaries.
-* Einhorn has [lots of options](https://github.com/stripe/einhorn#overview) which might be useful for various edge cases, e.g. if your app uses Capistrano to deploy.
