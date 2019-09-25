@@ -16,8 +16,6 @@ queue = Sidekiq::Queue.new
 queue.delete_by_class(MyWorker)
 ```
 
-* `Sidekiq::JobSet#find_job(jid)` - this Lua-based version is **much** faster than the pure Ruby version in Sidekiq.
-
 ## Job Scanning
 
 Using `Sidekiq::RetrySet.new.each { |job|` to find a job based on some criteria can be very slow if you have lots of jobs.  Sidekiq Pro provides a `scan` API for job sets: Retry, Scheduled and Dead.  Just pass a string that would match any content within the job payload:
