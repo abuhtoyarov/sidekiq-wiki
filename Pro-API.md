@@ -16,16 +16,6 @@ queue = Sidekiq::Queue.new
 queue.delete_by_class(MyWorker)
 ```
 
-## Job Scanning
-
-Using `Sidekiq::RetrySet.new.each { |job|` to find a job based on some criteria can be very slow if you have lots of jobs.  Sidekiq Pro provides a `scan` API for job sets: Retry, Scheduled and Dead.  Just pass a string that would match any content within the job payload:
-
-```ruby
-Sidekiq::RetrySet.new.scan("NoMethodError") { |job| job.delete }
-Sidekiq::DeadSet.new.scan("FTPWorker") { |job| ... }
-Sidekiq::ScheduledSet.new.scan(some_jid) { |job| ... }
-```
-
 ## Pausing Queues
 
 Sidekiq Pro allows you to pause processing on any queue via the API:
