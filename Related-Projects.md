@@ -50,6 +50,7 @@ A number of 3rd party gems provide additional Sidekiq functionality.  Please not
 * [**Sidekiq InfluxDB**](https://github.com/vassilevsky/sidekiq-influxdb): Sidekiq server middleware that pushes executed job metrics to an [InfluxDB](https://www.influxdata.com/time-series-platform/influxdb/) database.
 * [**Sidekiq Prometheus exporter**](https://github.com/Strech/sidekiq-prometheus-exporter): A Sidekiq extension for exposing Prometheus formatted stats to be scrapped.
 * [**sidekiq_queue_metrics**](https://github.com/ajitsing/sidekiq_queue_metrics): Lets you monitor individual sidekiq queue metrics along with failures in each queue.
+* [**sidekiq-job_alert**](https://github.com/arthurbryant/sidekiq-job_alert): Send alert to Slack if too many waiting jobs or dead jobs.
 
 ### Prioritization
 * [**Sidekiq Priority**](https://github.com/socialpandas/sidekiq-priority): Prioritize Sidekiq jobs within queues.
