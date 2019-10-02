@@ -189,6 +189,21 @@ mount Sidekiq::Web, at: "/sidekiq"
 
 If you get an `ActionDispatch::Request::Session` error, you've hit an incompatibility between Rails and Rack.  See [this comment](https://github.com/rails/rails/issues/15843#issuecomment-125784043) for a workaround.
 
+If you use Warden and set `failure_app` globally (such as in `application.rb` of a Rails project), you won't see the browser HTTP Basic prompt as Warden will intercept the 401 and invoke your `failed_app` proc. To bypass this, you can define something like this:
+```ruby
+class AllowBasicAuthPrompt
+  def initialize(app); @app = app; end
+  def call(env)
+    # Tell Warden to not intercept the 401
+    env['warden'].custom_failure!; @app.call(env)
+  end
+end
+Sidekiq::Web.use AllowBasicAuthPrompt
+Sidekiq::Web.use Rack::Auth::Basic do |username, password|
+  ...
+end
+```
+
 ## Standalone
 
 Here's an example `config.ru` for booting Sidekiq::Web in your choice of Rack server:
