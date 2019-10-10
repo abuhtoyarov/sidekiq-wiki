@@ -175,7 +175,7 @@ MyOldWorker = MyNewWorker
 
 It's that easy!
 
-## How to calculate the number or Redis connection used by Sidekiq?
+## How to calculate the number of Redis connection used by Sidekiq?
 
 ```
 web_connections = (web_dynos * (client_conn * web_threads))
