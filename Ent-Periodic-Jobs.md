@@ -15,9 +15,9 @@ Sidekiq.configure_server do |config|
     # see any crontab reference for the first argument
     # e.g. http://www.adminschoice.com/crontab-quick-reference
     # or   https://crontab.guru/ 
-    mgr.register('0 * * * *', SomeHourlyWorkerClass)
-    mgr.register('* * * * *', SomeWorkerClass, retry: 2, queue: 'foo')
-    mgr.register(cron_expression, worker_class, job_options={})
+    mgr.register('0 * * * *', "SomeHourlyWorkerClass")
+    mgr.register('* * * * *', "SomeWorkerClass", retry: 2, queue: 'foo')
+    mgr.register(cron_expression, worker_class.to_s, job_options={})
   end
 end
 ```
@@ -100,3 +100,9 @@ mgr.register('0 * * * *', PostalEventBatchJob, 'args' => ["zero"])
 mgr.register('1 * * * *', PostalEventBatchJob, 'args' => ["one"])
 ```
 * If you need a job to run in a local timezone, you can use a [tool like this](https://github.com/acima-credit/cron_zone_converter) to convert the cron expression into UTC.
+* **DEPRECATION** Before Sidekiq Enterprise v2.0.1, you could register a Class. Starting in Rails 6.0, initializers are not allowed to load application classes so the API was adjusted to pass class name as a String instead.
+```
+Before:  mgr.register('0 * * * *', SomeHourlyWorkerClass)
+After:   mgr.register('0 * * * *', "SomeHourlyWorkerClass")
+```
+
