@@ -97,8 +97,8 @@ The Web UI exposes a "Cron" tab with any registered jobs.  You can see an overvi
 * The `perform` method for periodic workers should take **NO** parameters, have default values for all parameters, or you can register a static set of arguments like this:
 
 ```ruby
-mgr.register('0 * * * *', PostalEventBatchJob, 'args' => ["zero"])
-mgr.register('1 * * * *', PostalEventBatchJob, 'args' => ["one"])
+mgr.register('0 * * * *', "PostalEventBatchJob", 'args' => ["zero"])
+mgr.register('1 * * * *', "PostalEventBatchJob", 'args' => ["one"])
 ```
 * If you need a job to run in a local timezone, you can use a [tool like this](https://github.com/acima-credit/cron_zone_converter) to convert the cron expression into UTC.
 * **DEPRECATION** Before Sidekiq Enterprise v2.0.1, you could register a Class. Starting in Rails 6.0, initializers are not allowed to load application classes so the API was adjusted to pass class name as a String instead.
