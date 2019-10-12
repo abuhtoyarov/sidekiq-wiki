@@ -47,6 +47,7 @@ end
 
 class DynamicJobWorker
   include Sidekiq::Worker
+  sidekiq_options retry: false
 
   def perform
     DynamicJob.where("next_run_at <= ?", Time.now).find_each do |job|
@@ -61,7 +62,7 @@ end
 
 Sidekiq.configure_server do |config|
   config.periodic do |mgr|
-    mgr.register("* * * * *", DynamicJobWorker)
+    mgr.register("* * * * *", "DynamicJobWorker")
   end
 end
 ```
