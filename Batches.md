@@ -280,7 +280,7 @@ If any job within a batch dies, the Batch will never run its success callback an
 ```ruby
 bds = Sidekiq::Batch::DeadSet.new
 bds.each do |status|
-  status.dead_jobs # => ["{job hash}", ...]
+  status.dead_jids # => ["abcdef123456", ...]
   # ...recover somehow...
   status.delete # removes the batch from Redis
 end
