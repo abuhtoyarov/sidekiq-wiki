@@ -28,6 +28,21 @@ If you wish to expand your Sidekiq Enterprise thread count beyond your current l
 
 A site license (unlimited usage for your organization) for Sidekiq Enterprise is available for $60,000/yr.  Please email [support&#64;contribsys.com](mailto:support&#64;contribsys.com) to purchase.
 
+### How do I determine my Sidekiq Enterprise license size?
+
+You can find your current thread usage by running this Ruby code in the console for each app which you plan to upgrade to Sidekiq Enterprise.
+
+```ruby
+app1 $ bundle exec rails console
+> require 'sidekiq/api'; Sidekiq::ProcessSet.new.sum{|pr| pr["concurrency"]}
+=> 75
+app2 $ bundle exec rails console
+> require 'sidekiq/api'; Sidekiq::ProcessSet.new.sum{|pr| pr["concurrency"]}
+=> 60
+```
+
+That's a total of 135 threads for two apps.
+
 ### What happens if my subscription lapses?
 
 You must have an active subscription to run Sidekiq Pro or Enterprise.  After a one week grace period, you'll lose access to the gem server and priority support.  You won't get any more updates or bug fixes and 'bundle install' won't work anymore.
