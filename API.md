@@ -150,7 +150,7 @@ ss.scan("HardWorker") { |job| ... }
 
 If you don't pass a block, scan returns an Enumerator.
 
-See [Redis docs](https://redis.io/commands/scan) for more details on glob pattern matching - full regular expressions are not supported. For convenience Sidekiq wraps your pattern with a splat (`*`) on either side unless you include a `*`, in which case you must wrap the string yourself if you need it.
+See [Redis docs](https://redis.io/commands/keys) for more details on glob pattern matching - full regular expressions are not supported. For convenience Sidekiq wraps your pattern with a splat (`*`) on either side unless you include a `*`, in which case you must wrap the string yourself if you need it.
 
 ## Processes
 
