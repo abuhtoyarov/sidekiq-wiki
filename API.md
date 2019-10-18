@@ -137,7 +137,7 @@ ds.clear
 
 ### Scan
 
-Sidekiq 6.0 adds support for scanning the named sets by regexp, allowing you to filter out irrelevant jobs within Redis, much faster than doing it in Ruby. Scanning operates on the raw JSON payload so you need to ensure you are using an accurate regexp:
+Sidekiq 6.0 adds support for scanning the named sets by glob pattern, allowing you to filter out irrelevant jobs within Redis, much faster than doing it in Ruby. Scanning operates on the raw JSON payload so you need to ensure you are using an accurate pattern:
 
 ```ruby
 ss = Sidekiq::ScheduledSet.new
@@ -150,7 +150,7 @@ ss.scan("HardWorker") { |job| ... }
 
 If you don't pass a block, scan returns an Enumerator.
 
-Note that if you include a *, you must wrap the string in *s yourself, like `*regexp*`. [Redis docs here](https://redis.io/commands/scan).
+See [Redis docs](https://redis.io/commands/scan) for more details on glob pattern matching - full regular expressions are not supported. For convenience Sidekiq wraps your pattern with a splat (`*`) on either side unless you include a `*`, in which case you must wrap the string yourself if you need it.
 
 ## Processes
 
