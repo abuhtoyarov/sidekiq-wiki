@@ -92,7 +92,7 @@ end
 
 Sidekiq.configure_server do |config|
   config.server_middleware do |chain|
-    chain.add Sidekiq:::Middleware::Server::ErrorLogger, :foo => 1, :bar => 2
+    chain.add Sidekiq::Middleware::Server::ErrorLogger, :foo => 1, :bar => 2
   end
 end
 ```
