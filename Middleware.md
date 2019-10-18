@@ -106,16 +106,16 @@ The jobs running in the Sidekiq server can themselves push new jobs to Sidekiq, 
 ```ruby
 Sidekiq.configure_client do |config|
   config.client_middleware do |chain|
-    chain.add Middleware::Sidekiq::Client::CustomerJobAttribute
+    chain.add Sidekiq::Middleware::Client::CustomerJobAttribute
   end
 end
 
 Sidekiq.configure_server do |config|
   config.client_middleware do |chain|
-    chain.add Middleware::Sidekiq::Client::CustomerJobAttribute
+    chain.add Sidekiq::Middleware::Client::CustomerJobAttribute
   end
   config.server_middleware do |chain|
-    chain.add Middleware::Sidekiq::Server::ErrorLogger, :foo => 1, :bar => 2
+    chain.add Sidekiq::Middleware::Server::ErrorLogger, :foo => 1, :bar => 2
   end
 end
 ```
