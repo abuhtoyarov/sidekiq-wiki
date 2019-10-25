@@ -64,6 +64,7 @@ Sidekiq can notify you when a Batch is complete or successful with `batch.on(eve
 1. success - when all jobs in the batch have completed **successfully**.
 1. death - the first time a batch job dies
 
+_Callbacks methods should contain at least two parameters._
 ```ruby
 class SomeClass
   def on_complete(status, options)
