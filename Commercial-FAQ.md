@@ -12,7 +12,7 @@ For Sidekiq Pro, there are no discounts or deals.  For Sidekiq Enterprise, disco
 
 ### What is the license?
 
-See [COMM-LICENSE](https://github.com/mperham/sidekiq/blob/master/COMM-LICENSE) in the root of the Sidekiq repo.
+See [COMM-LICENSE](https://raw.githubusercontent.com/mperham/sidekiq/master/COMM-LICENSE) in the root of the Sidekiq repo.
 
 ### How does Pro licensing work?
 
