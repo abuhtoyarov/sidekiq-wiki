@@ -37,7 +37,16 @@ You should now see "Didn't Work" instead of "Forbidden" when `rack-protection` p
 
 **Tip**: If it used to work and it suddenly stopped to work after an upgrade, try **clearing your cookies**. The incompatible CSRF token might actually just come from an older version of rack-protection. By clearing the session, it will generate a new valid token.
 
-**Tip**: If you have a load balancer -> reverse proxy -> web application server setup, make sure you're setting the `X-Forwarded-Proto` header properly.  If your load balancer is your SSL termination point you need to make sure it's set to the value forwarded from the load balancer, not the internal value (otherwise rack-protection will see the request as coming via `http`, not `https`).
+**Tip**: If you have a load balancer -> reverse proxy -> web application server setup, make sure you're setting the `X-Forwarded-Proto` header properly.  If your load balancer is your SSL termination point you need to make sure it's set to the value forwarded from the load balancer, not the internal value (otherwise rack-protection will see the request as coming via `http`, not `https`). If you need to disable the http_origin check, either to diagnose or because you have no control over your upstream proxy configuration, you can adjust rack-protection like so:
+
+```ruby
+require 'sidekiq'
+require 'sidekiq/web'
+
+Sidekiq::Web.class_eval do
+  use Rack::Protection, :except => :http_origin
+end
+```
 
 ### Sessions being lost
 
