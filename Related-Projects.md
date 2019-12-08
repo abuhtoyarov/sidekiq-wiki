@@ -77,6 +77,9 @@ A number of 3rd party gems provide additional Sidekiq functionality.  Please not
 * [**Sidekiq TIP**](https://github.com/zzet/sidekiq-tip): Perform Sidekiq worker in allowed time interval
 * [**Sidecloq**](https://github.com/mattyr/sidecloq): Recurring / Periodic / Scheduled / Cron job extension for Sidekiq
 
+### Dead jobs
+* [**Sidekiq::Undertaker**](https://github.com/ThomasKoppensteiner/sidekiq-undertaker): Allows exploring, reviving (retrying) or burying (deleting) dead jobs.
+
 ### Ruby
 * [**Rubykiq**](https://github.com/karlfreeman/rubykiq): Sidekiq agnostic enqueuing using Redis.
 
