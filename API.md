@@ -85,6 +85,12 @@ jobs = ss.scan("SomeWorker").select {|retri| retri.klass == 'SomeWorker' }
 jobs = ss.select {|retri| retri.klass == 'SomeWorker' }
 jobs.each(&:delete)
 ```
+Deleting a job by jid and timestamp (epoch)
+```ruby
+time = Time.zone.now.to_f
+jid = '80b1e7e46381a20c0c567285'
+Sidekiq::ScheduledSet.new.delete_by_jid(time, jid)
+```
 
 ### Retries
 
