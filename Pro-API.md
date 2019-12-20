@@ -26,3 +26,6 @@ q.pause!
 q.paused? # => true
 q.unpause!
 ```
+
+
+![webui](https://user-images.githubusercontent.com/1100970/68793332-dc5c6c80-0601-11ea-9500-64fdc69fde02.png)
