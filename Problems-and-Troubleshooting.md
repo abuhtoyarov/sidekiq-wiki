@@ -247,11 +247,17 @@ In short, it is really easy to use ActiveRecord inefficiently.  Read through you
 
 ### ActiveRecord query cache
 
-Even when performing batched reads correctly, as above, the ActiveRecord query cache can cause memory bloat by storing query resultsets unnecessarily. Since Rails 5.0, the query cache is enabled by default for background jobs, including Sidekiq workers. If your job performs a large number of batched reads and is still using lots of memory, try [disabling the query cache](http://api.rubyonrails.org/classes/ActiveRecord/QueryCache/ClassMethods.html):
+Even when performing batched reads correctly, as above, the ActiveRecord query cache can cause memory bloat by storing query resultsets unnecessarily. Since Rails 5.0, the query cache is enabled by default for background jobs, including Sidekiq workers. If your job performs a large number of batched reads and is still using lots of memory, try [disabling the query cache](http://api.rubyonrails.org/classes/ActiveRecord/QueryCache/ClassMethods.html) or clear query cache manually:
 
 ```ruby
 ActiveRecord::Base.uncached do
   User.find_each { |u| u.something }
+end
+
+# Clear query cache
+User.find_in_batches.each do |users|
+  uses.each { |u| u.something }
+  ActiveRecord::Base.connection.clear_query_cache
 end
 ```
 
