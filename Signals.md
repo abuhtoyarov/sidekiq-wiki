@@ -20,7 +20,7 @@ The quiet signal used to be USR1 but was changed to TSTP in Sidekiq 5.0.
 
 Sidekiq <6.0 used USR2 for logfile maintenance.  This functionality has been removed in 6.0.
 
-Sidekiq Enterprise uses USR2 as the trigger for a [rolling restart](Ent-Rolling-Restart).
+Sidekiq Enterprise uses USR2 as the trigger for a [rolling restart](Ent-Rolling-Restarts).
 
 ## TERM
 
