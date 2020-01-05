@@ -46,6 +46,10 @@ require 'sidekiq/web'
 Sidekiq::Web.class_eval do
   use Rack::Protection, :except => :http_origin
 end
+
+# or (see above)
+
+Sidekiq::Web.use(::Rack::Protection, { use: :authenticity_token, logger: Rails.logger, message: "Didn't work!", except: [:http_origin] })
 ```
 
 ### Sessions being lost
