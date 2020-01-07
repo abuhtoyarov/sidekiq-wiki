@@ -299,3 +299,4 @@ and perform any necessary manual repair.  This API is still pretty rudimentary; 
 - Avoid using job uniqueness with a batch.  If an error is raised while defining the batch jobs, the lock will remain in Redis but the job will never be pushed to Redis. See [mperham/sidekiq#3662](/mperham/sidekiq/issues/3662) for details.
 - I've heard from multiple customers using batches with millions of jobs.  It is not known how high Batches scale but I recommend verifying your Redis instance sizing before pushing the envelope.
 - Seeing "negative pending" batches?  Make sure you've configured Redis with [`maxmemory-policy noeviction`](https://github.com/mperham/sidekiq/wiki/Using-Redis#memory).
+- Batches can contain scheduled jobs too, e.g. `perform_in(10.minutes)`.  This will prevent the batch from finishing until that scheduled job runs.
