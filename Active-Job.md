@@ -59,7 +59,7 @@ end
 
 The default AJ retry scheme is 3 retries, 5 seconds apart.  Once this is done (after 15-30 seconds), AJ will kick the job back to Sidekiq, where Sidekiq's retries with exponential backoff will take over.
 
-As of Sidekiq 6.0.1 you can `sidekiq_options` in your ActiveJobs and configure the standard Sidekiq retry mechanism.
+As of Sidekiq 6.0.1 you can use `sidekiq_options` in your ActiveJobs and configure the standard Sidekiq retry mechanism.
 
 ```ruby
 class ExampleJob < ActiveJob::Base
