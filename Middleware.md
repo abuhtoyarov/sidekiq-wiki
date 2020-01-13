@@ -17,21 +17,25 @@ Client middleware may receive the class argument as a Class object *or* a String
 Not calling `yield` or returning `false` or `nil` will result in no further middleware being called and the job will not be pushed to the queue.
 
 ```ruby
-class Sidekiq::Middleware::Client::CustomerJobAttribute
-  # @param [String, Class] worker_class the string or class of the worker class being enqueued
-  # @param [Hash] job the full job payload
-  #   * @see https://github.com/mperham/sidekiq/wiki/Job-Format
-  # @param [String] queue the name of the queue the job was pulled from
-  # @param [ConnectionPool] redis_pool the redis pool
-  # @return [Hash, FalseClass, nil] if false or nil is returned,
-  #   the job is not to be enqueued into redis, otherwise the block's
-  #   return value is returned
-  # @yield the next middleware in the chain or the enqueuing of the job
-  def call(worker_class, job, queue, redis_pool)
-    # return false/nil to stop the job from going to redis
-    return false if queue != 'default'
-    job['customer'] = Customer.current_id
-    yield
+module MyMiddleware
+  module Client
+    class CustomerJobAttribute
+      # @param [String, Class] worker_class the string or class of the worker class being enqueued
+      # @param [Hash] job the full job payload
+      #   * @see https://github.com/mperham/sidekiq/wiki/Job-Format
+      # @param [String] queue the name of the queue the job was pulled from
+      # @param [ConnectionPool] redis_pool the redis pool
+      # @return [Hash, FalseClass, nil] if false or nil is returned,
+      #   the job is not to be enqueued into redis, otherwise the block's
+      #   return value is returned
+      # @yield the next middleware in the chain or the enqueuing of the job
+      def call(worker_class, job, queue, redis_pool)
+        # return false/nil to stop the job from going to redis
+        return false if queue != 'default'
+        job['customer'] = Customer.current_id
+        yield
+      end
+    end
   end
 end
 ```
@@ -43,8 +47,7 @@ You can use server middleware to do something around the execution of any job. T
 Not calling `yield` will result in no further middleware being call and the job's `perform` method will not be called.
 
 ```ruby
-# lib/sidekiq/middleware/server/error_logger
-class Sidekiq::Middleware::Server::ErrorLogger
+class MyMiddleware::Server::ErrorLogger
   # @param [Object] worker the worker instance
   # @param [Hash] job the full job payload
   #   * @see https://github.com/mperham/sidekiq/wiki/Job-Format
@@ -64,8 +67,7 @@ end
 You may also pass options to the Middleware initializer when you register the middleware:
 
 ```ruby
-# lib/sidekiq/middleware/server/error_logger
-class Sidekiq::Middleware::Server::ErrorLogger
+class MyMiddleware::Server::ErrorLogger
   def initialize(options=nil)
     # options == { :foo => 1, :bar => 2 }
   end
@@ -86,13 +88,13 @@ Register your middleware as part of the chain:
 ```ruby
 Sidekiq.configure_client do |config|
   config.client_middleware do |chain|
-    chain.add Sidekiq::Middleware::Client::CustomerJobAttribute
+    chain.add MyMiddleware::Client::CustomerJobAttribute
   end
 end
 
 Sidekiq.configure_server do |config|
   config.server_middleware do |chain|
-    chain.add Sidekiq::Middleware::Server::ErrorLogger, :foo => 1, :bar => 2
+    chain.add MyMiddleware::Server::ErrorLogger, :foo => 1, :bar => 2
   end
 end
 ```
@@ -106,16 +108,16 @@ The jobs running in the Sidekiq server can themselves push new jobs to Sidekiq, 
 ```ruby
 Sidekiq.configure_client do |config|
   config.client_middleware do |chain|
-    chain.add Sidekiq::Middleware::Client::CustomerJobAttribute
+    chain.add MyMiddleware::Client::CustomerJobAttribute
   end
 end
 
 Sidekiq.configure_server do |config|
   config.client_middleware do |chain|
-    chain.add Sidekiq::Middleware::Client::CustomerJobAttribute
+    chain.add MyMiddleware::Client::CustomerJobAttribute
   end
   config.server_middleware do |chain|
-    chain.add Sidekiq::Middleware::Server::ErrorLogger, :foo => 1, :bar => 2
+    chain.add MyMiddleware::Server::ErrorLogger, :foo => 1, :bar => 2
   end
 end
 ```
