@@ -86,6 +86,56 @@ loops.each do |lop|
 end
 ```
 
+## Testing
+
+> "What happens if we misspell a class name in the `register` call?  How do we test it?"
+
+Extract the registration block and call it in an integration test:
+
+```ruby
+# config/initializers/sidekiq.rb
+Sidekiq.configure_server do |config|
+  require 'periodic_jobs'
+  config.periodic(&PERIODIC_JOBS)
+end
+```
+
+```ruby
+# lib/periodic_jobs.rb
+PERIODIC_JOBS = ->(mgr) {
+  mgr.register "* * * * *", ScheduledWorker, retry: 1
+  mgr.register "*/4 * 10 * *", "ScheduledWorker", retry: 2
+  mgr.register "*/4 * 10 * *", "Missing", retry: 2
+}
+```
+
+```ruby
+# test/integration/periodic_jobs_test.rb
+require 'test_helper'
+
+class PeriodicJobsTest < ActionDispatch::IntegrationTest
+  test "periodic jobs exist" do
+    require 'periodic_jobs'
+    PERIODIC_JOBS.call(Verifier.new)
+  end
+
+  class Verifier
+    def register(sched, name, *rest)
+      name.constantize if name.is_a?(String)
+    end
+  end
+end
+```
+
+The result:
+
+```
+NameError: uninitialized constant Missing
+    test/integration/periodic_jobs_test.rb:11:in `register'
+    lib/periodic_jobs.rb:4:in `block in <top (required)>'
+    test/integration/periodic_jobs_test.rb:6:in `block in <class:PeriodicJobsTest>'
+```
+
 ## Web UI
 
 The Web UI exposes a "Cron" tab with any registered jobs.  You can see an overview of all registered jobs and see job execution history.  Make sure you `require 'sidekiq-ent/web'` in your `config/routes.rb`.
