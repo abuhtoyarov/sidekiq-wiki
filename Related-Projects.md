@@ -31,9 +31,9 @@ A number of 3rd party gems provide additional Sidekiq functionality.  Please not
 * [**sidekiq_workflows**](https://github.com/easymarketing/sidekiq_workflows): Adding a workflow API on top of Sidekiq **Pro**. Unlike other gems, this one has been created specifically to integrate with Sidekiq Pro's batches.
 
 ### Heroku
-* [**Sidekiq Heroku Autoscaler**](https://github.com/JustinLove/autoscaler): Autoscale your Sidekiq workers on Heroku, even down to zero, if there are no jobs to process.
+* [**Sidekiq Heroku Autoscale**](https://github.com/gmac/sidekiq-heroku-autoscale): Dynamically start, stop, and scale Heroku Sidekiq dynos based on jobs in the queue (an updated take on the [**autoscaler**](https://github.com/JustinLove/autoscaler) project).
 
-### High Availability
+### Heroku High Availability
 * [**Sidekiq Multi-Redis Client**](https://github.com/kevinzen/sidekiq-multi-redis-client): Allows you to specify two redis locations and have the client code 1) alternate sending jobs between the two redis instances, and 2) automatically failover to submitting jobs to the remaining instance in case one goes away.
 
 ### Logging
