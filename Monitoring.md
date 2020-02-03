@@ -16,7 +16,7 @@ require 'sidekiq/web'
 mount Sidekiq::Web => '/sidekiq'
 ```
 
-**WARNING: that simple `mount` has no security -- anyone can browse the Web UI.  Make sure you integrate Devise, Warden or another authentication library into your app to protect your queues and jobs.
+**WARNING**: that simple `mount` has no security -- anyone can browse the Web UI.  Make sure you integrate Devise, Warden or another authentication library into your app to protect your queues and jobs.
 
 ### Forbidden
 
