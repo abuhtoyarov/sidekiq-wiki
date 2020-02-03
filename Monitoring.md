@@ -16,6 +16,8 @@ require 'sidekiq/web'
 mount Sidekiq::Web => '/sidekiq'
 ```
 
+**WARNING: that simple `mount` has no security -- anyone can browse the Web UI.  Make sure you integrate Devise, Warden or another authentication library into your app to protect your queues and jobs.
+
 ### Forbidden
 
 If you receive a `Forbidden` error when trying to submit a form, you do not have a valid session configured.  A valid session is required to prevent CSRF attacks.  You must configure the webapp to share the same session with Rails.  Try putting this in your routes.rb after the require:
