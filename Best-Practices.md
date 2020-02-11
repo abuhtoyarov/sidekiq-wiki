@@ -2,9 +2,10 @@ Follow these rules to improve your Sidekiq experience:
 
 ## 1. Make your job parameters small and simple
 
-Sidekiq persists the arguments to `perform_async` to Redis as JSON.  I see a lot of people do this:
+Sidekiq persists the arguments to `perform_async` to Redis as JSON. Sometimes people are tempted to make the following kind of mistake:
 
 ```ruby
+# MISTAKE
 quote = Quote.find(quote_id)
 SomeWorker.perform_async(quote)
 ```
