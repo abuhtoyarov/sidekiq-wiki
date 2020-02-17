@@ -49,6 +49,7 @@ A number of 3rd party gems provide additional Sidekiq functionality.  Please not
 * [**Attentive Sidekiq**](https://github.com/twonegatives/attentive_sidekiq): A Sidekiq extension for monitoring/logging lost jobs (the ones started but not finished and disappeared from redis).
 * [**Sidekiq InfluxDB**](https://github.com/vassilevsky/sidekiq-influxdb): Sidekiq server middleware that pushes executed job metrics to an [InfluxDB](https://www.influxdata.com/time-series-platform/influxdb/) database.
 * [**Sidekiq Prometheus exporter**](https://github.com/Strech/sidekiq-prometheus-exporter): A Sidekiq extension for exposing Prometheus formatted stats to be scrapped.
+* [**general ruby Prometheus exporter**](https://github.com/discourse/prometheus_exporter): A general purpose ruby exporter for Prometheus metrics with [Sidekiq integration](https://github.com/discourse/prometheus_exporter#sidekiq-metrics).
 * [**sidekiq_queue_metrics**](https://github.com/ajitsing/sidekiq_queue_metrics): Lets you monitor individual sidekiq queue metrics along with failures in each queue.
 * [**sidekiq-job_alert**](https://github.com/arthurbryant/sidekiq-job_alert): Send alert to Slack if too many waiting jobs or dead jobs.
 
