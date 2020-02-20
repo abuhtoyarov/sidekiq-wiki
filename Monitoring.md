@@ -63,6 +63,22 @@ require 'sidekiq/web'
 Sidekiq::Web.set :sessions, false
 ```
 
+## Embedding the Web UI
+
+If you put nginx in front of Sidekiq's Web UI, make sure you set `X-Script-Name` to the root location so that the Web UI can properly construct URLs to the necessary CSS/JS assets:
+
+```
+location /myapp/admin/sidekiq {
+  proxy_set_header X-Script-Name /myapp/admin/sidekiq;
+  proxy_pass http://myapp.example.com/sidekiq
+
+  proxy_set_header Host $host;
+  proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+  proxy_set_header X-Scheme $scheme;
+  proxy_set_header X-Real-IP $remote_addr;
+}
+```
+
 ### Authentication
 
 In a production application you'll likely want to protect access to this information. You can use the constraints feature of routing (in the _config/routes.rb_ file) to accomplish this:
