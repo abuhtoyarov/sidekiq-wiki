@@ -63,7 +63,7 @@ require 'sidekiq/web'
 Sidekiq::Web.set :sessions, false
 ```
 
-## Embedding the Web UI
+## Proxying the Web UI
 
 If you put nginx in front of Sidekiq's Web UI, make sure you set `X-Script-Name` to the root location so that the Web UI can properly construct URLs to the necessary CSS/JS assets:
 
