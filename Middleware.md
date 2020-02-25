@@ -14,7 +14,7 @@ You can use client middleware to add job metadata to the job before pushing it t
 
 Client middleware may receive the class argument as a Class object *or* a String containing the name of the class.
 
-Not calling `yield` or returning anything other than `job` will result in no further middleware being called and the job will not be pushed to the queue.
+Not calling `yield` or returning anything other than `job` will result in no further middleware being called and the job will not be pushed to the queue. _(Note that `yield` will return an equivalent value to `job`)_
 
 ```ruby
 module MyMiddleware
@@ -33,7 +33,6 @@ module MyMiddleware
         # return false/nil to stop the job from going to redis
         return false if queue != 'default'
         job['customer'] = Customer.current_id
-        # Note the output of yield is also `job`.
         yield
       end
     end
