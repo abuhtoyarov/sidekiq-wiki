@@ -30,7 +30,7 @@ A site license (unlimited usage for your organization) for Sidekiq Enterprise is
 
 ### How do I determine my Sidekiq Enterprise license size?
 
-You can find your current thread usage by running this Ruby code in the console for each app which uses or will use Sidekiq Enterprise.
+You can find your current thread usage by running this Ruby code in the **production** console for each app which uses or will use Sidekiq Enterprise.
 
 ```ruby
 app1 $ bundle exec rails console
