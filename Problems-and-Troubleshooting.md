@@ -261,6 +261,8 @@ User.find_in_batches.each do |users|
 end
 ```
 
+Since Rails 6.0.2.1, the query cache is skipped for `find_each`, `find_in_batches` and `in_batches` queries (see https://github.com/rails/rails/pull/28867). Anyway, queries inside the block of these methods will still use the query cache, so depending on your implementation you still may find appropriate to follow the guidelines above.
+
 ### Memory Fragmentation
 
 On Linux, Ruby uses the default glibc implementation for allocating all memory.  This implementation is very prone to memory fragmentation and can lead to huge bloat.  **The simplest thing to do is to add `MALLOC_ARENA_MAX=2` to the environment for your Ruby processes.**  A more complete solution requires you to switch to jemalloc.  See [my blog post](https://www.mikeperham.com/2018/04/25/taming-rails-memory-bloat/) and [Nate Berkopec's blog post](https://www.speedshop.co/2017/12/04/malloc-doubles-ruby-memory.html) on the subject.
