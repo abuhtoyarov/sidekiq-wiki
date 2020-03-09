@@ -256,7 +256,7 @@ end
 
 # Clear query cache
 User.find_in_batches.each do |users|
-  uses.each { |u| u.something }
+  users.each { |u| u.something }
   ActiveRecord::Base.connection.clear_query_cache
 end
 ```
