@@ -12,7 +12,63 @@ Essentially all three perform the same task, executing background jobs, but go a
 
 Performance is too variable to give a simple answer.  Most server-side work is dominated by I/O time and Sidekiq shines when lots of I/O is present.  You should see an order of magnitude improvement or more with one Sidekiq process vs one Resque or Delayed::Job process.
 
-The largest customers I'm aware of are processing ~500,000 jobs/min with Sidekiq with one customer reporting a peak of ~50,000 jobs/sec.  Note that on dedicated hardware, Redis should be able to handle about 7000-8000 jobs/sec.  After that, you'll need to shard your application to use multiple Redis instances or use multiple independent applications.
+One large customer I'm aware of is processing ~500,000 jobs/min with Sidekiq with another customer reporting a peak of ~50,000 jobs/sec across several Redis shards.  Note that on dedicated hardware, Redis should be able to handle anywhere from 5,000 to 20,000 jobs/sec depending on features in use.  After that, you'll need to shard your application to use multiple Redis instances or use multiple independent applications.
+
+One busy Redis (output from `redis-cli info`):
+
+```
+redis_version:4.0.9
+redis_mode:standalone
+os:Linux 4.15.0-1009-aws x86_64
+multiplexing_api:epoll
+atomicvar_api:atomic-builtin
+gcc_version:7.4.0
+uptime_in_seconds:3279660
+uptime_in_days:37
+hz:10
+
+# Clients
+connected_clients:3005
+blocked_clients:125
+
+# Memory
+used_memory:396704632
+used_memory_human:378.33M
+used_memory_rss:738783232
+used_memory_rss_human:704.56M
+used_memory_peak:8213446064
+used_memory_peak_human:7.65G
+used_memory_peak_perc:4.83%
+used_memory_overhead:105619133
+used_memory_startup:782448
+used_memory_dataset:291085499
+used_memory_dataset_perc:73.52%
+total_system_memory:32655642624
+total_system_memory_human:30.41G
+maxmemory:26214400000
+maxmemory_human:24.41G
+maxmemory_policy:noeviction
+mem_fragmentation_ratio:1.86
+mem_allocator:jemalloc-3.6.0
+
+# Stats
+total_connections_received:577443
+total_commands_processed:163849263454
+instantaneous_ops_per_sec:45476
+total_net_input_bytes:20173258216040
+total_net_output_bytes:24490441661513
+instantaneous_input_kbps:6749.39
+instantaneous_output_kbps:7769.90
+rejected_connections:0
+keyspace_hits:10854195921
+keyspace_misses:3763186978
+pubsub_channels:1
+pubsub_patterns:331
+latest_fork_usec:20204
+
+# Keyspace
+db0:keys=266128,expires=261259,avg_ttl=153283764
+```
 
 ## Wouldn't it be awesome if Sidekiq supported {MongoDB, postgresql, mysql, SQS, ...} for persistence?
 
