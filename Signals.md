@@ -1,12 +1,13 @@
-Sidekiq responds to several signals.
+Sidekiq responds to several signals. On a Unix machine, you can use the `kill` binary or the `Process.kill` API in Ruby, e.g.
+
+```
+kill -TTIN pid
+Process.kill("TTIN", pid)
+```
 
 ## TTIN
 
-Sidekiq will respond to SIGTTIN by printing backtraces for all threads in the process to the logger.  This is useful for debugging if you have a Sidekiq process that appears to be dead or stuck.
-
-```
-kill -TTIN [worker_pid]
-```
+Sidekiq will respond to TTIN by printing backtraces for all threads in the process to the logger.  This is useful for debugging if you have a Sidekiq process that appears to be dead or stuck.
 
 ## TSTP
 
@@ -25,6 +26,15 @@ Sidekiq Enterprise uses USR2 as the trigger for a [rolling restart](Ent-Rolling-
 ## TERM
 
 TERM signals that Sidekiq should shut down within the `-t` timeout option given at start-up.  It will stop accepting new work, but continue working on current messages (as with TSTP).  Any workers that do not finish within the timeout are forcefully terminated and their messages are pushed back to Redis to be executed again when Sidekiq starts up.  The timeout defaults to 25 seconds since all Heroku processes must exit ~~within 30 seconds~~.
+
+## API
+
+The Sidekiq [[API]] has helpers to send those signals to processes which are running in an environment where you cannot use signals, e.g. JRuby, Heroku or other environments.  For example:
+
+```
+require 'sidekiq/api'
+Sidekiq::ProcessSet.new.each(&:quiet!)
+```
 
 ## Capistrano
 
