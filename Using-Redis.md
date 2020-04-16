@@ -99,6 +99,10 @@ Cluster is designed for large-scale datasets, like caches, that can spread evenl
 
 You can see Redis's config variables with the command `redis-cli info`.
 
+## Scale
+
+Customers have reported processing 20,000+ jobs/sec with a single Redis instance. Ensure you are running a recent version; Redis 6 has significant performance improvements with the new `--io-threads` option.
+
 ## Memory
 
 Redis runs best when all data fits in memory.  You should set `maxmemory-policy noeviction` in redis.conf so Redis doesn't drop Sidekiq's data silently.
