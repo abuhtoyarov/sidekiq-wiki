@@ -6,7 +6,7 @@ See unique jobs in action here:
 
 ## Enable
 
-To enable the feature, activate it in your initializer:
+First, enable the unique subsystem:
 
 ```ruby
 # Disable uniqueness in testing, this has the potential to cause much head scratching...
@@ -15,7 +15,7 @@ Sidekiq::Enterprise.unique! unless Rails.env.test?
 
 ## Use
 
-Declare a time period during which your job should be considered unique:
+Then, each job which needs uniqueness must declare a time period during which the job should be considered unique:
 
 ```ruby
 class MyWorker
@@ -52,7 +52,7 @@ sidekiq_options unique_for: 20.minutes, unique_until: :start
 
 If the job raises an error, it will **not** try to retake the lock and may be duplicate enqueued.  I recommend avoiding the `start` policy unless you know your job is affected by the race condition.
 
-## Bypassing Uniqueness
+## Bypassing or Dynamically Setting Uniqueness
 
 If you declare `unique_for` in the Worker's class-level `sidekiq_options` but want to push a one-off job that bypasses the uniqueness check, use `set` to dynamically override the `unique_for` option:
 
