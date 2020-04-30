@@ -6,7 +6,7 @@ See unique jobs in action here:
 
 ## Enable
 
-To activate the feature, enable it in your initializer:
+To enable the feature, activate it in your initializer:
 
 ```ruby
 # Disable uniqueness in testing, this has the potential to cause much head scratching...
@@ -54,11 +54,16 @@ If the job raises an error, it will **not** try to retake the lock and may be du
 
 ## Bypassing Uniqueness
 
-If you really want to push a job and bypass the uniqueness check, pass false as the `unique_for` option:
+If you declare `unique_for` in the Worker's class-level `sidekiq_options` but want to push a one-off job that bypasses the uniqueness check, use `set` to dynamically override the `unique_for` option:
 
 ```ruby
+# disable uniqueness
 MyWorker.set(unique_for: false).perform_async(1,2,3)
+# set a custom unique time
+MyWorker.set(unique_for: 300).perform_async(1,2,3)
 ```
+
+NB: The `set` API can be used to dynamically override any job option!
 
 ## Reliability
 
