@@ -94,14 +94,17 @@ sidekiq -q default -q low # Handles the other jobs
 
 ## Workers
 
-Sidekiq offers a number of options for worker behavior.
+Sidekiq offers a number of options for controlling worker behavior.
 
-  - **queue :** use a named queue for this Worker, default `default`
-  - **retry :** enable the RetryJobs middleware for this Worker, default `true`. Alternatively, you can specify
-            the max. number of times a job is retried (ie. retry: 3)
-  - **backtrace :** whether to save any error backtrace in the retry payload to display in web UI,
-                can be true, false or an integer number of lines to save, default `false`. Be careful, backtraces are big and can take up a lot of space in Redis if you have a large number of retries.
-  - **pool :** use the given Redis connection pool to push this type of job to a given shard.
+  - **queue:** use a named queue for this Worker, default `default`
+  - **retry:** enable retries for this Worker, default `true`. Alternatively, you can specify
+            the max number of times a job is retried (ie. retry: 3)
+  - **dead:** whether a failing job should go to the Dead queue if it fails retries, default: true
+  - **backtrace:** whether to save any error backtrace in the retry payload to display in web UI,
+                can be true, false or an integer number of lines to save, default `false`. Be careful, backtraces are big and can take up a lot of space in Redis if you have a large number of retries. You should be using an error service like Honeybadger.
+  - **pool:** use the given Redis connection pool to push this type of job to a given shard.
+
+These are the options that are supported out of the box.
 
 ```ruby
 class HardWorker
@@ -113,7 +116,7 @@ class HardWorker
 end
 ```
 
-Default worker options can be set using `Sidekiq.default_worker_options=`:
+Default options for all workers can be set using `Sidekiq.default_worker_options=`:
 
 ```ruby
 Sidekiq.default_worker_options = { 'backtrace' => true }
@@ -160,5 +163,9 @@ end
 ```
 
 This ensures that even if you have lots of concurrency, you'll only have 10 connections open to memcached per Sidekiq process.
+
+## Environment
+
+Sidekiq allows you to use `-e production`, `RAILS_ENV=production` or `APP_ENV=production` to control the current environment. APP_ENV is nice because the name is not tech-specific (unlike RAILS_ENV or RACK_ENV).
 
 Previous: [[Error Handling]] Next: [[Scheduled Jobs]]
