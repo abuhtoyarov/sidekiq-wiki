@@ -35,11 +35,11 @@ Well-factored code is typically thread-safe without any changes.  Always prefer 
 
 Don't use Ruby's `Timeout` module. You can get [mysterious stuck or hung processes](http://www.mikeperham.com/2015/05/08/timeout-rubys-most-dangerous-api) randomly.
 
-### Executing child processes
+## Executing child processes
 
-Shelling out to an external program is a common need for things like PDF or image processing but can be very tricky to get right. I suggest using a gem like [childprocess](https://rubygems.org/gems/childprocess) or [posix_spawn](https://rubygems.org/gems/posix_spawn) to help with this. Make sure you add timeouts to the commands -- no one likes debugging a hung job.
+Shelling out to an external program is a common need for things like PDF or image processing but can be very tricky to get right. I suggest using a gem like [childprocess](https://rubygems.org/gems/childprocess) or [posix_spawn](https://rubygems.org/gems/posix-spawn) to help with this. Make sure you add timeouts to the commands -- no one likes debugging a hung job.
 
-### Add Timeouts to Everything
+## Add Timeouts to Everything
 
 If Sidekiq or a job is hanging, it's often due to a lack of timeouts.  Step 1: use the TTIN signal to get backtraces from Sidekiq, deciphering the output will give you a good idea of what's wrong.  Step 2: use the [Ultimate Guide to Ruby Timeouts](https://github.com/ankane/the-ultimate-guide-to-ruby-timeouts) to add timeouts where necessary.
 
