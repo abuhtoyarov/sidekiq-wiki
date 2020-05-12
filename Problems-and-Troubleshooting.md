@@ -113,34 +113,6 @@ You must be sure that your webserver send you the same value in SERVER_NAME and 
 Nginx, for example may be using the [catch-all](http://nginx.org/en/docs/http/server_names.html) config instead of setting SERVER_NAME to $http_host.
 Heroku is already sending the good header.
 
-
-## Sidekiq Web does not render correctly in production but works fine in development
-
-Sidekiq Web wants to serve CSS/JS assets out of the gem.  Your production web server is not forwarding CSS/JS requests to your app so Sidekiq Web can serve them but instead returning a 404 if they aren't found on the filesystem.
-
-If you are using Rails 3.1 or 3.2 along with the asset pipeline, try putting the following into your config.ru file instead of specifying the route in routes.rb:
-
-```yml
-require 'sidekiq/web'
-
-run Rack::URLMap.new(
-    "/" => Rails.application,
-    "/sidekiq" => Sidekiq::Web
-)
-```
-
-If you are using Nginx make sure to uncomment the line:
-
-```ruby
-config.action_dispatch.x_sendfile_header = 'X-Accel-Redirect'
-```
-
-and comment this one:
-
-```ruby
-# config.action_dispatch.x_sendfile_header = "X-Sendfile"
-```
-
 ## The threads are not processing jobs
 
 If you are migrating from Resque make sure there the Redis database does not contain any old tasks. You can completely clear **all** keys and values in **all** databases with `redis-cli flushall`.
@@ -193,7 +165,7 @@ Only two things can cause a Ruby VM to crash: a VM bug or a native gem bug.  Sid
 
 * Ruby can have a bug - make sure you are running the latest Ruby version
 * native gem bugs can cause crashes - **make sure you are running the latest version of all native gems so you have the latest fixes**
-* every time the Sidekiq process crashes, any messages being processed are lost.  You can avoid this with Sidekiq Pro's reliable fetch feature.
+* every time the Sidekiq process crashes, any messages being processed are lost.  You can avoid this with Sidekiq Pro's [[Reliability]] feature.
 
 You can get a list of all native gems in your app with this command:
 
