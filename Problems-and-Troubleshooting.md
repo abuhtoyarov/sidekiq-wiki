@@ -9,7 +9,7 @@ You **should not** email any Sidekiq committer privately.  Please respect our ti
 
 # Threading
 
-Sidekiq is multithreaded so your Workers must be thread-safe.
+Sidekiq is multithreaded so your jobs must be thread-safe.
 
 ## Use only thread-safe libraries!
 
@@ -31,9 +31,7 @@ Some gems can be troublesome:
 
 ## Writing thread-safe code
 
-Well-factored code is typically thread-safe without any changes.  Always prefer instance variables and methods to class variables and methods.  Require all necessary classes on startup so you aren't requiring code while executing jobs: Ruby's `require` statement is not atomic, as explained in [this Stack Overflow answer](http://stackoverflow.com/questions/2837912/is-autoload-thread-safe-in-ruby-1-9#answer-6555010).
-
-Don't use Ruby's `Timeout` module. You can get [mysterious stuck or hung processes](http://www.mikeperham.com/2015/05/08/timeout-rubys-most-dangerous-api) randomly.
+Well-factored code is typically thread-safe without any changes. Use instance variables and methods, never use class variables. Require all necessary classes on startup so you aren't requiring code while executing jobs.
 
 ## Executing child processes
 
@@ -43,31 +41,7 @@ Shelling out to an external program is a common need for things like PDF or imag
 
 If Sidekiq or a job is hanging, it's often due to a lack of timeouts.  Step 1: use the TTIN signal to get backtraces from Sidekiq, deciphering the output will give you a good idea of what's wrong.  Step 2: use the [Ultimate Guide to Ruby Timeouts](https://github.com/ankane/the-ultimate-guide-to-ruby-timeouts) to add timeouts where necessary.
 
-Do not use Ruby's Timeout module if possible; use network timeouts via the above guide instead.
-
-### "Cannot find ModelName with ID=12345"
-
-Sidekiq is so fast that it is quite easy to get transactional race conditions where a job will try to access a database record that has not committed yet.  The clean solution is to use `after_commit`:
-
-```ruby
-class User < ActiveRecord::Base
-  after_commit :greet, on: :create
-
-  def greet
-    UserMailer.delay.send_welcome_email(self.id)
-  end
-end
-```
-
-Note: pre-Rails v5.0, `after_commit` will not be invoked in your tests if you have `use_transactional_fixtures` enabled. [test_after_commit](https://github.com/grosser/test_after_commit) has been written to help out in this case. This is not needed in Rails v5.0+
-
-If you aren't using ActiveRecord models, use a scheduled perform to run after you can be sure the transaction has committed:
-
-```ruby
-MyWorker.perform_in(5.seconds, 1, 2, 3)
-```
-
-Either way, Sidekiq's retry mechanism's got your back.  The first time might fail with RecordNotFound but the retry will succeed.
+Don't use Ruby's `Timeout` module. You can get [mysterious stuck or hung processes](http://www.mikeperham.com/2015/05/08/timeout-rubys-most-dangerous-api) randomly.
 
 ## Autoloading
 
@@ -93,6 +67,30 @@ Please don't open a Sidekiq issue for a code loading problem unless you can poin
 If you poll your model periodically (say, from an ajax request) to determine when your background job has completed, and your background completes in less than a second, you may run into an issue where your job polling logic works in development mode but sporadically in production.
 
 This may be caused by rails' use of `Rails.cache`. By default, `Model.cache_key` is only precise to the second. Updates that start and finish during the same second may cause your status polling to return a stale record. In databases that support sub-second time values (such as postgres), set `config.active_record.cache_timestamp_format = :nsec` in `config/application.rb` to increase the cache precision and avoid stale records.
+
+### "Cannot find ModelName with ID=12345"
+
+Sidekiq is so fast that it is quite easy to get transactional race conditions where a job will try to access a database record that has not committed yet.  The clean solution is to use `after_commit`:
+
+```ruby
+class User < ActiveRecord::Base
+  after_commit :greet, on: :create
+
+  def greet
+    UserMailer.delay.send_welcome_email(self.id)
+  end
+end
+```
+
+Note: pre-Rails v5.0, `after_commit` will not be invoked in your tests if you have `use_transactional_fixtures` enabled. [test_after_commit](https://github.com/grosser/test_after_commit) has been written to help out in this case. This is not needed in Rails v5.0+
+
+If you aren't using ActiveRecord models, use a scheduled perform to run after you can be sure the transaction has committed:
+
+```ruby
+MyWorker.perform_in(5.seconds, 1, 2, 3)
+```
+
+Either way, Sidekiq's retry mechanism's got your back.  The first time might fail with RecordNotFound but the retry will succeed.
 
 ### Heroku "ERR max number of clients reached"
 
