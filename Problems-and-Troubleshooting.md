@@ -15,7 +15,7 @@ Sidekiq is multithreaded so your Workers must be thread-safe.
 
 Most popular Rubygems are thread-safe in my experience.  A few exceptions to this rule...
 
-### Not thread safe gems:
+### Thread-unsafe gems, do not use:
 
 * right_aws
 * aws-s3
@@ -25,10 +25,7 @@ Most popular Rubygems are thread-safe in my experience.  A few exceptions to thi
 Some gems can be troublesome:
 
 * typhoeus has a history of crashing a lot
-* pg (the postgres driver, make sure `PG::Connection.isthreadsafe` returns true)
 * RMagick (see [#338](../issues/338), try mini_magick instead)
-* libxml-ruby (see [#1174](../issues/1174))
-* aws-sdk v1 (use [AWS.eager_autoload!](http://docs.aws.amazon.com/sdkforruby/api/Aws.html#eager_autoload%21-class_method) during initialization)
 * sidekiq-statistic - has a [major memory leak](https://github.com/davydovanton/sidekiq-statistic/issues/73)
 * mail (use `Mail.eager_autoload!` per https://github.com/mikel/mail/issues/912)
 
@@ -36,7 +33,17 @@ Some gems can be troublesome:
 
 Well-factored code is typically thread-safe without any changes.  Always prefer instance variables and methods to class variables and methods.  Require all necessary classes on startup so you aren't requiring code while executing jobs: Ruby's `require` statement is not atomic, as explained in [this Stack Overflow answer](http://stackoverflow.com/questions/2837912/is-autoload-thread-safe-in-ruby-1-9#answer-6555010).
 
-Don't ever use Ruby's `Timeout` module.  You will get [mysterious stuck or hung processes](http://www.mikeperham.com/2015/05/08/timeout-rubys-most-dangerous-api) randomly.
+Don't use Ruby's `Timeout` module. You can get [mysterious stuck or hung processes](http://www.mikeperham.com/2015/05/08/timeout-rubys-most-dangerous-api) randomly.
+
+### Executing child processes
+
+Shelling out to an external program is a common need for things like PDF or image processing but can be very tricky to get right. I suggest using a gem like [childprocess](https://rubygems.org/gems/childprocess) or [posix_spawn](https://rubygems.org/gems/posix_spawn) to help with this. Make sure you add timeouts to the commands -- no one likes debugging a hung job.
+
+### Add Timeouts to Everything
+
+If Sidekiq or a job is hanging, it's often due to a lack of timeouts.  Step 1: use the TTIN signal to get backtraces from Sidekiq, deciphering the output will give you a good idea of what's wrong.  Step 2: use the [Ultimate Guide to Ruby Timeouts](https://github.com/ankane/the-ultimate-guide-to-ruby-timeouts) to add timeouts where necessary.
+
+Do not use Ruby's Timeout module if possible; use network timeouts via the above guide instead.
 
 ### "Cannot find ModelName with ID=12345"
 
