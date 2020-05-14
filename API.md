@@ -141,6 +141,14 @@ ds.size
 ds.clear
 ```
 
+Maybe you just deployed a long-overdue bugfix?  Iterate through the DeadSet, find jobs of a certain characteristic and retry them.
+
+```ruby
+ds.select do |job|
+  job.klass == 'FixedWorker' && job.args[0] == 123
+end.map(&:retry)
+```
+
 ### Scan
 
 Sidekiq 6.0 adds support for scanning the named sets by glob pattern, allowing you to filter out irrelevant jobs within Redis, much faster than doing it in Ruby. Scanning operates on the raw JSON payload so you need to ensure you are using an accurate pattern:
