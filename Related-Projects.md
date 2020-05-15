@@ -32,6 +32,7 @@ A number of 3rd party gems provide additional Sidekiq functionality.  Please not
 
 ### Heroku
 * [**Sidekiq Heroku Autoscale**](https://github.com/gmac/sidekiq-heroku-autoscale): Dynamically start, stop, and scale Heroku Sidekiq dynos based on jobs in the queue (an updated take on the [**autoscaler**](https://github.com/JustinLove/autoscaler) project).
+* [**Rails Autoscale**](https://railsautoscale.com): Heroku add-on that autoscales web and worker dynos with minimal setup.
 
 ### Heroku High Availability
 * [**Sidekiq Multi-Redis Client**](https://github.com/kevinzen/sidekiq-multi-redis-client): Allows you to specify two redis locations and have the client code 1) alternate sending jobs between the two redis instances, and 2) automatically failover to submitting jobs to the remaining instance in case one goes away.
