@@ -34,13 +34,18 @@ heroku config:set MALLOC_ARENA_MAX=2
 
 ## Running your own Process
 
-If you want to run Sidekiq on your own server, use Upstart or Systemd to start Sidekiq as a system service.  This will ensure the process is restarted if Sidekiq crashes.
-
-Here's an example [Upstart config](https://github.com/mperham/sidekiq/tree/master/examples/upstart) used to manage Sidekiq instances.  These files go in `/etc/init` and will automatically startup Sidekiq when the machine is booted.  The Sidekiq process group can be very simply managed with `[start | stop | restart] workers`.
+If you want to run Sidekiq on your own server, use systemd to start Sidekiq as a system service.  This will ensure the process is restarted if Sidekiq crashes.
 
 Here's an example [systemd unit file](https://github.com/mperham/sidekiq/tree/master/examples/systemd). The systemd documentation has sections on [the .service file](http://0pointer.de/public/systemd-man/systemd.service.html) and [executing processes](http://0pointer.de/public/systemd-man/systemd.exec.html). **Every developer who uses Linux should read these pages many times**.
 
-Sidekiq Enterprise's [`sidekiqswarm`](Ent-Multi-Process) binary makes it trivial to start N Sidekiq processes with a single Upstart/Systemd service.  Take a look at [Foreman](https://github.com/ddollar/foreman) for a useful tool to automate your application processes in development and production. 
+```
+systemctl stop sidekiq
+systemctl start sidekiq
+systemctl restart sidekiq
+systemctl kill -s TSTP sidekiq # quiet
+```
+
+Sidekiq Enterprise's [`sidekiqswarm`](Ent-Multi-Process) binary makes it trivial to start N Sidekiq processes with a single systemd service.  Take a look at [Foreman](https://github.com/ddollar/foreman) for a useful tool to automate your application processes in development and production. 
 
 ## Capistrano
 
