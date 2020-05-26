@@ -1,1 +1,0 @@
-Halp! I'm linked to from https://github.com/mperham/sidekiq/issues/2199
