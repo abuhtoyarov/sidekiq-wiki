@@ -43,7 +43,7 @@ jobs.success => counter
 jobs.failure => counter
 ```
 
-i.e. `count` will always be incremented.  `success` or `failure` will be incremented based on the outcome.  `perform` tracks the amount of time spent in the worker. Your Statsd system may provide additional metrics based on these explicit ones.
+i.e. `count` will always be incremented.  `success` or `failure` will be incremented based on the outcome.  `perform` tracks the amount of time (in milliseconds) spent in the worker. Your Statsd system may provide additional metrics based on these explicit ones.
 
 ## Tags
 
