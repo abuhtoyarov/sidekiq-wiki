@@ -82,6 +82,38 @@ Your purchase gets you unique access credentials for downloading the Pro and/or 
 1. We'll send you a warning email with details.  You need to remove the content and send a new email address so we can generate new credentials for you.  The old credentials will stop working immediately so you'll need to update your apps.
 2. If your credentials are publicized a second time, we reserve the right to permanently remove access (but won't unless it's really egregious - sloppy contractors happen).
 
+### Do I have to share the credentials with all of my developers?
+
+In general, yes. The credentials are required to download the gems and your developers will need the gems to use the commercial features. You can use [dotenv](https://github.com/bkeepers/dotenv) to load the unencrypted credentials in `.env` into each process, or you can use [blackbox](https://github.com/StackExchange/blackbox) or [chamber](https://github.com/thekompanee/chamber) to manage encrypted secrets. But the result should always be the same: set an environment variable for Bundler to use when it needs to access the Contributed Systems gem server.
+
+### Can I use Sidekiq Pro or Enterprise in an Open Source app?
+
+That's tricky. First you need to determine your Open Source requirements:
+
+- Do you just want support? You can purchase a license to ensure private email support without using any features. This can work well if you want to use 3rd party open source Sidekiq extensions (in order to keep everything open source) but want help debugging integration or runtime issues.
+- Is your app Open Source so anyone can fork and run the app themselves? If so, everyone would need to purchase their own license and that's generally not going to work. Not recommended.
+- Is your app Open Source so anyone can see the source but the app is really only maintained and run by one organization? If so, you can make it work but it can be tricky, especially if you want to have public CI.
+
+In your initializer, you'd conditionally activate any commercial features:
+
+```ruby
+Sidekiq.configure_server do |config|
+  config.reliable! if defined?(Sidekiq::Pro)
+end
+```
+
+In your Gemfile you can have an `optional` group:
+
+```ruby
+group :commercial, optional: true do
+  source ... do
+    gem "sidekiq-pro"
+  end
+end
+```
+
+Then `bundle install --with commercial`. Some CI services support encrypted secrets which are available to each build, perfect for this usecase.
+
 ### Can I get a refund?
 
 Yes, up to two weeks after purchase.  Let us know the reason and maybe we can help but either way it's not a problem.  Email [support&#64;contribsys.com](mailto:support&#64;contribsys.com).
