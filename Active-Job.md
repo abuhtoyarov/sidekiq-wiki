@@ -2,7 +2,7 @@ Rails 4.2 introduced Active Job. Active Job is a standard interface for interact
 
 ## Active Job Setup
 
-The Active Job adapter must be set to `:sidekiq` or it will simply use the default `:async`. This can be done in `config/application.rb`:
+The Active Job adapter must be set to `:sidekiq` or else it will use the default value provided by Rails, which is `:async`. This can be done in `config/application.rb`:
 
 ```ruby
 class Application < Rails::Application
