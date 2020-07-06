@@ -30,38 +30,6 @@ Sidekiq::Web.set :session_secret, Rails.application.secrets[:secret_key_base]
 # Rails >= 5.2:
 Sidekiq::Web.set :session_secret, Rails.application.credentials[:secret_key_base]
 ```
-If the above does not work the following can help you debug which portion of `rack-protection` is causing the problems.  Right after where you set the session, add the following:
-
-```ruby
-Sidekiq::Web.use(::Rack::Protection, { use: :authenticity_token, logger: Rails.logger, message: "Didn't work!" })
-```
-You should now see "Didn't Work" instead of "Forbidden" when `rack-protection` prevents an action.  If not, make sure the `Sidekiq::Web.use` call is added as early in the boot process as possible for your app. The log will go to your app server's stderr, by default. You can add the `:logger` option for more control over that. See https://github.com/sinatra/rack-protection/blob/pre-merge/lib/rack/protection/base.rb for further information.
-
-**Tip**: If it used to work and it suddenly stopped to work after an upgrade, try **clearing your cookies**. The incompatible CSRF token might actually just come from an older version of rack-protection. By clearing the session, it will generate a new valid token.
-
-**Tip**: If you have a load balancer -> reverse proxy -> web application server setup, make sure you're setting the `X-Forwarded-Proto` header properly.  If your load balancer is your SSL termination point you need to make sure it's set to the value forwarded from the load balancer, not the internal value (otherwise rack-protection will see the request as coming via `http`, not `https`). If you need to disable the http_origin check, either to diagnose or because you have no control over your upstream proxy configuration, you can adjust rack-protection like so:
-
-```ruby
-require 'sidekiq'
-require 'sidekiq/web'
-
-Sidekiq::Web.class_eval do
-  use Rack::Protection, :except => :http_origin
-end
-
-# or (see above)
-
-Sidekiq::Web.use(::Rack::Protection, { use: :authenticity_token, logger: Rails.logger, message: "Didn't work!", except: [:http_origin] })
-```
-
-### Sessions being lost
-
-If, when using the Web UI, [your sessions are being overwritten](https://github.com/redis-store/redis-rails/issues/34), you can [disable Sidekiq's sessions completely](https://github.com/mperham/sidekiq/pull/3183) with an initializer:
-
-```ruby
-require 'sidekiq/web'
-Sidekiq::Web.set :sessions, false
-```
 
 ## Proxying the Web UI
 
