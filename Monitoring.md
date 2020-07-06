@@ -30,29 +30,16 @@ Sidekiq::Web.set :session_secret, Rails.application.secrets[:secret_key_base]
 # Rails >= 5.2:
 Sidekiq::Web.set :session_secret, Rails.application.credentials[:secret_key_base]
 ```
-If the above does not work the following can help you debug which portion of `rack-protection` is causing the problems.  Right after where you set the session, add the following:
+If the above does not work the following can help you debug which portion of `Sidekiq::Web::CsrfProtection` is causing the problems.  Right after where you set the session, add the following:
 
 ```ruby
-Sidekiq::Web.use(::Rack::Protection, { use: :authenticity_token, logger: Rails.logger, message: "Didn't work!" })
+Sidekiq::Web.use(Sidekiq::Web::CsrfProtection)
 ```
-You should now see "Didn't Work" instead of "Forbidden" when `rack-protection` prevents an action.  If not, make sure the `Sidekiq::Web.use` call is added as early in the boot process as possible for your app. The log will go to your app server's stderr, by default. You can add the `:logger` option for more control over that. See https://github.com/sinatra/rack-protection/blob/pre-merge/lib/rack/protection/base.rb for further information.
+You should now see "attack prevented by Sidekiq::Web::CsrfProtection" instead of "Forbidden" when `Sidekiq::Web::CsrfProtection` prevents an action.  If not, make sure the `Sidekiq::Web.use` call is added as early in the boot process as possible for your app. The log will go to your app server's stderr, by default. You can change the environment's rack.logger or rack.errors for more control over that. See https://github.com/mperham/sidekiq/blob/master/lib/sidekiq/web/csrf_protection.rb for further information.
 
-**Tip**: If it used to work and it suddenly stopped to work after an upgrade, try **clearing your cookies**. The incompatible CSRF token might actually just come from an older version of rack-protection. By clearing the session, it will generate a new valid token.
+**Tip**: If it used to work and it suddenly stopped to work after an upgrade, try **clearing your cookies**. The incompatible CSRF token might actually just come from an older version. By clearing the session, it will generate a new valid token.
 
-**Tip**: If you have a load balancer -> reverse proxy -> web application server setup, make sure you're setting the `X-Forwarded-Proto` header properly.  If your load balancer is your SSL termination point you need to make sure it's set to the value forwarded from the load balancer, not the internal value (otherwise rack-protection will see the request as coming via `http`, not `https`). If you need to disable the http_origin check, either to diagnose or because you have no control over your upstream proxy configuration, you can adjust rack-protection like so:
-
-```ruby
-require 'sidekiq'
-require 'sidekiq/web'
-
-Sidekiq::Web.class_eval do
-  use Rack::Protection, :except => :http_origin
-end
-
-# or (see above)
-
-Sidekiq::Web.use(::Rack::Protection, { use: :authenticity_token, logger: Rails.logger, message: "Didn't work!", except: [:http_origin] })
-```
+**Tip**: If you have a load balancer -> reverse proxy -> web application server setup, make sure you're setting the `X-Forwarded-Proto` header properly.  If your load balancer is your SSL termination point you need to make sure it's set to the value forwarded from the load balancer, not the internal value (otherwise Sidekiq::Web::CsrfProtection will see the request as coming via `http`, not `https`).
 
 ### Sessions being lost
 
@@ -266,7 +253,7 @@ run Rack::URLMap.new('/' => Sinatra::Application, '/sidekiq' => Sidekiq::Web)
 
 Note that Sidekiq::Web requires a valid Rack session to work.  If you see a `Forbidden` error when clicking a button in the Web UI, it's because the Rack session is not configured correctly.  Sidekiq cannot configure a session for you.  If you do not know how to set up a valid session in your system, your best option is to search StackOverflow or post a question there with the code you are using to run the Web UI.
 
-Sidekiq::Web uses [Rack::Protection](https://github.com/sinatra/rack-protection) to protect your application against typical web attacks (such as [CSRF](https://en.wikipedia.org/wiki/Cross-site_request_forgery), [XSS](https://en.wikipedia.org/wiki/Cross-site_scripting), etc). Rack::Protection would invalidate your session and raise `Forbidden` error if it finds that your request doesn't satisfy security requirements. One of the possible situations is having your application working behind a reverse proxy and not passing important headers to it (`X-Forwarded-For`, `X-Forwarded-Proto`). Such situation and solution could be found [in this article](http://www.sourcediver.org/blog/2015/07/01/rack-protection-and-nginx/) and [issue #2560](https://github.com/mperham/sidekiq/issues/2560).
+Sidekiq::Web uses [an inlined version of Rack::Protection](https://github.com/mperham/sidekiq/blob/master/lib/sidekiq/web/csrf_protection.rb) to protect your application against typical web attacks (such as [CSRF](https://en.wikipedia.org/wiki/Cross-site_request_forgery), [XSS](https://en.wikipedia.org/wiki/Cross-site_scripting), etc). Sidekiq::Web::CsrfProtection would invalidate your session and raise `Forbidden` error if it finds that your request doesn't satisfy security requirements. One of the possible situations is having your application working behind a reverse proxy and not passing important headers to it (`X-Forwarded-For`, `X-Forwarded-Proto`). Such situation and solution could be found [in this article](http://www.sourcediver.org/blog/2015/07/01/rack-protection-and-nginx/) and [issue #2560](https://github.com/mperham/sidekiq/issues/2560).
 
 If you have wildcard domains with your Rails app and want to access the Web UI from all of them, see [issue #2730](/mperham/sidekiq/issues/2730).
 
