@@ -56,7 +56,7 @@ end
 
 The default Active Job retry scheme—when using `retry_on`—is 5 retries, 3 seconds apart.  Once this is done (after 15-30 seconds), Active Job will kick the job back to Sidekiq, where Sidekiq's retries with exponential backoff will take over.
 
-As of Sidekiq 6.0.1 you can use `sidekiq_options` with your Rails 6.0.1+ ActiveJobs and configure the standard Sidekiq retry mechanism.
+As of Sidekiq 6.0.1 you can use `sidekiq_options` with your Rails 6.0.1+ Active Jobs and configure the standard Sidekiq retry mechanism.
 
 ```ruby
 class ExampleJob < ActiveJob::Base
@@ -139,7 +139,7 @@ def perform(user_id)
 end
 ```
 
-With ActiveJob, the `perform(user)` will instead `raise` for a missing record exception as part of deserializing the `User` instance.
+With Active Job, the `perform(user)` will instead `raise` for a missing record exception as part of deserializing the `User` instance.
 
 You can work around this with
 
@@ -155,7 +155,7 @@ end
 
 ## Job ID
 
-ActiveJob has its own Job ID which means nothing to Sidekiq.  You can get Sidekiq's JID by using `provider_job_id`:
+Active Job has its own Job ID which is not used by Sidekiq.  You can get Sidekiq's JID by using `provider_job_id`:
 
 ```ruby
 job = SomeJob.perform_later
@@ -164,7 +164,7 @@ jid = job.provider_job_id
 
 ## Performance
 
-Benchmarks show that ActiveJob is 2-20x times slower pushing jobs to Redis and has ~3x the processing overhead (with Rails 5.1.4 and Sidekiq 5.1.1). As with all benchmarks performance can change from version to version, YMMV.
+Benchmarks show that Active Job is 2-20x times slower pushing jobs to Redis and has ~3x the processing overhead (with Rails 5.1.4 and Sidekiq 5.1.1). As with all benchmarks performance can change from version to version, YMMV.
 
 ## Queue Prefixes
 
@@ -172,4 +172,4 @@ Active Job allows you to configure a queue prefix. Don't use environment-specifi
 
 ## Commercial Features
 
-Some of Sidekiq Pro and Sidekiq Enterprise's features will break in unpredictable ways if you try to use ActiveJob with those features.  For instance, creating ActiveJobs within a Batch will work in the base case but fail if you use ActiveJob's retry mechanism in those jobs.  When in doubt, don't mix your use of AJ with Sidekiq's native APIs.
+Some of Sidekiq Pro and Sidekiq Enterprise's features will break in unpredictable ways if you try to use Active Job with those features.  For instance, creating Active Jobs within a Batch will work in the base case but fail if you use Active Job's retry mechanism in those jobs.  When in doubt, don't mix your use of Active Job with Sidekiq's native APIs.
