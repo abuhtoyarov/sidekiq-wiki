@@ -43,21 +43,18 @@ At this point, Sidekiq will run the job for us. If the job for some reason fails
 
 ## Customizing error handling
 
-Active Job does not support the full richness of Sidekiq's `retry` feature out of the box. Instead, it has a simple abstraction for encoding retries upon encountering specific exceptions.
+Active Job does not support the full richness of Sidekiq's `retry` feature out of the box. Instead, it has a [simpler abstraction for encoding retries upon encountering specific exceptions](https://edgeapi.rubyonrails.org/classes/ActiveJob/Exceptions/ClassMethods.html).
 
 ```ruby
 class ExampleJob < ActiveJob::Base
-  rescue_from(ErrorLoadingSite) do
-    retry_job wait: 5.minutes, queue: :low_priority 
-  end 
-
+  retry_on ErrorLoadingSite wait: 5.minutes, queue: :low_priority 
   def perform(*args)
     # Perform Job
   end
 end
 ```
 
-The default AJ retry scheme is 3 retries, 5 seconds apart.  Once this is done (after 15-30 seconds), AJ will kick the job back to Sidekiq, where Sidekiq's retries with exponential backoff will take over.
+The default Active Job retry scheme—when using `retry_on`—is 5 retries, 3 seconds apart.  Once this is done (after 15-30 seconds), Active Job will kick the job back to Sidekiq, where Sidekiq's retries with exponential backoff will take over.
 
 As of Sidekiq 6.0.1 you can use `sidekiq_options` with your Rails 6.0.1+ ActiveJobs and configure the standard Sidekiq retry mechanism.
 
