@@ -77,13 +77,15 @@ min: 0, max: 1, avg: 0.19 (1357 samples) -- 15.01 seconds range
 
 This says my average latency to localhost is 0.2ms or 200 microseconds: excellent.  With users seeing odd Redis behavior, I regularly see setups with latency over 5 seconds: terrible.  You can move to a different Redis provider or run your own Redis server on a dedicated machine but there's nothing Sidekiq can do if the network performance is terrible.  Contact your Redis provider and ask about your available options.
 
-## Disabled CLIENT command
+## Client naming
 
-Some Redis servers have all CLIENT commands disabled for security purposes (to avoid accidental CLIENT KILLs, etc). In this case, you may disable Sidekiq's CLIENT SETNAME command by setting `id` option to `nil`:
+If your Redis server supports it, you may instruct Sidekiq to use `CLIENT SETNAME` when establishing connections. This will make it easier to identify Sidekiq clients when debugging with `CLIENT LIST`.
 
 ```ruby
-config.redis = { url: 'redis://...', id: nil }
+config.redis = { url: ENV["REDIS_URL"], id: "Sidekiq-server-PID-#{::Process.pid}" }
 ```
+
+This is disabled by default because many SAAS Redis hosts do not support it.
 
 ## Architecture
 
