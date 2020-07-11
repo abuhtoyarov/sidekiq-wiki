@@ -38,7 +38,7 @@ If you put nginx in front of Sidekiq's Web UI, make sure you set `X-Script-Name`
 ```
 location /myapp/admin/sidekiq {
   proxy_set_header X-Script-Name /myapp/admin/sidekiq;
-  proxy_pass http://myapp.example.com/sidekiq
+  proxy_pass http://myapp.example.com/sidekiq;
 
   proxy_set_header Host $host;
   proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
