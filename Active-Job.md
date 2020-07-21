@@ -108,7 +108,7 @@ UserMailer.welcome_email(@user).deliver_later(wait_until: 5.days.from_now)
 
 ## Using Global ID
 
-Rails's Global ID feature allows serializing full ActiveRecord objects as an argument to `#perform`, so that
+Rails's Global ID feature allows passing ActiveRecord models as arguments to `#perform`, so that
 
 ```ruby
 def perform(user_id)
@@ -125,7 +125,7 @@ def perform(user)
 end
 ```
 
-Unfortunately this means that if the `User` record is deleted after the job is enqueued but before the `perform` method is called, exception handling is different. With regular Sidekiq, you could handle this with
+Unfortunately, this means that if the `User` record is deleted after the job is enqueued but before the `perform` method is called, exception handling is different. With regular Sidekiq, you could handle this with
 
 ```ruby
 def perform(user_id)
