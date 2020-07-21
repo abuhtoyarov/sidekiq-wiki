@@ -21,9 +21,10 @@ You may not use the `-d`, `-L` or `-P` options.
 
 Use the SIDEKIQ_* environment variables to control sidekiqswarm.
 
-SIDEKIQ_COUNT	Number of Sidekiq child processes to start, defaults to number of cores
+SIDEKIQ_COUNT	        Number of Sidekiq child processes to start, defaults to number of cores
 SIDEKIQ_MAXMEM_MB	Max RSS size in MB of child process before the parent will restart it
-SIDEKIQ_PRELOAD	Comma-separated list of Bundler groups to preload before forking
+SIDEKIQ_PRELOAD         Comma-separated list of Bundler groups to preload before forking
+SIDEKIQ_PRELOAD_APP	Preload application for increased memory savings
 
 Example:
 SIDEKIQ_COUNT=5 SIDEKIQ_MAXMEM_MB=300 bundle exec bin/sidekiqswarm -r ./myworker.rb
@@ -60,7 +61,7 @@ You can send the USR2, TERM and TSTP signals to the parent process and it will p
 
 ## Bundler Preload
 
-Sidekiq forks the child processes after running `Bundler.require(:default)` but before booting the application so the children can share the memory consumed by loading the gems.  Your Gemfile should eager load gems where possible; using `gem 'something', require: false` in your Gemfile will limit any memory savings.
+Sidekiq forks the child processes after running `Bundler.require(:default)` so the children can share the memory consumed by loading the gems.  Your Gemfile should eager load gems where possible; using `gem 'something', require: false` in your Gemfile will limit any memory savings.
 
 If you find that sidekiqswarm's default Bundler require is breaking your app on boot, you can control which groups get preloaded or disable preload completely:
 
@@ -69,6 +70,24 @@ If you find that sidekiqswarm's default Bundler require is breaking your app on 
 SIDEKIQ_PRELOAD=default,production bin/sidekiqswarm ...
 # disable gem preload completely
 SIDEKIQ_PRELOAD= bin/sidekiqswarm ...
+```
+
+## Application Preload
+
+As of Sidekiq Enterprise 2.1.1, `sidekiqswarm` can preload your entire application before forking each child process, leading to substantial memory savings (20-30% is not uncommon). App preload can be dangerous so it is opt-in.
+
+```
+SIDEKIQ_PRELOAD_APP=1 bundle exec sidekiqswarm ...
+```
+
+If your application initializers use database connections, spawn threads or create shared Mutexes, this can lead to problems. You can define "after fork" callbacks to clean up these resources, e.g.:
+
+```ruby
+Sidekiq.configure_server do |config|
+  config.on(:fork) do
+    ActiveRecord::Base.clear_active_connections!
+  end
+end
 ```
 
 ## Memory Monitoring
