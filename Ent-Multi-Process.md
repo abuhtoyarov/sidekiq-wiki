@@ -80,7 +80,7 @@ As of Sidekiq Enterprise 2.1.1, `sidekiqswarm` can preload your entire applicati
 SIDEKIQ_PRELOAD_APP=1 bundle exec sidekiqswarm ...
 ```
 
-If your application initializers use database connections, spawn threads or create shared Mutexes, this can lead to problems. You can define "after fork" callbacks to clean up these resources, e.g.:
+If your application initializers use network connections, spawn threads or create shared Mutexes, this can lead to problems. You can define "after fork" callbacks to clean up these resources, e.g.:
 
 ```ruby
 Sidekiq.configure_server do |config|
@@ -89,6 +89,8 @@ Sidekiq.configure_server do |config|
   end
 end
 ```
+
+If you see weird behavior with preload enabled and normal behavior without it, search the issues and open a new issue if you don't find anything relevant.
 
 ## Memory Monitoring
 
