@@ -1,4 +1,4 @@
-Sidekiq allows you to schedule the time when a job will be executed.  You use `perform_in(interval, *args)` or `perform_at(timestamp, *args)` rather than the standard `perform_async(*args)`:
+Sidekiq allows you to schedule the time when a job will be executed.  You use `perform_in(interval_in_seconds, *args)` or `perform_at(timestamp, *args)` rather than the standard `perform_async(*args)`:
 
 ```ruby
 MyWorker.perform_in(3.hours, 'mike', 1)
