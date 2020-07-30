@@ -42,7 +42,7 @@ Sidekiq.configure_server do |config|
     s.batch do |b|
       %w(bulk critical).each do |qname|
         q = Sidekiq::Queue.new(qname)
-        b.gauge("sidekiq.latency.#{q.name}", q.latency)
+        s.gauge("sidekiq.latency.#{q.name}", q.latency)
       end
     end
   end
