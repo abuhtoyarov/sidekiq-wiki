@@ -43,7 +43,7 @@ At this point, Sidekiq will run the job for us. If the job for some reason fails
 
 ## Customizing error handling
 
-Active Job does not support the full richness of Sidekiq's `retry` feature out of the box. Instead, it has a [simpler abstraction for encoding retries upon encountering specific exceptions](https://edgeapi.rubyonrails.org/classes/ActiveJob/Exceptions/ClassMethods.html).
+Before Rails 6.0.1, Active Job does not support the full richness of Sidekiq's `retry` feature out of the box. Instead, it has a [simpler abstraction for encoding retries upon encountering specific exceptions](https://edgeapi.rubyonrails.org/classes/ActiveJob/Exceptions/ClassMethods.html).
 
 ```ruby
 class ExampleJob < ActiveJob::Base
