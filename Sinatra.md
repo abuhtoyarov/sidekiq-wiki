@@ -1,5 +1,3 @@
-# Sinatra
-
 Having a modular app with `ApplicationController` that looks similar to the following one
 
 ```ruby
