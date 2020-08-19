@@ -12,7 +12,7 @@ class ApplicationController < Sinatra::Base
 end
 ```
 
-you should add the following code to your `config.ru` file to prevent your app from loosing session
+you should add the following code to the `config.ru` file to prevent your app from loosing session
 
 ```ruby
 require 'sidekiq'
