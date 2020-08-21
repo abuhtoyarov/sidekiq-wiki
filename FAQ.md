@@ -208,7 +208,7 @@ class MyWorker
   end
 
   def cancelled?
-    Sidekiq.redis {|c| c.exists("cancelled-#{jid}") }
+    Sidekiq.redis {|c| c.exists("cancelled-#{jid}") } # Use c.exists? on Redis >= 4.2.0
   end
 
   def self.cancel!(jid)
