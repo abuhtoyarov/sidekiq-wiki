@@ -40,6 +40,8 @@ queue = Sidekiq::Queue.new("mailer")
 queue.each do |job|
   job.klass # => 'MyWorker'
   job.args # => [1, 2, 3]
+  # See also `display_class` and `display_args` methods if your job is wrapped by the ActiveJob adapter some other extension.
+  # to get the original job class and only the job arguments.
   job.delete if job.jid == 'abcdef1234567890'
 end
 ```
