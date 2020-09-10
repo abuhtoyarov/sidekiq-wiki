@@ -52,8 +52,8 @@ class DynamicJobWorker
   def perform
     DynamicJob.where("next_run_at <= ?", Time.now).find_each do |job|
       # Multi-tenant apps can use a server-side middleware to set DB connection based on account_id and/or user_id.
-      Sidekiq::Client.push(:class => job.klass.constantize, :args => [],
-                           :account_id => job.account_id, :user_id => job.user_id)
+      Sidekiq::Client.push('class' => job.klass.constantize, 'args' => [],
+                           'account_id' => job.account_id, 'user_id' => job.user_id)
       x = Sidekiq::CronParser.new(job.cron_expression)
       job.update_attribute!(:next_run_at, x.next.to_time)
     end
