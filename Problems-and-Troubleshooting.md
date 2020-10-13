@@ -115,7 +115,12 @@ Heroku is already sending the good header.
 
 ## The threads are not processing jobs
 
-If you are migrating from Resque make sure there the Redis database does not contain any old tasks. You can completely clear **all** keys and values in **all** databases with `redis-cli flushall`.
+If you enable autoloading in production, Sidekiq will lock up. Code reloading is for development only. In `config/environments/production.rb`:
+
+```ruby
+  config.cache_classes = true
+  config.eager_load = true
+```
 
 Another common problem is that you might have defined a namespace in `Sidekiq.configure_server` but not in `Sidekiq.configure_client` or named it something else. Make sure you configure both!
 
