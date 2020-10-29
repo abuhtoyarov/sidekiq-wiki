@@ -34,7 +34,7 @@ The statsd namespace will be prepended to each metric, e.g. "myapp.sidekiq.enque
 
 ## Custom
 
-You can add custom history metrics by passing a block to save_history which collects more metrics.  Here we are adding the latency for the `bulk` and `critical` queues:
+You can add custom history metrics by passing a block to retain_history which collects more metrics.  Here we are adding the latency for the `bulk` and `critical` queues:
 
 ```ruby
 Sidekiq.configure_server do |config|
