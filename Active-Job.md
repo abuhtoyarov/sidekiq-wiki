@@ -47,7 +47,7 @@ Before Rails 6.0.1, Active Job does not support the full richness of Sidekiq's `
 
 ```ruby
 class ExampleJob < ActiveJob::Base
-  retry_on ErrorLoadingSite wait: 5.minutes, queue: :low_priority 
+  retry_on ErrorLoadingSite, wait: 5.minutes, queue: :low_priority 
   def perform(*args)
     # Perform Job
   end
