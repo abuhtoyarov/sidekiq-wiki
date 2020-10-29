@@ -5,7 +5,7 @@ Upon signalling a rolling restart, a new process will be started to pick up new 
 
 ## How
 
-einhorn is a special process manager which manages the rolling restart.  Use it to run `sidekiq` or `sidekiqswarm`:
+[einhorn](https://github.com/stripe/einhorn) is a special process manager which manages the rolling restart.  Use it to run `sidekiq` or `sidekiqswarm`:
 
 ```
 einhorn -m10 -- bundle exec sidekiqswarm [...cli args...]
