@@ -1,4 +1,4 @@
-Often 3rd party APIs will enforce a **rate limit**, meaning you cannot call them faster than your SLA allows.  Sidekiq Enterprise contains a rate limiting API with three styles of rate limiting: concurrent, window and bucket.
+Often 3rd party APIs will enforce a **rate limit**, meaning you cannot call them faster than your SLA allows.  Sidekiq Enterprise contains a rate limiting API with three styles of rate limiting: concurrent, window and bucket. Update: v2.2 adds a new, fourth type: leaky bucket.
 
 The rate limiting API works in any Ruby process.  It's not specific to Sidekiq jobs or limited to use within `perform`.  For example, you can use this API to rate limit requests within Puma.
 
@@ -84,6 +84,30 @@ In addition to the `:second`, `:minute`, `:hour` and `:day` symbols, window limi
 # allow 5 operations within a 30 second window
 Sidekiq::Limiter.window("stripe-#{user_id}", 5, 30)
 ```
+
+## Leaky Bucket
+
+Sidekiq Enterprise v2.2 adds a new leaky bucket rate limiter. The idea behind the leaky bucket is that you can fill the bucket very quickly but then you have slow down further calls to match the pace of the "drip" so the bucket doesn't overflow.
+
+```ruby
+Sidekiq::Limiter.leaky("shopify-#{user_id}", 60, 60)
+Sidekiq::Limiter.leaky("shopify-#{user_id}", 60, :minute) # equivalent
+```
+
+Here we've declared a limiter which allows 60 operations in a one minute bucket. The caller may call the limiter 60 times as fast as they want (the "burst") but after those 60 calls, they will be limited to one call every second (the "drip"). If they wait 5 seconds, they will be able to make 5 calls. After 60 seconds, the bucket will be empty and they can make the full burst of 60 calls again.
+
+Note that you could declare the limiter like this:
+
+```ruby
+Sidekiq::Limiter.leaky("shopify-#{user_id}", 1, 1)
+Sidekiq::Limiter.leaky("shopify-#{user_id}", 1, :second) # equivalent
+```
+
+which gets you the same drip rate as before **but the burst is only one**. This is very likely not what you want as it would be very caller-unfriendly. It's normal for callers to make occasional bursts of API calls so it's better to declare something like `60,60` rather than `1,1`.
+
+Leaky limiters default to `wait_timeout: 5` and will sleep and call Redis for each drip within that timeout period. If you have a limiter of `60, 60`, each drip is one second and the limiter will `sleep 1` until there is space in the bucket or 5 seconds have passed. Set `wait_timeout: 0` if you don't want any sleep. The limiter will instead raise an `OverLimit` exception and, if in a Sidekiq job, schedule a retry later.
+
+Leaky limiters take O(1) space in Redis. They do not expose any metrics or history.
 
 ## Unlimited
 
