@@ -107,6 +107,10 @@ which gets you the same drip rate as before **but the burst is only one**. This 
 
 Leaky limiters default to `wait_timeout: 5` and will sleep and call Redis for each drip within that timeout period. If you have a limiter of `60, 60`, each drip is one second and the limiter will `sleep 1` until there is space in the bucket or 5 seconds have passed. Set `wait_timeout: 0` if you don't want any sleep. The limiter will instead raise an `OverLimit` exception and, if in a Sidekiq job, schedule a retry later.
 
+```ruby
+Sidekiq::Limiter.leaky("shopify-#{user_id}", 60, :minute, wait_timeout: 0)
+```
+
 Leaky limiters take O(1) space in Redis. They do not expose any metrics or history.
 
 ## Unlimited
