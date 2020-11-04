@@ -140,11 +140,11 @@ end
 
 Remember that Sidekiq's [scheduler checks every 5 seconds on average](https://github.com/mperham/sidekiq/wiki/Scheduled-Jobs#checking-for-new-jobs) so you can get a small clump of jobs running concurrently.
 
-## Take it to the Limit
+## Retries and Backoff
 
 If the rate limit is breached and cannot be satisfied within `wait_timeout`, the Limiter will raise `Sidekiq::Limiter::OverLimit`.
 
-If you violate a rate limit within a Sidekiq job, Sidekiq will reschedule the job to run again soon using a linear backoff policy.  After 20 rate limit failures (approx one day), the middleware will treat the failing job as a retry.
+If you violate a rate limit within a Sidekiq job, Sidekiq will reschedule the job to run again soon using a linear backoff policy, growing approximately five minutes every time. After 20 rate limit failures (approx one day), the middleware will treat the failing job as a retry.
 
 ```
 2015-05-28T23:25:23.159Z 73456 TID-oxf94yioo LimitedWorker JID-41c51a2123eef30dbad4544a INFO: erp over rate limit, rescheduling for later
@@ -212,6 +212,18 @@ By default, Limiter metadata expires after 90 days.  If you are creating lots of
 ```ruby
 Sidekiq::Limiter.window("stripe-#{user_id}", 5, 30, ttl: 2.weeks)
 ```
+
+### Reschedule
+
+By default, the limiter middleware will reschedule any job that raises `OverLimit` up to 20 times with a linear backoff policy. You can configure the reschedule policy:
+
+```ruby
+Sidekiq::Limiter.window("stripe-#{user_id}", 5, 30, reschedule: 20) # default
+Sidekiq::Limiter.window("stripe-#{user_id}", 5, 30, reschedule: 10) # only 10 times
+Sidekiq::Limiter.window("stripe-#{user_id}", 5, 30, reschedule: 0) # don't reschedule at all
+```
+
+If the limiter fails 20 times in a row, the middleware will give up and raise the exception to be handled by Sidekiq's standard retry subsystem.
 
 ## Web UI
 
