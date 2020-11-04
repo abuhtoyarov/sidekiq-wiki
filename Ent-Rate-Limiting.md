@@ -140,7 +140,7 @@ end
 
 Remember that Sidekiq's [scheduler checks every 5 seconds on average](https://github.com/mperham/sidekiq/wiki/Scheduled-Jobs#checking-for-new-jobs) so you can get a small clump of jobs running concurrently.
 
-## Retries and Backoff
+## Reschedules and Backoff
 
 If the rate limit is breached and cannot be satisfied within `wait_timeout`, the Limiter will raise `Sidekiq::Limiter::OverLimit`.
 
@@ -156,7 +156,7 @@ Place the `Sidekiq::Limiter.configure` block in your initializer to configure th
 
 ### Back off
 
-You can configure how the limiter subsystem backs off by providing your own custom proc:
+You can configure how the limiter middleware backs off by providing your own custom proc:
 
 ```ruby
 Sidekiq::Limiter.configure do |config|
@@ -213,17 +213,17 @@ By default, Limiter metadata expires after 90 days.  If you are creating lots of
 Sidekiq::Limiter.window("stripe-#{user_id}", 5, 30, ttl: 2.weeks)
 ```
 
-### Reschedule
+### Reschedules
 
 By default, the limiter middleware will reschedule any job that raises `OverLimit` up to 20 times with a linear backoff policy. You can configure the reschedule policy:
 
 ```ruby
-Sidekiq::Limiter.window("stripe-#{user_id}", 5, 30, reschedule: 20) # default
+Sidekiq::Limiter.window("stripe-#{user_id}", 5, 30, reschedule: 20) # default, 20 times
 Sidekiq::Limiter.window("stripe-#{user_id}", 5, 30, reschedule: 10) # only 10 times
 Sidekiq::Limiter.window("stripe-#{user_id}", 5, 30, reschedule: 0) # don't reschedule at all
 ```
 
-If the limiter fails 20 times in a row, the middleware will give up and raise the exception to be handled by Sidekiq's standard retry subsystem.
+If the limiter fails that many times in a row, the middleware will give up and raise the exception to be handled by Sidekiq's standard retry subsystem.
 
 ## Web UI
 
@@ -245,4 +245,4 @@ Bucket limiters track recent history so you can see a graph of recent usage.
 ## Notes
 
 * **Limiters are clock-sensitive.**  All your machines running Sidekiq should use NTP to sync their clocks. (Redis can't be used as a definitive source of time as Lua functions cannot access the clock.)
-* The same Limiter (based on the name) may be used with different `lock_timeout` values which allows for different blocks of code to lock on the same resource with a different `lock_timeout`.
+* The same concurrent limiter (based on the name) may be used with different `lock_timeout` values which allows for different blocks of code to lock on the same resource with a different `lock_timeout`.
