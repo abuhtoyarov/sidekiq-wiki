@@ -87,7 +87,7 @@ Sidekiq::Limiter.window("stripe-#{user_id}", 5, 30)
 
 ## Leaky Bucket
 
-Sidekiq Enterprise v2.2 adds a new leaky bucket rate limiter. The idea behind the leaky bucket is that you can fill the bucket very quickly but then you have slow down further calls to match the pace of the "drip" so the bucket doesn't overflow.
+Sidekiq Enterprise v2.2 adds the "leaky bucket" rate limiter. The idea is that you can fill the bucket very quickly but then have slow down further calls to match the pace of the "drip" so the bucket doesn't overflow.
 
 ```ruby
 Sidekiq::Limiter.leaky("shopify-#{user_id}", 60, 60)
@@ -111,7 +111,7 @@ Leaky limiters default to `wait_timeout: 5` and will sleep and call Redis for ea
 Sidekiq::Limiter.leaky("shopify-#{user_id}", 60, :minute, wait_timeout: 0)
 ```
 
-Leaky limiters take O(1) space in Redis. They do not expose any metrics or history.
+Leaky limiters track hit and miss counts along with the amount of time the caller spent sleeping while waiting. The leaky limiter is very sensitive to the client's clock; every machine should be synchronized with NTP to ensure accurate dripping.
 
 ## Unlimited
 
@@ -232,5 +232,5 @@ Bucket limiters track recent history so you can see a graph of recent usage.
 
 ## Notes
 
-* Limiters are clock-sensitive.  All your machines running Sidekiq should use NTP to sync their clocks. (Redis can't be used as a definitive source of time as Lua functions cannot access the clock.)
+* **Limiters are clock-sensitive.**  All your machines running Sidekiq should use NTP to sync their clocks. (Redis can't be used as a definitive source of time as Lua functions cannot access the clock.)
 * The same Limiter (based on the name) may be used with different `lock_timeout` values which allows for different blocks of code to lock on the same resource with a different `lock_timeout`.
