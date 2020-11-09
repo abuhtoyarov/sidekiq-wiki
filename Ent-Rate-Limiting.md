@@ -111,7 +111,7 @@ Leaky limiters default to `wait_timeout: 5` and will sleep and call Redis for ea
 Sidekiq::Limiter.leaky("shopify-#{user_id}", 60, :minute, wait_timeout: 0)
 ```
 
-Leaky limiters track hit and miss counts along with the amount of time the caller spent sleeping while waiting. The leaky limiter is very sensitive to the client's clock; every machine should be synchronized with NTP to ensure accurate dripping.
+Leaky limiters track hit and miss counts along with the amount of time the caller spent sleeping while waiting.
 
 ## Unlimited
 
