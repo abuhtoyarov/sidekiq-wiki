@@ -29,6 +29,7 @@ Sidekiq Enterprise sends the following metrics:
 * sidekiq.scheduled - Total Scheduled Size
 * sidekiq.busy - Total Busy Size
 * sidekiq.enqueued.#{x} - Current Size of queue x
+* sidekiq.latency.default - Latency of the Default Queue
 
 The statsd namespace will be prepended to each metric, e.g. "myapp.sidekiq.enqueued".
 
