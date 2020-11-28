@@ -25,3 +25,5 @@ end
 ```
 
 You can reference the `push_bulk` code in [lib/sidekiq/client.rb:79-111](https://github.com/mperham/sidekiq/blob/bd29278ad7fafac40e0991d863ca2fbd720ccb3d/lib/sidekiq/client.rb#L79-L111)
+
+This functionality is only available if you use the Sidekiq workers API; it does not work if you use the ActiveJob wrappers, for example.
