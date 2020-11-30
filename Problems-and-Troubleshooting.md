@@ -28,6 +28,7 @@ Some gems can be troublesome:
 * RMagick (see [#338](../issues/338), try mini_magick instead)
 * sidekiq-statistic - has a [major memory leak](https://github.com/davydovanton/sidekiq-statistic/issues/73)
 * mail (use `Mail.eager_autoload!` per https://github.com/mikel/mail/issues/912)
+* `oj` and `yajl-ruby` both have compatibility issues with `json` that can [break Sidekiq](/mperham/sidekiq/issues/4751).
 
 ## Writing thread-safe code
 
