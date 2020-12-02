@@ -42,7 +42,7 @@ At this point, Sidekiq will run the job for us. If the job for some reason fails
 ## Queues
 
 By default, Rails puts different types of jobs in different queues.
-Unfortunately this leads to an increase in queues that need to be enabled with each Rails version upgrade or these jobs will silently sit in Redis and not execute.
+Unfortunately this leads to an increase in queues that need to be enabled in Sidekiq with each Rails version upgrade or these jobs will silently sit in Redis and not execute.
 I've always recommended using just a few prioritized queues like `low`, `default`, `high` and `critical`.
 Thus I recommend disabling the standard Rails queues; instead let all jobs go to `default` or prioritize them:
 
