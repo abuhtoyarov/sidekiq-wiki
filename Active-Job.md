@@ -41,6 +41,8 @@ At this point, Sidekiq will run the job for us. If the job for some reason fails
 
 ## Queues
 
+Sidekiq requires you to define the queues to process when it starts. You do this by listing the queue names in `config/sidekiq.yml` or using the `-q` argument in order of priority: `bundle exec sidekiq -q critical -q high -q default -q low`
+
 By default, Rails puts different types of jobs in different queues.
 Unfortunately this leads to an increase in queues that need to be enabled in Sidekiq with each Rails version upgrade or these jobs will silently sit in Redis and not execute.
 I've always recommended using just a few prioritized queues like `low`, `default`, `high` and `critical`.
