@@ -53,9 +53,11 @@ module Myapp
     config.load_defaults "6.0"
 
     # nil will use the "default" queue
+    # some of these options will not work with your Rails version
+    # add/remove as necessary
     config.action_mailer.deliver_later_queue_name = nil # defaults to "mailers"
-    config.active_storage.queues.analysis = nil         # defaults to "active_storage_analysis"
-    config.active_storage.queues.purge    = nil         # defaults to "active_storage_purge"
+    config.active_storage.queues.analysis   = nil       # defaults to "active_storage_analysis"
+    config.active_storage.queues.purge      = nil       # defaults to "active_storage_purge"
     # config.active_storage.queues.purge    = :low      # alternatively, put purge jobs in the `low` queue
   end
 end
