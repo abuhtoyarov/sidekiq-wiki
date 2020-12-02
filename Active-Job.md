@@ -39,7 +39,27 @@ ExampleJob.perform_later args
 
 At this point, Sidekiq will run the job for us. If the job for some reason fails, Sidekiq will retry as normal.
 
+## Queues
 
+By default, Rails puts different types of jobs in different queues.
+Unfortunately this leads to an increase in queues that need to be enabled with each Rails version upgrade or these jobs will silently sit in Redis and not execute.
+I've always recommended using just a few prioritized queues like `low`, `default`, `high` and `critical`.
+Thus I recommend disabling the standard Rails queues; instead let all jobs go to `default` or prioritize them:
+
+```ruby
+# config/application.rb
+module Myapp
+  class Application < Rails::Application
+    config.load_defaults "6.0"
+
+    # nil will use the "default" queue
+    config.action_mailer.deliver_later_queue_name = nil # defaults to "mailers"
+    config.active_storage.queues.analysis = nil         # defaults to "active_storage_analysis"
+    config.active_storage.queues.purge    = nil         # defaults to "active_storage_purge"
+    # config.active_storage.queues.purge    = :low      # alternatively, put purge jobs in the `low` queue
+  end
+end
+```
 
 ## Customizing error handling
 
