@@ -27,7 +27,7 @@ SIDEKIQ_PRELOAD         Comma-separated list of Bundler groups to preload before
 SIDEKIQ_PRELOAD_APP	Preload application for increased memory savings
 
 Example:
-SIDEKIQ_COUNT=5 SIDEKIQ_MAXMEM_MB=300 bundle exec bin/sidekiqswarm -r ./myworker.rb
+SIDEKIQ_COUNT=5 SIDEKIQ_MAXMEM_MB=300 bundle exec sidekiqswarm -r ./myworker.rb
 ```
 
 ## Running via init
@@ -67,9 +67,9 @@ If you find that sidekiqswarm's default Bundler require is breaking your app on 
 
 ```
 # preload both the default and production groups
-SIDEKIQ_PRELOAD=default,production bin/sidekiqswarm ...
+SIDEKIQ_PRELOAD=default,production bundle exec sidekiqswarm ...
 # disable gem preload completely
-SIDEKIQ_PRELOAD= bin/sidekiqswarm ...
+SIDEKIQ_PRELOAD= bundle exec sidekiqswarm ...
 ```
 
 ## Application Preload
