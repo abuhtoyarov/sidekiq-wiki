@@ -21,7 +21,15 @@ heroku config:set MALLOC_ARENA_MAX=2
 
 ### Concurrency
 
-I don't recommend setting Sidekiq's `-c` concurrency value greater than 10. At larger values, you will see poor performance due to CPU contention.
+I don't recommend setting Sidekiq's concurrency greater than 10. At larger values, you will see poor performance due to CPU contention.
+
+### Environment Variables
+
+Sidekiq will pay attention to a few well-known environment variables:
+
+- REDIS_PROVIDER - should contain the name of the environment variable for your chosen Redis provider
+- RAILS_ENV - "production", "staging", "development", alternative to `-e`
+- RAILS_MAX_THREADS - controls process concurrency, alternative to `-c`
 
 ### Dyno Types
 
@@ -35,10 +43,13 @@ worker: SIDEKIQ_MAXMEM_MB=1750 bundle exec sidekiqswarm ...
 
 With SIDEKIQ_MAXMEM_MB, the swarm parent process will restart any Sidekiq child processes which bloat past 1.75GB of memory. Since P-Ls have 14GB of memory (8 * 1.75 = 14), this should keep the entire thing within RAM with no more R14 memory errors.
 
+### Connection Pool Sizing
+
+Don't. All modern connection pools in Ruby are lazy, they will use as many connections as they need but no more. Lower Sidekiq's concurrency if you need to use fewer connections.
+
 ### Shutdown Timeout
 
 Heroku puts a hard limit of 30 seconds on a process restart, Sidekiq's default of `-t 25` gives jobs 25 seconds to finish before starting the "force shutdown" procedure. After 25 seconds, Sidekiq will push any remaining unfinished jobs back to Redis and exit.
 Make sure your jobs are [idempotent](Best-Practices) so they will safely restart when the process starts back up.
 
-You can optionally use `require 'sidekiq/api';Sidekiq::ProcessSet.new.each(&:quiet!)` in a pre-deploy hook to give your jobs even more time to finish.  
-
+You can optionally use `require 'sidekiq/api';Sidekiq::ProcessSet.new.each(&:quiet!)` in a pre-deploy hook to give your jobs even more time to finish.
