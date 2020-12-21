@@ -72,6 +72,15 @@ SIDEKIQ_PRELOAD=default,production bundle exec sidekiqswarm ...
 SIDEKIQ_PRELOAD= bundle exec sidekiqswarm ...
 ```
 
+The most frequent reason why preload breaks is if a gem requires Rails to already be loaded when it is required. You can fix this by preloading Rails explicitly:
+
+```ruby
+gem "rails", require: "rails/all"
+```
+
+This supercedes the require at the top of `config/application.rb`. See [#4766](/mperham/sidekiq/issues/4766) for a discussion on preload breakage.
+
+
 ## Application Preload
 
 As of Sidekiq Enterprise 2.1.1, `sidekiqswarm` can preload your entire application before forking each child process, leading to substantial memory savings (20-30% is not uncommon). App preload can be dangerous so it is opt-in.
