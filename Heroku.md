@@ -33,7 +33,7 @@ Sidekiq will pay attention to a few well-known environment variables:
 
 ### Dyno Types
 
-The best dyno types for Rails apps are the `2x` and `Performance-L` dynos. I don't suggest using `1x` or `Performance-M` dynos unless you have a specific reason. If you are using a `Performance-L` dyno, you won't utilize anywhere near 100% of the dyno unless you are using Sidekiq Enterprise's [Multi-Process](Ent-Multi-Process) feature, which will dramatically improve Sidekiq's concurrency and allow it to crunch through 8x as many jobs (since each P-L dyno has 8 cores).
+The "bang for the buck" dyno types for Rails apps are the `2x` and `Performance-L` dynos. I don't suggest using `1x` or `Performance-M` dynos unless you have a specific reason. If you are using a `Performance-L` dyno, you won't utilize anywhere near 100% of the dyno unless you are using Sidekiq Enterprise's [Multi-Process](Ent-Multi-Process) feature, which will dramatically improve Sidekiq's concurrency and allow it to crunch through 8x as many jobs (since each P-L dyno has 8 cores).
 
 ```
 worker: SIDEKIQ_MAXMEM_MB=1750 bundle exec sidekiqswarm ...
