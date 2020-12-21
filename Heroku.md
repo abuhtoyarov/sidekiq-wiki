@@ -1,7 +1,7 @@
 Using sidekiq with Heroku is simple, use `Procfile` with your Rails app to start a worker process:
 
     web: bundle exec puma ...
-    worker: bundle exec sidekiq -t 25 -c 10 ...
+    worker: bundle exec sidekiq
 
 See [this page](http://devcenter.heroku.com/articles/procfile) for more details about Procfiles, Foreman and Heroku.
 
@@ -30,12 +30,12 @@ The best dyno types for Rails apps are the `2x` and `Performance-L` dynos. I don
 This is all you need to get awesome performance on a `P-L`:
 
 ```
-worker: SIDEKIQ_MAXMEM_MB=2048 bundle exec sidekiqswarm -c 10 -t 25 ...
+worker: SIDEKIQ_MAXMEM_MB=2048 bundle exec sidekiqswarm ...
 ```
 
 ### Shutdown Timeout
 
-Heroku puts a hard limit of 30 seconds on a process restart, the `-t 25` tells Sidekiq to give the jobs 25 seconds to finish before starting the "force shutdown" procedure. After 25 seconds, Sidekiq will push any remaining unfinished jobs back to Redis and exit.
+Heroku puts a hard limit of 30 seconds on a process restart, Sidekiq's default of `-t 25` gives jobs 25 seconds to finish before starting the "force shutdown" procedure. After 25 seconds, Sidekiq will push any remaining unfinished jobs back to Redis and exit.
 Make sure your jobs are [idempotent](Best-Practices) so they will safely restart when the process starts back up.
 
 You can optionally use `require 'sidekiq/api';Sidekiq::ProcessSet.new.each(&:quiet!)` in a pre-deploy hook to give your jobs even more time to finish.  
