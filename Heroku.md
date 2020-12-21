@@ -21,7 +21,7 @@ heroku config:set MALLOC_ARENA_MAX=2
 
 ### Concurrency
 
-I don't recommend setting Sidekiq's concurrency greater than 10. At larger values, you will see poor performance due to CPU contention.
+I don't recommend setting Sidekiq's concurrency greater than 10. At larger values, you will see poor performance due to CPU contention. With `1x` and `2x`, I would set concurrency to 5.
 
 ### Environment Variables
 
