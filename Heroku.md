@@ -30,8 +30,10 @@ The best dyno types for Rails apps are the `2x` and `Performance-L` dynos. I don
 This is all you need to get awesome performance on a `P-L`:
 
 ```
-worker: SIDEKIQ_MAXMEM_MB=2048 bundle exec sidekiqswarm ...
+worker: SIDEKIQ_MAXMEM_MB=1750 bundle exec sidekiqswarm ...
 ```
+
+With SIDEKIQ_MAXMEM_MB, the swarm parent process will restart any Sidekiq child processes which bloat past 1.75GB of memory. Since P-Ls have 14GB of memory (8 * 1.75 = 14), this should keep the entire thing within RAM with no more R14 memory errors.
 
 ### Shutdown Timeout
 
