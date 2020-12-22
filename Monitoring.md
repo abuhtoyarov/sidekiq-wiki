@@ -23,6 +23,8 @@ mount Sidekiq::Web => '/sidekiq'
 If you receive a `Forbidden` error when trying to submit a form, you do not have a valid session configured.  A valid session is required to prevent CSRF attacks.  You must configure the webapp to share the same session with Rails.  Try putting this in your initializer:
 
 ```ruby
+require 'sidekiq/web' # Require at the top of the initializer
+
 # Rails < 4:
 Sidekiq::Web.set :session_secret, Rails.configuration.secret_token
 # 5.2 > Rails >= 4:
