@@ -199,7 +199,7 @@ It's very easy to write an inefficient query in ActiveRecord which loads 1000s o
 ```ruby
 # See if product search returns no results
 # Terrible, do not do this!
-return "No results" unless Product.search(...).blank?
+return "No results" if Product.search(...).blank?
 ```
 
 If the product search returns 10,000 results, this query will create 10,000 objects and then immediately throw them away.  This will expand the heap and cause VM bloat.  For more information about how the Ruby heap works, check out [these slides](http://www.schneems.com/2015/05/11/how-ruby-uses-memory.html)
