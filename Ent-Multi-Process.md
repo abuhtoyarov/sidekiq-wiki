@@ -38,7 +38,7 @@ Change `sidekiq` to `sidekiqswarm` in your Procfile:
 worker: SIDEKIQ_MAXMEM_MB=2048 bundle exec sidekiqswarm
 ```
 
-Add a `SIDEKIQ_MAXMEM_MB` variable like above if you want to gracefully restart bloated Sidekiq processes. Do not set concurrency higher than 10.
+Add a `SIDEKIQ_MAXMEM_MB` variable like above if you want to gracefully restart bloated Sidekiq processes. If you are using `-c`, do not set it higher than 10.
 
 ## Running via init
 
