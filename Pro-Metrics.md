@@ -34,10 +34,10 @@ Other metrics systems will have ingesters for importing Statsd metric data into 
 Sidekiq Pro will send the following metrics for a worker named `Foo::BarWorker`:
 
 ```
-jobs.Foo.BarWorker.count => counter
-jobs.Foo.BarWorker.success => counter
-jobs.Foo.BarWorker.failure => counter
-jobs.Foo.BarWorker.perform => gauge (time)
+jobs.count => counter
+jobs.success => counter
+jobs.failure => counter
+jobs.perform => gauge (time)
 jobs.count => counter
 jobs.success => counter
 jobs.failure => counter
