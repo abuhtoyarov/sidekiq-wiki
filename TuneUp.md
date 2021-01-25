@@ -22,10 +22,10 @@ You must be using Sidekiq or Faktory, as that's where I can offer the most value
 
 ## Recording
 
-Each TuneUp session is publicly available on YouTube for others to watch and learn. Before we record your session, **please think about any secrets or API keys in your app codebase**. Make an effort not to show any secrets on screen.
+Each TuneUp session uses [Tuple](https://tuple.app) for pair programming and will be publicly available on YouTube for others to watch and learn. Before we record your session, **please think about any secrets or API keys in your app codebase**. Make an effort not to show any secrets on screen.
 
 Depending on what we do, some of your app code might be on-screen. Everyone has messy code; don't get too anxious!
 
-Use a dedicated mic: USB headset, AirPods, anything is better than the mic built into your laptop.
+If possible, use a dedicated mic: USB headset, AirPods, anything is better than the microphone built into your laptop. Good sound quality makes a huge difference.
 
-Use Ethernet so flaky WiFi is not an issue.
+If possible, use Ethernet so flaky WiFi is not an issue.
