@@ -30,3 +30,5 @@ Depending on what we do, some of your app code might be on-screen. Everyone has 
 If possible, use a dedicated mic: USB headset, AirPods, anything is better than the microphone built into your laptop. Good sound quality makes a huge difference.
 
 If possible, use Ethernet so flaky WiFi is not an issue.
+
+If you'd like to participate, please email me at mike@contribsys.com and let me know what you'd like to focus on in your session.
