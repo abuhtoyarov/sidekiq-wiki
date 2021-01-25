@@ -1,6 +1,6 @@
 **This is a work in progress**
 
-Starting in 2021, I'm offering a TuneUp service where I will help any Sidekiq user with a Rails app for free. This help can take any form:
+Starting in 2021, I'm offering a TuneUp service where I will pair with any Sidekiq user with a Rails app. This help can take any form:
 
 * getting started with Sidekiq
 * integrating Sidekiq into your Rails app
@@ -14,6 +14,7 @@ This service is **FREE** but has restrictions:
 
 * Your app must be Ruby code and using Sidekiq or Faktory
 * The session will be recorded and available to the public
+* Sessions default to one hour but I'm flexible
 * My only guarantee is you will learn something and hopefully have a good time!
 
 ## Sessions
