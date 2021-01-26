@@ -21,7 +21,7 @@ This service is **FREE** but has restrictions:
 
 You must be using Sidekiq or Faktory, as that's where I can offer the most value. You do not need to be a customer but there might be cases where I suggest an upgrade would be useful in order to access a commercial feature. I never endorse third-party Sidekiq plugins; you are welcome to use them but I cannot help with them.
 
-## Recording
+## How To Enroll
 
 Each TuneUp session uses [Tuple](https://tuple.app) for pair programming and will be publicly available on YouTube for others to watch and learn. Before we record your session, **please think about any secrets or API keys in your app codebase**. Make an effort not to show any secrets on screen.
 
@@ -31,4 +31,4 @@ If possible, use a dedicated mic: USB headset, AirPods, anything is better than 
 
 If possible, use Ethernet so flaky WiFi is not an issue.
 
-If you'd like to participate, please email me at mike@contribsys.com and let me know what you'd like to focus on in your session.
+If you'd like to participate, **please email me at mike@contribsys.com**, tell me about yourself, your organization and let me know what you'd like to focus on in your session.
