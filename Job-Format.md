@@ -16,7 +16,7 @@ At bare minimum, a job requires five fields:
 
 `args` is splatted into an instance of the worker class's `perform` method.  Note that `enqueued_at` isn't added to the payload for scheduled jobs.  They get the enqueued_at field when they are pushed onto a queue.
 
-## ActiveJob 
+## ActiveJob Middleware Format
 
 If writing server middleware and have integrated Sidekiq with ActiveJob the format provided for the second argument of 
 `call` is as follows:
