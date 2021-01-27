@@ -16,6 +16,43 @@ At bare minimum, a job requires five fields:
 
 `args` is splatted into an instance of the worker class's `perform` method.  Note that `enqueued_at` isn't added to the payload for scheduled jobs.  They get the enqueued_at field when they are pushed onto a queue.
 
+## ActiveJob 
+
+If writing server middleware and have integrated Sidekiq with ActiveJob the format provided for the second argument of 
+`call` is as follows:
+
+```json
+{
+  "class": "ActiveJob::QueueAdapters::SidekiqAdapter::JobWrapper",
+  "wrapped": "SomeWorker",
+  "queue": "default",
+  "args":[
+    {
+      "job_class": "SomeWorker",
+      "job_id": "b4a577edbccf1d805744efa9",
+      "provider_job_id": null,
+      "queue_name": "default",
+      "priority": null,
+      "arguments": ["some",["argument","value"]],
+      "executions": 0,
+      "locale": "en",
+      "attempt_number": 1
+    }
+  ],
+  "retry": true,
+  "wait": "0.1",
+  "jid": "d774900367dc8b2962b2479c", // Note different JID
+  "created_at": 1234567890,
+  "locale": "en",
+  "enqueued_at": 1234567890,
+  "error_message": null,
+  "error_class": null,
+  "failed_at": null
+  "retry_count": 0,
+  "retried_at": null
+}
+```
+
 # Worker Options
 
 When a job is serialized, the options for the Worker are serialized as part of the job payload:
