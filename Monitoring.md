@@ -13,10 +13,12 @@ Add the following to your `config/routes.rb`:
 
 ```ruby
 require 'sidekiq/web'
-mount Sidekiq::Web => '/sidekiq'
-```
 
-**WARNING**: that simple `mount` has no security -- anyone can browse the Web UI.  Make sure you integrate Devise, Warden or another authentication library into your app to protect your queues and jobs.
+Myapp::Application.routes.draw do
+  mount Sidekiq::Web => "/sidekiq" # mount Sidekiq::Web in your Rails app
+  ...
+end
+```
 
 ### Forbidden
 
