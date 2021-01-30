@@ -20,6 +20,8 @@ Myapp::Application.routes.draw do
 end
 ```
 
+It must be mounted within the `draw` block so it can reuse the same Rails session.
+
 ### Forbidden
 
 If you receive a `Forbidden` error when trying to submit a form, you do not have a valid session configured.  A valid session is required to prevent CSRF attacks.  You must configure the webapp to share the same session with Rails.  Try putting this in your initializer:
