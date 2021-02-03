@@ -79,7 +79,7 @@ class ImportantWorker
 end
 ```
 
-I don't recommend having more than a handful of queues.  Lots of queues makes for a more complex system and [Sidekiq Pro cannot reliably](https://github.com/antirez/redis/issues/1785) handle multiple queues without polling.  M Sidekiq Pro processes polling N queues means O(M*N) operations per second slamming Redis.
+I don't recommend having more than a handful of queues **per Sidekiq process**. Having lots of queues means you should start grouping Sidekiq processes into roles (e.g. image_worker, email_worker, etc) or simplify your queue setup. Lots of queues makes for a more complex system and [Sidekiq Pro cannot reliably](https://github.com/antirez/redis/issues/1785) handle multiple queues without polling. M Sidekiq Pro processes polling N queues means O(M*N) operations per second slamming Redis.
 
 If you use the sidekiq web interface, newly added queues will first appear there when a job has been enqueued for this queue.
 
