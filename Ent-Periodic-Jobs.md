@@ -26,7 +26,25 @@ For example, with the schedule above Sidekiq will create a `SomeWorkerClass` job
 
 ## Time Zones
 
-The cron expressions above implicitly use the Ruby process's Time Zone, which defaults to the system time zone.  You can set the TZ manually with something like `TZ=America/Los_Angeles bundle exec ...`.  There's no way to manually set the TZ in your cron expression.  If you have a machine set to Pacific time and want to run a job at 4am Eastern, you can set the cron expression to run at 1am since 1am Pacific == 4am Eastern.
+The cron expressions above implicitly use the Ruby process's Time Zone, which defaults to the system time zone.  You can set the TZ manually with something like `TZ=America/Los_Angeles bundle exec ...`. As of Sidekiq Enterprise 2.2.1, you can configure a specific timezone:
+
+```ruby
+Sidekiq.configure_server do |config|
+  config.periodic do |mgr|
+    # default, local timezone
+    mgr.register("* 4 * * *", "LocalWorker") # 4AM system time
+
+    # per-job custom timezome
+    # NB: tz is an option but will not be included in the job's payload
+    mgr.register("* 4 * * *", "TokyoWorker", tz: ActiveSupport::TimeZone.new("Tokyo"))
+
+    # "global" custom timezome, will affect any further registered jobs
+    mgr.tz = ActiveSupport::TimeZone.new("Kathmandu")
+    mgr.register("* 4 * * *", "KathmanduWorker") # 4AM in Kathmandu
+    mgr.register("* 5 * * *", "KathmanduWorker") # 5AM in Kathmandu
+```
+
+With many timezones, jobs become very difficult to mentally track. Use sparingly.
 
 ## Dynamic Jobs
 
