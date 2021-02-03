@@ -115,6 +115,18 @@ You must be sure that your webserver send you the same value in SERVER_NAME and 
 Nginx, for example may be using the [catch-all](http://nginx.org/en/docs/http/server_names.html) config instead of setting SERVER_NAME to $http_host.
 Heroku is already sending the good header.
 
+## Sending email leads to lots of "stuck" jobs on the Busy tab
+
+[Rails 6.1 and earlier](https://github.com/rails/rails/pull/41248) did not put network timeouts on SMTP connections. A honeypot or malicious SMTP server can lead to lingering network connections and idle jobs. Add this to an initializer:
+
+```ruby
+# gem "mail", ">= 2.7.0"
+Mail::SMTP::DEFAULTS[:read_timeout] = 5
+Mail::SMTP::DEFAULTS[:open_timeout] = 5
+```
+
+Always [put timeouts](https://github.com/ankane/the-ultimate-guide-to-ruby-timeouts) on every network connection.
+
 ## The threads are not processing jobs
 
 If you enable autoloading in production, Sidekiq will lock up. Code reloading is for development only. In `config/environments/production.rb`:
