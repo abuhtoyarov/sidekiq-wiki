@@ -94,7 +94,7 @@ Sidekiq::Limiter.leaky("shopify-#{user_id}", 60, 60)
 Sidekiq::Limiter.leaky("shopify-#{user_id}", 60, :minute) # equivalent
 ```
 
-Here we've declared a limiter which allows 60 operations in a one minute bucket. The caller may call the limiter 60 times as fast as they want (the "burst") but after those 60 calls, they will be limited to one call every second (the "drip"). If they wait 5 seconds, they will be able to make 5 calls. After 60 seconds, the bucket will be empty and they can make the full burst of 60 calls again.
+Here we've declared a limiter which allows 60 operations in a bucket that drains in one minute. The caller may call the limiter 60 times as fast as they want (the "burst") but after those 60 calls the bucket is full and they will be limited to one call every second (the "drip"). If they wait 5 seconds, they will be able to make 5 calls. After 60 seconds, the bucket will be empty and they can make the full burst of 60 calls again.
 
 Note that you could declare the limiter like this:
 
@@ -104,6 +104,8 @@ Sidekiq::Limiter.leaky("shopify-#{user_id}", 1, :second) # equivalent
 ```
 
 which gets you the same drip rate as before **but the burst is only one**. This is very likely not what you want as it would be very caller-unfriendly. It's normal for callers to make occasional bursts of API calls so it's better to declare something like `60,60` rather than `1,1`.
+
+A more complex example from a customer: a bucket size of 40 with leak rate of 2/sec. The first parameter is the bucket size so that will be 40. The second parameter is the seconds required to empty a full bucket: 40 / 2. The leaky limiter for this example would be `leaky(name, 40, 20)`.
 
 Leaky limiters default to `wait_timeout: 5` and will sleep and call Redis for each drip within that timeout period. If you have a limiter of `60, 60`, each drip is one second and the limiter will `sleep 1` until there is space in the bucket or 5 seconds have passed. Set `wait_timeout: 0` if you don't want any sleep. The limiter will instead raise an `OverLimit` exception and, if in a Sidekiq job, schedule a retry later.
 
