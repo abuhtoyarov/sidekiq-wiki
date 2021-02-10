@@ -80,6 +80,12 @@ sidekiq -e production -q critical,3 -q default,2 -q bulk,1
 
 When using weighted ordering, sidekiq will randomly choose a queue to check, without blocking, using weighted random choice. For example, in the command given above, sidekiq will `sample` from the array `["critical", "critical", "critical", "default", "default", "bulk"]` so critical will be checked first 50% of the time.
 
+### Limitations
+
+Because of [Redis limits](https://github.com/redis/redis/issues/1785), super_fetch has to poll the queues in Redis for jobs, rather than blocking. If you have M queues being processed by N processes, you will get M * N `rpoplpush` Redis calls per second which can lead to a lot of Redis traffic and CPU burn.
+
+The solution is to reduce the number of queues or specialize your Sidekiq processes: have each process only handle 3-4 queues.
+
 ## Scheduler
 
 Sidekiq's default scheduler is not atomic, it pops jobs off the scheduled queue and enqueues them with two network round trips.  Sidekiq Pro offers a reliable scheduler which uses Lua to perform the same task atomically:
