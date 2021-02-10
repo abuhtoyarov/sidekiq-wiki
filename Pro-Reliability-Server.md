@@ -4,10 +4,7 @@ To handle those edge cases, the job must remain in Redis while Sidekiq executes 
 
 ```ruby
 Sidekiq.configure_server do |config|
-  # uncomment one!
-  # config.super_fetch!
-  # config.reliable_fetch!
-  # config.timed_fetch!
+  config.super_fetch!
 end
 ```
 
@@ -30,7 +27,7 @@ Cons
 
 ## Older algorithms
 
-These algorithms will be removed in Sidekiq Pro 4.0.
+These algorithms were removed in Sidekiq Pro 4.0.
 
 ### reliable_fetch
 
