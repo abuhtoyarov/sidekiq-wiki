@@ -219,6 +219,13 @@ end
 In some rare cases, you no longer need a batch in Redis. To remove batch data from Redis, use `delete`:
 
 ```ruby
+bs = Sidekiq::BatchSet.new
+bs.each do |batch|
+  batch.delete
+end
+```
+
+```ruby
 batch = Sidekiq::Batch::Status.new(bid) # bid is the batch ID
 batch.delete
 ```
