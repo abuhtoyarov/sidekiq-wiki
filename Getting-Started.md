@@ -36,6 +36,12 @@ Your `perform` method arguments must be simple, basic types like String, integer
   HardWorker.perform_at(5.minutes.from_now, 'bob', 5)
   ```
 
+**Note:** _The `5.minutes.from_now` syntax is Rails specific. If you are not using Rails, use unix epoch thus:_
+
+```
+HardWorker.perform_at(Time.now+5*60, 'bob', 5)
+```
+
 4. Start sidekiq from the root of your Rails application so the jobs will be processed:
 
   ```
