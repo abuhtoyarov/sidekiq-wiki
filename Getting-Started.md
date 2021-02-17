@@ -38,7 +38,7 @@ Your `perform` method arguments must be simple, basic types like String, integer
 
 **Note:** _The `5.minutes.from_now` syntax is Rails specific. If you are not using Rails, use unix epoch thus:_
 
-```
+```ruby
 HardWorker.perform_at(Time.now+5*60, 'bob', 5)
 ```
 
