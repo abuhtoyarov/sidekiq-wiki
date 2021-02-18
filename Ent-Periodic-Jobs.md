@@ -75,7 +75,7 @@ class DynamicJobWorker
       Sidekiq::Client.push('class' => job.klass.constantize, 'args' => [],
                            'account_id' => job.account_id, 'user_id' => job.user_id)
       x = Sidekiq::CronParser.new(job.cron_expression)
-      job.update_attribute!(:next_run_at, x.next.to_time)
+      job.update_attribute(:next_run_at, x.next.to_time)
     end
   end
 end
