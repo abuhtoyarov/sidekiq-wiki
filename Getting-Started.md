@@ -40,7 +40,7 @@ rails generate sidekiq:worker lazy/hard
 
 This will generate the following:
 
-```
+```ruby
 class Lazy::HardWorker
   include Sidekiq::Worker
 
