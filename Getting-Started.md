@@ -16,7 +16,8 @@ Run this command in your shell:
 rails generate sidekiq:worker hard
 ```
 
-It generates the worker file as well as the test or spec, depending on the test framework you have configured.
+[It generates the worker file as well as the test or spec, depending on the test framework you have configured.](https://github.com/mperham/sidekiq/blob/master/lib/generators/sidekiq/worker_generator.rb)
+
 
   ```ruby
   class HardWorker
