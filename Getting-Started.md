@@ -10,6 +10,11 @@ Sidekiq makes every effort to make usage with modern Rails applications as simpl
 
 2. Add a worker in `app/workers` to process jobs asynchronously:
 
+```
+worker_name='my-worker-name'
+rails generate sidekiq:worker $worker_name
+```
+
   ```ruby
   class HardWorker
     include Sidekiq::Worker
