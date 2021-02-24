@@ -11,8 +11,7 @@ Sidekiq makes every effort to make usage with modern Rails applications as simpl
 2. Add a worker in `app/workers` to process jobs asynchronously:
 
 ```
-name='hard'
-rails generate sidekiq:worker $name
+rails generate sidekiq:worker hard
 ```
 
   ```ruby
