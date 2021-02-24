@@ -14,6 +14,8 @@ Sidekiq makes every effort to make usage with modern Rails applications as simpl
 rails generate sidekiq:worker hard
 ```
 
+This generates the worker file as well as the test or spec, depending on the test framework you have configured.
+
   ```ruby
   class HardWorker
     include Sidekiq::Worker
