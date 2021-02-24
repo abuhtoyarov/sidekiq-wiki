@@ -47,7 +47,7 @@ If writing server middleware and have integrated Sidekiq with ActiveJob the form
   "enqueued_at": 1234567890,
   "error_message": null,
   "error_class": null,
-  "failed_at": null
+  "failed_at": null,
   "retry_count": 0,
   "retried_at": null
 }
