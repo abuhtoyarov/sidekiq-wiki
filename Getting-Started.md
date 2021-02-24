@@ -10,11 +10,13 @@ Sidekiq makes every effort to make usage with modern Rails applications as simpl
 
 2. Add a worker in `app/workers` to process jobs asynchronously:
 
+Run this command in your shell:
+
 ```
 rails generate sidekiq:worker hard
 ```
 
-This generates the worker file as well as the test or spec, depending on the test framework you have configured.
+It generates the worker file as well as the test or spec, depending on the test framework you have configured.
 
   ```ruby
   class HardWorker
