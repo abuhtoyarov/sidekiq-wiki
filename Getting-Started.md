@@ -32,16 +32,16 @@ rails generate sidekiq:worker hard
 Your `perform` method arguments must be simple, basic types like String, integer, boolean that are supported by JSON.  Complex Ruby objects will not work.
 
 
-To namespace your `hard` worker in a `lazy` namespace:
+To namespace your `hard` worker in a `rock` namespace:
 
 ```
-rails generate sidekiq:worker lazy/hard
+rails generate sidekiq:worker rock/hard
 ```
 
 This will generate the following:
 
 ```ruby
-class Lazy::HardWorker
+class Rock::HardWorker
   include Sidekiq::Worker
 
   def perform(*args)
