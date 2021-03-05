@@ -58,6 +58,7 @@ Several other metrics are sent for various Pro and Enterprise features:
 jobs.expired - when a job is expired
 jobs.recovered.push - when a job is recovered by reliable_push after network outage
 jobs.recovered.fetch - when a job is recovered by super_fetch after process crash
+jobs.poison - when a poison pill job is detected and killed by super_fetch
 batch.created - when a batch is created
 batch.complete - when a batch is completed
 batch.success - when a batch is successful
