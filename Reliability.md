@@ -56,6 +56,10 @@ The orphan check requires a complete SCAN of the Redis database; it can take a s
 
 In summary, super_fetch might recover jobs in 5 minutes or 3 hours, there's no guarantee.  Restarting a process is the best way to signal Sidekiq Pro to look for orphans.
 
+### Poison Pills
+
+A job which triggers a process crash is known as a "poison pill". When super_fetch recovers an orphaned job, it notes this recovery. If the same job is recovered three times in 72 hours, it will be classified as a poison pill and automatically killed (i.e. placed in the Dead set). You will need to fix the crash and manually rerun the job.
+
 ### Fetch algorithms
 
 super_fetch supports the same two queue prioritization mechanisms as Sidekiq's basic fetch: strict priority and weighted random.
@@ -85,6 +89,12 @@ When using weighted ordering, sidekiq will randomly choose a queue to check, wit
 Because of [Redis limits](https://github.com/redis/redis/issues/1785), super_fetch has to poll the queues in Redis for jobs, rather than blocking. If you have M queues being processed by N processes, you will get M * N `rpoplpush` Redis calls per second which can lead to a lot of Redis traffic and CPU burn.
 
 The solution is to reduce the number of queues or specialize your Sidekiq processes: have each process only handle 3-4 queues.
+
+## Metrics
+
+super_fetch increments the `jobs.poison` and `jobs.recovered.fetch` [Statsd metrics](https://github.com/mperham/sidekiq/wiki/Pro-Metrics#commercial-metrics) when it kills a poison pill job and recovers an orphaned job. When killing a poison pill, super_fetch logs this:
+
+    warn("Killed poison pill #{klass} #{jid}")
 
 ## Scheduler
 
