@@ -17,7 +17,7 @@ Most popular Rubygems are thread-safe in my experience.  A few exceptions to thi
 
 ### Thread-unsafe gems, do not use:
 
-* therubyracer [#270](https://github.com/cowboyd/therubyracer/issues/270)
+* therubyracer [#270](https://github.com/cowboyd/therubyracer/issues/270), try mini_racer instead
 
 Some gems can be troublesome:
 
