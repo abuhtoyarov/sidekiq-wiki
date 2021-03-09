@@ -29,6 +29,7 @@ Some gems can be troublesome:
 * sidekiq-statistic - has a [major memory leak](https://github.com/davydovanton/sidekiq-statistic/issues/73)
 * mail (use `Mail.eager_autoload!` per https://github.com/mikel/mail/issues/912)
 * `oj` and `yajl-ruby` both have compatibility issues with `json` that can [break Sidekiq](/mperham/sidekiq/issues/4751).
+* In Rails 6.0, [ActionText can lock up Sidekiq](https://github.com/rails/rails/issues/36810). It is fixed in Rails 6.1 but has not been backported as of Rails 6.0.3.5.
 
 ## Writing thread-safe code
 
