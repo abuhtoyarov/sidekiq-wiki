@@ -17,16 +17,11 @@ Most popular Rubygems are thread-safe in my experience.  A few exceptions to thi
 
 ### Thread-unsafe gems, do not use:
 
-* right_aws
-* aws-s3
-* basecamp
 * therubyracer [#270](https://github.com/cowboyd/therubyracer/issues/270)
 
 Some gems can be troublesome:
 
-* typhoeus has a history of crashing a lot
 * RMagick (see [#338](../issues/338), try mini_magick instead)
-* sidekiq-statistic - has a [major memory leak](https://github.com/davydovanton/sidekiq-statistic/issues/73)
 * mail (use `Mail.eager_autoload!` per https://github.com/mikel/mail/issues/912)
 * `oj` and `yajl-ruby` both have compatibility issues with `json` that can [break Sidekiq](/mperham/sidekiq/issues/4751).
 * In Rails 6.0, [ActionText can lock up Sidekiq](https://github.com/rails/rails/issues/36810). It is fixed in Rails 6.1 but has not been backported as of Rails 6.0.3.5.
