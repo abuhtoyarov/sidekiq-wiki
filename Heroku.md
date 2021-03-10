@@ -9,6 +9,28 @@ See [this page](http://devcenter.heroku.com/articles/procfile) for more details 
 
 To connect to your Redis addon, you'll need to tell Sidekiq which environment variable name to use by setting REDIS_PROVIDER to the name of that variable, e.g. `heroku config:set REDIS_PROVIDER=REDISTOGO_URL`. Make sure you're using [discrete Redis instances](https://github.com/mperham/sidekiq/wiki/Using-Redis#multiple-redis-instances) for any other purposes such as a [Rails cache store](http://guides.rubyonrails.org/caching_with_rails.html#activesupport-cache-rediscachestore).
 
+Heroku Redis 6.0 and later on production tiers requires TLS encryption but uses self-signed certificates. With the default SSL configuration, connections will fail with a self-signed-certificate error. This behavior can be configured for Sidekiq in an initializer file: see [Using Redis: Using an Initializer](https://github.com/mperham/sidekiq/wiki/Using-Redis#using-an-initializer).
+
+An example:
+```
+SIDEKIQ_REDIS_CONFIGURATION = {
+  url: ENV[ENV["REDIS_PROVIDER"]], # if one assumes that REDIS_PROVIDER indirection is reliably present
+  ssl_params: { verify_mode: OpenSSL::SSL::VERIFY_NONE }, # we must trust Heroku and AWS here
+}
+
+Sidekiq.configure_server do |config|
+  config.redis = SIDEKIQ_REDIS_CONFIGURATION
+end
+
+Sidekiq.configure_client do |config|
+  config.redis = SIDEKIQ_REDIS_CONFIGURATION
+end
+```
+
+Earlier versions of Heroku Redis use stunnel to secure their connection, in conjunction with the `heroku/redis` buildpack; this requires no custom configuration in Sidekiq, but the buildpack will attempt to stunnel all Heroku Redis connections, including any Redis 6 instances. It is much simpler to keep all Redis instances on the later generation.
+
+The `redis` gem has supported the `verify_mode` key since version 4.0.2. The `hiredis` gem does not work in this environment, so do not include it in your Gemfile if you are using `redis` with `rediss://` and `OpenSSL::SSL::VERIFY_NONE`.
+
 ## Configuration
 
 ### Memory
