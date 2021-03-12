@@ -132,7 +132,7 @@ Sidekiq Pro is sold as is, no change to terms.  Sidekiq Enterprise customers pur
 
 Sidekiq Pro is credit card only, no exceptions.
 
-See the [purchase page](https://billing.contribsys.com/sent/new.cgi) for Sidekiq Enterprise billing options.
+See the [purchase page](https://billing.contribsys.com/sent/new.cgi) for Sidekiq Enterprise billing options. Invoicing is only available for $5000+/yr.
 
 ## Privacy and Information Usage
 
