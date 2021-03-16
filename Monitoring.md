@@ -13,6 +13,8 @@ Add the following to your `config/routes.rb`:
 
 ```ruby
 require 'sidekiq/web'
+# or require 'sidekiq/pro/web'
+# or require 'sidekiq-ent/web'
 
 Myapp::Application.routes.draw do
   mount Sidekiq::Web => "/sidekiq" # mount Sidekiq::Web in your Rails app
@@ -21,23 +23,6 @@ end
 ```
 
 It must be mounted within the `draw` block so it can reuse the same Rails session.
-
-### Forbidden
-
-If you receive a `Forbidden` error when trying to submit a form, you do not have a valid session configured.  A valid session is required to prevent CSRF attacks.  You must configure the webapp to share the same session with Rails.  Try putting this in your initializer:
-
-```ruby
-require 'sidekiq/web' # Require at the top of the initializer
-
-# Rails < 4:
-Sidekiq::Web.set :session_secret, Rails.configuration.secret_token
-# 5.2 > Rails >= 4:
-Sidekiq::Web.set :session_secret, Rails.application.secrets[:secret_key_base]
-# Rails ~> 5.2:
-Sidekiq::Web.set :session_secret, Rails.application.credentials[:secret_key_base]
-# Rails >= 6.0:
-Sidekiq::Web.set :session_secret, Rails.application.secret_key_base
-```
 
 ## Proxying the Web UI
 
@@ -362,5 +347,25 @@ Sidekiq 6.0 ships with a new `sidekiqmon` binary which will print out basic stat
 > REDIS_URL=redis://redis.example.com:6380/5 sidekiqmon
 ...
 ```
+
+### Forbidden
+
+**This is only relevant for Sidekiq >=4.2.0, <6.2**
+
+If you receive a `Forbidden` error when trying to submit a form, you do not have a valid session configured.  A valid session is required to prevent CSRF attacks.  You must configure the webapp to share the same session with Rails.  Try putting this in your initializer:
+
+```ruby
+require 'sidekiq/web' # Require at the top of the initializer
+
+# Rails < 4:
+Sidekiq::Web.set :session_secret, Rails.configuration.secret_token
+# 5.2 > Rails >= 4:
+Sidekiq::Web.set :session_secret, Rails.application.secrets[:secret_key_base]
+# Rails ~> 5.2:
+Sidekiq::Web.set :session_secret, Rails.application.credentials[:secret_key_base]
+# Rails >= 6.0:
+Sidekiq::Web.set :session_secret, Rails.application.secret_key_base
+```
+
 
 Previous: [[Deployment]] Next: [[API]]
