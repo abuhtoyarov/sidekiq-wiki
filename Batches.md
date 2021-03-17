@@ -157,7 +157,7 @@ class Loader
     # query for our set of 1000 records
     results = SomeModel.limit(SIZE).offset(idx*SIZE).select(:id)
     # reopen our own batch to add more jobs to it
-    b.jobs do
+    batch.jobs do
       # push 1000 jobs in one network call to Redis, saves 999 round trips
       Sidekiq::Client.push_bulk('class' => SomeJob, 'args' => results.map{|x| [x.id]})
     end
