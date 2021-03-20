@@ -229,6 +229,29 @@ Note that Sidekiq::Web requires a valid Rack session to work.  If you see a `For
 
 If you have wildcard domains with your Rails app and want to access the Web UI from all of them, see [issue #2730](/mperham/sidekiq/issues/2730).
 
+#### Rails API Application Session Configuration
+
+To access the Web UI from a Rails API application, you may need to configure sessions for Sidekiq specifically.
+
+Update `config/application.rb` to configure the cookie session store:
+```ruby
+config.session_store :cookie_store, key: '_interslice_session'
+```
+
+Update `config/routes.rb` to set up session middleware for `Sidekiq::Web` prior to calling `mount Sidekiq::Web`:
+```ruby
+require 'sidekiq/web'
+
+# Configure Sidekiq-specific session middleware
+Sidekiq::Web.use ActionDispatch::Cookies
+Sidekiq::Web.use Rails.application.config.session_store, Rails.application.config.session_options
+
+Myapp::Application.routes.draw do
+  mount Sidekiq::Web => "/sidekiq"
+  # ...
+end
+```
+
 ***
 
 If you do everything right, you should see this in your browser:
