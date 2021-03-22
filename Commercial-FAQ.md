@@ -16,11 +16,11 @@ See [COMM-LICENSE](https://raw.githubusercontent.com/mperham/sidekiq/master/COMM
 
 ### How does Pro licensing work?
 
-Every organization running Sidekiq Pro on its own servers must have a license.  There's no limit to the number of servers or environments used by that organization.
+Every organization running Sidekiq Pro on its own servers must purchase a subscription.  There's no limit to the number of servers or environments used by that organization. Your subscription will automatically renew every year.
 
 ### How does Enterprise licensing work?
 
-Every organization running Sidekiq Enterprise on its own servers must have a license.  The price is based on the number of worker threads running in production environment in processes using the Sidekiq Pro or Sidekiq Enterprise gems.  You can use Sidekiq Enterprise with any number of apps and processes and machines as long as their total worker thread count **in production** is <= the licensed amount.  Development and staging environments are free and unlimited.
+Every organization running Sidekiq Enterprise on its own servers must purchase a subscription.  The price is based on the number of worker threads running in production environment in processes using the Sidekiq Pro or Sidekiq Enterprise gems.  You can use Sidekiq Enterprise with any number of apps and processes and machines as long as their total worker thread count **in production** is <= the licensed amount.  Development and staging environments are free and unlimited. Your subscription will automatically renew every term (annual, quarterly, monthly).
 
 Any Sidekiq Enterprise process with `RAILS_ENV=production` or `sidekiq -e production` will count on your license.
 
@@ -47,11 +47,11 @@ That's a total of 135 threads for two apps.
 
 ### What happens if my subscription lapses?
 
-You must have an active subscription to run Sidekiq Pro or Enterprise.  After a one week grace period, you'll lose access to the gem server and priority support.  You won't get any more updates or bug fixes and 'bundle install' won't work anymore.
+If we cannot charge your card, we will email you and try three more times over a week. If it still fails, your subscription will be cancelled. You'll lose access to the gem server and priority support, you won't get any more updates or bug fixes and `bundle install` won't work anymore.
 
 Sidekiq Enterprise customers paying via invoice have 14 days to pay their bill.
 
-**Please note that pricing can change.**  Once you purchase a subscription, you get that price forever **as long as you continue to pay on time**.  If your subscription expires for non-payment, you will lose that pricing and need to repurchase at current pricing.
+**Please note that pricing can change.**  Once you purchase a subscription, you get that price forever **as long as you continue to pay on time**. If your subscription expires for non-payment, you will lose that pricing and need to repurchase at current pricing.
 
 ### How do I buy Sidekiq Enterprise?
 
