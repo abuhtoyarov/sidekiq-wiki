@@ -239,6 +239,6 @@ concurrency  = (max_connections - web_connections - (redis_reserved * worker_dyn
 server_connections  = concurrency + redis_reserved
 ```
 
-[Source](https://github.com/mperham/sidekiq/issues/117), [tool](http://manuelvanrijn.nl/sidekiq-heroku-redis-calc/), [additionnal resource](https://medium.com/appaloosa-store-engineering/you-should-revise-your-redis-max-connections-setting-8136f063c916)
+[Source](https://github.com/mperham/sidekiq/issues/117), [tool](http://manuelvanrijn.nl/sidekiq-heroku-redis-calc/), [additional resource](https://medium.com/appaloosa-store-engineering/you-should-revise-your-redis-max-connections-setting-8136f063c916)
 
 Previous: [[Signals]] Next: [[Testing]]
