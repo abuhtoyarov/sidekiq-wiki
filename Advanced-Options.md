@@ -79,6 +79,8 @@ class ImportantWorker
 end
 ```
 
+Note: Sidekiq does not support mixing ordered and weighted queue modes. If, for example, you need a critical queue that is processed first, and would like other queues to be weighted, you would dedicate a Sidekiq process exclusively to the critical queue, and other Sidekiq processes to service the rest of the queues.
+
 I don't recommend having more than a handful of queues **per Sidekiq process**. Having lots of queues means you should start grouping Sidekiq processes into roles (e.g. image_worker, email_worker, etc) or simplify your queue setup. Lots of queues makes for a more complex system and [Sidekiq Pro cannot reliably](https://github.com/antirez/redis/issues/1785) handle multiple queues without polling. M Sidekiq Pro processes polling N queues means O(M*N) operations per second slamming Redis.
 
 If you use the sidekiq web interface, newly added queues will first appear there when a job has been enqueued for this queue.
