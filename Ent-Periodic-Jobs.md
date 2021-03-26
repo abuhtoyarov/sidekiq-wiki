@@ -1,4 +1,4 @@
-Sidekiq Enterprise supports periodic jobs, aka cron or recurring jobs.  You register your periodic jobs with a schedule upon startup and Sidekiq will fire off corresponding jobs on that schedule.  Sidekiq will ensure that only a single process creates jobs so if you are running 1 or 100 processes, you don't need to worry about duplicate job creation.
+Sidekiq Enterprise supports periodic jobs, aka cron or recurring jobs.  You register your periodic jobs with a schedule upon startup and Sidekiq will fire off corresponding jobs on that schedule.  Sidekiq will ensure that only a single process creates jobs so if you are running 1 or 100 processes, you don't need to worry about duplicate job creation. Note: periodic jobs are global to the entire Sidekiq cluster, you cannot have different cron config per machine
 
 See periodic jobs in action here:
 
