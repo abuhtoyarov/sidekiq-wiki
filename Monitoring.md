@@ -22,7 +22,7 @@ Myapp::Application.routes.draw do
 end
 ```
 
-It must be mounted within the `draw` block so it can reuse the same Rails session.
+It must be mounted within the `draw` block so it can reuse the same Rails session. If you still get a session error, it's possible your Rails app is API-only. You must [enable sessions in an API-only Rails app](https://guides.rubyonrails.org/api_app.html#using-session-middlewares).
 
 ## Proxying the Web UI
 
