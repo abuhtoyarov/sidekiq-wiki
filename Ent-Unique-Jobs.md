@@ -40,6 +40,8 @@ The uniqueness period for a scheduled job includes the delay time.  If you use `
 
 A job that is pending retry will still hold the unique lock and prevent further jobs from being enqueued until the retry succeeds or the timeout passes.  Manually removing the job from the retry queue will not remove the lock.
 
+Any unique job which dies will have its lock removed upon death.
+
 ## Unlock Policy
 
 The `unique_until` option allows you to control when the unique lock is removed.  The default value is `success`: the job will not unlock until it executes successfully, it will remain locked even if it raises an error and goes into the retry queue.
