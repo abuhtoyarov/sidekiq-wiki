@@ -4,7 +4,6 @@ See periodic jobs in action here:
 
 [![Periodic Jobs](http://img.youtube.com/vi/MHaesZ322Js/0.jpg)](https://www.youtube.com/watch?v=MHaesZ322Js&list=PLjeHh2LSCFrWGT5uVjUuFKAcrcj5kSai1)
 
-
 ## Definition
 
 Periodic Jobs should be defined in your Sidekiq initializer, like so:
@@ -23,8 +22,6 @@ end
 ```
 
 For example, with the schedule above Sidekiq will create a `SomeWorkerClass` job every minute in the `foo` queue to be processed like any normal job.  If the job raises an error, Sidekiq will retry it like any normal job.  Periodic job options will override any options set with `sidekiq_options` within the Worker class. 
-
-  ### *** Please note that using String class name in configuration resets the queue and other options to defaults (`sidekiq_options` in manager definition is ignored). ***
 
 ## Time Zones
 
