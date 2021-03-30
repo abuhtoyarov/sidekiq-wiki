@@ -26,6 +26,10 @@ You can use a concurrent limiter of size 1 to make a distributed mutex, ensuring
 
 Concurrent limiters will pause up to `wait_timeout` seconds for a lock to become available.  **This API is blocking and as efficient as possible: it does not poll unlike most other locking or mutex libraries for Redis.**  Blocking ensures the lock will be made available to a waiter within milliseconds of it being released.
 
+The `policy` option can be set to:
+  * `:raise` (the default) – raise `OverLimit` if a token cannot be obtained within `wait_timeout`
+  * `:ignore` – if the block should be skipped if the rate limit can't be fulfilled
+
 #### Concurrent Metrics
 
 The concurrent rate limiter tracks the following metrics:
