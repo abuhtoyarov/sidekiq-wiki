@@ -40,7 +40,7 @@ worker: SIDEKIQ_MAXMEM_MB=1700 bundle exec sidekiqswarm
 
 Add a `SIDEKIQ_MAXMEM_MB` variable like above if you want to gracefully restart bloated Sidekiq processes. If you are using `-c`, do not set it higher than 10.
 
-Note the swarm feature is not useful on 1x and 2x dynos which only have one CPU. It has a HUGE positive impact on Performance-L dynos because P-L dynos have eight CPUs: a Sidekiq process will only utilize 12.5% of a P-L dyno whereas swarm will utilize 100%. Since P-L dynos have 8 cores and 14GB of memory, note the MAXMMEM_MB: `8 * 1700MB ~= 14GB`
+Note the swarm feature is not useful on 1x and 2x dynos which only have one CPU. It has a HUGE positive impact on Performance-L dynos because P-L dynos have eight CPUs: a Sidekiq process will only utilize 12.5% of a P-L dyno whereas swarm will utilize 100%. Since P-L dynos have 8 cores and 14GB of memory, note SIDEKIQ_MAXMEM_MB: `8 * 1700MB ~= 14GB`
 
 ## Running via init
 
