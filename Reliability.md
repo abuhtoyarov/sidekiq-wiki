@@ -56,9 +56,27 @@ The orphan check requires a complete SCAN of the Redis database; it can take a s
 
 In summary, super_fetch might recover jobs in 5 minutes or 3 hours, there's no guarantee.  Restarting a process is the best way to signal Sidekiq Pro to look for orphans.
 
+### Notification
+
+As of v5.2, Sidekiq Pro will fire a callback when super_fetch rescues an orphaned job.
+
+```ruby
+config.super_fetch! do |jobstr, pill|
+  # jobstr is a raw String of JSON. Sidekiq does not parse the JSON string
+  # as this could have been the cause of the crash!
+  puts "Uh oh, Sidekiq Pro just recovered this job! #{jobstr}"
+end
+```
+
 ### Poison Pills
 
-A job which triggers a process crash is known as a "poison pill". When super_fetch recovers an orphaned job, it notes this recovery. If the same job is recovered three times in 72 hours, it will be classified as a poison pill and automatically killed (i.e. placed in the Dead set). You will need to fix the crash and manually rerun the job.
+A job which triggers a process crash is known as a "poison pill". When super_fetch recovers an orphaned job, it notes this recovery. If the same job is recovered three times in 72 hours, it will be classified as a poison pill and automatically killed (i.e. placed in the Dead set). You will need to fix the crash and manually rerun the job. Sidekiq Pro will provide information about the pill in the callback. If the job has not yet been classified as a poison pill, `pill` will be nil.
+
+```ruby
+config.super_fetch! do |jobstr, pill|
+  puts "Killed poison pill: #{pill.jid} #{pill.klass}"
+end
+```
 
 ### Fetch algorithms
 
