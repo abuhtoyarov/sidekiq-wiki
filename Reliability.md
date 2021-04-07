@@ -74,7 +74,7 @@ A job which triggers a process crash is known as a "poison pill". When super_fet
 
 ```ruby
 config.super_fetch! do |jobstr, pill|
-  puts "Killed poison pill: #{pill.jid} #{pill.klass}"
+  puts "Killed poison pill: #{pill.jid} #{pill.klass}" if pill
 end
 ```
 
