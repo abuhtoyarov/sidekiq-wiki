@@ -7,7 +7,7 @@ See [this page](http://devcenter.heroku.com/articles/procfile) for more details 
 
 ## Redis
 
-To connect to your Redis addon, you'll need to tell Sidekiq which environment variable name to use by setting REDIS_PROVIDER to the name of that variable, e.g. `heroku config:set REDIS_PROVIDER=REDISTOGO_URL`. Make sure you're using [discrete Redis instances](https://github.com/mperham/sidekiq/wiki/Using-Redis#multiple-redis-instances) for any other purposes such as a [Rails cache store](http://guides.rubyonrails.org/caching_with_rails.html#activesupport-cache-rediscachestore).
+To connect to your Redis addon, you'll need to tell Sidekiq which environment variable name to use by setting REDIS_PROVIDER to the name of that variable, e.g. `heroku config:set REDIS_PROVIDER=REDISTOGO_URL`. Make sure you're using [discrete Redis instances](https://github.com/mperham/sidekiq/wiki/Using-Redis#multiple-redis-instances) for any other purposes such as a [Rails cache store](http://guides.rubyonrails.org/caching_with_rails.html#activesupport-cache-rediscachestore). Lacking the REDIS_PROVIDER variable Sidekiq can also use the REDIS_URL environment variable.
 
 Heroku Redis 6.0 and later on production tiers requires TLS encryption but uses self-signed certificates. With the default SSL configuration, connections will fail with a self-signed-certificate error. This behavior can be configured for Sidekiq in an initializer file: see [Using Redis: Using an Initializer](https://github.com/mperham/sidekiq/wiki/Using-Redis#using-an-initializer).
 
