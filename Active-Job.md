@@ -37,7 +37,9 @@ Jobs can be added to the job queue from anywhere. We can add a job to the queue 
 ExampleJob.perform_later args
 ```
 
-At this point, Sidekiq will run the job for us. If the job for some reason fails, Sidekiq will retry as normal.
+At this point, Sidekiq will run the job for us. If the job for some reason fails, Sidekiq will retry as normal. 
+
+Note: This can be confusing when comparing Sidekiq and ActiveJob documentation, as ActiveJob does not provide a retry mechanism on its own, but rest assured: failed ActiveJob jobs will retry.
 
 ## Queues
 
@@ -92,6 +94,8 @@ class ExampleJob < ActiveJob::Base
   end
 end
 ```
+
+Sidekiq will not run sidekiq_retries_exhausted blocks on an ActiveJob job, but you can add this functionality to ActiveJob with some server shimming if you like, as described [here](https://github.com/mperham/sidekiq/issues/4496#issuecomment-677838552). 
 
 ## Action Mailer
 
