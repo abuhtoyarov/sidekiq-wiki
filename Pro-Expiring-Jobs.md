@@ -6,7 +6,7 @@ Jobs that are set to expire can run as long as they want, but an expiring job mu
 
 ## Use Cases
 
-1. Perhaps you want to expire a cache which has a TTL of 30 minutes with a Sidekiq job.  If the job doesn't process successfully within 30 minutes, there's no point in continuing to execute the job.
+1. Perhaps you want to expire a cache which has a TTL of 30 minutes with a Sidekiq job.  If the job doesn't process successfully within 30 minutes, there's no point in executing the job.
 2. You use a Sidekiq job to send a daily digest email.  If the job doesn't execute within 24 hours, perhaps you want to skip that day as the user might only care about the latest digest.
 
 ## Usage
