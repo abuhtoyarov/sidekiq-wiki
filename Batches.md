@@ -128,12 +128,13 @@ You can poll for the status of a batch (perhaps to show a progress bar as the ba
 require 'sidekiq/pro/batch_status'
 use Sidekiq::Pro::BatchStatus
 run Myapp::Application
+```
 
 Then you can query the server to get a JSON blob of data about a batch by passing the BID.  For example:
 
    http://localhost:3000/batch_status/bc7f822afbb40747.json
 
-```
+```json
 {"complete":true,"bid":"bc7f822afbb40747","total":10,"pending":0,"description":null,"failures":0,"created_at":1367700200.1111438,"fail_info":[]}
 ```
 
