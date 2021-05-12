@@ -64,7 +64,6 @@ Sidekiq can notify you when a Batch is complete or successful with `batch.on(eve
 1. success - when all jobs in the batch have completed **successfully**.
 1. death - the first time a batch job dies
 
-_Callbacks methods should contain at least two parameters._
 ```ruby
 class SomeClass
   def on_complete(status, options)
@@ -75,10 +74,13 @@ class SomeClass
   end
 end
 batch = Sidekiq::Batch.new
+# this will call "SomeClass.new.on_success"
 batch.on(:success, SomeClass, 'uid' => current_user.id)
-# You can also use Class#method notation
+# You can also use Class#method notation which is like calling "AnotherClass.new.method"
 batch.on(:complete, 'AnotherClass#method', 'uid' => current_user.id)
 ```
+
+Callback methods receive two parameters: a Status object for the Batch and the set of options which you provided when declaring the callback. Note that options are marshalled through JSON so use only basic types.
 
 Regarding success, if a job fails continually **it's possible the success event will never fire**. If a job fails all retries and dies, it will fire any :death callbacks. The :death callback is not fired for every job in the batch that dies, only the first job that dies. If you configure your jobs to disable retries or the death process, it will also skip the :death callback.
 
