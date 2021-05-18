@@ -161,6 +161,7 @@ The Web UI exposes a "Cron" tab with any registered jobs.  You can see an overvi
 
 ## Notes
 
+* Cron jobs must be Sidekiq::Workers, not ActiveJobs.
 * The `perform` method for periodic workers should take **NO** parameters, have default values for all parameters, or you can register a static set of arguments like this:
 
 ```ruby
