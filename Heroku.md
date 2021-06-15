@@ -66,7 +66,7 @@ With SIDEKIQ_MAXMEM_MB, the swarm parent process will restart any Sidekiq child 
 
 ### Connection Pool Sizing
 
-Don't. All modern connection pools in Ruby are lazy, they will use as many connections as they need but no more. Lower Sidekiq's concurrency if you need to use fewer connections.
+Don't tune the pool manually. All modern connection pools in Ruby are lazy, they will use as many connections as they need but no more. Lower Sidekiq's concurrency if you need to use fewer connections.
 
 ### Shutdown Timeout
 
