@@ -259,6 +259,26 @@ Since Rails 6.0.2.1, the query cache is skipped for `find_each`, `find_in_batche
 
 On Linux, Ruby uses the default glibc implementation for allocating all memory.  This implementation is very prone to memory fragmentation and can lead to huge bloat.  **The simplest thing to do is to add `MALLOC_ARENA_MAX=2` to the environment for your Ruby processes.**  A more complete solution requires you to switch to jemalloc.  See [my blog post](https://www.mikeperham.com/2018/04/25/taming-rails-memory-bloat/) and [Nate Berkopec's blog post](https://www.speedshop.co/2017/12/04/malloc-doubles-ruby-memory.html) on the subject.
 
+### Debugging Memory Bloat
+
+If none of the above seem to be your issue you can try to investigate further by using the below worker or integrating part of it into one of your own workers. 
+```ruby
+require 'objspace'
+
+class HeapDumpWorker
+  include Sidekiq::Worker
+
+  def perform(filename)
+    File.open(filename, 'w') do |f|
+      ObjectSpace.dump_all(output: f, full: true)
+    end
+    puts "done!"
+  end
+end
+```
+
+Once your output has been written to a file you can then use [reap](https://github.com/djudd/reap), a tool for parsing Ruby heap dumps, to parse the heap. 
+
 ## Frozen Processes
 
 If your Sidekiq process is not performing any work, send it the TTIN signal to dump backtraces to the log.  That will show you where the threads are stuck.  Most commonly a remote network call is hanging:
