@@ -82,7 +82,7 @@ batch.on(:complete, 'AnotherClass#method', 'uid' => current_user.id)
 
 Callback methods receive two parameters: a Status object for the Batch and the set of options which you provided when declaring the callback. Note that options are marshalled through JSON so use only basic types.
 
-Regarding success, if a job fails continually **it's possible the success event will never fire**. If a job fails all retries and dies, it will fire any :death callbacks. The :death callback is not fired for every job in the batch that dies, only the first job that dies. If you configure your jobs to disable retries or the death process, it will also skip the :death callback.
+Regarding success, if a job fails continually **it's possible the success event will never fire**. If a job fails all retries and dies, it will fire any :death callbacks. The :death callback is always fired for first job in the batch that fails and does not retry. Even if you configure jobs to disable retries or job death, it will still fire the :death callback.
 
 :death and :success are not mutually exclusive but the death callback firing means that the batch will not fire success without manual intervention. If you deploy a fix and manually re-enqueue a dead batch job, the batch can still fire :success.
 
