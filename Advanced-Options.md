@@ -8,7 +8,7 @@ The Sidekiq configuration file is a YAML file that Sidekiq server uses to config
 staging:
   :concurrency: 10
 production:
-  :concurrency: 20
+  :concurrency: 10
 :queues:
   - critical
   - default
@@ -87,11 +87,11 @@ If you use the sidekiq web interface, newly added queues will first appear there
 
 #### Reserved Queues
 
-If you'd like to "reserve" a queue so it only handles certain jobs, the easiest way is to run two sidekiq runners each handling different queues:
+If you'd like to "reserve" a queue so it only handles certain jobs, the easiest way is to run two sidekiq processes, each handling different queues:
 
 ```
 sidekiq -q critical # Only handles jobs on the "critical" queue
-sidekiq -q default -q low # Handles the other jobs
+sidekiq -q default -q low -q critical # Handles critical jobs only after checking for other jobs
 ```
 
 ## Workers
