@@ -1,4 +1,4 @@
-Sidekiq is a full-featured background processing framework for Ruby.  It aims to be simple to integrate with any modern Rails application and much higher performance than other existing solutions.
+Sidekiq is a full-featured background job framework for Ruby.  It aims to be simple to integrate with any modern Rails application and much higher performance than other existing solutions.
 
 Read for more info:
  
@@ -49,7 +49,7 @@ Read for more info:
 * [Unique Jobs](wiki/Ent-Unique-Jobs)
 * [Leader Election](wiki/Ent-Leader-Election)
 * [Historical Metrics](wiki/Ent-Historical-Metrics)
-* [Multi-Process](wiki/Ent-Multi-Process) with Systemd or Upstart
+* [Multi-Process](wiki/Ent-Multi-Process)
 * [Job Argument Encryption](wiki/Ent-Encryption)
 * [Web UI Authorization](wiki/Ent-Web-UI)
 
