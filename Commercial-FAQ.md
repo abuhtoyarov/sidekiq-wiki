@@ -136,6 +136,12 @@ Sidekiq Pro is credit card only, no exceptions.
 
 See the [purchase page](https://billing.contribsys.com/sent/new.cgi) for Sidekiq Enterprise billing options. An annual emailed invoice is available for licenses $5000+/yr and up. Connect with Contributed Systems on [bill.com](https://www.bill.com) for easy ACH payment. Customers are limited to five separate invoices per year. Beyond five licenses, the unlimited license is required.
 
+## Disputing a Charge
+
+Customers occasionally dispute a charge, especially if on an annual subscription; team turnover can mean that an infrequent charge is not recognized. I never fight disputes; the charge will be refunded and the subscription cancelled immediately.
+
+If a customer wishes to regain access they must acknowledge their error in disputing the charge and pay any fees associated with the dispute.
+
 ## Privacy and Information Usage
 
 Contributed Systems only collects enough customer information to fill out a standard invoice for billing purposes.  Customer information is never shared or sold to anyone.
