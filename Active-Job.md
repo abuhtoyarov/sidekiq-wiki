@@ -87,8 +87,6 @@ As of Sidekiq 6.0.1 you can use `sidekiq_options` with your Rails 6.0.1+ Active 
 
 ```ruby
 class ExampleJob < ActiveJob::Base
-  include Sidekiq::Worker::Options
-
   sidekiq_options retry: 5
 
   def perform(*args)
