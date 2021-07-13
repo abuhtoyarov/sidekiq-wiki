@@ -105,6 +105,18 @@ class LessRetryableWorker
 end
 ```
 
+Configure job retries to use a lower priority queue so new jobs take precedence:
+
+```ruby
+class LowPriorityRetryWorker
+  include Sidekiq::Worker
+  sidekiq_options queue: 'default', retry_queue: 'bulk' # send retries to the 'bulk' queue
+
+  def perform(...)
+  end
+end
+```
+
 You can disable retry support for a particular worker.
 
 ```ruby
