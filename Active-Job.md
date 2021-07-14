@@ -68,6 +68,8 @@ module Myapp
 end
 ```
 
+[Since Rails 6.1](https://github.com/rails/rails/pull/40766) you don't need to worry about this.
+
 ## Customizing error handling
 
 Before Rails 6.0.1, Active Job does not support the full richness of Sidekiq's `retry` feature out of the box. Instead, it has a [simpler abstraction for encoding retries upon encountering specific exceptions](https://edgeapi.rubyonrails.org/classes/ActiveJob/Exceptions/ClassMethods.html).
