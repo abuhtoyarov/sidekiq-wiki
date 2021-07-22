@@ -6,7 +6,7 @@ When first viewing the [Web UI](https://github.com/mperham/sidekiq/wiki/Monitori
 * **Enqueued** - waiting for a turn in the processing queue (listed in chronological order, by queue).
 * **Retries** - failed, but will be [automatically retried](https://github.com/mperham/sidekiq/wiki/Error-Handling#automatic-job-retry) sometime in the future (listed in chronological order).
 * **Scheduled** - [configured](https://github.com/mperham/sidekiq/wiki/Scheduled-Jobs) to be run at some point in the future (may be enqueued when their processing time comes up).
-* **Dead** - will no longer be retried but is [saved](https://github.com/mperham/sidekiq/wiki/Error-Handling#dead-job-queue) so it can be manually retried at some point in the near future.
+* **Dead** - will no longer be retried but is [saved](https://github.com/mperham/sidekiq/wiki/Error-Handling#dead-set) so it can be manually retried at some point in the near future.
 
 It's important to note that a single job can increment both the Processed and Failed counters if it fails once or more, but succeeds upon retry.
 
