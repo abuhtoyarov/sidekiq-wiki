@@ -142,6 +142,10 @@ Customers occasionally dispute a charge, especially if on an annual subscription
 
 If a customer wishes to regain access they must acknowledge their error in disputing the charge and pay any fees associated with the dispute.
 
+## Purchasing via Resellers
+
+Resellers are welcome to purchase Sidekiq Pro or Sidekiq Enterprise for their customers. They must provide a distinct email address for each customer and be able to pay via credit card or invoice with no manual process on our part. We will not allow resellers who require annual handholding or manual processing.
+
 ## Privacy and Information Usage
 
 Contributed Systems only collects enough customer information to fill out a standard invoice for billing purposes.  Customer information is never shared or sold to anyone.
