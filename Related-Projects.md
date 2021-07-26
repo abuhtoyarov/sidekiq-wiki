@@ -88,7 +88,7 @@ A number of 3rd party gems provide additional Sidekiq functionality.  Please not
 * [**rust-sidekiq**](https://github.com/spk/rust-sidekiq): Rust library that enqueues/schedules jobs to Sidekiq.
 
 ### Task status
-* [**Sidekiq-Status**](https://github.com/utgarda/sidekiq-status): Resque-Status-like functionality for Sidekiq, allows you to track job status.
+* [**Sidekiq-Status**](https://github.com/kenaniah/sidekiq-status): Resque-Status-like functionality for Sidekiq, allows you to track job status.
 * [**sidekiq_status**](https://github.com/cryo28/sidekiq_status): Yet another rewrite from scratch of resque_status for Sidekiq.
 
 ### Unique Jobs
