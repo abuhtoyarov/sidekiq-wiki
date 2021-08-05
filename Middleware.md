@@ -44,7 +44,7 @@ end
 
 You can use server middleware to do something around the execution of any job. The example below logs any exception from any job.
 
-Not calling `yield` will result in no further middleware being call and the job's `perform` method will not be called.
+Not calling `yield` will result in no further middleware being called and the job's `perform` method will not be called.
 
 ```ruby
 class MyMiddleware::Server::ErrorLogger
