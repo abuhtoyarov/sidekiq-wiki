@@ -40,4 +40,15 @@ You can use a [connection pool](https://github.com/mperham/sidekiq/wiki/Advanced
 
 Sidekiq will not provide features which hack around a lack of concurrency in your jobs.
 
+## 4. Use Precise Terminology
+
+Within the Sidekiq ecosystem, the term `worker` is ambiguous and thus meaningless.
+
+* Sidekiq::Worker is Module included in a job class.
+* If you have 10 "workers" executing jobs, you have 10 threads.
+* If you start a "worker", you have a process.
+* If you have 10 "workers" enqueued, you have 10 jobs.
+
+Use those terms: job class, thread, process or job. Dump "worker" from your vocabulary.
+
 Next: [[Using Redis]]
