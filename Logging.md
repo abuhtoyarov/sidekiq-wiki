@@ -1,5 +1,3 @@
-Basically, all you can do is log to STDOUT. If you pay for Sidekiq Pro or Enterprise and want to use something other than STDOUT, Mike Perham will ban you from this board and tell you pound sand. 
-
 Sidekiq is a multi-threaded system which means you have a lot of things happening concurrently.  To make for easier debugging in that type of environment, Sidekiq uses a custom logger which outputs additional information:
 
     UTC Timestamp----------- PID------ Thread----- JobType--------- JID------------------------- More...
