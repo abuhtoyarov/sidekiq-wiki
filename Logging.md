@@ -13,30 +13,40 @@ The Sidekiq process logs only to STDOUT. [This is the way modern daemons should 
 
 All timestamps are in UTC. Timezones suck.
 
+## Logger
+
+Sidekiq's default logger is pretty simple:
+
+```ruby
+Sidekiq.logger = Logger.new(STDOUT)
+```
+
+Why make things more complex? YAGNI.
+
 ## Writing to the log
 
-Workers can use `logger`.
+Jobs can use `logger`.
 
 ```ruby
 class YourWorker
   include Sidekiq::Worker
 
-  def perform
+  def perform(*args)
     logger.info "Things are happening."
-    logger.debug "Here's some info: #{hash.inspect}"
+    logger.debug { "My args: #{args.inspect}" }
   end
 end
 ```
 
 ## Log Redirection
 
-As of Sidekiq 6.0, Sidekiq does not directly support log redirection.  Your process manager should have a way to redirect log output or you can use redirection via shell, for instance to redirect Sidekiq's output to the `logger` UNIX command to send it to syslog with a 'sidekiq' tag (ideally this should be done via systemd instead).
+As of Sidekiq 6.0, Sidekiq does not directly support log redirection.  Your process manager should have a way to redirect log output or you can use redirection via shell to redirect Sidekiq's output to the `logger` UNIX command to send it to syslog with a 'sidekiq' tag (ideally this should be done via systemd instead).
 
 ```
 bundle exec sidekiq 2>&1 | logger -t sidekiq
 ```
 
-This will not work correctly with Upstart.  If using Upstart, [take a look at this issue](https://github.com/mperham/sidekiq/issues/2957).
+This will not work correctly with Upstart. If using Upstart, [take a look at this issue](https://github.com/mperham/sidekiq/issues/2957).
 
 ## Quieting Logging In The Test Environment
 
@@ -84,6 +94,6 @@ See `sidekiq/logger` for implementation details.
 
 ## API Changes
 
-The old `Sidekiq::Logging` class was removed in Sidekiq 6.0.  You should not be accessing any Sidekiq internal classes to use the logger.  Use `logger` directly in your Worker or use `Sidekiq.logger` elsewhere.
+The old `Sidekiq::Logging` class was removed in Sidekiq 6.0.  You should not be accessing any Sidekiq internal classes to use the logger.  Use `logger` directly in your jobs or use `Sidekiq.logger` elsewhere.
 
 Previous: [[Resque Compatibility]] Next: [[Signals]]
