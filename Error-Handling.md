@@ -1,4 +1,4 @@
-I hate to say it but some of your workers will raise exceptions when processing jobs.  It's true.
+I hate to say it but some of your jobs will raise exceptions when executing.  It's true.
 
 Sidekiq has a number of features to handle errors of all types.
 
