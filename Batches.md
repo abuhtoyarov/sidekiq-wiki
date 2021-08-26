@@ -143,9 +143,9 @@ Then you can query the server to get a JSON blob of data about a batch by passin
 Batches can contain hundreds of thousands of jobs but loading all those jobs in serial can take a long time.  There's no reason why you can't parallelize the loading of a batch by first creating a batch with an initial set of jobs whose only purpose is to *load other jobs into the batch*, perhaps 1000 each:
 
 ```ruby
-b = Sidekiq::Batch.new
-b.on(:success, ...)
-b.jobs do
+batch = Sidekiq::Batch.new
+batch.on(:success, ...)
+batch.jobs do
   200.times do |idx|
     # each loader job will push 1000 jobs of some other type
     Loader.perform_async(idx)
