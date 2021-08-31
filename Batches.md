@@ -140,6 +140,8 @@ Then you can query the server to get a JSON blob of data about a batch by passin
 
 ## Huge Batches
 
+**Warning**: this functionality is only available if you use the `Sidekiq::Worker` API; it does not work with _ActiveJob_.
+
 Batches can contain hundreds of thousands of jobs but loading all those jobs in serial can take a long time.  There's no reason why you can't parallelize the loading of a batch by first creating a batch with an initial set of jobs whose only purpose is to *load other jobs into the batch*, perhaps 1000 each:
 
 ```ruby
