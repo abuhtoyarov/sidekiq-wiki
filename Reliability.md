@@ -1,7 +1,7 @@
-There are three aspects of reliability with Sidekiq and Redis: 
+Reliability encompasses Sidekiq's ability to withstand network problems without loss of data. There are three aspects of reliability with Sidekiq and Redis: 
 
-1. pushing jobs to Redis with the client, see the [client reliability](Pro-Reliability-Client) page.
-2. fetching jobs from Redis with the server, see below.
+1. pushing jobs to Redis, see the [client reliability](Pro-Reliability-Client) page.
+2. fetching jobs from Redis, see below.
 3. scheduling jobs, see below.
 
 ## Setup
@@ -17,7 +17,7 @@ Sidekiq.configure_server do |config|
 end
 ```
 
-Read on for more detail.  This screencast gives a quick overview:
+Read on for more detail. This screencast gives a quick overview:
 
 [![Reliability](http://img.youtube.com/vi/3HY6lcAvuhU/0.jpg)](https://www.youtube.com/watch?v=3HY6lcAvuhU&list=PLjeHh2LSCFrWGT5uVjUuFKAcrcj5kSai1 "Reliability")
 
@@ -47,12 +47,12 @@ INFO: SuperFetch activated
 
 ### Recovering Jobs
 
-When a Sidekiq process dies, its jobs in progress become orphans.  On process startup, super_fetch will look for orphaned jobs:
+When a Sidekiq process dies without warning (e.g. `kill -9` or a Ruby VM crash), its jobs in progress become orphans.  On process startup, super_fetch will look for orphaned jobs:
 
 1. if the process's heartbeat has expired (it takes 60 seconds to expire); AND
 2. if an hour has passed since the last orphan check
 
-The orphan check requires a complete SCAN of the Redis database; it can take a substantial amount of time (i.e. over a few seconds) if your Redis database has a lot of keys.  As always, I recommend using a separate Redis database or instance for cache data vs job data.  The hour buffer prevents Sidekiq from slamming Redis with constant SCANs and ensures that you don't have a continual cycle of process death due to poison pill jobs.
+The orphan check requires a complete SCAN of the Redis database; it can take a substantial amount of time (i.e. over a few seconds) if your Redis database has a lot of keys.  As always, I recommend using a separate Redis database or instance for cache data vs job data.  The hour buffer prevents Sidekiq from slamming Redis with constant SCANs and ensures that you don't have a continual cycle of process death due to recovered jobs which are poison pills.
 
 In summary, super_fetch might recover jobs in 5 minutes or 3 hours, there's no guarantee.  Restarting a process is the best way to signal Sidekiq Pro to look for orphans.
 
