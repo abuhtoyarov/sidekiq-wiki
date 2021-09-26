@@ -201,6 +201,16 @@ def test_myworker
 end
 ```
 
+You can also use simple stubs like this on your `test_helper.rb` file.
+
+```ruby
+class ActiveSupport::TestCase
+  def noop_window_limiter(&block)
+    Sidekiq::Limiter.stub(:window, Sidekiq::Limiter.unlimited, &block)
+  end
+end
+```
+
 ### Custom Errors
 
 If you have a library which raises a custom exception to signify a rate limit failure, you can add it to the list of errors which trigger backoff:
