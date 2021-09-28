@@ -8,7 +8,7 @@ There's no free trial but we do offer a 14 day period with full refund if it doe
 
 ### Can I get a discount?
 
-For Sidekiq Pro, there are no discounts or deals.  For Sidekiq Enterprise, discounts are available for larger volumes and payment periods.  The [Sidekiq Enterprise purchase page](https://billing.contribsys.com/sent/new.cgi) will show you those discounts as you select larger options.
+For Sidekiq Pro, there are no discounts or deals.  For Sidekiq Enterprise, discounts are available for larger volumes and payment periods.  The [Sidekiq Enterprise purchase page](https://billing.contribsys.com/sent/) will show you those discounts as you select larger options.
 
 ### What is the license?
 
@@ -57,11 +57,11 @@ Sidekiq Enterprise customers paying via invoice have 14 days to pay their bill.
 
 ### How do I buy Sidekiq Enterprise?
 
-You can get a quote on the [Sidekiq Enterprising purchase page](https://billing.contribsys.com/sent/new.cgi) and purchase in seconds.
+You can get a quote on the [Sidekiq Enterprising purchase page](https://billing.contribsys.com/sent/) and purchase in seconds.
 
 ### Can I upgrade from Sidekiq Pro?
 
-Yes!  Current subscribers can upgrade by [purchasing a Sidekiq Enterprise subscription](https://billing.contribsys.com/sent/new.cgi).  The subscription **will not** include any Sidekiq Pro credit, email support@contribsys.com and let us know that you are upgrading.  If you purchase via a credit card, we will manually refund your card for the amount of Pro credit remaining at the end of your 14 day refund period.  If you purchase via invoice, we will add a one-time discount on your first invoice to reflect any remaining Pro subscription credit.  If you purchased Sidekiq Pro 6 months ago for $950, you'd get $475 in credit.
+Yes!  Current subscribers can upgrade by [purchasing a Sidekiq Enterprise subscription](https://billing.contribsys.com/sent/).  The subscription **will not** include any Sidekiq Pro credit, email support@contribsys.com and let us know that you are upgrading.  If you purchase via a credit card, we will manually refund your card for the amount of Pro credit remaining at the end of your 14 day refund period.  If you purchase via invoice, we will add a one-time discount on your first invoice to reflect any remaining Pro subscription credit.  If you purchased Sidekiq Pro 6 months ago for $950, you'd get $475 in credit.
 
 Enterprise customers also have access to Sidekiq Pro 2.x and greater so the upgrade is as simple as changing the Gemfile source URL.  Your application code does not need to change at all.
 
@@ -134,7 +134,7 @@ Sidekiq Pro is sold as is, no change to terms.  Sidekiq Enterprise customers pur
 
 Sidekiq Pro is credit card only, no exceptions.
 
-See the [purchase page](https://billing.contribsys.com/sent/new.cgi) for Sidekiq Enterprise billing options. An annual emailed invoice is available for licenses $5000+/yr and up. Connect with Contributed Systems on [bill.com](https://www.bill.com) for easy ACH payment. Customers are limited to five separate invoices per year. Beyond five licenses, the unlimited license is required.
+See the [purchase page](https://billing.contribsys.com/sent/) for Sidekiq Enterprise billing options. An annual emailed invoice is available for licenses $5000+/yr and up. Connect with Contributed Systems on [bill.com](https://www.bill.com) for easy ACH payment. Customers are limited to five separate invoices per year. Beyond five licenses, the unlimited license is required.
 
 ## Disputing a Charge
 
