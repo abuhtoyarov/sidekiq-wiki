@@ -27,7 +27,7 @@ Read for more info:
 
 ## Sidekiq Pro
 
-[Purchase Sidekiq Pro](https://billing.contribsys.com/spro/new.cgi)
+[Purchase Sidekiq Pro](https://billing.contribsys.com/spro/)
 
 * [[Batches]]
   - [Complex Workflows](wiki/Complex-Job-Workflows-with-Batches)
@@ -41,7 +41,7 @@ Read for more info:
 
 ## Sidekiq Enterprise
 
-[Purchase Sidekiq Enterprise](https://billing.contribsys.com/sent/new.cgi)
+[Purchase Sidekiq Enterprise](https://billing.contribsys.com/sent/)
 
 * [Rolling Restarts and Long-Running Jobs](wiki/Ent-Rolling-Restarts)
 * [Rate Limiting](wiki/Ent-Rate-Limiting)
