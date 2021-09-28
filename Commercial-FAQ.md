@@ -61,7 +61,7 @@ You can get a quote on the [Sidekiq Enterprising purchase page](https://billing.
 
 ### Can I upgrade from Sidekiq Pro?
 
-Yes!  Current subscribers can upgrade by [purchasing a Sidekiq Enterprise subscription](https://billing.contribsys.com/sent/).  The subscription **will not** include any Sidekiq Pro credit, email support@contribsys.com and let us know that you are upgrading.  If you purchase via a credit card, we will manually refund your card for the amount of Pro credit remaining at the end of your 14 day refund period.  If you purchase via invoice, we will add a one-time discount on your first invoice to reflect any remaining Pro subscription credit.  If you purchased Sidekiq Pro 6 months ago for $950, you'd get $475 in credit.
+Yes!  Current subscribers can upgrade by [purchasing a Sidekiq Enterprise subscription](https://billing.contribsys.com/sent/).  The subscription **will not** include any Sidekiq Pro credit, email support@contribsys.com and let us know that you are upgrading.  If you purchase via a credit card, we will manually refund your card for the amount of Pro credit remaining at the end of your 14 day refund period.  If you purchase via invoice, we will add a one-time discount on your first invoice to reflect any remaining Pro subscription credit.
 
 Enterprise customers also have access to Sidekiq Pro 2.x and greater so the upgrade is as simple as changing the Gemfile source URL.  Your application code does not need to change at all.
 
