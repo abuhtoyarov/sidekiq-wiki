@@ -30,4 +30,4 @@ You can scale your Rails application easily with background jobs.  At that point
 
 Upgrades months or years from now are as simple as `bundle up sidekiq-pro`.  The upgrade path between major versions is always well documented.  So why pay?  Because it's my business to make your life as simple and easy as possible.
 
-Buy [Sidekiq Pro](https://billing.contribsys.com/spro/new.cgi) or [Sidekiq Enterprise](https://billing.contribsys.com/sent/new.cgi).
+Buy [Sidekiq Pro](https://billing.contribsys.com/spro/) or [Sidekiq Enterprise](https://billing.contribsys.com/sent/).
