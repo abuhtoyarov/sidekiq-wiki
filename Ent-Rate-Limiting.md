@@ -91,7 +91,7 @@ Sidekiq::Limiter.window("stripe-#{user_id}", 5, 30)
 
 ## Leaky Bucket
 
-Sidekiq Enterprise v2.2 adds the "leaky bucket" rate limiter. The idea is that you can fill the bucket very quickly but then have slow down further calls to match the pace of the "drip" so the bucket doesn't overflow.
+Sidekiq Enterprise v2.2 adds the "leaky bucket" rate limiter. The idea is that you can fill the bucket very quickly but then have to slow down further calls to match the pace of the "drip" so the bucket doesn't overflow.
 
 ```ruby
 Sidekiq::Limiter.leaky("shopify-#{user_id}", 60, 60)
