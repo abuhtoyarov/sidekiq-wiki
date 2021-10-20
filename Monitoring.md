@@ -375,7 +375,7 @@ Sidekiq 6.0 ships with a new `sidekiqmon` binary which will print out basic stat
 
 **This is only relevant for Sidekiq >=4.2.0, <6.2**
 
-If you receive a `Forbidden` error when trying to submit a form, you do not have a valid session configured.  A valid session is required to prevent CSRF attacks.  You must configure the webapp to share the same session with Rails.  Try putting this in your initializer:
+If you receive a `Forbidden` error and see `attack prevented by Rack::Protection::AuthenticityToken` in your logs when trying to submit a form, you do not have a valid session configured.  A valid session is required to prevent CSRF attacks.  You must configure the webapp to share the same session with Rails.  Try putting this in your initializer:
 
 ```ruby
 require 'sidekiq/web' # Require at the top of the initializer
