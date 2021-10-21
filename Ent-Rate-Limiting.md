@@ -252,11 +252,11 @@ require 'sidekiq-ent/web'
 
 Concurrent limiters track a number of metrics and expose those metrics in the UI.
 
-![screenshot](https://github.com/mperham/sidekiq/blob/master/examples/ent-concurrent.png)
+![screenshot](https://github.com/mperham/sidekiq/raw/main/examples/ent-concurrent.png)
 
 Bucket limiters track recent history so you can see a graph of recent usage.
 
-![screenshot](https://github.com/mperham/sidekiq/blob/master/examples/ent-bucket.png)
+![screenshot](https://github.com/mperham/sidekiq/raw/main/examples/ent-bucket.png)
 
 ## Notes
 
