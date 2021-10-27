@@ -40,6 +40,8 @@ The uniqueness period for a scheduled job includes the delay time.  If you use `
 
 A job that is pending retry will still hold the unique lock and prevent further jobs from being enqueued until the retry succeeds or the timeout passes.  Manually removing the job from the retry queue will not remove the lock.
 
+If the lock expires for a job while pending retry, a second duplicate job can be enqueued with the same lock.
+
 Any unique job which dies will have its lock removed upon death.
 
 ## Unlock Policy
@@ -53,9 +55,6 @@ sidekiq_options unique_for: 20.minutes, unique_until: :start
 ```
 
 If the job raises an error, it will **not** try to retake the lock and may be duplicate enqueued.  I recommend avoiding the `start` policy unless you know your job is affected by the race condition.
-
-### Death, Retries & Unlock
-Since Sidekiq 6 jobs that become dead will automatically unlock the unique lock. However if retries are set longer than the unique lock timeout, a situation might arise. When a job's unique lock expires, which enables duplicate enqueue, but then it dies, it can't remove its unique lock, if meanwhile a second job was scheduled. This results in a timestamp difference. The lock is held until it expires (from the second job). To prevent this situation, you can try setting retries such that the total retrying takes less than the unique expiration.
 
 ## Bypassing or Dynamically Setting Uniqueness
 
