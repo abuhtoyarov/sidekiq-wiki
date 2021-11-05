@@ -69,6 +69,18 @@ Sidekiq.configure_server do |config|
 end
 ```
 
+## Per worker log level
+
+If you need to adjust the log level for a specific worker:
+
+```ruby
+class YourWorker
+  include Sidekiq::Worker
+
+  sidekiq_options log_level: :warn
+end
+```
+
 ## Output Format
 
 Sidekiq's logger has configurable formatters; you can enable the optional JSON format if, for example, you are sending log output to Elasticache for indexing:
