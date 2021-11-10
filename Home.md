@@ -30,28 +30,28 @@ Read for more info:
 [Purchase Sidekiq Pro](https://billing.contribsys.com/spro/)
 
 * [[Batches]]
-  - [Complex Workflows](../Complex-Job-Workflows-with-Batches)
-  - [Really Complex Workflows](../Really-Complex-Workflows-with-Batches)
+  - [Complex Workflows](wiki/Complex-Job-Workflows-with-Batches)
+  - [Really Complex Workflows](wiki/Really-Complex-Workflows-with-Batches)
 * [[Reliability]]
-* [Client-side Reliability](../Pro-Reliability-Client)
-* [Metrics](../Pro-Metrics)
-* [Expiring Jobs](../Pro-Expiring-Jobs)
-* [Web UI extensions](../Pro-Web-UI)
-* [API extensions](../Pro-API)
+* [Client-side Reliability](wiki/Pro-Reliability-Client)
+* [Metrics](wiki/Pro-Metrics)
+* [Expiring Jobs](wiki/Pro-Expiring-Jobs)
+* [Web UI extensions](wiki/Pro-Web-UI)
+* [API extensions](wiki/Pro-API)
 
 ## Sidekiq Enterprise
 
 [Purchase Sidekiq Enterprise](https://billing.contribsys.com/sent/)
 
-* [Rolling Restarts and Long-Running Jobs](../Ent-Rolling-Restarts)
-* [Rate Limiting](../Ent-Rate-Limiting)
-* [Periodic Jobs](../Ent-Periodic-Jobs)
-* [Unique Jobs](../Ent-Unique-Jobs)
-* [Leader Election](../Ent-Leader-Election)
-* [Historical Metrics](../Ent-Historical-Metrics)
-* [Multi-Process](../Ent-Multi-Process)
-* [Job Argument Encryption](../Ent-Encryption)
-* [Web UI Authorization](../Ent-Web-UI)
+* [Rolling Restarts and Long-Running Jobs](wiki/Ent-Rolling-Restarts)
+* [Rate Limiting](wiki/Ent-Rate-Limiting)
+* [Periodic Jobs](wiki/Ent-Periodic-Jobs)
+* [Unique Jobs](wiki/Ent-Unique-Jobs)
+* [Leader Election](wiki/Ent-Leader-Election)
+* [Historical Metrics](wiki/Ent-Historical-Metrics)
+* [Multi-Process](wiki/Ent-Multi-Process)
+* [Job Argument Encryption](wiki/Ent-Encryption)
+* [Web UI Authorization](wiki/Ent-Web-UI)
 
 ## Commercial Aspects
 
