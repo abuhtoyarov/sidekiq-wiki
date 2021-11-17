@@ -146,9 +146,9 @@ If a customer wishes to regain access they must acknowledge their error in dispu
 
 Resellers are welcome to purchase Sidekiq Pro or Sidekiq Enterprise for their customers. They must provide a distinct email address for each customer and be able to pay via credit card or invoice with no manual process on our part. We will not allow resellers who require annual handholding or manual processing.
 
-## Invoicing, compliance checklists and other documentation
+## Can you fill out my security or compliance documentation?
 
-Invoicing is an Enterprise feature. Compliance documentation is an Enterprise feature. If you wish to be invoiced or for us to fill out any other paperwork, you must have at least a 300 thread Enterprise license.
+Not for Sidekiq Pro or a base Sidekiq Enterprise license. If you wish for us to fill out any paperwork, you must have at least a 300 thread Enterprise license.
 
 ## Privacy and Information Usage
 
