@@ -324,7 +324,7 @@ You can get the Ruby backtrace of the current (hung) thread by running this in G
 (gdb) call (void)rb_backtrace()
 ```
 
-This is an excellent blog post about [using GDB with Ruby](http://blog.newrelic.com/2013/04/29/debugging-stuck-ruby-processes-what-to-do-before-you-kill-9/).
+This is an excellent blog post about [using GDB with Ruby](https://newrelic.com/blog/best-practices/debugging-stuck-ruby-processes-what-to-do-before-you-kill-9).
 
 ## Fixed race condition in heartbeat which could rarely lead to lingering processes on the Busy tab. [#2982]
 
