@@ -54,7 +54,7 @@ module Foo
 * Don't configure extra paths in autoload_paths or eager_load_paths.  That's a hack; follow the conventions!
   Any directory underneath `app/` may contain Ruby code, you don't need to explicitly configure anything.
 * A `lib/` directory will only cause pain.  Move the code to `app/lib/` and make sure the code inside follows the class/filename conventions.
-* See [common gotchas](http://guides.rubyonrails.org/autoloading_and_reloading_constants.html#common-gotchas).
+* See [common gotchas](https://guides.rubyonrails.org/autoloading_and_reloading_constants_classic_mode.html#common-gotchas).
 * See [more details about the issues with autoloading and thread-safety in Rails](https://stackoverflow.com/a/37412823/6962).
 * Enable [Zeitwerk and turn on logging](https://guides.rubyonrails.org/v6.1.0/autoloading_and_reloading_constants.html#troubleshooting) to debug loading issues.
 
