@@ -71,7 +71,9 @@ Autoscaling adds a new dimension of complexity to an application, and should not
 
 If you do decide to implement autoscaling, there are several things to keep in mind:
 
+- Implementing a HorizonalPodAutoscaler is likely best done on an individual queue based on that **queue's latency**. When the latency begins to spike, you may choose to scale up a given queue's k8s deployment. This assumes that each queue has latency thresholds of "okay" and "we need to scale up or we will miss our latency target."
 - Scaling up or down within k8s is not an instant operation. There will be latency when scaling up from k8s and the Sidekiq process starting. Sometimes, a scale up operation will finish but the queue has been empty for a few seconds (or minutes).
+- Sidekiq at high levels of concurrency can be dangerous to other systems, like your database or third parties. In the event of a scale-up event, you may start processing jobs faster at the expense of the health of your database. Be careful with write-heavy workloads and more than ~10 k8s pods consuming from a queue.
 - Implementing a HorizonalPodAutoscaler is likely best done on an individual queue based on that **queue's latency**. When the latency begins to spike, you may choose to scale up a given queue's k8s deployment.
 - Sidekiq at high levels of concurrency can be dangerous to other systems, like your database or third parties. In the event of a scale-up event, you may start processing jobs faster at the expense of the health of your database. Be careful with write-heavy workloads and more than ~10 k8s pods consuming from a queue.
 
