@@ -15,3 +15,7 @@ How to get Kubernetes to verify Sidekiq process health...
 ## Autoscaling
 
 Scaling via queue latency...
+
+## Cloud Providers
+
+Notes about using AWS, GCP, DO and other KaaS providers...?
