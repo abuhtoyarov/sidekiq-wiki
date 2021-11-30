@@ -20,7 +20,44 @@ It's recommend to have the Sidekiq timeout set to a value **less than** the k8s 
 
 ## Health Checks
 
-How to get Kubernetes to verify Sidekiq process health...
+Each time k8s brings up a new pod, it needs to assert the pod is "healthy" before considering the action complete. "Healthy" for something serving web requests might mean that that pod responds with `200 OK` to a health check endpoint.
+
+For Sidekiq processes, we need a different approach. Instead of using a web request, you can use a combination of Sidekiq lifecycle hooks and a file-based `readinessProbe`. Here's how that looks:
+
+```ruby
+# config/initializers/sidekiq.rb
+SIDEKIQ_WILL_PROCESSES_JOBS_FILE = Rails.root.join('tmp/sidekiq_process_has_started_and_will_begin_processing_jobs').freeze
+
+Sidekiq.configure_server do |config|
+  # We touch and destroy files in the Sidekiq lifecycle to provide a
+  # signal to Kubernetes that we are ready to process jobs or not.
+  #
+  # Doing this gives us a better sense of when a process is actually
+  # alive and healthy, rather than just beginning the boot process.
+  config.on(:startup) do
+    FileUtils.touch(SIDEKIQ_WILL_PROCESSES_JOBS_FILE)
+  end
+
+  config.on(:shutdown) do
+    FileUtils.rm_f(SIDEKIQ_WILL_PROCESSES_JOBS_FILE)
+  end
+end
+```
+
+And then later in your pod's YAML, assuming your Rails application is deployed to `/var/www` within the pod and takes about 10 seconds to start:
+
+```yaml
+readinessProbe:
+  failureThreshold: 10
+  exec:
+    command:
+    - cat
+    - /var/www/tmp/sidekiq_process_has_started_and_will_begin_processing_jobs
+  initialDelaySeconds: 10
+  periodSeconds: 2
+  successThreshold: 2
+  timeoutSeconds: 1
+```
 
 ## Autoscaling
 
