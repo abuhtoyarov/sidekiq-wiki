@@ -29,7 +29,7 @@ Sidekiq Pro can monitor multiple Sidekiq shards in a single web process.  You mu
 POOL1 = ConnectionPool.new { Redis.new(:url => "redis://localhost:6379/0") }
 POOL2 = ConnectionPool.new { Redis.new(:url => "redis://localhost:6378/0") }
 
-mount Sidekiq::Pro::Web => '/sidekiq' # default
+mount Sidekiq::Web => '/sidekiq' # default
 mount Sidekiq::Pro::Web.with(redis_pool: POOL1), at: '/sidekiq1', as: 'sidekiq1' # shard1
 mount Sidekiq::Pro::Web.with(redis_pool: POOL2), at: '/sidekiq2', as: 'sidekiq2' # shard2
 ```
