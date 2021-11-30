@@ -14,7 +14,7 @@ During the termination lifecycle, [k8s will send a SIGTERM to the root process o
 
 [Sidekiq uses the TERM signal to start shutting down within the `timeout`/`-t` seconds](https://github.com/mperham/sidekiq/wiki/Signals#term).
 
-k8s also has its own concept of a grace period, indicated by the `terminationGracePeriodSeconds` in the pod's configuration. k8s will wait this amount of time before sending a SIGKILL to the container, forcefully terminating all processes.
+k8s also has its own concept of a grace period, indicated by the [`terminationGracePeriodSeconds`](https://kubernetes.io/docs/concepts/containers/container-lifecycle-hooks/#hook-handler-execution) in the pod's configuration. k8s will wait this amount of time before sending a SIGKILL to the container, forcefully terminating all processes.
 
 It's recommend to have the Sidekiq timeout set to a value **less than** the k8s `terminationGracePeriodSeconds`. If using the default Sidekiq timeout of 25 seconds, setting `terminationGracePeriodSeconds` in k8s to 30 seconds is recommended (the k8s default).
 
