@@ -22,7 +22,7 @@ It's recommend to have the Sidekiq timeout set to a value **less than** the k8s 
 
 Each time k8s brings up a new pod, it needs to assert the pod is "healthy" before considering the action complete. "Healthy" for something serving web requests might mean that that pod responds with `200 OK` to a health check endpoint.
 
-For Sidekiq processes, we need a different approach. Instead of using a web request, you can use a combination of Sidekiq lifecycle hooks and a file-based `readinessProbe`. Here's how that looks:
+For Sidekiq processes, we need a different approach. Instead of using a web request, you can use a combination of Sidekiq lifecycle hooks and a [file-based `readinessProbe`](https://kubernetes.io/docs/tasks/configure-pod-container/configure-liveness-readiness-startup-probes/). By writing to a file after the Sidekiq process starts, we're able to signal to k8s "Hey, we're healthy." Here's how that looks:
 
 ```ruby
 # config/initializers/sidekiq.rb
