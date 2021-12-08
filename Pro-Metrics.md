@@ -31,7 +31,7 @@ Other metrics systems will have ingesters for importing Statsd metric data into 
 
 ## Metrics
 
-Sidekiq Pro will send the following metrics for a worker named `Foo::BarWorker`:
+Sidekiq Pro will send the following metrics for each job:
 
 ```
 jobs.count => counter
@@ -40,11 +40,11 @@ jobs.failure => counter
 jobs.perform => gauge (time)
 ```
 
-i.e. `count` will always be incremented.  `success` or `failure` will be incremented based on the outcome.  `perform` tracks the amount of time (in milliseconds) spent in the worker. Your Statsd system may provide additional metrics based on these explicit ones.
+i.e. `count` will always be incremented.  `success` or `failure` will be incremented based on the outcome.  `perform` tracks the amount of time (in milliseconds) spent in the worker. Your Statsd system may provide additional metrics based on these explicit ones..
 
 ## Tags
 
-Sidekiq Pro sends several tags with each perform metric.  Some Statsd platforms will accept these tags and allow you to visualize/report the `perform` metrics based on these additional dimensions:
+Sidekiq Pro sends several tags with each metric.  Some Statsd platforms will accept these tags and allow you to visualize/report the `perform` metrics based on these additional dimensions:
 
 ```
 tags: ["worker:VideoEncodeWorker", "queue:bulk"] 
