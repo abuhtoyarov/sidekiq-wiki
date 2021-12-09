@@ -28,10 +28,10 @@ Sidekiq Enterprise sends the following metrics:
 * sidekiq.dead - Total Dead Size
 * sidekiq.scheduled - Total Scheduled Size
 * sidekiq.busy - Total Busy Size
-* sidekiq.enqueued.#{x} - Current Size of queue x
-* sidekiq.queue.latency (with tag queue:default) - Latency of the Default Queue
+* sidekiq.queue.size (with tag `queue:#{x}`) - Current Size of queue x
+* sidekiq.queue.latency (with tag queue:default`) - Latency of the Default Queue
 
-The statsd namespace will be prepended to each metric, e.g. "myapp.sidekiq.enqueued".
+The statsd namespace will be prepended to each metric, e.g. "myapp.sidekiq.busy".
 
 ## Custom
 
