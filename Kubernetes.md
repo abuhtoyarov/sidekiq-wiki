@@ -1,4 +1,4 @@
-Sidekiq is a cluster of worker processes "around" a Redis server. This page provides information on how to operate Sidekiq using Kubernetes.
+From a network architecture perspective, Sidekiq runs as a cluster of worker processes "around" a Redis server. This page provides information on how to operate a Sidekiq cluster using Kubernetes.
 
 ## Basic Setup
 
