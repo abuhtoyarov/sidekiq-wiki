@@ -8,20 +8,20 @@ Sidekiq makes every effort to make usage with modern Rails applications as simpl
   gem 'sidekiq'
   ```
 
-2. Add a worker in `app/jobs` to process jobs asynchronously:
+2. Add a worker in `app/workers` to process jobs asynchronously:
 
 Run this command in your shell:
 
 ```
-rails generate sidekiq:job hard
+rails generate sidekiq:worker hard
 ```
 
 [It generates the worker file as well as the test or spec, depending on the test framework you have configured.](https://github.com/mperham/sidekiq/blob/master/lib/generators/sidekiq/worker_generator.rb)
 
 
   ```ruby
-  class HardJob
-    include Sidekiq::Job
+  class HardWorker
+    include Sidekiq::Worker
 
     def perform(name, count)
       # do something
@@ -35,14 +35,14 @@ Your `perform` method arguments must be simple, basic types like String, integer
 To namespace your `hard` worker in a `rock` namespace:
 
 ```
-rails generate sidekiq:job rock/hard
+rails generate sidekiq:worker rock/hard
 ```
 
 This will generate the following:
 
 ```ruby
-class Rock::HardJob
-  include Sidekiq::Job
+class Rock::HardWorker
+  include Sidekiq::Worker
 
   def perform(*args)
     # Do something
@@ -53,21 +53,21 @@ end
 3. Create a job to be processed asynchronously:
 
   ```ruby
-  HardJob.perform_async('bob', 5)
+  HardWorker.perform_async('bob', 5)
   ```
   Note that `perform` is an instance method, whereas `perform_async` is called on the class.
 
   You can also create a job to be processed in the future:
 
   ```ruby
-  HardJob.perform_in(5.minutes, 'bob', 5)
-  HardJob.perform_at(5.minutes.from_now, 'bob', 5)
+  HardWorker.perform_in(5.minutes, 'bob', 5)
+  HardWorker.perform_at(5.minutes.from_now, 'bob', 5)
   ```
 
 **Note:** _The `5.minutes.from_now` syntax is Rails specific. If you are not using Rails, use unix epoch thus:_
 
 ```ruby
-HardJob.perform_at(Time.now+5*60, 'bob', 5)
+HardWorker.perform_at(Time.now+5*60, 'bob', 5)
 ```
 
 4. Start sidekiq from the root of your Rails application so the jobs will be processed:
