@@ -42,6 +42,8 @@ Setting this environment variable will greatly [reduce Sidekiq's memory usage](h
 heroku config:set MALLOC_ARENA_MAX=2
 ```
 
+As of September 2019 Heroku [changed](https://devcenter.heroku.com/changelog-items/1683) `MALLOC_ARENA_MAX` to default to `2` for **new** Ruby applications. Ruby apps created after then shouldn't need to set this environment variable.
+
 ### Concurrency
 
 I don't recommend setting Sidekiq's concurrency greater than 10. At larger values, you will see poor performance due to CPU contention. With `1x` and `2x` dynos, I would set concurrency to 5.
