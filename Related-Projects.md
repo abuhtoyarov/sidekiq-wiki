@@ -2,6 +2,7 @@ A number of 3rd party gems provide additional Sidekiq functionality.  Please not
 
 ### ActiveRecord
 * [**Sidekiq::Activerecord**](http://sidekiq-orm.github.io): Encapsulates common patterns and various interactions between Sidekiq and ActiveRecord.
+* [**sidekiq-staged_push**](https://github.com/adamniedzielski/sidekiq-staged_push): Implements a strategy of pushing jobs to Redis that involves an intermediary database table. This allows you to leverage the power of Sidekiq while still treating your jobs as if they were stored in the database for the purpose of transactions.
 
 ### Async Email & File Processing
 * [**Devise Async**](https://github.com/mhfs/devise-async): Send Devise's emails in background. Supports Resque, Sidekiq and Delayed::Job
