@@ -29,13 +29,13 @@ Sidekiq Enterprise sends the following metrics:
 * sidekiq.scheduled - Total Scheduled Size
 * sidekiq.busy - Total Busy Size
 * sidekiq.queue.size (with tag `queue:#{x}`) - Current Size of queue x
-* sidekiq.queue.latency (with tag queue:default`) - Latency of the Default Queue
+* sidekiq.queue.latency (with tag `queue:default`) - Latency of the Default Queue
 
 The statsd namespace will be prepended to each metric, e.g. "myapp.sidekiq.busy".
 
 ## Custom
 
-You can add custom history metrics by passing a block to retain_history which collects more metrics.  Here we are adding the latency for the `bulk` and `critical` queues:
+Notice above that latency is not gathered by default for every queue because it is a relatively expensive operation. You can add custom history metrics by passing a block to retain_history which collects more metrics, including any further important queue latencies. Here we are adding the latency for the `bulk` and `critical` queues:
 
 ```ruby
 Sidekiq.configure_server do |config|
