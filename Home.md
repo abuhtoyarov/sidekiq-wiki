@@ -61,6 +61,6 @@ Read for more info:
 
 ## Useful Blog Posts
 
-[[www.mikeperham.com]] has dozens of good Sidekiq blog posts with various tips and tricks.
+[[https://www.mikeperham.com]] has dozens of good Sidekiq blog posts with various tips and tricks.
 
 Next: [Getting Started](Getting-Started)
