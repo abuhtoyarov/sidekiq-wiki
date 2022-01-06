@@ -10,20 +10,20 @@ Read for more info:
 * [[Error Handling]]
 * [[Advanced Options]]
 * [[Scheduled Jobs]]
-* [[Delayed Extensions]]
 * [[Active Job]]
+* [[Logging]]
+* [[Signals]]
 * [[Deployment]]
 * [[Monitoring]]
 * [[API]]
 * [[Middleware]]
-* [[Resque Compatibility]]
-* [[Logging]]
-* [[Signals]]
-* [[FAQ]]
 * [[Testing]]
 * [[Sharding]]
+* [[Resque Compatibility]]
+* [[Delayed Extensions]]
 * [[Problems and Troubleshooting]]
 * [[Related Projects]] - 3rd party add-ons for Sidekiq
+* [[FAQ]]
 
 ## Sidekiq Pro
 
@@ -59,5 +59,8 @@ Read for more info:
 * [[Commercial FAQ]]
 * [[Commercial collaboration]]
 
+## Useful Blog Posts
+
+[[www.mikeperham.com]] has dozens of good Sidekiq blog posts with various tips and tricks.
 
 Next: [Getting Started](Getting-Started)
