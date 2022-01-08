@@ -1,4 +1,4 @@
-When first viewing the [Web UI](https://github.com/mperham/sidekiq/wiki/Monitoring#web-ui), you will probably notice counters for all of the possible states of a job. This is an explanation what those states mean, and how jobs transition between them.
+When first viewing the [Web UI](https://github.com/mperham/sidekiq/wiki/Monitoring#web-ui), you will probably notice counters for all of the possible states of a job. This is an explanation of what those states mean, and how jobs transition between them.
 
 * **Processed** - successfully completed, and no further action will be taken.
 * **Failed** - the number of times all jobs were executed by Sidekiq and raised an error. Since the default retry policy is 25, a single job can lead to Failed increasing by 25. It's important to note that a job will never end up in Failed, as it's a purely transitive state. The only possible final states are Processed or Dead.
