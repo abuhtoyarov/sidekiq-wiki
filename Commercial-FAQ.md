@@ -61,11 +61,12 @@ You can get a quote on the [Sidekiq Enterprising purchase page](https://billing.
 
 ### Can I upgrade from Sidekiq Pro?
 
-Yes!  Current subscribers can upgrade by [purchasing a Sidekiq Enterprise subscription](https://billing.contribsys.com/sent/).  The subscription **will not** include any Sidekiq Pro credit, email support@contribsys.com and let us know that you are upgrading.  If you purchase via a credit card, we will manually refund your card for the amount of Pro credit remaining at the end of your 14 day refund period.  If you purchase via invoice, we will add a one-time discount on your first invoice to reflect any remaining Pro subscription credit.
+Yes, the Stripe billing portal allows you to upgrade, downgrade or cancel your Sidekiq subscription between Pro and Enterprise. It handles the subscription proration automatically. You can access the billing portal by requesting access here:
+https://billing.contribsys.com/update.cgi
 
-Enterprise customers also have access to Sidekiq Pro 2.x and greater so the upgrade is as simple as changing the Gemfile source URL.  Your application code does not need to change at all.
+Enterprise customers also have access to Sidekiq Pro 2.x and greater so the upgrade is as simple as changing the Bundler's source URL. Your application code does not need to change at all.
 
-You will lose access to the Pro gem repository two weeks after you gain access to the Enterprise gem repository so you do need to change your URL promptly.  Any applications which access the gems via an Enterprise URL count in the Enterprise subscription thread count.  If you wish to continue using Sidekiq Pro in some applications without counting against your Enterprise thread count, you must maintain a separate Pro subscription.
+You will lose access to the Pro gem repository immediately so you need to change your URL promptly. Any applications which access the gems via an Enterprise URL count in the Enterprise subscription thread count. If you wish to continue using Sidekiq Pro in some applications without counting against your Enterprise thread count, you must maintain a separate Pro subscription.
 
 ### Can I distribute Sidekiq Pro or Enterprise to my customers?
 
