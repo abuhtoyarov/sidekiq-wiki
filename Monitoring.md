@@ -256,7 +256,7 @@ end
 
 If you do everything right, you should see this in your browser:
 
-![Web UI](https://github.com/mperham/sidekiq/raw/master/examples/web-ui.png)
+![Web UI](https://github.com/mperham/sidekiq/blob/07acfad11df40b15f1408748be50a4d182daf5e6/examples/web-ui.png)
 
 ## Standalone with Basic Auth
 
