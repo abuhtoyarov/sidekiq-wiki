@@ -58,4 +58,5 @@ exec /usr/local/bin/einhorn "$@"
 * Old and new processes will be running at the same time so memory usage will increase.
 * Consider compatibility between old and new code versions; take care around database migrations.
 * Rolling restarts work with both the `sidekiq` and `sidekiqswarm` binaries.
+* If you manually quiet a process (via Web UI or API), you must manually terminate it too. Rolling restarts only affect active processes.
 * [Heroku's preboot feature](https://devcenter.heroku.com/articles/preboot) implements rolling restarts but only for `web` dynos.
