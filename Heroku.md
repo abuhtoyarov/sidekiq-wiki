@@ -5,7 +5,7 @@ Using sidekiq with Heroku is simple, use `Procfile` with your Rails app to start
 
 See [this page](http://devcenter.heroku.com/articles/procfile) for more details about Procfiles, Foreman and Heroku.
 
-**WARNING: don't ever use a concurrency value greater than 10 without thorough testing.** I've seen dozens of customers crushing their dyno CPUs with `concurrency: 25` or higher. This is a huge self-own and will only make jobs slower.
+**WARNING: don't ever use a concurrency value greater than 10 without thorough testing.** I've seen dozens of customers crushing their dyno CPUs with `concurrency: 25` or higher. This will only make jobs slower.
 
 ## Redis
 
