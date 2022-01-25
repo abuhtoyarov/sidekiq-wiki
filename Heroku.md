@@ -76,3 +76,15 @@ Heroku puts a hard limit of 30 seconds on a process restart, Sidekiq's default o
 Make sure your jobs are [idempotent](Best-Practices) so they will safely restart when the process starts back up.
 
 You can optionally use `require 'sidekiq/api';Sidekiq::ProcessSet.new.each(&:quiet!)` in a pre-deploy hook to give your jobs even more time to finish. If your pre-deploy process fails for some reason, you must still terminate Sidekiq using `Sidekiq::ProcessSet.new.each(&:stop!)`. Heroku will start new processes and they will start fetching jobs again. See [#5047](https://github.com/mperham/sidekiq/issues/5047).
+
+### Debugging
+
+If you need to get backtraces from a running Heroku worker process, you can use the Sidekiq API to deliver a TTIN signal:
+
+```ruby
+❯ bundle exec rails c
+irb(main):001:0> require 'sidekiq/api'
+irb(main):003:0> Sidekiq::ProcessSet.new.each {|ps| ps.dump_threads }
+```
+
+Within 5 seconds, the process should log a backtrace for every thread in the process.
