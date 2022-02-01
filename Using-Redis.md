@@ -28,9 +28,7 @@ Sidekiq.configure_client do |config|
   config.redis = { url: 'redis://redis.example.com:7372/0' }
 end
 ```
-**NOTE:** Unknown parameters are passed to the underlying Redis client so any parameters supported by the driver can go in the Hash.
-
-**NOTE:** The configuration hash *must* have symbolized keys. 
+**NOTE:** Unknown parameters are passed to the underlying Redis client so any parameters supported by the driver can go in the Hash. Keys can be strings or symbols, and will be unified before being passed on to the Redis client.
 
 ## Complete Control
 
