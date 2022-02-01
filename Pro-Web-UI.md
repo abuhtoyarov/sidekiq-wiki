@@ -26,6 +26,9 @@ Redis does not allow filtering on queues because they are implemented via lists,
 Sidekiq Pro can monitor multiple Sidekiq shards in a single web process.  You must create a different connection pool for each shard and mount a different copy of the Web UI for each shard:
 
 ```ruby
+require 'sidekiq-pro'
+require 'sidekiq/pro/web'
+
 POOL1 = ConnectionPool.new { Redis.new(:url => "redis://localhost:6379/0") }
 POOL2 = ConnectionPool.new { Redis.new(:url => "redis://localhost:6378/0") }
 
