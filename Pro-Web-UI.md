@@ -36,3 +36,22 @@ mount Sidekiq::Web => '/sidekiq' # default
 mount Sidekiq::Pro::Web.with(redis_pool: POOL1), at: '/sidekiq1', as: 'sidekiq1' # shard1
 mount Sidekiq::Pro::Web.with(redis_pool: POOL2), at: '/sidekiq2', as: 'sidekiq2' # shard2
 ```
+
+Rack example, in `app.ru`, then run with `bundle exec rackup app.ru`:
+
+```ruby
+require 'sidekiq-pro'
+require 'sidekiq/pro/web'
+require 'securerandom'
+require 'rack/urlmap'
+require 'pry'
+
+POOL1 = ConnectionPool.new(size: 5, timeout: 5) { Redis.new(url: 'redis://redis_2:6379/0') }
+POOL2 = ConnectionPool.new(size: 5, timeout: 5) { Redis.new(url: 'redis://redis_3:6379/0') }
+use Rack::Session::Cookie, secret: SecureRandom.hex(32), same_site: true, max_age: 86_400
+run Rack::URLMap.new(
+  '/sidekiq' => Sidekiq::Web,
+  '/sidekiq1' => Sidekiq::Pro::Web.with(redis_pool: POOL1),
+  '/sidekiq2' => Sidekiq::Pro::Web.with(redis_pool: POOL2),
+)
+```
