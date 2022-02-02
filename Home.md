@@ -30,14 +30,14 @@ Read for more info:
 [Purchase Sidekiq Pro](https://billing.contribsys.com/spro/)
 
 * [[Batches]]
-  - [Complex Workflows](../Complex-Job-Workflows-with-Batches)
-  - [Really Complex Workflows](../Really-Complex-Workflows-with-Batches)
+  - [Complex Workflows](Complex-Job-Workflows-with-Batches)
+  - [Really Complex Workflows](Really-Complex-Workflows-with-Batches)
 * [[Reliability]]
-* [Client-side Reliability](../Pro-Reliability-Client)
-* [Metrics](../Pro-Metrics)
-* [Expiring Jobs](../Pro-Expiring-Jobs)
-* [Web UI extensions](../Pro-Web-UI)
-* [API extensions](../Pro-API)
+* [Client-side Reliability](Pro-Reliability-Client)
+* [Metrics](Pro-Metrics)
+* [Expiring Jobs](Pro-Expiring-Jobs)
+* [Web UI extensions](Pro-Web-UI)
+* [API extensions](Pro-API)
 
 ## Sidekiq Enterprise
 
