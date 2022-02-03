@@ -78,6 +78,13 @@ config.super_fetch! do |jobstr, pill|
 end
 ```
 
+To configure the maximum number of recovers of a given job can or to change the period in which these recovers can happen before the job is considered a poison pill, configure super_fetch using the settings:
+
+```ruby
+config.super_fetch!(max_recoveries: 6, recovery_window: 73 * 60 * 60)
+```
+In the example, a job has to be recovered 6 times in 73 hours to be considered a poison pill.
+
 ### Fetch algorithms
 
 super_fetch supports the same two queue prioritization mechanisms as Sidekiq's basic fetch: strict priority and weighted random.
