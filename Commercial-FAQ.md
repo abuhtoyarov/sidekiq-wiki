@@ -76,7 +76,7 @@ The standard license is only appropriate for SaaS usage as it does not allow dis
 
 ### Can you transfer a license?
 
-Licenses are **not** transferrable to another company.  We will transfer the license from a user-specific email to a group email address (e.g. john_smith@example.com -> tech@example.com) but only for **the same domain**.  It is strongly recommended that you buy the license using a group email address so the license is not attached to any one employee's email address.
+Licenses are **not** transferrable to another company.  You can transfer the license from a user-specific email to a group email address (e.g. john_smith@example.com -> tech@example.com) but only for **the same domain** by changing the email in your [Contributed Systems billing portal](https://billing.contribsys.com/).  It is strongly recommended that you buy the license using a group email address so the license is not attached to any one employee's email address.
 
 ### What does the license require me to do?
 
