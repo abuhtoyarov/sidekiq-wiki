@@ -8,7 +8,7 @@ Sidekiq makes every effort to make usage with modern Rails applications as simpl
   gem 'sidekiq'
   ```
 
-2. Add a worker in `app/sidekiq` to process jobs asynchronously:
+2. Add a job in `app/sidekiq` to process jobs asynchronously:
 
 Run this command in your shell:
 
@@ -16,7 +16,7 @@ Run this command in your shell:
 rails generate sidekiq:job hard
 ```
 
-[It generates the worker file as well as the test or spec, depending on the test framework you have configured.](https://github.com/mperham/sidekiq/blob/main/lib/generators/sidekiq/job_generator.rb)
+[It generates the job file as well as the test or spec, depending on the test framework you have configured.](https://github.com/mperham/sidekiq/blob/main/lib/generators/sidekiq/job_generator.rb)
 
 
   ```ruby
@@ -67,7 +67,7 @@ end
 **Note:** _The `5.minutes.from_now` syntax is Rails specific. If you are not using Rails, use unix epoch thus:_
 
 ```ruby
-HardWorker.perform_at(Time.now+5*60, 'bob', 5)
+HardJob.perform_at(Time.now+5*60, 'bob', 5)
 ```
 
 4. Start sidekiq from the root of your Rails application so the jobs will be processed:
