@@ -18,12 +18,14 @@ overall.jobs do
 end
 
 class StartWorkflow
-  def perform
+  include Sidekiq::Job
+
+  def perform(order_id)
     batch.jobs do
       step1 = Sidekiq::Batch.new
-      step1.on(:success, 'FulfillmentCallbacks#step1_done', 'oid' => order.id)
+      step1.on(:success, 'FulfillmentCallbacks#step1_done', 'oid' => order_id)
       step1.jobs do
-        A.perform_async(order.id)
+        A.perform_async(order_id)
       end
     end
   end
@@ -93,7 +95,7 @@ class FulfillmentCallbacks
 end
 
 class L
-  include Sidekiq::Worker
+  include Sidekiq::Job
 
   def perform(oid)
     # do stuff
@@ -121,10 +123,11 @@ Adding more jobs to the current batch:
 
 ```ruby
 def perform(...)
-  if ...
-    # Sidekiq::Worker#batch is a method which gives you access 
-    # to the current batch for this job
-    batch.jobs do
+  if some_condition
+    # Sidekiq::Job#bid and #batch are methods which give you access 
+    # to the current BID and batch for this job. Use the lonely operator
+    # to optionally fire another job if some_condition is truthy.
+    batch&.jobs do
       AnotherWorker.perform_async(...)
     end
   end
