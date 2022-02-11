@@ -23,7 +23,7 @@ Sidekiq allows you to split that work easily.  Instead of processing 10 images i
 
 ```ruby
 class ProductImageUploader
-  include Sidekiq::Worker
+  include Sidekiq::Job
 
   def perform(image_id)
     s3_upload(data_for_image(image_id))
@@ -47,7 +47,7 @@ That's **synchronization** in workflow terms: we don't want to change product vi
 
 ```ruby
 class ImageUploader
-  include Sidekiq::Worker
+  include Sidekiq::Job
 
   def perform(image_id)
     s3_upload(data_for_image(image_id))
