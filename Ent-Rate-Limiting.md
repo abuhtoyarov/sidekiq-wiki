@@ -1,4 +1,4 @@
-Often 3rd party APIs will enforce a **rate limit**, meaning you cannot call them faster than your SLA allows.  Sidekiq Enterprise contains a rate limiting API with three styles of rate limiting: concurrent, window and bucket. Update: v2.2 adds a new, fourth type: leaky bucket.
+Often 3rd party APIs will enforce a **rate limit**, meaning you cannot call them faster than your SLA allows.  Sidekiq Enterprise contains a rate limiting API with four styles of rate limiting: concurrent, window, bucket, and leaky bucket (v2.2+).
 
 The rate limiting API works in any Ruby process.  It's not specific to Sidekiq jobs or limited to use within `perform`.  For example, you can use this API to rate limit requests within Puma.
 
@@ -111,7 +111,7 @@ which gets you the same drip rate as before **but the burst is only one**. This 
 
 A more complex example from a customer: a bucket size of 40 with leak rate of 2/sec. The first parameter is the bucket size so that will be 40. The second parameter is the seconds required to empty a full bucket: 40 / 2. The leaky limiter for this example would be `leaky(name, 40, 20)`.
 
-Leaky limiters default to `wait_timeout: 5` and will sleep and call Redis for each drip within that timeout period. If you have a limiter of `60, 60`, each drip is one second and the limiter will `sleep 1` until there is space in the bucket or 5 seconds have passed. Set `wait_timeout: 0` if you don't want any sleep. The limiter will instead raise an `OverLimit` exception and, if in a Sidekiq job, schedule a retry later.
+Leaky limiters default to `wait_timeout: 5` and will sleep and call Redis for each drip within that timeout period. If you have a limiter of `60, 60`, each drip is one second and the limiter will `sleep 1` until there is space in the bucket or 5 seconds have passed. Set `wait_timeout: 0` if you don't want any sleep; the limiter will instead raise an `OverLimit` exception and, if in a Sidekiq job, schedule a retry later.
 
 ```ruby
 Sidekiq::Limiter.leaky("shopify-#{user_id}", 60, :minute, wait_timeout: 0)
@@ -243,10 +243,9 @@ If the limiter fails that many times in a row, the middleware will give up and r
 
 ## Web UI
 
-The Web UI contains a "Limits" tab which lists all limits configured in the system.  Enable the tab by requiring the Enterprise web extensions:
+The Web UI contains a "Limits" tab which lists all limits configured in the system.  Require the Enterprise web extensions in `config/routes.rb`:
 
 ```ruby
-require 'sidekiq/web'
 require 'sidekiq-ent/web'
 ```
 
