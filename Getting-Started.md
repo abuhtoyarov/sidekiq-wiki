@@ -80,7 +80,7 @@ That's it.
 
 ## Plain Ruby
 
-`por.rb` in [`examples/`](https://github.com/mperham/sidekiq/tree/master/examples) is a "Plain Old Ruby" example.
+`por.rb` in [`examples/`](https://github.com/mperham/sidekiq/tree/main/examples) is a "Plain Old Ruby" example.
 
 Watch an overview:
 

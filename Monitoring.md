@@ -1,6 +1,6 @@
 I recommend using a tool to monitor your Sidekiq processes in production to ensure they are always up and aren't using too much memory or CPU. My recommendations:
 
-1. Use [Systemd](https://github.com/mperham/sidekiq/tree/master/examples/systemd) to start/stop Sidekiq.  This ensures if the Ruby VM crashes, the process will respawn immediately.
+1. Use [Systemd](https://github.com/mperham/sidekiq/tree/main/examples/systemd) to start/stop Sidekiq.  This ensures if the Ruby VM crashes, the process will respawn immediately.
 2. Sidekiq Enterprise has [multi-process](Ent-Multi-Process) mode which can monitor memory usage and restart bloated worker processes.
 
 # Web UI

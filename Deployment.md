@@ -10,7 +10,7 @@ Your deploy scripts **must** give Sidekiq N+5 seconds to shutdown cleanly after 
 
 ## Network Architecture
 
-I recommend running 1 or more Sidekiqs per app server in your production cluster.  At a previous employer, I ran two Sidekiq processes on three app servers, for six total processes.  With default concurrency of 25, this gave us 150 worker threads.  All six processes talked to the same master Redis server and we used `high`, `default` and `low` queues to keep queue management and job priority as simple as possible.
+I recommend running 1 or more Sidekiqs per app server in your production cluster.  At a previous employer, I ran two Sidekiq processes on three app servers, for six total processes.  With default concurrency of 25, this gave us 150 worker threads.  All six processes talked to the same Redis server and we used `high`, `default` and `low` queues to keep queue management and job priority as simple as possible.
 
 Running separate worker machines for Sidekiq or using many different queues adds complexity where it was not needed for us.
 
@@ -22,7 +22,7 @@ Running separate worker machines for Sidekiq or using many different queues adds
 
 If you want to run Sidekiq on your own server, use systemd to start Sidekiq as a system service.  This will ensure the process is restarted if Sidekiq crashes.
 
-Here's an example [systemd unit file](https://github.com/mperham/sidekiq/tree/master/examples/systemd). The systemd documentation has sections on [the .service file](http://0pointer.de/public/systemd-man/systemd.service.html) and [executing processes](http://0pointer.de/public/systemd-man/systemd.exec.html). **Every developer who uses Linux should read these pages many times**.
+Here's an example [systemd unit file](https://github.com/mperham/sidekiq/tree/main/examples/systemd). The systemd documentation has sections on [the .service file](http://0pointer.de/public/systemd-man/systemd.service.html) and [executing processes](http://0pointer.de/public/systemd-man/systemd.exec.html). **Every developer who uses Linux should read these pages many times**.
 
 ```
 systemctl stop sidekiq

@@ -46,7 +46,7 @@ Note the swarm feature is not useful on 1x and 2x dynos which don't have enough 
 
 ### systemd
 
-Sidekiq has a [sample systemd unit file here](/mperham/sidekiq/blob/master/examples/systemd/sidekiq.service).  Starting sidekiqswarm instead is almost identical, just update the `ExecStart` line and configure the environment as necessary:
+Sidekiq has a [sample systemd unit file here](/mperham/sidekiq/blob/main/examples/systemd/sidekiq.service).  Starting sidekiqswarm instead is almost identical, just update the `ExecStart` line and configure the environment as necessary:
 
 ```
 # if you want to override the default number of processes
@@ -56,7 +56,7 @@ ExecStart=/usr/local/bin/bundle exec sidekiqswarm -e production
 
 ### upstart
 
-Sidekiq has a [sample upstart conf file here](/mperham/sidekiq/blob/master/examples/upstart/sidekiq.conf).  Starting sidekiqswarm instead is almost identical, just update [the `exec` line](/mperham/sidekiq/blob/master/examples/upstart/sidekiq.conf#L65) within the script block and configure the environment as necessary:
+Sidekiq has a [sample upstart conf file here](/mperham/sidekiq/blob/main/examples/upstart/sidekiq.conf).  Starting sidekiqswarm instead is almost identical, just update [the `exec` line](/mperham/sidekiq/blob/main/examples/upstart/sidekiq.conf#L65) within the script block and configure the environment as necessary:
 
 ```
 # if you want to override the default number of processes
