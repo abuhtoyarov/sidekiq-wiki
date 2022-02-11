@@ -155,13 +155,13 @@ NameError: uninitialized constant Missing
 
 ## Web UI
 
-The Web UI exposes a "Cron" tab with any registered jobs.  You can see an overview of all registered jobs and see job execution history.  Make sure you `require 'sidekiq-ent/web'` in your `config/routes.rb`.
+The Web UI exposes a "Cron" tab with any registered jobs. You can see an overview of all registered jobs and see job execution history.  Make sure you `require 'sidekiq-ent/web'` in `config/routes.rb`.
 
-![screenshot](https://github.com/mperham/sidekiq/blob/master/examples/ent-periodic.png)
+![screenshot](https://github.com/mperham/sidekiq/blob/main/examples/ent-periodic.png)
 
 ## Notes
 
-* Cron jobs must be Sidekiq::Workers, not ActiveJobs.
+* Cron jobs must use `Sidekiq::Job`, not ActiveJob.
 * The `perform` method for periodic workers should take **NO** parameters, have default values for all parameters, or you can register a static set of arguments like this:
 
 ```ruby
