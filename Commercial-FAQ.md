@@ -72,7 +72,7 @@ You will lose access to the Pro gem repository immediately so you need to change
 
 This is a common requirement for "on-site installs" or "appliances" sold to large corporations.
 
-The standard license is only appropriate for SaaS usage as it does not allow distribution.  Sidekiq Pro and Enterprise have an Appliance license option which **does** allow you to distribute them.  The Appliance license is $9,500/yr for Pro and $19,500/yr for Enterprise.  It allows you to distribute the Pro or Enterprise gems as part of your application and each of your customers to run Sidekiq Pro or Enterprise with up to 250 threads **as part of your application only**. Email [support&#64;contribsys.com](mailto:support&#64;contribsys.com) to purchase.
+The standard license is only appropriate for SaaS usage as it does not allow distribution.  Sidekiq Pro and Enterprise have an Appliance license option which **does** allow you to distribute them.  The Appliance license is $9,995/yr for Pro and $19,995/yr for Enterprise.  It allows you to distribute the Pro or Enterprise gems as part of your application and each of your customers to run Sidekiq Pro or Enterprise with up to 250 threads **as part of your application only**. Email [support&#64;contribsys.com](mailto:support&#64;contribsys.com) to purchase.
 
 ### Can you transfer a license?
 
