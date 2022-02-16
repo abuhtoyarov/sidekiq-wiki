@@ -161,6 +161,7 @@ The Web UI exposes a "Cron" tab with any registered jobs. You can see an overvie
 
 ## Notes
 
+* The leader process enqueues cron jobs. A quiet leader still enqueues cron jobs; it only stops when shutdown is signaled.
 * Cron jobs must use `Sidekiq::Job`, not ActiveJob.
 * The `perform` method for periodic workers should take **NO** parameters, have default values for all parameters, or you can register a static set of arguments like this:
 
