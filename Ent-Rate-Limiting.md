@@ -6,7 +6,7 @@ Note: create limiters once during startup and reuse them (as with `ERP_LIMIT` be
 
 ## Concurrent
 
-The concurrent style means that only N concurrent operations can happen at any moment in time.  For instance, I've used an ERP SaaS which limited each customer to 50 concurrent operations.  Use a concurrent rate limiter to ensure your processes stay within that rate limit:
+The concurrent style means that only N concurrent operations can happen at any moment in time.  For instance, I've used an ERP SaaS which limited each customer to 50 concurrent operations.  Use a concurrent rate limiter to ensure your jobs or other processes all stay within that global rate limit:
 
 ```ruby
 ERP_LIMIT = Sidekiq::Limiter.concurrent('erp', 50, wait_timeout: 5, lock_timeout: 30)
