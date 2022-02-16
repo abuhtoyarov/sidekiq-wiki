@@ -51,4 +51,6 @@ Within the Sidekiq ecosystem, the term `worker` is ambiguous and thus meaningles
 
 Use those terms: job class, thread, process or job. Dump "worker" from your vocabulary.
 
+Note that Sidekiq 6.3 renamed `Sidekiq::Worker` to `Sidekiq::Job` (of course Sidekiq::Worker is still available for backwards compatibility).
+
 Next: [[Using Redis]]
