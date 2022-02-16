@@ -1,6 +1,6 @@
 Often 3rd party APIs will enforce a **rate limit**, meaning you cannot call them faster than your SLA allows.  Sidekiq Enterprise contains a rate limiting API with four styles of rate limiting: concurrent, window, bucket, and leaky bucket (v2.2+).
 
-The rate limiting API works in any Ruby process.  It's not specific to Sidekiq jobs or limited to use within `perform`.  For example, you can use this API to rate limit requests within Puma.
+The rate limiting API works in any Ruby process.  It's not specific to Sidekiq jobs or limited to use within `perform`.  For example, you can use this API to rate limit requests within Puma. Rate limiting is shared by ALL processes using the same Redis configuration. If you have 50 Ruby processes connected to the same Redis instance, they will all use the same rate limits.
 
 Note: create limiters once during startup and reuse them (as with `ERP_LIMIT` below).  They are thread-safe and designed to be shared.
 
