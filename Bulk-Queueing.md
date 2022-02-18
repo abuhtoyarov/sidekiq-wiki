@@ -44,3 +44,4 @@ end
 ```
 
 This functionality is only available if you use the `Sidekiq::Worker` API; it does not work with ActiveJob.
+hi
