@@ -35,10 +35,10 @@ class LoaderWorker
   include Sidekiq::Worker
 
   def perform
-    array_of_args = SomeModel.pluck(:id).each_slice(1).to_a
+    array_of_args = SomeModel.pluck(:id).to_a
     
-    # you can change the default batch_size if needed
-    self.class.perform_bulk(array_of_args, batch_size: 1000)
+    # you can change the default batch_size if needed, default is 1000
+    self.class.perform_bulk(array_of_args, batch_size: 500)
   end
 end
 ```
