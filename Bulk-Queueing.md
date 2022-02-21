@@ -38,10 +38,9 @@ class LoaderWorker
     array_of_args = SomeModel.pluck(:id).each_slice(1).to_a
     
     # you can change the default batch_size if needed
-    self.class.perform_bulk(array_of_args, batch_size: 1500)
+    self.class.perform_bulk(array_of_args, batch_size: 1000)
   end
 end
 ```
 
 This functionality is only available if you use the `Sidekiq::Worker` API; it does not work with ActiveJob.
-hi
