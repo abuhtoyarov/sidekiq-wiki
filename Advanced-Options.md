@@ -1,6 +1,6 @@
 ## The Sidekiq Configuration File
 
-The Sidekiq configuration file is a YAML file that Sidekiq server uses to configure itself, by default located at `config/sidekiq.yml`. It is only necessary to create the file if you need to set advanced options, such as concurrency pool size, named queues, PID file location, etc.  Here is an example configuration file:
+The Sidekiq configuration file is a YAML file that Sidekiq server uses to configure itself, by default located at `config/sidekiq.yml`. It is only necessary to create the file if you need to set advanced options, such as concurrency pool size, named queues, etc.  Here is an example configuration file:
 
 ```yaml
 ---
