@@ -30,7 +30,7 @@ The `policy` option can be set to:
   * `:raise` (the default) – raise `OverLimit` if a token cannot be obtained within `wait_timeout`
   * `:ignore` – if the block should be skipped if the rate limit can't be fulfilled
 
-The concurrent limiter does *not* limit the number of jobs that will be executed. If you have 20 worker threads available, 20 jobs will be taken from the queue and executed. However, if you have a concurrent limiter set to 5 concurrent jobs, for example, only 5 of those 20 jobs will be able to execute the code inside the `within_limit` block. The other 15 will wait for up to `wait_timeout` seconds before erroring and retrying.
+The concurrent limiter does *not* limit the number of jobs that will be executed. If you have 20 worker threads available, 20 jobs will be taken from the queue and executed. However, if you have a concurrent limiter set to 5 concurrent jobs, for example, only 5 of those 20 jobs will be able to execute the code inside the `within_limit` block. The other 15 will wait for up to `wait_timeout` seconds for a lock to become available before erroring and retrying.
 
 #### Concurrent Metrics
 
