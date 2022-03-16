@@ -63,7 +63,7 @@ create_table :dynamic_jobs do |t|
 end
 
 class DynamicJobWorker
-  include Sidekiq::Worker
+  include Sidekiq::Job
   sidekiq_options retry: false
 
   def perform
