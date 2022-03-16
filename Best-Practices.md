@@ -44,13 +44,11 @@ Sidekiq will not provide features which hack around a lack of concurrency in you
 
 Within the Sidekiq ecosystem, the term `worker` is ambiguous and thus meaningless.
 
-* Sidekiq::Worker is Module included in a job class.
+* Sidekiq::Job is a module included in a job class.
 * If you have 10 "workers" executing jobs, you have 10 threads.
 * If you start a "worker", you have a process.
 * If you have 10 "workers" enqueued, you have 10 jobs.
 
 Use those terms: job class, thread, process or job. Dump "worker" from your vocabulary.
-
-Note that Sidekiq 6.3 renamed `Sidekiq::Worker` to `Sidekiq::Job` (of course Sidekiq::Worker is still available for backwards compatibility).
 
 Next: [[Using Redis]]
