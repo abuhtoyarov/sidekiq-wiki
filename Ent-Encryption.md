@@ -1,4 +1,4 @@
-Certain industries have strong regulation around the storage of personal data.  Private medical data, financial data, social security numbers, credit card numbers, all of these things are sensitive.  Sidekiq Enterprise v1.3.0+ supports transparent encryption of the **last** job argument (aka the secret bag) so sensitive data at rest in Redis cannot be seen.
+Certain industries have strong regulation around the storage of personal data.  Private medical data, financial data, social security numbers, credit card numbers, all of these things are sensitive. Sidekiq Enterprise v1.3.0+ supports transparent encryption of the **last** job argument (aka the secret bag) so sensitive data at rest in Redis cannot be seen.
 
 ## Enable Encryption
 
@@ -24,17 +24,17 @@ require 'openssl'
 File.open("/var/crypto/secret.1.key", "w:ASCII-8BIT") { |file| file.write(OpenSSL::Cipher.new("aes-256-gcm").random_key) }
 ```
 
-## Configure your Private Workers
+## Configure your Private Jobs
 
-Sidekiq uses a special pattern to keep sensitive data private while also allowing some arguments to be cleartext to help with debugging job failures in the Web UI.  The **last** argument for an encrypted worker should be a Hash; it is the **secret bag** and will be encrypted - **all other arguments are cleartext to aid with debugging**.
+Sidekiq uses a special pattern to keep sensitive data private while also allowing some arguments to be cleartext to help with debugging job failures in the Web UI.  The **last** argument for an encrypted job should be a Hash; it is the **secret bag** and will be encrypted - **all other arguments are cleartext to aid with debugging**.
 
-This has one special side effect: all encrypted workers must take >= 2 arguments.  If you don't wish to have any cleartext, you can use `perform(nil, secret_bag)`.
+This has one special side effect: all encrypted jobs must take >= 2 arguments.  If you don't wish to have any cleartext, you can use `perform(nil, secret_bag)`.
 
-Tell Sidekiq to keep a Worker's arguments private:
+Tell Sidekiq to keep a job's arguments private:
 
 ```ruby
-class PrivateWorker
-  include Sidekiq::Worker
+class PrivateJob
+  include Sidekiq::Job
   sidekiq_options encrypt: true
 
   def perform(x, y, secret_bag)
@@ -45,12 +45,12 @@ end
 Now create a new job with the secret bag as the last parameter:
 
 ```ruby
-SecretWorker.perform_async(1, 2, {"ssn" => "123-45-6789"})
+SecretJob.perform_async(1, 2, {"ssn" => "123-45-6789"})
 ```
 
 Within Redis, the job data will look something like this:
 
-> {"class"=>"SecretWorker", "args"=>[1, 2, "BAhTOhFTaWRla2lxOjpFbmMIOgdpdiIVo1mbHmnVxiOITRFamysuBzoGdmkGOglibG9iIjUsYKydz73NLUB952KmES-K2LURDF6I_dWTBtzOX6493OaqNl6KZta19vWTKRwX9KQ="], "retry"=>true, "queue"=>"default", "encrypt"=>true, "jid"=>"b5f7df591b368910db3fc2d2", "created_at"=>1468597911.397162, "enqueued_at"=>1468597911.3972108}
+> {"class"=>"SecretJob", "args"=>[1, 2, "BAhTOhFTaWRla2lxOjpFbmMIOgdpdiIVo1mbHmnVxiOITRFamysuBzoGdmkGOglibG9iIjUsYKydz73NLUB952KmES-K2LURDF6I_dWTBtzOX6493OaqNl6KZta19vWTKRwX9KQ="], "retry"=>true, "queue"=>"default", "encrypt"=>true, "jid"=>"b5f7df591b368910db3fc2d2", "created_at"=>1468597911.397162, "enqueued_at"=>1468597911.3972108}
 
 ## Notes
 
