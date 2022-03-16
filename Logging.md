@@ -28,8 +28,8 @@ Why make things more complex? YAGNI.
 Jobs can use `logger`.
 
 ```ruby
-class YourWorker
-  include Sidekiq::Worker
+class YourJob
+  include Sidekiq::Job
 
   def perform(*args)
     logger.info "Things are happening."
@@ -74,8 +74,8 @@ end
 If you need to adjust the log level for a specific worker:
 
 ```ruby
-class YourWorker
-  include Sidekiq::Worker
+class YourJob
+  include Sidekiq::Job
 
   sidekiq_options log_level: :warn
 end
