@@ -265,8 +265,8 @@ If none of the above seem to be your issue you can try to investigate further by
 ```ruby
 require 'objspace'
 
-class HeapDumpWorker
-  include Sidekiq::Worker
+class HeapDumpJob
+  include Sidekiq::Job
 
   def perform(filename)
     File.open(filename, 'w') do |f|
