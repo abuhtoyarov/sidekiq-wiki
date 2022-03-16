@@ -22,8 +22,8 @@ require 'sidekiq/pro/expiry'
 Statically:
 
 ```ruby
-class SomeWorker
-  include Sidekiq::Worker
+class SomeJob
+  include Sidekiq::Job
   sidekiq_options expires_in: 1.hour
   ...
 end
