@@ -199,8 +199,8 @@ In your worker, configure jobs to go to the hostname-specific queue: `sidekiq_op
 Sidekiq does not provide this functionality; it's safer and better for the application to do it.  You should implement something like this:
 
 ``` ruby
-class MyWorker
-  include Sidekiq::Worker
+class MyJob
+  include Sidekiq::Job
 
   def perform(args)
     return if cancelled?
