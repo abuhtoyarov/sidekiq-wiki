@@ -96,8 +96,8 @@ The Dead set is a holding pen for jobs which have failed all their retries.  Sid
 You can specify the number of retries for a particular worker if 25 is too many:
 
 ```ruby
-class LessRetryableWorker
-  include Sidekiq::Worker
+class LessRetryableJob
+  include Sidekiq::Job
   sidekiq_options retry: 5 # Only five retries and then to the Dead Job Queue
 
   def perform(...)
@@ -108,8 +108,8 @@ end
 Configure job retries to use a lower priority queue so new jobs take precedence:
 
 ```ruby
-class LowPriorityRetryWorker
-  include Sidekiq::Worker
+class LowPriorityRetryJob
+  include Sidekiq::Job
   sidekiq_options queue: 'default', retry_queue: 'bulk' # send retries to the 'bulk' queue
 
   def perform(...)
@@ -120,8 +120,8 @@ end
 You can disable retry support for a particular worker.
 
 ```ruby
-class NonRetryableWorker
-  include Sidekiq::Worker
+class NonRetryableJob
+  include Sidekiq::Job
   sidekiq_options retry: false # job will be discarded if it fails
 
   def perform(...)
@@ -132,8 +132,8 @@ end
 Skip retries, send a failed job straight to the Dead set:
 
 ```ruby
-class NonRetryableWorker
-  include Sidekiq::Worker
+class NonRetryableJob
+  include Sidekiq::Job
   sidekiq_options retry: 0
 
   def perform(...)
@@ -144,8 +144,8 @@ end
 You can disable a job going to the Dead set:
 
 ```ruby
-class NoDeathWorker
-  include Sidekiq::Worker
+class NoDeathJob
+  include Sidekiq::Job
   sidekiq_options retry: 5, dead: false # will retry 5 times and then disappear
 
   def perform(...)
@@ -156,8 +156,8 @@ end
 The retry delay can be customized using `sidekiq_retry_in`, if needed.
 
 ```ruby
-class WorkerWithCustomRetry
-  include Sidekiq::Worker
+class JobWithCustomRetry
+  include Sidekiq::Job
   sidekiq_options retry: 5
 
   # The current retry count and exception is yielded. The return value of the
@@ -175,11 +175,11 @@ class WorkerWithCustomRetry
 end
 ```
 
-After retrying so many times, Sidekiq will call the `sidekiq_retries_exhausted` hook on your Worker **if you've defined it**. The hook receives the queued message as an argument.  This hook is called right before Sidekiq moves the job to the Dead set.
+After retrying so many times, Sidekiq will call the `sidekiq_retries_exhausted` hook on your Job **if you've defined it**. The hook receives the queued message as an argument.  This hook is called right before Sidekiq moves the job to the Dead set.
 
 ```ruby
-class FailingWorker
-  include Sidekiq::Worker
+class FailingJob
+  include Sidekiq::Job
 
   sidekiq_retries_exhausted do |msg, ex|
     Sidekiq.logger.warn "Failed #{msg['class']} with #{msg['args']}: #{msg['error_message']}"
@@ -193,7 +193,7 @@ end
 
 ## Death Notification
 
-The `sidekiq_retries_exhausted` callback is specific to a Worker class.  Starting in v5.1, Sidekiq can also fire a global callback when a job dies:
+The `sidekiq_retries_exhausted` callback is specific to a Job class.  Starting in v5.1, Sidekiq can also fire a global callback when a job dies:
 
 ```ruby
 # this goes in your initializer
