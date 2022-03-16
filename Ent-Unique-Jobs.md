@@ -18,8 +18,8 @@ Sidekiq::Enterprise.unique! unless Rails.env.test?
 Then, each job which needs uniqueness must declare a time period during which the job should be considered unique:
 
 ```ruby
-class MyWorker
-  include Sidekiq::Worker
+class MyJob
+  include Sidekiq::Job
   sidekiq_options unique_for: 10.minutes
 
   def perform(...)
