@@ -3,12 +3,12 @@ I try to make Sidekiq compatible with Resque where possible and appropriate; thi
 * Sidekiq uses the exact same message format as Resque in redis so it can process the exact same messages.
 * Because of this, the Resque client API can push messages onto Redis for Sidekiq to process.
 
-Sidekiq does require a slightly different worker API because your worker must be threadsafe. Resque assumes the `perform` method is a class method, which can be very dangerous in a multi-threaded environment (e.g. class instance variables are effectively global variables).
+Sidekiq does require a slightly different job API because your job must be threadsafe. Resque assumes the `perform` method is a class method, which can be very dangerous in a multi-threaded environment (e.g. class instance variables are effectively global variables).
 
 resque:
 
 ```ruby
-class MyWorker
+class MyJob
   def self.perform(name, count)
     # do something
   end
@@ -18,15 +18,15 @@ end
 sidekiq:
 
 ```ruby
-class MyWorker
-  include Sidekiq::Worker
+class MyJob
+  include Sidekiq::Job
   def perform(name, count)
     # do something
   end
 end
 ```
 
-Not a huge change but one that should make writing workers easier and more intuitive.
+Not a huge change but one that should make writing jobs easier and more intuitive.
 
 ## Client API
 
@@ -35,15 +35,15 @@ Sidekiq has an identical API for pushing jobs onto the queue so you can simply s
 resque:
 
 ```ruby
-Resque.enqueue(MyWorker, 'bob', 1)
+Resque.enqueue(MyJob, 'bob', 1)
 ```
 
 sidekiq:
 
 ```ruby
-Sidekiq::Client.enqueue(MyWorker, 'bob', 1)
+Sidekiq::Client.enqueue(MyJob, 'bob', 1)
 # equivalent to:
-MyWorker.perform_async('bob', 1)
+MyJob.perform_async('bob', 1)
 ```
 
 Sidekiq::Client also has `enqueue_in` for compatibility with `resque-scheduler`.
@@ -58,7 +58,7 @@ Sidekiq includes a lot more functionality than Resque out of the box.  For examp
 
 ## Plugins
 
-Sidekiq does not support Resque's callback-based plugins.  It provides a [Middleware](Middleware) API for registering your own hooks to execute code around the processing of a job.
+Sidekiq does not support Resque's callback-based plugins. It provides a [Middleware](Middleware) API for registering your own hooks to execute code around the processing of a job.
 
 ## Limitations
 
