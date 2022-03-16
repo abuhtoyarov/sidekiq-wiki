@@ -11,7 +11,7 @@ It returns an array of the of pushed jobs' JIDs.  The number of jobs pushed can 
 end
 
 class LoaderWorker
-  include Sidekiq::Worker
+  include Sidekiq::Job
 
   SIZE = 1000
 
@@ -32,7 +32,7 @@ Sidekiq 6.3.0 [introduced `perform_bulk`](https://github.com/mperham/sidekiq/pul
 
 ```ruby
 class LoaderWorker
-  include Sidekiq::Worker
+  include Sidekiq::Job
 
   def perform
     array_of_args = SomeModel.pluck(:id).to_a
@@ -43,4 +43,4 @@ class LoaderWorker
 end
 ```
 
-This functionality is only available if you use the `Sidekiq::Worker` API; it does not work with ActiveJob.
+This functionality is only available if you use the `Sidekiq::Job` API; it does not work with ActiveJob.
