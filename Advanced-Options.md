@@ -70,7 +70,7 @@ You can specify a queue to use for a given worker by declaring it:
 
 ```ruby
 class ImportantWorker
-  include Sidekiq::Worker
+  include Sidekiq::Job
   sidekiq_options queue: 'critical'
 
   def perform(*important_args)
@@ -111,7 +111,7 @@ These are the options that are supported out of the box.
 
 ```ruby
 class HardWorker
-  include Sidekiq::Worker
+  include Sidekiq::Job
   sidekiq_options queue: :crawler, tags: ['alpha', '🥇']
   
   def perform(name, count)
@@ -154,7 +154,7 @@ Sidekiq includes the [connection_pool gem](/mperham/connection_pool) which your 
 
 ```ruby
 class HardWorker
-  include Sidekiq::Worker
+  include Sidekiq::Job
 
   MEMCACHED_POOL = ConnectionPool.new(size: 10, timeout: 3) { Dalli::Client.new }
   def perform(args)
