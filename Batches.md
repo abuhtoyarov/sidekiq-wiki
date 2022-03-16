@@ -26,7 +26,7 @@ You can dynamically add jobs to a batch from within an executing job:
 
 ```ruby
 class SomeWorker
-  include Sidekiq::Worker
+  include Sidekiq::Job
   def perform(...)
     puts "Working within batch #{bid}"
     batch.jobs do
@@ -155,7 +155,7 @@ b.jobs do
 end
 
 class Loader
-  include Sidekiq::Worker
+  include Sidekiq::Job
   SIZE = 1000
 
   def perform(idx)
@@ -200,7 +200,7 @@ batch.invalidate_all
 
 ```ruby
 class MyWorker
-  include Sidekiq::Worker
+  include Sidekiq::Job
 
   def perform
     return unless valid_within_batch? # this method is on Sidekiq::Worker
