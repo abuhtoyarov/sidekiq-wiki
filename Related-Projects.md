@@ -1,4 +1,4 @@
-A number of 3rd party gems provide additional Sidekiq functionality.  Please note these gems (1) may not work with Sidekiq's commercial functionality; (2) may dramatically hurt Sidekiq's scalability and performance.
+A number of 3rd party gems provide additional Sidekiq functionality.  Please note these gems (1) may not work with Sidekiq's commercial functionality; (2) may dramatically hurt Sidekiq's scalability and performance; (3) may not be maintained.
 
 ### ActiveRecord and Transactions
 * [**sidekiq-staged_push**](https://github.com/adamniedzielski/sidekiq-staged_push): Implements a strategy of pushing jobs to Redis that involves an intermediary database table. This allows you to leverage the power of Sidekiq while still treating your jobs as if they were stored in the database for the purpose of transactions.
