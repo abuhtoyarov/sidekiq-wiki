@@ -1,7 +1,6 @@
 A number of 3rd party gems provide additional Sidekiq functionality.  Please note these gems (1) may not work with Sidekiq's commercial functionality; (2) may dramatically hurt Sidekiq's scalability and performance.
 
-### ActiveRecord
-* [**Sidekiq::Activerecord**](http://sidekiq-orm.github.io): Encapsulates common patterns and various interactions between Sidekiq and ActiveRecord.
+### ActiveRecord and Transactions
 * [**sidekiq-staged_push**](https://github.com/adamniedzielski/sidekiq-staged_push): Implements a strategy of pushing jobs to Redis that involves an intermediary database table. This allows you to leverage the power of Sidekiq while still treating your jobs as if they were stored in the database for the purpose of transactions.
 
 ### Async Email & File Processing
@@ -16,10 +15,7 @@ A number of 3rd party gems provide additional Sidekiq functionality.  Please not
 ### Batch status
 * [**Sidekiq::TrackableBatch**](https://github.com/darrhiggs/sidekiq-trackable_batch#usage): Access detailed, up-to-date information about a Sidekiq::Batch as it runs. (Requires [Sidekiq Pro](http://sidekiq.org/products/pro))
 
-### Bulk
-* [**Sidekiq Bulk**](https://github.com/aprescott/sidekiq-bulk): Bulk enqueue for Sidekiq jobs
-
-### Capistrano & Deployment
+### Deployment
 * [**Sidekiq Capistrano**](https://github.com/seuros/capistrano-sidekiq): Sidekiq integration for Capistrano
 
 ### Execution ordering
