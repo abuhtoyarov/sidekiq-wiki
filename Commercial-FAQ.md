@@ -53,7 +53,7 @@ If we cannot charge your card, we will email you and try three more times over a
 
 Sidekiq Enterprise customers paying via invoice have 14 days to pay their bill.
 
-**Please note that pricing can change.**  Once you purchase a subscription, you get that price forever **as long as you continue to pay on time**. If your subscription expires for non-payment, you will lose that pricing and need to repurchase at current pricing.
+**Please note that pricing can change.**  Once you purchase a subscription, you get that price forever **as long as you continue to pay on time**. If your subscription expires for non-payment, you will lose that pricing and need to repurchase at current pricing. If you wish to retain your old credentials, please purchase and then [send an email](mailto:support@contribsys.com?subject=Credentials) to request retaining the old credentials.
 
 ### How do I buy Sidekiq Enterprise?
 
