@@ -48,6 +48,7 @@ A number of 3rd party gems provide additional Sidekiq functionality.  Please not
 * [**general ruby Prometheus exporter**](https://github.com/discourse/prometheus_exporter): A general purpose ruby exporter for Prometheus metrics with [Sidekiq integration](https://github.com/discourse/prometheus_exporter#sidekiq-metrics).
 * [**sidekiq_queue_metrics**](https://github.com/ajitsing/sidekiq_queue_metrics): Lets you monitor individual sidekiq queue metrics along with failures in each queue.
 * [**sidekiq-job_alert**](https://github.com/arthurbryant/sidekiq-job_alert): Send alert to Slack if too many waiting jobs or dead jobs.
+* [**yabeda-sidekiq**](https://github.com/yabeda-rb/yabeda-sidekiq) — plugin collecting cluster and process-level metrics and exposing them via [yabeda](https://github.com/yabeda-rb) adapters to monitoring system of your choice: Prometheus, NewRelic, DataDog…
 
 ### Prioritization
 * [**Sidekiq Priority**](https://github.com/socialpandas/sidekiq-priority): Prioritize Sidekiq jobs within queues.
