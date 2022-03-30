@@ -3,7 +3,8 @@ Sidekiq Pro can send runtime metrics to Statsd for distribution.  Set up a globa
 ## Enabling Metrics
 
 ```ruby
-require 'datadog/statsd' # gem 'dogstatsd-ruby'
+# Add gem 'dogstatsd-ruby' to your Gemfile
+require 'datadog/statsd'
 
 # Be careful here.  I've found that when using UDP, Statsd can perform a DNS lookup
 # on this hostname for every single packet. This can lead to mysterious but severe
