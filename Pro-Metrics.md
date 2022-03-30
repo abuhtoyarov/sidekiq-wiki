@@ -64,3 +64,7 @@ batch.created - when a batch is created
 batch.complete - when a batch is completed
 batch.success - when a batch is successful
 ```
+
+## statsd-ruby
+
+As of Sidekiq Pro 6.0, the `dogstatsd-ruby` gem is the only supported Statsd client library. `statsd-ruby` support was removed as it was not getting nearly as much maintenance and it does not support features like tagging.
