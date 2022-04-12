@@ -302,6 +302,8 @@ end
 
 and perform any necessary manual repair.  This API is still pretty rudimentary; suggestions for improvement are welcome.
 
+As of Sidekiq Pro 5.2.1, the death of a job in a child batch will cause its parent batch's death callback to run.
+
 ## Notes
 
 - A Batch with zero jobs is invalid, its behavior is undefined.  **Every batch must contain a job.**
