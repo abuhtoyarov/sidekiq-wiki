@@ -114,7 +114,9 @@ In this manner, we can implement serial steps in the workflow, with the jobs in 
 
 ## Tips
 
-Using the Batch API can be complex, these tips can help you avoid some of the more insidious gotchas:
+Using the Batch API can be complex, these tips can help you avoid some of the more insidious gotchas.
+
+### Adding jobs to the current batch and child batches to a parent batch
 
 * Once a batch is created, you cannot edit it except to add more jobs to it.  Jobs can only be dynamically added to a Batch within another job in that Batch.
 * Callbacks should never, ever change the associated batch.  Notably you cannot add more jobs to the Batch once its callbacks are running.  Callbacks are fired when all jobs have executed, what does it mean to add more jobs now?
@@ -154,3 +156,11 @@ end
 ```
 
 **Rule of thumb: jobs only open their own batch, callbacks only open their parent batch.**
+
+### Ordering of callbacks between parent and child batches
+
+Complete and success callbacks do not provide any causality guarantees between the two.
+
+* Child `success` always runs before parent `success`.
+* Child `complete` always runs before parent `complete`.
+* There is no such guarantee that child `success` always runs before parent `complete`.
