@@ -114,7 +114,7 @@ In this manner, we can implement serial steps in the workflow, with the jobs in 
 
 ## Tips
 
-Using the Batch API can be complex, these tips can help you avoid some of the more insideous gotchas:
+Using the Batch API can be complex, these tips can help you avoid some of the more insidious gotchas:
 
 * Once a batch is created, you cannot edit it except to add more jobs to it.  Jobs can only be dynamically added to a Batch within another job in that Batch.
 * Callbacks should never, ever change the associated batch.  Notably you cannot add more jobs to the Batch once its callbacks are running.  Callbacks are fired when all jobs have executed, what does it mean to add more jobs now?
