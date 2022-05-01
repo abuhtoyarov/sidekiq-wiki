@@ -119,10 +119,10 @@ class HardWorker
 end
 ```
 
-Default options for all workers can be set using `Sidekiq.default_worker_options=`:
+Default options for all workers can be set using `Sidekiq.default_job_options=`:
 
 ```ruby
-Sidekiq.default_worker_options = { 'backtrace' => true }
+Sidekiq.default_job_options = { 'backtrace' => true }
 ```
 Options can also be overridden per call:
 
