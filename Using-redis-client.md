@@ -43,4 +43,4 @@ If you maintain a Sidekiq plugin, use the steps above to enable `redis-client` i
 
 ## The Future
 
-If all goes according to plan, Sidekiq 7.0 will remove support for the old Redis gem. Please note the code in `sidekiq/redis_connection/redis_client_connection.rb` is an implementation detail and subject to change.
+If all goes according to plan, Sidekiq 7.0 will remove support for the old Redis gem. Please note the code in `sidekiq/redis_connection/redis_client_adapter.rb` is an implementation detail and subject to change.
