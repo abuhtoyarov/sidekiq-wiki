@@ -1,4 +1,4 @@
-Sidekiq is migrating from the current `redis` gem to the new [`redis-client`](https://github.com/redis-rb/redis-client) gem. None of this page applies to your application code; you can continue to use the `redis` gem however and whenever you want within your own code.
+Sidekiq is migrating from the current `redis` gem to the new [`redis-client`](https://github.com/redis-rb/redis-client) gem. None of this page applies to your application's direct usage of Redis; you can continue to use the `redis` gem however and whenever you want within your own code.
 
 ## Why?
 
@@ -13,13 +13,13 @@ redis-client:
 
 If you use `Sidekiq.redis` to perform any Redis operations, you'll want to beta test the new gem.
 
-NB: Unlike redis, redis-client is explicitly **not thread-safe or fork-safe**. Sidekiq uses redis connections in a safe manner but your application code might not. Check your initializers for Redis global singletons or constants. Your application can use Sidekiq's redis pool or you can create your own pool of connections.
+NB: Unlike redis, redis-client is explicitly **not thread-safe or fork-safe**. Sidekiq uses redis connections in a safe manner but your application code might not. Check your initializers for unsafe global singletons or constants holding Redis connections. Your application can use Sidekiq's redis pool or you can create your own pool of connections.
 
 ```ruby
-$redis = ::RedisClient.new # very bad
-REDIS = ::RedisClient.new # very bad
+$redis = ::Redis.new # very bad
+REDIS = ::Redis.new # very bad
 
-POOL = ConnectionPool.new { ::RedisClient.new }
+POOL = ::RedisClient.config({ ... }).new_pool      # very good
 POOL.with {|redis| redis.call("SET", key, value) } # very good
 
 Sidekiq.redis {|c| c.call("SADD", "myset", 1) } # good
@@ -35,7 +35,7 @@ Sidekiq 6.5 includes beta support for using the new gem. You must be running Red
 Sidekiq::RedisConnection.adapter = :redis_client
 ```
 
-Any code which uses `Sidekiq.redis { |conn| ... }` will see the new client. Sidekiq supports both the old and new Redis gems by using a compatibility facade; 95% of redis-related code didn't need to change. Other 3rd party Sidekiq plugins might not yet support the new gem.
+Any code which uses `Sidekiq.redis { |conn| ... }` will see the new client. Sidekiq supports both the old and new Redis gems by using a compatibility facade; 95% of Sidekiq's redis-related code didn't need to change. Other 3rd party Sidekiq plugins might not yet support the new gem.
 
 ## Plugins
 
