@@ -1,4 +1,4 @@
-Sidekiq is migrating from the current `redis` gem to the new [`redis-client`](https://github.com/redis-rb/redis-client) gem.
+Sidekiq is migrating from the current `redis` gem to the new [`redis-client`](https://github.com/redis-rb/redis-client) gem. None of this page applies to your application code; you can continue to use the `redis` gem however and whenever you want within your own code.
 
 ## Why?
 
@@ -8,6 +8,22 @@ redis-client:
 * requires Ruby 2.5+, removing legacy Ruby support
 * reduces the size of the codebase by using the RESP3 protocol
 * reduces API complexity
+
+## Migrating your Code
+
+If you use `Sidekiq.redis` to perform any Redis operations, you'll want to beta test the new gem.
+
+NB: Unlike redis, redis-client is explicitly **not thread-safe or fork-safe**. Sidekiq uses redis connections in a safe manner but your application code might not. Check your initializers for Redis global singletons or constants. Your application can use Sidekiq's redis pool or you can create your own pool of connections.
+
+```ruby
+$redis = ::RedisClient.new # very bad
+REDIS = ::RedisClient.new # very bad
+
+POOL = ConnectionPool.new { ::RedisClient.new }
+POOL.with {|redis| redis.call("SET", key, value) } # very good
+
+Sidekiq.redis {|c| c.call("SADD", "myset", 1) } # good
+```
 
 ## Beta Testing
 
