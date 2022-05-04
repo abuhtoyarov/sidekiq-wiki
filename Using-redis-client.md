@@ -16,10 +16,11 @@ If you use `Sidekiq.redis` to perform any Redis operations, you'll want to beta 
 NB: Unlike redis, redis-client is explicitly **not thread-safe or fork-safe**. Sidekiq uses redis connections in a safe manner but your application code might not. Check your initializers for unsafe global singletons or constants holding Redis connections. Your application can use Sidekiq's redis pool or you can create your own pool of connections.
 
 ```ruby
-$redis = ::Redis.new # very bad
-REDIS = ::Redis.new # very bad
+$redis = ::RedisClient.new # very bad
+REDIS = ::RedisClient.new # very bad
 
 POOL = ::RedisClient.config({ ... }).new_pool      # very good
+POOL.call("SET", key, value)                       # very good
 POOL.with {|redis| redis.call("SET", key, value) } # very good
 
 Sidekiq.redis {|c| c.call("SADD", "myset", 1) } # good
