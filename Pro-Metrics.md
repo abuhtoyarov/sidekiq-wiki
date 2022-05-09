@@ -64,7 +64,7 @@ Sidekiq::Middleware::Server::Statsd::DEFAULT_OPTIONS = ->(w, j, q) do
 end
 ```
 
-Note how we are using an attribute within the job payload to control sample_rate option, like so:
+Note how we are using an attribute within the job payload to control the `sample_rate` option, like so:
 
 ```ruby
 class Myapp::HighVolumeJob
