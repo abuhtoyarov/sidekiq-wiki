@@ -51,6 +51,29 @@ Sidekiq Pro sends several tags with each metric.  Some Statsd platforms will acc
 tags: ["worker:VideoEncodeWorker", "queue:bulk"] 
 ```
 
+## Dynamic Options
+
+If you want to set per-job options for the metrics, you can customize the options used within the middleware:
+
+```ruby
+Sidekiq::Middleware::Server::Statsd::DEFAULT_OPTIONS = ->(w, j, q) do
+  {
+    tags: ["worker:#{w}", "queue:#{q}"],
+    sample_rate: (j['dd_rate'] || 1.0)
+  }
+end
+```
+
+Note how we are using an attribute within the job payload to control sample_rate option, like so:
+
+```ruby
+class Myapp::HighVolumeJob
+  include Sidekiq::Job
+  sidekiq_options dd_rate: 0.1
+```
+
+Slick!
+
 ## Commercial Metrics
 
 Several other metrics are sent for various Pro and Enterprise features:
