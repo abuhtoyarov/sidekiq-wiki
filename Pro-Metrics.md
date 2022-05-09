@@ -62,7 +62,7 @@ Sidekiq.configure_server do |config|
     chain.add Sidekiq::Middleware::Server::Statsd
   end
 
-  Sidekiq::Middleware::Server::Statsd::DEFAULT_OPTIONS = ->(w, j, q) do
+  Sidekiq::Middleware::Server::Statsd.options = ->(w, j, q) do
     {
       tags: ["worker:#{w}", "queue:#{q}"],
       sample_rate: (j['dd_rate'] || 1.0)
