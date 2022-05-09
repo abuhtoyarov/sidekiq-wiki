@@ -56,11 +56,18 @@ tags: ["worker:VideoEncodeWorker", "queue:bulk"]
 If you want to set per-job options for the metrics, you can customize the options used within the middleware:
 
 ```ruby
-Sidekiq::Middleware::Server::Statsd::DEFAULT_OPTIONS = ->(w, j, q) do
-  {
-    tags: ["worker:#{w}", "queue:#{q}"],
-    sample_rate: (j['dd_rate'] || 1.0)
-  }
+Sidekiq.configure_server do |config|
+  config.server_middleware do |chain|
+    require 'sidekiq/middleware/server/statsd'
+    chain.add Sidekiq::Middleware::Server::Statsd
+  end
+
+  Sidekiq::Middleware::Server::Statsd::DEFAULT_OPTIONS = ->(w, j, q) do
+    {
+      tags: ["worker:#{w}", "queue:#{q}"],
+      sample_rate: (j['dd_rate'] || 1.0)
+    }
+  end
 end
 ```
 
