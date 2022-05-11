@@ -1,24 +1,24 @@
-### What are Sidekiq Pro and Sidekiq Enterprise?
+## What are Sidekiq Pro and Sidekiq Enterprise?
 
 Sidekiq Pro and Sidekiq Enterprise are extensions to Sidekiq which add more functionality and provide additional support options for customers.
 
-### Is there a trial version?
+## Is there a trial version?
 
 There's no free trial but we do offer a 14 day period with full refund if it does not work for you.
 
-### Can I get a discount?
+## Can I get a discount?
 
 For Sidekiq Pro, there are no discounts or deals.  For Sidekiq Enterprise, discounts are available for larger volumes and payment periods.  The [Sidekiq Enterprise purchase page](https://billing.contribsys.com/sent/) will show you those discounts as you select larger options.
 
-### What is the license?
+## What is the license?
 
 See [COMM-LICENSE.txt](https://raw.githubusercontent.com/mperham/sidekiq/master/COMM-LICENSE.txt) in the root of the Sidekiq repo.
 
-### How does Pro licensing work?
+## How does Pro licensing work?
 
 Every organization running Sidekiq Pro on its own servers must purchase a subscription.  There's no limit to the number of servers or environments used by that organization. Your subscription will automatically renew every year.
 
-### How does Enterprise licensing work?
+## How does Enterprise licensing work?
 
 Every organization running Sidekiq Enterprise on its own servers must purchase a subscription.  The price is based on the number of worker threads running in production environment in processes using the Sidekiq Pro or Sidekiq Enterprise gems.  You can use Sidekiq Enterprise with any number of apps and processes and machines as long as their total worker thread count **in production** is <= the licensed amount.  Development and staging environments are free and unlimited. Your subscription will automatically renew every term (annual, quarterly, monthly).
 
@@ -30,7 +30,7 @@ If you wish to expand your Sidekiq Enterprise thread count beyond your current l
 
 An unlimited license (unlimited usage for your organization) for Sidekiq Enterprise is available for $60,000/yr.  Please email [support&#64;contribsys.com](mailto:support&#64;contribsys.com) to purchase.
 
-### How do I determine my Sidekiq Enterprise license size?
+## How do I determine my Sidekiq Enterprise license size?
 
 You can find your current thread usage by running this Ruby code in the **production** console for each app which uses or will use Sidekiq Enterprise.
 
@@ -47,17 +47,17 @@ That's a total of 135 threads for two apps. As of Sidekiq v6.2.0, you can also s
 
 ![threads count location](https://user-images.githubusercontent.com/2911/112665717-967bff00-8e18-11eb-917e-7b429b9e7e46.png)
 
-### What happens if my subscription lapses?
+## What happens if my subscription lapses?
 
 If we cannot charge your card, we will email you and try three more times over a week. If it still fails, your subscription will be cancelled. You'll lose access to the gem server and priority support, you won't get any more updates or bug fixes and `bundle install` won't work anymore.
 
 **Please note that pricing can change.**  Once you purchase a Stripe subscription, you get that price forever **as long as you continue to pay on time**. If your subscription expires for non-payment, you will lose that pricing and need to repurchase at current pricing. If you wish to retain your old credentials, please purchase and then [send an email](mailto:support@contribsys.com?subject=Credentials) to request retaining the old credentials.
 
-### How do I buy Sidekiq Enterprise?
+## How do I buy Sidekiq Enterprise?
 
 You can get a quote on the [Sidekiq Enterprising purchase page](https://billing.contribsys.com/sent/) and purchase in seconds.
 
-### Can I upgrade from Sidekiq Pro?
+## Can I upgrade from Sidekiq Pro?
 
 Yes, the Stripe billing portal allows you to upgrade, downgrade or cancel your Sidekiq subscription between Pro and Enterprise. It handles the subscription proration automatically. You can access the billing portal by requesting access here:
 https://billing.contribsys.com/update.cgi
@@ -66,28 +66,28 @@ Enterprise customers also have access to Sidekiq Pro 2.x and greater so the upgr
 
 You will lose access to the Pro gem repository immediately so you need to change your URL promptly. Any applications which access the gems via an Enterprise URL count in the Enterprise subscription thread count. If you wish to continue using Sidekiq Pro in some applications without counting against your Enterprise thread count, you must maintain a separate Pro subscription.
 
-### Can I distribute Sidekiq Pro or Enterprise to my customers?
+## Can I distribute Sidekiq Pro or Enterprise to my customers?
 
 This is a common requirement for "on-site installs" or "appliances" sold to large corporations.
 
 The standard license is only appropriate for SaaS usage as it does not allow distribution.  Sidekiq Pro and Enterprise have an Appliance license option which **does** allow you to distribute them.  The Appliance license is $9,995/yr for Pro and $19,995/yr for Enterprise.  It allows you to distribute the Pro or Enterprise gems as part of your application and each of your customers to run Sidekiq Pro or Enterprise with up to 250 threads **as part of your application only**. Email [support&#64;contribsys.com](mailto:support&#64;contribsys.com) to purchase.
 
-### Can you transfer a license?
+## Can you transfer a license?
 
 Licenses are **not** transferrable to another company.  You can transfer the license from a user-specific email to a group email address (e.g. john_smith@example.com -> tech@example.com) but only for **the same domain** by changing the email in your [Contributed Systems billing portal](https://billing.contribsys.com/).  It is strongly recommended that you buy the license using a group email address so the license is not attached to any one employee's email address.
 
-### What does the license require me to do?
+## What does the license require me to do?
 
 Your purchase gets you unique access credentials for downloading the Pro and/or Enterprise gems.  The license agreement requires you to keep these access credentials private.  If we find your access credentials are ever publicized:
 
 1. We'll send you a warning email with details.  You need to remove the content and send a new email address so we can generate new credentials for you.  The old credentials will stop working immediately so you'll need to update your apps.
 2. If your credentials are publicized a second time, we reserve the right to permanently remove access (but won't unless it's really egregious - sloppy contractors happen).
 
-### Do I have to share the credentials with all of my developers?
+## Do I have to share the credentials with all of my developers?
 
 In general, yes. The credentials are required to download the gems and your developers will need the gems to use the commercial features. You can use [dotenv](https://github.com/bkeepers/dotenv) to load the unencrypted credentials in `.env` into each process, or you can use [blackbox](https://github.com/StackExchange/blackbox) or [chamber](https://github.com/thekompanee/chamber) to manage encrypted secrets. But the result should always be the same: set an environment variable for Bundler to use when it needs to access the Contributed Systems gem server.
 
-### Can I use Sidekiq Pro or Enterprise in an Open Source app?
+## Can I use Sidekiq Pro or Enterprise in an Open Source app?
 
 That's tricky. First you need to determine your Open Source requirements:
 
@@ -115,11 +115,11 @@ end
 
 Then `bundle install --with commercial`. Some CI services support encrypted secrets which are available to each build, perfect for this usecase.
 
-### Can I get a refund?
+## Can I get a refund?
 
 Yes, up to two weeks after purchase.  Let us know the reason and maybe we can help but either way it's not a problem.  Email [support&#64;contribsys.com](mailto:support&#64;contribsys.com).
 
-### How do I update my info?
+## How do I update my info?
 
 For the vast majority of customers, you will use the [Contributed Systems billing portal](https://billing.contribsys.com/).
 
@@ -149,9 +149,9 @@ Resellers are welcome to purchase Sidekiq Pro or Sidekiq Enterprise for their cu
 
 Not for Sidekiq Pro or a base Sidekiq Enterprise license. If you wish for us to fill out any paperwork, you must have at least a 300 thread Enterprise license.
 
-## Privacy and Information Usage
+## Ethics, Privacy and Information Usage
 
-Contributed Systems only collects enough customer information to fill out a standard invoice for billing purposes.  Customer information is never shared or sold to anyone.
+Contributed Systems only collects enough customer information to fill out a standard invoice for billing purposes.  Customer information is never shared or sold to anyone. You may also read our [business ethics policy](https://github.com/mperham/sidekiq/blob/7-0/docs/business_coc.md).
 
 The Sidekiq software runs on your servers. Contributed Systems never has access to any private user data. Sidekiq Enterprise does phone home daily with aggregate usage numbers for billing purposes, per Section 11 of the COMM-LICENSE.
 
