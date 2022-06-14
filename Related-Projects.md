@@ -64,7 +64,7 @@ A number of 3rd party gems provide additional Sidekiq functionality.  Please not
 * [**Sidekiq Limit Fetch**](https://github.com/brainopia/sidekiq-limit_fetch): Restrict number of workers which are able to run specified queues simultaneously. You can pause queues and resize queue distribution dynamically. Also tracks number of active workers per queue. Supports global mode (multiple Sidekiq processes). There is an additional blocking queue mode.
 * [**Sidekiq Throttler**](https://github.com/gevans/sidekiq-throttler): Sidekiq::Throttler is a middleware for Sidekiq that adds the ability to rate limit job execution on a per-worker basis.
 * [**sidekiq-rate-limiter**](https://github.com/enova/sidekiq-rate-limiter): Redis backed, per worker rate limits for job processing.
-* [**Sidekiq::Throttled**](https://github.com/sensortower/sidekiq-throttled): Concurrency and threshold throttling.
+* [**Sidekiq::Throttled**](https://github.com/ixti/sidekiq-throttled): Concurrency and threshold throttling.
 * [**Sidekiq Worker Limiter**](https://github.com/blacklee/sidekiq_worker_limiter): An extremely simple way to limit the 
  concurrency of specified workers.
 
