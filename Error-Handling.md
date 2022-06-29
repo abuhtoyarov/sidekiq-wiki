@@ -41,7 +41,7 @@ sidekiq_options backtrace: 20 # top 20 lines
 
 ## Automatic job retry
 
-Sidekiq will retry failures with an exponential backoff using the formula `(retry_count ** 4) + 15 + (rand(30) * (retry_count + 1))` (i.e. 15, 16, 31, 96, 271, ... seconds + a [random amount of time](https://github.com/mperham/sidekiq/issues/480)).  It will perform 25 retries over approximately 21 days.  Assuming you deploy a bug fix within that time, the job will get retried and successfully processed.  After 25 times, Sidekiq will move that job to the Dead Job queue, assuming that it will need manual intervention to work.
+Sidekiq will retry failures with an exponential backoff using the formula `(retry_count ** 4) + 15 + (rand(10) * (retry_count + 1))` (i.e. 15, 16, 31, 96, 271, ... seconds + a [random amount of time](https://github.com/mperham/sidekiq/issues/480)).  It will perform 25 retries over approximately 4.5 days.  Assuming you deploy a bug fix within that time, the job will get retried and successfully processed.  After 25 times, Sidekiq will move that job to the Dead Job queue, assuming that it will need manual intervention to work.
 
 The maximum number of retries can be globally configured by adding the following to your `sidekiq.yml`:
 
@@ -52,35 +52,33 @@ The maximum number of retries can be globally configured by adding the following
 <details>
 <summary>This table contains approximate retry waiting times (click to expand).</summary>
 <pre>
- # | Next retry backoff | Total waiting time
- -------------------------------------------
- 1 |     0d  0h  0m 30s |     0d  0h  0m 30s
- 2 |     0d  0h  0m 46s |     0d  0h  1m 16s
- 3 |     0d  0h  1m 16s |     0d  0h  2m 32s
- 4 |     0d  0h  2m 36s |     0d  0h  5m  8s
- 5 |     0d  0h  5m 46s |     0d  0h 10m 54s
- 6 |     0d  0h 12m 10s |     0d  0h 23m  4s
- 7 |     0d  0h 23m 36s |     0d  0h 46m 40s
- 8 |     0d  0h 42m 16s |     0d  1h 28m 56s
- 9 |     0d  1h 10m 46s |     0d  2h 39m 42s
-10 |     0d  1h 52m  6s |     0d  4h 31m 48s
-11 |     0d  2h 49m 40s |     0d  7h 21m 28s
-12 |     0d  4h  7m 16s |     0d 11h 28m 44s
-13 |     0d  5h 49m  6s |     0d 17h 17m 50s
-14 |     0d  7h 59m 46s |     1d  1h 17m 36s
-15 |     0d 10h 44m 16s |     1d 12h  1m 52s
-16 |     0d 14h  8m  0s |     2d  2h  9m 52s
-17 |     0d 18h 16m 46s |     2d 20h 26m 38s
-18 |     0d 23h 16m 46s |     3d 19h 43m 24s
-19 |     1d  5h 14m 36s |     5d  0h 58m  0s
-20 |     1d 12h 17m 16s |     6d 13h 15m 16s
-21 |     1d 20h 32m 10s |     8d  9h 47m 26s
-22 |     2d  6h  7m  6s |    10d 15h 54m 32s
-23 |     2d 17h 10m 16s |    13d  9h  4m 48s
-24 |     3d  5h 50m 16s |    16d 14h 55m  4s
-25 |     3d 20h 16m  6s |    20d 11h 11m 10s
+ 1 |       0d 0h 0m 20s |       0d 0h 0m 20s
+ 2 |       0d 0h 0m 26s |       0d 0h 0m 46s
+ 3 |       0d 0h 0m 46s |       0d 0h 1m 32s
+ 4 |       0d 0h 1m 56s |       0d 0h 3m 28s
+ 5 |       0d 0h 4m 56s |       0d 0h 8m 24s
+ 6 |      0d 0h 11m 10s |      0d 0h 19m 34s
+ 7 |      0d 0h 22m 26s |       0d 0h 42m 0s
+ 8 |      0d 0h 40m 56s |      0d 1h 22m 56s
+ 9 |       0d 1h 9m 16s |      0d 2h 32m 12s
+10 |      0d 1h 50m 26s |      0d 4h 22m 38s
+11 |      0d 2h 47m 50s |      0d 7h 10m 28s
+12 |       0d 4h 5m 16s |     0d 11h 15m 44s
+13 |      0d 5h 46m 56s |      0d 17h 2m 40s
+14 |      0d 7h 57m 26s |        1d 1h 0m 6s
+15 |     0d 10h 41m 46s |     1d 11h 41m 52s
+16 |      0d 14h 5m 20s |      2d 1h 47m 12s
+17 |     0d 18h 13m 56s |       2d 20h 1m 8s
+18 |     0d 23h 13m 46s |     3d 19h 14m 54s
+19 |      1d 5h 11m 26s |      5d 0h 26m 20s
+20 |     1d 12h 13m 56s |     6d 12h 40m 16s
+21 |     1d 20h 28m 40s |       8d 9h 8m 56s
+22 |       2d 6h 3m 26s |    10d 15h 12m 22s
+23 |      2d 17h 6m 26s |     13d 8h 18m 48s
+24 |      3d 5h 46m 16s |      16d 14h 5m 4s
+25 |     3d 20h 11m 56s |     20d 10h 17m 0s
 </pre>
-Hint: This table was calculated under the assumption that `rand(30)` always returns 15.
+Hint: This table was calculated under the assumption that `rand(10)` always returns 5.
 </details>
 
 ## Web UI
