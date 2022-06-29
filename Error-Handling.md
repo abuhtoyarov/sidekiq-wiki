@@ -52,6 +52,8 @@ The maximum number of retries can be globally configured by adding the following
 <details>
 <summary>This table contains approximate retry waiting times (click to expand).</summary>
 <pre>
+ # | Next retry backoff | Total waiting time
+ -------------------------------------------
  1 |       0d 0h 0m 20s |       0d 0h 0m 20s
  2 |       0d 0h 0m 26s |       0d 0h 0m 46s
  3 |       0d 0h 0m 46s |       0d 0h 1m 32s
@@ -78,7 +80,7 @@ The maximum number of retries can be globally configured by adding the following
 24 |      3d 5h 46m 16s |      16d 14h 5m 4s
 25 |     3d 20h 11m 56s |     20d 10h 17m 0s
 </pre>
-Hint: This table was calculated under the assumption that `rand(10)` always returns 5.
+Hint: This table was calculated under the assumption that `rand(10)` always returns 5. See `Sidekiq::JobRetry#delay_for` for the current formula.
 </details>
 
 ## Web UI
