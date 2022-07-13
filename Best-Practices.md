@@ -7,13 +7,13 @@ Sidekiq persists the arguments to `perform_async` to Redis as JSON. Sometimes pe
 ```ruby
 # MISTAKE
 quote = Quote.find(quote_id)
-SomeWorker.perform_async(quote)
+SomeJob.perform_async(quote)
 ```
 
 Complex Ruby objects do not convert to JSON, by default it will convert with `to_s` and look like `#<Quote:0x0000000006e57288>`.  Even if they did serialize correctly, what happens if your queue backs up and that quote object changes in the meantime?  **Don't save state to Sidekiq, save simple identifiers**.  Look up the objects once you actually need them in your perform method.
 
 ```ruby
-SomeWorker.perform_async(quote_id)
+SomeJob.perform_async(quote_id)
 ```
 
 The arguments you pass to `perform_async` **must** be composed of simple JSON datatypes: **string**, **integer**, **float**, **boolean**, **null(nil)**, **array** and **hash**. This means you **must not** use ruby symbols as arguments.  The Sidekiq client API uses `JSON.dump` to send the data to Redis.  The Sidekiq server pulls that JSON data from Redis and uses `JSON.load` to convert the data back into Ruby types to pass to your perform method.  **Don't pass symbols, named parameters, keyword arguments or complex Ruby objects (like Date or Time!)** as those will not survive the dump/load round trip correctly. You can use methods like [Hash#stringify_keys](https://apidock.com/rails/Hash/stringify_keys) to convert Symbol keys when passing a Hash to `perform_async`: `MyJob.perform_async(hash.stringify_keys)`.
