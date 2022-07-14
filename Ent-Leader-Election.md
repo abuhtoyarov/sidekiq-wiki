@@ -18,7 +18,10 @@ You can start your own actors within Sidekiq and use the Leader API to determine
 # Define an actor which does something within the Leader process only
 # every 30 seconds.
 class MyActor
-  def initialize
+  include Sidekiq::Component
+
+  def initialize(config)
+    @config = config
     @done = false
   end
 
@@ -34,7 +37,7 @@ class MyActor
 
   def process
     until @done
-      if Sidekiq::Senate.leader?
+      if leader?
         # I am the leader, do something!
       end
       sleep 30
@@ -44,7 +47,7 @@ end
 
 Sidekiq.configure_server do |config|
   config.on(:startup) do
-    $my = MyActor.new
+    $my = MyActor.new(config)
     $my.start
   end
   config.on(:quiet) do
