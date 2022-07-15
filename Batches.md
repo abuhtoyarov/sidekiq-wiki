@@ -88,15 +88,17 @@ Regarding success, if a job fails continually **it's possible the success event 
 
 Do not create a batch with no jobs as it will never fire callbacks or finish.  Your code should explicitly handle that empty case to avoid creating a Batch unnecessarily.
 
-## Expiration
+## Linger and Expiration
 
-Normally batches complete quickly and are removed from Redis upon success.  Pending batches expire in Redis after 30 days.  Callbacks won't trigger and you will have to deal with performing any cleanup work manually.
+Normally batches complete quickly. Upon success, Sidekiq will remove the batch from the Web UI listing but the batch data will linger in Redis for 24 hours so any status or polling API calls you make for that BID will still work during that window of time.
+
+Pending batches will expire in Redis after 30 days. Callbacks won't trigger and you will have to deal with performing any cleanup work manually.
 
 ## Manually deleting a job for a batch
 
 Say you have a batch `b` with three jobs, `j1`, `j2` and `j3`. Suppose `b` has a success callback. `j1` and `j2` complete successfully but `j3` fails for some reason. If you delete the job `j3` manually, then the batch callback will _never automatically complete_. (It is recommended that you allow jobs to [intelligently cancel themselves](FAQ#how-do-i-cancel-a-sidekiq-job).)
 
-In this case, the batch data will remain in Redis until it expires. The Web UI will show the batch as waiting on a job that has now been deleted.  This is another reason to avoid directly deleting jobs -- cancellation does not suffer from this problem.
+In this case, the batch data will remain in Redis until it expires. The Web UI will show the batch as waiting on a job that has now been deleted. This is another reason to avoid directly deleting jobs -- cancellation does not suffer from this problem.
 
 ## Callback Details
 
