@@ -25,6 +25,5 @@ Sidekiq provides a simple API so capistrano scripts or similar can mark a deploy
 ```ruby
 require "sidekiq/metrics/deploy"
 gitdesc = `git log -1 --format="%h %s"`.strip
-d = Sidekiq::Metrics::Deploy.new
-d.mark(label: gitdesc)
+Sidekiq::Metrics::Deploy.new.mark(label: gitdesc)
 ```
