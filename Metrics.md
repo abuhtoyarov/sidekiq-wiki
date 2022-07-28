@@ -36,10 +36,10 @@ I am especially interested in high-quality graphs and visualizations in the Web 
 Here's how to contribute:
 
 1. Fork and clone the repo: `git clone git@github.com:USERNAME/sidekiq.git`
-2. `bundle && cd myapp && bundle`
-3. `SIDEKIQ_METRICS_BETA=1 bin/rails s`
-4. `SIDEKIQ_METRICS_BETA=1 bundle exec sidekiq`
-5. `bundle exec rake seed_jobs`
+2. Pull down all dependencies: `bundle && cd myapp && bundle`
+3. Start the Web UI: `SIDEKIQ_METRICS_BETA=1 bin/rails s`
+4. Start Sidekiq: `SIDEKIQ_METRICS_BETA=1 bundle exec sidekiq`
+5. Create a bunch of jobs to collect data: `bundle exec rake seed_jobs`
 6. Open [[http://localhost:3000/sidekiq/metrics]]
 
 Refresh the Metrics page over the next few minutes as jobs are performed and metrics data streams into Redis.
