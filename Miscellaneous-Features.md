@@ -1,0 +1,11 @@
+## CurrentAttributes
+
+Rails' [CurrentAttributes](https://api.rubyonrails.org/classes/ActiveSupport/CurrentAttributes.html) allows you to set request-specific attributes which are accessible to any code executing during that request. For example, you can implement multi-tenancy by setting a `tenant_id` associated with each request.
+
+Sidekiq supports persisting these attributes into every job payload to preserve any implicit state. Sidekiq will restore these attributes when the job executes.
+
+```ruby
+# config/initializers/sidekiq.rb, see issue #4982
+require "sidekiq/middleware/current_attributes"
+Sidekiq::CurrentAttributes.persist(Myapp::Current) # Your AS::CurrentAttributes singleton
+```
