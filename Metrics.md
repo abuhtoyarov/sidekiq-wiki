@@ -1,8 +1,8 @@
-Sidekiq 7.0 introduces a subsystem for gathering job execution times along with a new Metrics tab within the Web UI to explore this data. The data is designed to help you answer a few questions:
+Sidekiq 7.0 introduces a subsystem for gathering job execution data **for the last hour** along with a new Metrics tab within the Web UI to explore this data. The data is designed to help you answer a few questions:
 
 - Which type of jobs executed?
 - Which type of jobs took the most amount of time to execute?
-- How has the performance of Job X changed over the last hour?
+- How has the performance of Job X changed?
 - When did any deploys occur during this time?
 
 ## Metrics Home
