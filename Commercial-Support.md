@@ -2,7 +2,7 @@ Sidekiq offers only community support.  Sidekiq Pro and Enterprise offer priorit
 
 ## Version Policy
 
-I support the current major version and previous major version.  If Sidekiq 6.0.7 is the latest version, Sidekiq  6.x and Sidekiq 5.x would be supported.
+I support the current major version and previous major version as long as they are less than five years old.  If Sidekiq 6.0.7 is the latest version, Sidekiq 6.x and Sidekiq 5.x would be supported. **BUT** v5.0.2 is from July 2017 and it is August 2022 meaning that v5.0.2 is now EOL. You can see a list of Sidekiq versions and their release dates on the [rubygems versions page for sidekiq](https://rubygems.org/gems/sidekiq/versions).
 
 ## Priority Support
 
