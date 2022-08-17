@@ -104,7 +104,7 @@ Sidekiq will not run sidekiq_retries_exhausted blocks on an ActiveJob job, but y
 
 Action Mailer now comes with a method named #deliver_later which will send emails asynchronously (your emails send in a background job). As long as Active Job is setup to use Sidekiq we can use #deliver_later. Unlike Sidekiq, using Active Job will serialize any activerecord instance with Global ID. Later the instance will be deserialized.
 
-Mailers are queued in the queue *mailers*. Remember to start sidekiq processing that queue: 
+Mailers are queued in the queue *mailers* before Rails 6.1. Remember to start sidekiq processing that queue: 
 
 ```
 bundle exec sidekiq -q default -q mailers
