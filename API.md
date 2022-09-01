@@ -182,6 +182,7 @@ ps.each do |process|
 end
 ps.each(&:quiet!) # equivalent to the TSTP signal (USR1 for version < 5)
 ps.each(&:stop!) # equivalent to the TERM signal
+ps.each(&:dump_threads) # equivalent to the TTIN signal
 ```
 
 Remote control can be useful in situations where signals are not supported: Windows, JRuby and the JVM or Heroku for instance.
