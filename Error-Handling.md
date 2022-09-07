@@ -168,9 +168,9 @@ class JobWithCustomRetry
     case exception
     when SpecialException
       10 * (count + 1) # (i.e. 10, 20, 30, 40, 50)
-    when ExceptionToDieFor
+    when ExceptionToKillFor
       :kill
-    when Exception
+    when ExceptionToForgetAbout
       :discard
     end
   end
