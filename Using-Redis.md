@@ -115,6 +115,7 @@ Many people use [Redis as a cache](http://redis.io/topics/lru-cache) (it works g
 
 The most common reasons for Redis networking timeouts are:
 
+0. CPU overload - you've configured your concurrency way too high and threads are starving for CPU time. Reduce your concurrency, create more processes.
 1. swapping - you are running out of RAM and disk swapping is causing massive latency spikes.  Using Redis to hold cache data can take a lot of RAM, configure Sidekiq to use a separate Redis instance if necessary.
 2. command latency - you are running a Redis command which is taking a large amount of time.  Read the Monitoring blog post below.
 
