@@ -161,12 +161,17 @@ class JobWithCustomRetry
   sidekiq_options retry: 5
 
   # The current retry count and exception is yielded. The return value of the
-  # block must be an integer. It is used as the delay, in seconds. A return value
-  # of nil will use the default.
+  # block can be an integer to be used as the the delay in seconds, :kill to
+  # send the job to the DeadSet, or :discard  to permanently delete the job. A
+  # return value of nil will use the default delay. 
   sidekiq_retry_in do |count, exception|
     case exception
     when SpecialException
       10 * (count + 1) # (i.e. 10, 20, 30, 40, 50)
+    when ExceptionToDieFor
+      :kill
+    when Exception
+      :discard
     end
   end
 
