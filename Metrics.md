@@ -2,21 +2,24 @@ Sidekiq 7.0 introduces a subsystem for gathering job execution data **for the la
 
 - Which type of jobs executed?
 - Which type of jobs took the most amount of time to execute?
-- How has the performance of Job X changed?
+- How has the performance of Job X changed recently?
 - When did any deploys occur during this time?
 
 ## Metrics Home
 
-The Metrics home page shows two lists:
+The Metrics home page shows a graph and table, focused on the Total Execution Time per Job Class.
 
-1. The top N jobs by execution count
-2. The top N jobs by total execution time
+![metrics](https://github.com/mperham/sidekiq/raw/7-0/examples/metrics.png)
 
-Each job links to a detail page where you can see the data for the last hour for that job.
+Only successful job executions are shown. Failed jobs will have unpredictable performance and showing them might cause a false sense of performance regression.
 
 ## Metrics Job Detail
 
-The detail page shows fine-grained data per-minute for the given job. Each minute has a histogram of execution times.
+The detail page shows a bubble graph of fine-grained data per minute for the given job class. Lower is faster and fatter bubbles mean more executions. Ideally you want nice fat bubbles at the bottom of the graph with little variation.
+
+Sidekiq stores execution times using a "bucket histogram". Each bucket represents the count of jobs which executed within the timespan represented by that bucket. The first bucket represents 0-20 ms and each bucket increases by 1.5x, the second bucket is 20-30 ms, the third is 30-45 ms, etc. See `lib/sidekiq/metrics/shared.rb` for implementation details.
+
+![metrics for job](https://github.com/mperham/sidekiq/raw/7-0/examples/metrics_job.png)
 
 ## Deploys
 
@@ -37,11 +40,10 @@ Here's how to contribute:
 
 1. Fork and clone the repo: `git clone git@github.com:USERNAME/sidekiq.git`
 2. Pull down all dependencies: `bundle && cd myapp && bundle`
-3. Start the Web UI: `SIDEKIQ_METRICS_BETA=1 bin/rails s`
-4. Start Sidekiq: `SIDEKIQ_METRICS_BETA=1 bundle exec sidekiq`
-5. Create a bunch of jobs to collect data: `bundle exec rake seed_jobs`
+3. Start the Web UI: `bin/rails s`
+4. Start Sidekiq: `bundle exec sidekiq`
+5. Create a non-stop set of jobs to collect data: `while true; do bundle exec rake seed_jobs; sleep 240; done`
 6. Open [[http://localhost:3000/sidekiq/metrics]]
 
 Refresh the Metrics page over the next few minutes as jobs are performed and metrics data streams into Redis.
 The Ruby code is in `lib/sidekiq/metrics`. The Web UI is in `web/views/metrics*.erb`.
-As time passes, you will need to periodically re-seed the data by re-running the rake task.
