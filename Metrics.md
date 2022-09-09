@@ -1,9 +1,11 @@
-Sidekiq 7.0 introduces a subsystem for gathering job execution data **for the last hour** along with a new Metrics tab within the Web UI to explore this data. The data is designed to help you answer a few questions:
+Sidekiq 7.0 introduces a new subsystem for gathering job execution data along with a new Metrics tab within the Web UI to explore this data. The data is designed to help you answer a few questions:
 
 - Which type of jobs executed?
 - Which type of jobs took the most amount of time to execute?
 - How has the performance of Job X changed recently?
 - When did any deploys occur during this time?
+
+The graphs only show data for **the last hour** and the data is only retained in Redis for 24 hours. This isn't meant to replace a full-blown APM like AppSignal, DataDog, New Relic, Scout, Skylight, etc.
 
 ## Metrics Home
 
@@ -11,10 +13,9 @@ Sidekiq 7.0 introduces a subsystem for gathering job execution data **for the la
 
 The Metrics home page shows a graph and table, focused on the Total Execution Time per Job Class. Lower is better.
 
-A successful job is one which runs without raising an error to Sidekiq.
-We only track execution time for successful jobs.
-We display a Failure job count in the table but since failures can have unpredictable performance, tracking their time might cause a false sense of performance regression.
-Average execution time is simply (Total / Success).
+A successful job is one which runs without raising an error to Sidekiq and we only track execution time for successful jobs.
+You can see a Failure job count in the table but since failures can have unpredictable performance, tracking their time might cause a false sense of performance regression.
+Average execution time is simply (Total Execution Time / Success).
 
 In the graph above we can see most of the job types look very healthy but one type `SlowJob` looks very suspicious. Click its name in the table row to get more detail.
 
@@ -26,7 +27,7 @@ The detail page shows an overall histogram of execution times for the past hour 
 
 In the bar graph, we want to see big bars on the left. In the bubble graph, lower is faster and fatter bubbles mean more executions. Ideally you want nice fat bubbles at the bottom of the graph with little variation.
 
-We can see that SlowJob has a bunch of executions which are very fast (see the 20ms bar) but a mound of slower executions ranging from 750ms to 13sec. Very fast executions usually mean you are returning early in the `perform` method, that's normal and ok. The slower group indicates unpredictable job runtime and something you might want to diagnose in order to better understand your application performance.
+We can see that SlowJob has a bunch of executions which are very fast (see the 20ms bar) but a mound of slower executions ranging from 750ms to 13sec. Very fast executions usually mean you are returning early in the `perform` method, that's normal and ok. The slower group indicates unpredictable job execution time and something you might want to diagnose in order to better understand your application performance.
 
 **Remember that some job execution time variance is normal**. Ruby will unpredictably switch to other threads or garbage collect, CPU and network performance can vary based on load, 3rd party services can vary in performance, etc.
 
@@ -41,6 +42,8 @@ require "sidekiq/deploy"
 gitdesc = `git log -1 --format="%h %s"`.strip
 Sidekiq::Deploy.mark!(gitdesc)
 ```
+
+The graphs above do not show any deploys but you'll see a vertical red line for every deploy.
 
 ## Contributing
 
