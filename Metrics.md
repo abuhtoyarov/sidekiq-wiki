@@ -13,9 +13,13 @@ The Metrics home page shows a graph and table, focused on the Total Execution Ti
 
 Only successful job executions are shown. Failed jobs will have unpredictable performance and showing them might cause a false sense of performance regression.
 
+In this graph, we can see most of the jobs look very healthy but one job `SlowJob` looks very suspicious. Click its name in the table row to get more detail.
+
 ## Metrics Job Detail
 
-The detail page shows a bubble graph of fine-grained data per minute for the given job class. Lower is faster and fatter bubbles mean more executions. Ideally you want nice fat bubbles at the bottom of the graph with little variation.
+The detail page shows an overall histogram of runtimes for the past hour along with a bubble graph of fine-grained data per minute for the given job class. Lower is faster and fatter bubbles mean more executions. Ideally you want nice fat bubbles at the bottom of the graph with little variation.
+
+Note that SlowJob has a bunch of executions which are very fast (see the 20ms bar) but a bunch of slower executions which range from 750ms to 13sec. The very fast executions usually mean you are returning early in the `perform` method, that's normal and ok. The slower grouping is unpredictable job runtime and something you might want to diagnose in order to better understand your application performance.
 
 Sidekiq stores execution times using a "bucket histogram". Each bucket represents the count of jobs which executed within the timespan represented by that bucket. The first bucket represents 0-20 ms and each bucket increases by 1.5x, the second bucket is 20-30 ms, the third is 30-45 ms, etc. See `lib/sidekiq/metrics/shared.rb` for implementation details.
 
