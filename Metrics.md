@@ -7,23 +7,30 @@ Sidekiq 7.0 introduces a subsystem for gathering job execution data **for the la
 
 ## Metrics Home
 
-The Metrics home page shows a graph and table, focused on the Total Execution Time per Job Class.
-
 ![metrics](https://github.com/mperham/sidekiq/raw/7-0/examples/metrics.png)
 
-Only successful job executions are shown. Failed jobs will have unpredictable performance and showing them might cause a false sense of performance regression.
+The Metrics home page shows a graph and table, focused on the Total Execution Time per Job Class. Lower is better.
 
-In this graph, we can see most of the jobs look very healthy but one job `SlowJob` looks very suspicious. Click its name in the table row to get more detail.
+A successful job is one which runs without raising an error to Sidekiq.
+We only track execution time for successful jobs.
+We display a Failure job count in the table but since failures can have unpredictable performance, tracking their time might cause a false sense of performance regression.
+Average execution time is simply (Total / Success).
+
+In the graph above we can see most of the job types look very healthy but one type `SlowJob` looks very suspicious. Click its name in the table row to get more detail.
 
 ## Metrics Job Detail
 
-The detail page shows an overall histogram of runtimes for the past hour along with a bubble graph of fine-grained data per minute for the given job class. Lower is faster and fatter bubbles mean more executions. Ideally you want nice fat bubbles at the bottom of the graph with little variation.
+![metrics for job](https://github.com/mperham/sidekiq/raw/7-0/examples/metrics_job.png)
 
-Note that SlowJob has a bunch of executions which are very fast (see the 20ms bar) but a bunch of slower executions which range from 750ms to 13sec. The very fast executions usually mean you are returning early in the `perform` method, that's normal and ok. The slower grouping is unpredictable job runtime and something you might want to diagnose in order to better understand your application performance.
+The detail page shows an overall histogram of execution times for the past hour along with a bubble graph of fine-grained data per minute for the given job type.
+
+In the bar graph, we want to see big bars on the left. In the bubble graph, lower is faster and fatter bubbles mean more executions. Ideally you want nice fat bubbles at the bottom of the graph with little variation.
+
+We can see that SlowJob has a bunch of executions which are very fast (see the 20ms bar) but a mound of slower executions ranging from 750ms to 13sec. Very fast executions usually mean you are returning early in the `perform` method, that's normal and ok. The slower group indicates unpredictable job runtime and something you might want to diagnose in order to better understand your application performance.
+
+**Remember that some job execution time variance is normal**. Ruby will unpredictably switch to other threads or garbage collect, CPU and network performance can vary based on load, 3rd party services can vary in performance, etc.
 
 Sidekiq stores execution times using a "bucket histogram". Each bucket represents the count of jobs which executed within the timespan represented by that bucket. The first bucket represents 0-20 ms and each bucket increases by 1.5x, the second bucket is 20-30 ms, the third is 30-45 ms, etc. See `lib/sidekiq/metrics/shared.rb` for implementation details.
-
-![metrics for job](https://github.com/mperham/sidekiq/raw/7-0/examples/metrics_job.png)
 
 ## Tracking Deployments
 
