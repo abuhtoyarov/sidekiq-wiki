@@ -43,7 +43,9 @@ gitdesc = `git log -1 --format="%h %s"`.strip
 Sidekiq::Deploy.mark!(gitdesc)
 ```
 
-The graphs above do not show any deploys but you'll see a vertical red line for every deploy.
+You'll see a vertical red line for every deploy in the graphs.
+
+![deploy marks](https://user-images.githubusercontent.com/2911/189455943-18e898af-ee51-4b4c-9dd7-9bbc37d304bd.png)
 
 ## Contributing
 
