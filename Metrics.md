@@ -25,21 +25,20 @@ Sidekiq stores execution times using a "bucket histogram". Each bucket represent
 
 ![metrics for job](https://github.com/mperham/sidekiq/raw/7-0/examples/metrics_job.png)
 
-## Deploys
+## Tracking Deployments
 
-Sidekiq provides a simple API so capistrano scripts or similar can mark a deploy. The Metrics graphs will show a vertical line at that point in time so sudden changes can be correlated. If the current directory is a Git repo, here's a simple script which will label mark each deploy with the current git SHA and commit subject (e.g. "d0f12ab3 Add foo to bar"):
+Sidekiq provides a simple Deploy API so capistrano scripts or similar can mark a deploy. The Metrics graphs will show a vertical line at that point in time so sudden changes can be correlated. If the current directory is a Git repo, here's a simple script which will label each deploy with the current git SHA and commit subject (e.g. "d0f12ab3 Add foo to bar"):
 
 ```ruby
-require "sidekiq/metrics/deploy"
+require "sidekiq/deploy"
 gitdesc = `git log -1 --format="%h %s"`.strip
-Sidekiq::Metrics::Deploy.new.mark(label: gitdesc)
+Sidekiq::Deploy.mark!(gitdesc)
 ```
 
 ## Contributing
 
-The Metrics subsystem is brand new and rough right now.
-It's ripe for improvement!
-I am especially interested in high-quality graphs and visualizations in the Web UI.
+The Metrics subsystem is brand new right now which means it's ripe for improvement!
+I'm especially interested in high-quality graphs and visualizations in the Web UI.
 Here's how to contribute:
 
 1. Fork and clone the repo: `git clone git@github.com:USERNAME/sidekiq.git`
