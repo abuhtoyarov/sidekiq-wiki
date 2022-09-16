@@ -102,7 +102,39 @@ $ bundle exec sidekiq
 {"ts":"2019-09-01T22:34:59.807Z","pid":90069,"tid":"104v8ph","lvl":"INFO","msg":"Starting processing, hit Ctrl-C to stop"}
 ```
 
-See `sidekiq/logger` for implementation details.
+See `sidekiq/logger` for implementation details. To define a custom log format, for example one that changes the JSON keys, add the following to your Sidekiq configuration file:
+
+```rb
+module Sidekiq
+  class Logger < ::Logger
+    module Formatters
+      class CustomJson < Base
+        def call(severity, time, program_name, message)
+          hash = {
+            '@timestamp': time.utc.iso8601(3),
+            pid: ::Process.pid,
+            tid: tid,
+            level: severity,
+            message: message,
+            origin: "sidekiq",
+          }
+          c = ctx
+          hash["ctx"] = c unless c.empty?
+          Sidekiq.dump_json(hash) << "\n"
+        end
+      end
+    end
+  end
+end
+
+# ...
+
+Sidekiq.configure_server do |config|
+  config.logger = Logger.new(STDOUT)
+  config.log_formatter = Sidekiq::Logger::Formatters::CustomJson.new
+  # other config here
+end
+```
 
 ## API Changes
 
