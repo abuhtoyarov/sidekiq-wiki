@@ -1,4 +1,4 @@
-Sidekiq offers only community support.  Sidekiq Pro and Enterprise offer priority support via email. **Customers are encouraged to search for relevant GitHub issues and open a new issue if they don't find anything relevant or recent.**
+Sidekiq offers only community support.  Sidekiq Pro and Enterprise offer priority support via issue or email. **Customers are encouraged to search for relevant GitHub issues and open a new issue if they don't find anything relevant or recent.**
 
 ## Version Policy
 
