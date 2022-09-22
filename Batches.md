@@ -38,7 +38,33 @@ end
 
 `bid` is a method on Sidekiq::Worker which gives access to the ID of the Batch associated with this job.  `batch` is a method on Sidekiq::Worker that gives access to the Batch associated to this job.
 
-The `jobs` method is **atomic**.  All jobs created in the block are actually pushed atomically at the end of the block.  If an error is raised, *none* of the jobs will go to Redis.
+## Adding Jobs 
+
+The `jobs` method is **atomic**. All jobs created in the block are actually pushed atomically to Redis at the end of the block. If an error is raised, *none* of the jobs will go to Redis.
+
+Note that it is **not safe** to call `batch.jobs` more than once when defining the batch. Jobs are asynchronous and once you've sent the jobs to Redis, those jobs can complete at any moment. Calling `batch.jobs` again or calling it N times can lead to errors where the batch has already completed due to this race condition. It is safe to "reopen" the batch and add more jobs from within a job in that batch. See the section on Huge Batches for further discussion on safely loading batch jobs.
+
+Bad, calling `batch.jobs` 10 times:
+
+```ruby
+batch = Sidekiq::Batch.new
+10.times do
+  batch.jobs do
+    MyJob.perform_async
+  end
+end
+```
+
+Good, one call:
+
+```ruby
+batch = Sidekiq::Batch.new
+batch.jobs do
+  10.times do
+    MyJob.perform_async
+  end
+end
+```
 
 ## Status
 
