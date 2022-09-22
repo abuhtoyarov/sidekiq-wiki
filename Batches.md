@@ -240,33 +240,6 @@ batch.delete
 
 Deleting a batch will break Sidekiq if there are still jobs associated with that batch in Redis.
 
-## Pub/Sub
-
-The result of every batch and batch job is sent to the `batch-#{bid}` channel in Redis.  If you want to follow the progress of a batch **in real-time**, your code can subscribe to that channel and update the user.  Sidekiq sends the following tokens:
-
- * `+` - a job succeeded
- * `-` - a job failed (and might be retried)
- * `!` - the batch is considered complete now, all jobs have executed
- * `$` - the batch has succeeded, all jobs executed successfully
-
-```ruby
-# NB: this is a blocking, infinite loop.
-Sidekiq.redis do |conn|
-  conn.psubscribe("batch-*") do |on|
-    on.pmessage do |pattern, channel, msg|
-      # channel = 'batch-123456789'
-      # msg = '-', '+', '$' or '!'
-      if msg == "$"
-        conn.punsubscribe
-        # a batch has succeeded, do something with it.
-        bid = channel.match(/batch-(.+)/)[1]
-        finalize_batch(bid)
-      end
-    end
-  end
-end
-```
-
 ## Complex Workflows
 
 Learn how Batches can enable some [complex workflows](https://github.com/mperham/sidekiq/wiki/Complex-Job-Workflows-with-Batches) and [really complex workflows](https://github.com/mperham/sidekiq/wiki/Really-Complex-Workflows-with-Batches).
