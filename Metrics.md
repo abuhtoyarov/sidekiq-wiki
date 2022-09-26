@@ -31,7 +31,7 @@ We can see that SlowJob has a bunch of executions which are very fast (see the 2
 
 **Remember that some job execution time variance is normal**. Ruby will unpredictably switch to other threads or garbage collect, CPU and network performance can vary based on load, 3rd party services can vary in performance, etc.
 
-Sidekiq stores execution times using a "bucket histogram". Each bucket represents the count of jobs which executed within the timespan represented by that bucket. The first bucket represents 0-20 ms and each bucket increases by 1.5x, the second bucket is 20-30 ms, the third is 30-45 ms, etc. See `lib/sidekiq/metrics/shared.rb` for implementation details.
+Sidekiq stores execution times using a "bucket histogram". Each bucket represents the count of jobs which executed within the timespan represented by that bucket. The first bucket represents 0-20 ms and each bucket increases by 1.5x, the second bucket is 20-30 ms, the third is 30-45 ms, etc. See `lib/sidekiq/metrics/` for implementation details.
 
 ## Tracking Deployments
 
@@ -55,10 +55,8 @@ Here's how to contribute:
 
 1. Fork and clone the repo: `git clone git@github.com:USERNAME/sidekiq.git`
 2. Pull down all dependencies: `bundle && cd myapp && bundle`
-3. Start the Web UI: `bin/rails s`
-4. Start Sidekiq: `bundle exec sidekiq`
-5. Create a non-stop set of jobs to collect data: `while true; do bundle exec rake seed_jobs; sleep 240; done`
-6. Open [[http://localhost:3000/sidekiq/metrics]]
+3. Start all subsystems (Web UI, Sidekiq, job seeder) with Foreman: `bundle exec foreman start`
+4. Open [[http://localhost:3000/sidekiq/metrics]]
 
 Refresh the Metrics page over the next few minutes as jobs are performed and metrics data streams into Redis.
 The Ruby code is in `lib/sidekiq/metrics`. The Web UI is in `web/views/metrics*.erb`.
