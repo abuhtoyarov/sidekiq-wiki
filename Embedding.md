@@ -35,7 +35,7 @@ end
 
 ```ruby
 x = nil
-PhusionPassenger.on_event(:starting_worker_process) do |forked|
+PhusionPassenger.on_event(:starting_worker_process) do
   x = Sidekiq.configure_embed do |config|
     # config.logger.level = Logger::DEBUG
     config.queues = %w[critical default low]
@@ -44,7 +44,10 @@ PhusionPassenger.on_event(:starting_worker_process) do |forked|
   x.run
 end
 
-## TODO How to stop with passenger?
+PhusionPassenger.on_event(:stopping_worker_process) do
+  x&.stop
+end
+
 ```
 
 I strongly recommend keeping your concurrency very low, i.e. 1-2. Embedding Sidekiq within an MRI process means that it shares one GVL with all other threads within the process. A good rule of thumb is that your puma threads + sidekiq concurrency should never be greater than 5. You'll create a puma process for every core so if your machine has 8 cores, you'll have 8\*3 = 24 Puma threads and 8\*2 = 16 Sidekiq threads. As with any rule of thumb, YMMV.
