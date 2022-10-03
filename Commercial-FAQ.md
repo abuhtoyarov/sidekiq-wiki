@@ -91,7 +91,8 @@ In general, yes. The credentials are required to download the gems and your deve
 
 1. Check the account email's Spam/Junk folder for any billing or payment emails. If your subscription was cancelled, you will need to purchase a new subscription at [billing.contribsys.com](https://billing.contribsys.com).
 2. Verify the gem server is up with [status.sidekiq.org](https://status.sidekiq.org).
-3. Use `bundle config` and `DEBUG=1 bundle` to verify your credentials are available in the current environment and that Bundler is using them with Contributed Systems' gem server.
+3. Upgrade Bundler. Versions before 2.3.x are buggy with the gem server.
+4. Use `bundle config` and `DEBUG=1 bundle` to verify your credentials are available in the current environment and that Bundler is using them with Contributed Systems' gem server.
 
 ```
  % bundle config
