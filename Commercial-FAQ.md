@@ -87,6 +87,29 @@ Your purchase gets you unique access credentials for downloading the Pro and/or 
 
 In general, yes. The credentials are required to download the gems and your developers will need the gems to use the commercial features. You can use [dotenv](https://github.com/bkeepers/dotenv) to load the unencrypted credentials in `.env` into each process, or you can use [blackbox](https://github.com/StackExchange/blackbox) or [chamber](https://github.com/thekompanee/chamber) to manage encrypted secrets. But the result should always be the same: set an environment variable for Bundler to use when it needs to access the Contributed Systems gem server.
 
+## How do I debug a 401 Access Denied error?
+
+1. Check the account email's Spam/Junk folder for any billing or payment emails. If your subscription was cancelled, you will need to purchase a new subscription at [[billing.contribsys.com]].
+2. Verify the gem server is up with [[status.sidekiq.org]].
+3. Use `bundle config` and `DEBUG=1 bundle` to verify your credentials are available in the current environment and that Bundler is using them with Contributed Systems' gem server.
+
+```
+ % bundle config
+gems.contribsys.com
+Set for the current user (/Users/mperham/.bundle/config): "1234abcd:[REDACTED]"
+```
+
+```
+% DEBUG=1 bundle up
+Running `bundle update` with bundler 2.2.32
+Found changes from the lockfile, re-resolving dependencies because bundler is unlocking HTTP GET https://1234abcd@gems.contribsys.com/versions
+HTTP 206 Partial Content https://1234abcd@gems.contribsys.com/versions
+HTTP GET https://1234abcd@gems.contribsys.com/versions
+HTTP 200 OK https://1234abcd@gems.contribsys.com/versions
+Fetching gem metadata from https://gems.contribsys.com/
+Looking up gems ["sidekiq-pro"]
+```
+
 ## Can I use Sidekiq Pro or Enterprise in an Open Source app?
 
 That's tricky. First you need to determine your Open Source requirements:
