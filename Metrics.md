@@ -9,7 +9,7 @@ The graphs only show data for **the last hour** and the data is only retained in
 
 ## Metrics Home
 
-![metrics](https://github.com/mperham/sidekiq/raw/7-0/examples/metrics.png)
+![metrics](https://raw.githubusercontent.com/mperham/sidekiq/main/examples/metrics.png)
 
 The Metrics home page shows a graph and table, focused on the Total Execution Time per Job Class. Lower is better.
 
@@ -21,7 +21,7 @@ In the graph above we can see most of the job types look very healthy but one ty
 
 ## Metrics Job Detail
 
-![metrics for job](https://github.com/mperham/sidekiq/raw/7-0/examples/metrics_job.png)
+![metrics](https://raw.githubusercontent.com/mperham/sidekiq/main/examples/metrics_job.png)
 
 The detail page shows an overall histogram of execution times for the past hour along with a bubble graph of fine-grained data per minute for the given job type.
 
