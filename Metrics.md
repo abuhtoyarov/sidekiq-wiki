@@ -55,7 +55,8 @@ Here's how to contribute:
 
 1. Fork and clone the repo: `git clone git@github.com:USERNAME/sidekiq.git`
 2. Pull down all dependencies: `bundle && cd myapp && bundle`
-3. Start all subsystems (Web UI, Sidekiq, job seeder) with Foreman: `bundle exec foreman start`
+3. Make sure Foreman is installed: `gem install foreman`
+3. Start all subsystems (Web UI, Sidekiq, job seeder) with Foreman: `foreman start`
 4. Open [[http://localhost:3000/sidekiq/metrics]]
 
 Refresh the Metrics page over the next few minutes as jobs are performed and metrics data streams into Redis.
