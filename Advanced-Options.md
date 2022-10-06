@@ -66,10 +66,10 @@ You can get random queue priorities by declaring each queue with a weight of 1, 
   - ["xyzzy", 1]
 ```
 
-You can specify a queue to use for a given worker by declaring it:
+You can specify a queue to use for a given job class by declaring it:
 
 ```ruby
-class ImportantWorker
+class ImportantJob
   include Sidekiq::Job
   sidekiq_options queue: 'critical'
 
@@ -94,12 +94,12 @@ sidekiq -q critical # Only handles jobs on the "critical" queue
 sidekiq -q default -q low -q critical # Handles critical jobs only after checking for other jobs
 ```
 
-## Workers
+## Jobs
 
-Sidekiq offers a number of options for controlling worker behavior.
+Sidekiq offers a number of options for controlling a job behavior.
 
-  - **queue:** use a named queue for this Worker, default `default`
-  - **retry:** enable retries for this Worker, default `true`. Alternatively, you can specify
+  - **queue:** use a named queue for this Job, default `default`
+  - **retry:** enable retries for this Job, default `true`. Alternatively, you can specify
             the max number of times a job is retried (ie. retry: 3)
   - **dead:** whether a failing job should go to the Dead queue if it fails retries, default: true
   - **backtrace:** whether to save any error backtrace in the retry payload to display in web UI,
@@ -110,7 +110,7 @@ Sidekiq offers a number of options for controlling worker behavior.
 These are the options that are supported out of the box.
 
 ```ruby
-class HardWorker
+class HardJob
   include Sidekiq::Job
   sidekiq_options queue: :crawler, tags: ['alpha', '🥇']
   
@@ -119,7 +119,7 @@ class HardWorker
 end
 ```
 
-Default options for all workers can be set using `Sidekiq.default_job_options=`:
+Default options for all jobs can be set using `Sidekiq.default_job_options=`:
 
 ```ruby
 Sidekiq.default_job_options = { 'backtrace' => true }
@@ -127,7 +127,7 @@ Sidekiq.default_job_options = { 'backtrace' => true }
 Options can also be overridden per call:
 
 ```ruby
-HardWorker.set(queue: :critical).perform_async(name, count)
+HardJob.set(queue: :critical).perform_async(name, count)
 ```
 
 ## Concurrency
@@ -150,10 +150,10 @@ production:
 
 ## Connection Pooling
 
-Sidekiq includes the [connection_pool gem](/mperham/connection_pool) which your Workers can use.  With a connection pool, you can share a limited number of I/O connections among a larger number of threads.  
+Sidekiq includes the [connection_pool gem](/mperham/connection_pool) which your Jobs can use.  With a connection pool, you can share a limited number of I/O connections among a larger number of threads.  
 
 ```ruby
-class HardWorker
+class HardJob
   include Sidekiq::Job
 
   MEMCACHED_POOL = ConnectionPool.new(size: 10, timeout: 3) { Dalli::Client.new }
