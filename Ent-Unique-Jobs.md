@@ -42,7 +42,7 @@ A job that is pending retry will still hold the unique lock and prevent further 
 
 If the lock expires for a job while pending retry, a second duplicate job can be enqueued with the same lock.
 
-Any unique job which dies will have its lock removed upon death.
+Sidekiq will remove the lock for any job which automatically dies. Jobs which are manually killed via the Web UI do not have their lock removed.
 
 ## Unlock Policy
 
