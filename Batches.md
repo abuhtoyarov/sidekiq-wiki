@@ -15,7 +15,7 @@ batch = Sidekiq::Batch.new
 batch.description = "Batch description (this is optional)"
 batch.on(:success, MyCallback, :to => user.email)
 batch.jobs do
-  rows.each { |row| RowWorker.perform_async(row) }
+  rows.each { |row| RowJob.perform_async(row) }
 end
 puts "Just started Batch #{batch.bid}"
 ```
@@ -25,7 +25,7 @@ Here we've created a new Batch, told it to fire a callback when all jobs are suc
 You can dynamically add jobs to a batch from within an executing job:
 
 ```ruby
-class SomeWorker
+class SomeJob
   include Sidekiq::Job
   def perform(...)
     puts "Working within batch #{bid}"
@@ -36,7 +36,7 @@ class SomeWorker
 end
 ```
 
-`bid` is a method on Sidekiq::Worker which gives access to the ID of the Batch associated with this job.  `batch` is a method on Sidekiq::Worker that gives access to the Batch associated to this job.
+`bid` is a method on Sidekiq::Job which gives access to the ID of the Batch associated with this job.  `batch` is a method on Sidekiq::Job that gives access to the Batch associated to this job.
 
 ## Adding Jobs 
 
@@ -168,7 +168,7 @@ Then you can query the server to get a JSON blob of data about a batch by passin
 
 ## Huge Batches
 
-**Warning**: this functionality is only available if you use the `Sidekiq::Worker` API; it does not work with _ActiveJob_.
+**Warning**: this functionality is only available if you use the `Sidekiq::Job` API; it does not work with _ActiveJob_.
 
 Batches can contain hundreds of thousands of jobs but loading all those jobs in serial can take a long time.  There's no reason why you can't parallelize the loading of a batch by first creating a batch with an initial set of jobs whose only purpose is to *load other jobs into the batch*, perhaps 1000 each:
 
@@ -227,11 +227,11 @@ batch.invalidate_all
 **Step 3** Each job verifies its own validity
 
 ```ruby
-class MyWorker
+class MyJob
   include Sidekiq::Job
 
   def perform
-    return unless valid_within_batch? # this method is on Sidekiq::Worker
+    return unless valid_within_batch? # this method is on Sidekiq::Job
     # do actual work
   end
 end
@@ -278,8 +278,8 @@ Batches do not support the inline or fake testing modes, they always require Red
 b = Sidekiq::Batch.new
 b.on(:success, "Something#done", "foo" => "bar")
 b.jobs do
-  SomeWorker.perform_async
-  SomeWorker.perform_async
+  SomeJob.perform_async
+  SomeJob.perform_async
 end
 # now simulate the callback
 Something.new.done(Sidekiq::Batch::Status.new(b.bid), {"foo" => "bar"})
@@ -307,7 +307,7 @@ As of Sidekiq Pro 5.2.1, the death of a job in a child batch will cause its pare
 - A Batch with zero jobs is invalid, its behavior is undefined.  **Every batch must contain a job.**
 - If you find that batches are stuck with Pending jobs, especially right around a deployment, verify you are gracefully restarting Sidekiq as designed: send TSTP as early as possible, TERM as late as possible, and never use `kill -9`.
 - You can dynamically add jobs to a Batch but **only** by another job within that batch (or child batch).  It is not safe to modify a Batch outside of the batch or within its callbacks.
-- Batches don't work well with ActiveJob; it has edge cases which break the job tracking.  Please use native Sidekiq Workers.
+- Batches don't work well with ActiveJob; it has edge cases which break the job tracking.  Please use native Sidekiq::Jobs.
 - Don't ever disable retries in a batch job.  If the job fails, it disappears and the batch will never succeed.  You need retries to diagnose and fix the job so the batch succeeds.
 - Avoid using job uniqueness with a batch.  If an error is raised while defining the batch jobs, the lock will remain in Redis but the job will never be pushed to Redis. See [mperham/sidekiq#3662](/mperham/sidekiq/issues/3662) for details.
 - Batches can contain scheduled jobs too, e.g. `perform_in(10.minutes)`.  This will prevent the batch from finishing until that scheduled job runs.
