@@ -124,9 +124,9 @@ class MiniTest::Unit::TestCase
 end
 ```
 
-#### Queue API (4.0+)
+#### Queue API
 
-A testing API for queues is available in 4.0+. This is helpful when the Worker class does not exist in the application being tested. One might enqueue a job using `Sidekiq::Client`:
+A testing API for queues is helpful when the Worker class does not exist in the application being tested. One might enqueue a job using `Sidekiq::Client`:
 
 ```ruby
 Sidekiq::Client.push(
@@ -170,7 +170,7 @@ work.perform(1, 2)
 
 ### Testing Workers Inline
 
-You can run Sidekiq workers inline in your tests by requiring the `sidekiq/testing`file in your `{test,spec}_helper.rb` and setting the mode:
+You can run Sidekiq workers inline in your tests by requiring the `sidekiq/testing` file in your `{test,spec}_helper.rb` and setting the mode:
 
 ```ruby
 require 'sidekiq/testing'
@@ -183,7 +183,7 @@ Sidekiq::Testing.inline! do
 end
 ```
 
-Jobs will then be executed immediately when they are placed on the queue.
+Jobs will then be executed immediately.
 
 ### Testing delay and delay_for methods
 
