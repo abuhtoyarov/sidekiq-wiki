@@ -175,7 +175,7 @@ Not for Sidekiq Pro or a base Sidekiq Enterprise license. If you wish for us to 
 
 ## Ethics, Privacy and Information Usage
 
-Contributed Systems only collects enough customer information to fill out a standard invoice for billing purposes.  Customer information is never shared or sold to anyone. You may also read our [business ethics policy](https://github.com/mperham/sidekiq/blob/7-0/docs/business_coc.md).
+Contributed Systems only collects enough customer information to fill out a standard invoice for billing purposes.  Customer information is never shared or sold to anyone.
 
 The Sidekiq software runs on your servers. Contributed Systems never has access to any private user data. Sidekiq Enterprise does phone home daily with aggregate usage numbers for billing purposes, per Section 11 of the COMM-LICENSE.
 
