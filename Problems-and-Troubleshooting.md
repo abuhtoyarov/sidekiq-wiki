@@ -21,6 +21,7 @@ Most popular Rubygems are thread-safe in my experience.  A few exceptions to thi
 
 Some gems can be troublesome:
 
+* `scout_apm`: `bundle up scout_apm` to get a fixed version.
 * RMagick (see [#338](../issues/338), try mini_magick instead)
 * mail (use `Mail.eager_autoload!` per https://github.com/mikel/mail/issues/912)
 * `oj` and `yajl-ruby` both have compatibility issues with `json` that can [break Sidekiq](/mperham/sidekiq/issues/4751).
