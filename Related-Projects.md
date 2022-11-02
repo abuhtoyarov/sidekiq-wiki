@@ -104,6 +104,7 @@ A number of 3rd party gems provide additional Sidekiq functionality.  Please not
 * [**sidekiq-enqueuer**](https://github.com/richfisher/sidekiq-enqueuer): A Sidekiq Web extension to enqueue/schedule jobs with custom perform params in Web UI. Support both Sidekiq::Worker and ActiveJob.
 * [**sidekiq-worker-killer**](https://github.com/klaxit/sidekiq-worker-killer): Memory leaks are very hard to tackle in Ruby and we often find ourselves with growing memory consumption. Instead of spending herculean efforts fixing them, why not kill your processes when they got to be too large ?
 * [**sidekiq-logstash**](https://github.com/iMacTia/sidekiq-logstash): Sidekiq plugin to log Structured logs in Logstash formatting.
+* [**sidekiq-iteration**](https://github.com/fatkodima/sidekiq-iteration): Make your long-running jobs interruptible and resumable by design.
 
 [**Add yours here!**](https://github.com/mperham/sidekiq/wiki/Related-Projects/_edit)
 
