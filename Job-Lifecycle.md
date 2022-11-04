@@ -13,10 +13,10 @@ It's important to note that a single job can increment both the Processed and Fa
 ![Job Lifecycle Diagram, credit: @codeanpeace](https://user-images.githubusercontent.com/2991389/29632389-ddedb250-8810-11e7-8574-b94601ef2d8d.png)
 
 ## Altering the lifecycle
-The retry property can be set on a worker or specific job to disable retries completely (job goes straight to Dead) or disable death (failed job is simply discarded). If your Failed count is increasing but you don't see anything in the Retry or Dead tabs, it's likely you've disabled one or both of those:
+The retry property can be set on a specific job to disable retries completely (job goes straight to Dead) or disable death (failed job is simply discarded). If your Failed count is increasing but you don't see anything in the Retry or Dead tabs, it's likely you've disabled one or both of those:
 
 ```ruby
-class SomeWorker
+class SomeJob
   # will be completely ephemeral, not in Retry or Dead
   sidekiq_options retry: false
   # will go immediately to the Dead tab upon first failure
