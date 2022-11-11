@@ -148,6 +148,31 @@ production:
   pool: <%= ENV['RAILS_MAX_THREADS'] || 10 %>
 ```
 
+## Capsules
+
+Starting in 7.0, Sidekiq allows you to declare Capsules which are designed to provide single-threaded or serial execution of a queue.
+
+```ruby
+Sidekiq.configure_server do |config|
+  config.capsule("unsafe") do |cap|
+    cap.concurrency = 1
+    cap.queues = %w[single]
+  end
+end
+```
+
+**Do not declare a capsule for each queue.** Instead, "normal" queues should be declared in the config file or via the command line `-q` argument as above. If you configure Sidekiq like this: `bundle exec sidekiq -q high -q default -q low -c 5`, you will implicitly get this:
+
+```ruby
+  # Example ONLY, do not configure the default capsule in Ruby!
+  config.capsule("default") do |cap|
+    cap.concurrency = 5
+    cap.queues = %w[high default low]
+  end
+```
+
+The result is that your high, default, and low queues will all draw from the same pool of 5 Threads and maximizes their concurrency.
+
 ## Connection Pooling
 
 Sidekiq includes the [connection_pool gem](/mperham/connection_pool) which your Jobs can use.  With a connection pool, you can share a limited number of I/O connections among a larger number of threads.  
