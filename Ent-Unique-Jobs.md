@@ -32,6 +32,8 @@ A time limit is mandatory so that if a process crashes, any locks it is holding 
 
 Jobs are considered unique based on `(class, args, queue)`, meaning a job with the same args can be pushed to different queues.
 
+Keep your `unique_for` period short. A lock period of more than a few minutes should be considered a code smell. You can reduce the number of retries so a failing job quickly dies and does not cause concurrent execution: `unique_for: 10.minutes, retry: 4`.
+
 ## Scheduled Jobs
 
 The uniqueness period for a scheduled job includes the delay time.  If you use `MyWorker.perform_in(1.hour, ...)`, the uniqueness for this job will last 70 minutes (1.hour + the 10.minutes unique_for TTL).  You won't be able to push the same job until it runs successfully or 70 minutes have passed.
