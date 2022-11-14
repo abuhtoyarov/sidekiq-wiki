@@ -111,6 +111,18 @@ Fetching gem metadata from https://gems.contribsys.com/
 Looking up gems ["sidekiq-pro"]
 ```
 
+Verify `curl` can use your `username:password` credentials:
+
+```
+# Sidekiq Pro
+% curl -I https://username:password@gems.contribsys.com/gems/sidekiq-pro-5.5.0.gem
+HTTP/1.1 200 OK
+
+# Sidekiq Enterprise
+% curl -I https://username:password@enterprise.contribsys.com/gems/sidekiq-ent-2.2.3.gem
+HTTP/1.1 200 OK
+```
+
 ## Can I use Sidekiq Pro or Enterprise in an Open Source app?
 
 That's tricky. First you need to determine your Open Source requirements:
