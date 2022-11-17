@@ -87,7 +87,7 @@ Sidekiq's logger has configurable formatters; you can enable the optional JSON f
 
 ```ruby
 Sidekiq.configure_server do |config|
-  config.log_formatter = Sidekiq::Logger::Formatters::JSON.new
+  config.logger.formatter = Sidekiq::Logger::Formatters::JSON.new
 end
 ```
 
@@ -131,7 +131,7 @@ end
 
 Sidekiq.configure_server do |config|
   config.logger = Logger.new(STDOUT)
-  config.log_formatter = Sidekiq::Logger::Formatters::CustomJson.new
+  config.logger.formatter = Sidekiq::Logger::Formatters::CustomJson.new
   # other config here
 end
 ```
