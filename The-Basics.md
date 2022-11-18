@@ -5,8 +5,8 @@ Sidekiq is a framework for background job processing.  It allows you to scale yo
 The Sidekiq client runs in any Ruby process (typically a puma or passenger process) and allows you to create jobs for processing later.  There are two ways to create a job in your application code:
 
 ```ruby
-MyWorker.perform_async(1, 2, 3)
-Sidekiq::Client.push('class' => MyWorker, 'args' => [1, 2, 3])  # Lower-level generic API
+MyJob.perform_async(1, 2, 3)
+Sidekiq::Client.push('class' => MyJob, 'args' => [1, 2, 3])  # Lower-level generic API
 ```
 
 These two methods are equivalent and create a Hash which represents the job, serializes that Hash to a JSON string and pushes that String into a queue in Redis.  **This means the arguments to your worker must be simple JSON datatypes (numbers, strings, boolean, array, hash).**  Complex Ruby objects (e.g. Date, Time, ActiveRecord models) will not serialize properly.
