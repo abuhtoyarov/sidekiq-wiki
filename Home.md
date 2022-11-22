@@ -20,7 +20,7 @@ Read for more info:
 * [[Testing]]
 * [[Sharding]]
 * [[Resque Compatibility]]
-* [[Delayed Extensions]]
+* [[Embedding]]
 * [[Problems and Troubleshooting]]
 * [[Related Projects]] - 3rd party add-ons for Sidekiq
 * [[FAQ]]
