@@ -56,8 +56,8 @@ POOL1 = ConnectionPool.new(size: 5, timeout: 5) { Redis.new(url: 'redis://redis_
 POOL2 = ConnectionPool.new(size: 5, timeout: 5) { Redis.new(url: 'redis://redis_3:6379/0') }
 
 # 7.x
-POOL1 = Sidekiq::RedisConnection.create(url: "redis://localhost:6379/1")
-POOL2 = Sidekiq::RedisConnection.create(url: "redis://localhost:6379/2")
+POOL1 = Sidekiq::RedisConnection.create(url: "redis://redis_2:6379/0")
+POOL2 = Sidekiq::RedisConnection.create(url: "redis://redis_3:6379/0")
 
 use Rack::Session::Cookie, secret: SecureRandom.hex(32), same_site: true, max_age: 86_400
 run Rack::URLMap.new(
