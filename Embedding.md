@@ -4,7 +4,7 @@ Starting in 7.0, Sidekiq can be embedded within another process so you do not ne
 
 The process will typically have some sort of lifecycle callbacks which you can use to create, start and stop the Sidekiq instance.
 
-### puma
+### Puma
 
 ```ruby
 # config/puma.rb 
@@ -31,7 +31,9 @@ on_worker_shutdown do
 end
 ```
 
-### passenger
+Embedding does not [currently work](#5658) with Puma's phased restart feature.
+
+### Passenger
 
 ```ruby
 x = nil
