@@ -28,6 +28,8 @@ end
 ```
 Unknown parameters are passed to the underlying Redis client so any parameters supported by the driver can go in the Hash. Keys can be strings or symbols and will be unified before being passed on to the Redis client.
 
+In 7.0, Sidekiq does not allow you to directly create your own connection pool anymore. Sidekiq creates and manages any connection pools internally. See the [redis-client docs](https://github.com/redis-rb/redis-client#configuration) for the configuration options you can add to the `config.redis` hash.
+
 ## Life in the Cloud
 
 One problem with cloud-based systems like EC2 and Heroku can be multi-tenancy and unpredictable network performance.  You should tune your network timeouts to be a little more lenient if you are seeing occasional timeout errors, it defaults to 1 second.
