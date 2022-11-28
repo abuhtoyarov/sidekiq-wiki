@@ -4,10 +4,10 @@ By default, Sidekiq tries to connect to Redis at `localhost:6379`.  This typical
 
 ## Using an ENV variable
 
-You can set the Redis URL using environment variables.  This makes configuring Sidekiq on Heroku dead simple.
+You can set the Redis URL using an environment variable. The easiest option is to set `REDIS_URL`. Sidekiq will pick it up and use it.
 
-Set the `REDIS_PROVIDER` env var to the **name** of the env var containing the Redis server URL. 
-(Example with RedisGreen: set `REDIS_PROVIDER=REDISGREEN_URL` and Sidekiq will use the value of the `REDISGREEN_URL` env var when connecting to Redis.)
+If you're on Heroku, set the `REDIS_PROVIDER` env var to the **name** of the env var containing the Redis server URL. 
+(Example with RedisGreen: set `REDIS_PROVIDER=REDISCLOUD_URL` and Sidekiq will use the value of the `REDISCLOUD_URL` env var when connecting to Redis.)
 
 ```
 heroku config:set REDIS_PROVIDER=REDISCLOUD_URL
@@ -17,7 +17,7 @@ You may also use the generic `REDIS_URL` which may be set to your own private Re
 
 ## Using an initializer
 
-It is important to note that to configure the location of Redis, you must define *both* the `Sidekiq.configure_server` and `Sidekiq.configure_client` blocks. To do this put the following code into `config/initializers/sidekiq.rb`.  
+Prefeer to use the ENV variables above. If you have to use logic in Ruby, you can configure Redis in the initializer. Note that to configure the location of Redis, you must define *both* the `Sidekiq.configure_server` and `Sidekiq.configure_client` blocks. To do this put the following code into `config/initializers/sidekiq.rb`.  
 
 ```ruby
 Sidekiq.configure_server do |config|
@@ -28,17 +28,17 @@ Sidekiq.configure_client do |config|
   config.redis = { url: 'redis://redis.example.com:7372/0' }
 end
 ```
-**NOTE:** Unknown parameters are passed to the underlying Redis client so any parameters supported by the driver can go in the Hash. Keys can be strings or symbols, and will be unified before being passed on to the Redis client.
+Unknown parameters are passed to the underlying Redis client so any parameters supported by the driver can go in the Hash. Keys can be strings or symbols and will be unified before being passed on to the Redis client.
 
 ## Life in the Cloud
 
-One problem with cloud-based systems like EC2 and Heroku is unpredictable network performance.  You should tune your network timeouts to be a little more lenient if you are seeing occasional timeout errors, it defaults to 1 second.
+One problem with cloud-based systems like EC2 and Heroku can be multi-tenancy and unpredictable network performance.  You should tune your network timeouts to be a little more lenient if you are seeing occasional timeout errors, it defaults to 1 second.
 
 ```ruby
 config.redis = { url: 'redis://...', network_timeout: 5 }
 ```
 
-**REMEMBER: THIS IS A BANDAID**  You are not solving the actual cause of the slow performance.
+**REMEMBER: THIS IS A BANDAID** You are not solving the actual cause of the slow performance.
 
 If you are seeing Redis timeout errors, you should check your Redis latency by using the `redis-cli` `--latency` and `--latency-history` flags:
 
@@ -60,10 +60,10 @@ This says my average latency to localhost is 0.2ms or 200 microseconds: excellen
 If your Redis server supports it, you may instruct Sidekiq to use `CLIENT SETNAME` when establishing connections. This will make it easier to identify Sidekiq clients when debugging with `CLIENT LIST`.
 
 ```ruby
-config.redis = { url: ENV["REDIS_URL"], id: "Sidekiq-server-PID-#{::Process.pid}" }
+config.redis = { id: "Sidekiq-server-PID-#{::Process.pid}" }
 ```
 
-This is disabled by default because many SAAS Redis hosts do not support it.
+This is disabled by default because many SaaS Redis hosts do not support it.
 
 ## Architecture
 
@@ -73,7 +73,7 @@ Redis offers many different topologies:
 * Redis Sentinel -- offers fault tolerence, fails over to a replica in case of primary failure
 * Redis Cluster -- multi-master keyspace spread across many instances
 
-Cluster is designed for large-scale datasets, like caches, that can spread evenly across machines.  **Cluster is NOT appropriate for Sidekiq** as Sidekiq has a few very hot keys which are constantly changing (aka queues). I recommend using Sentinel or use a Redis SaaS which has built-in support for failover.
+Cluster is designed for large-scale datasets, like caches, that can spread evenly across machines.  **Cluster is NOT appropriate for Sidekiq** as Sidekiq has a few very hot keys which are constantly changing (aka queues) and Cluster cannot guarantee high-performance transactions, necessary to keep your job system fast and consistent. I recommend using Sentinel or use a Redis SaaS which has built-in support for failover.
 
 ## Tuning
 
@@ -81,7 +81,7 @@ You can see Redis's config variables with the command `redis-cli info`.
 
 ## Scale
 
-Customers have reported processing 20,000+ jobs/sec with a single Redis instance. Ensure you are running a recent version; Redis 6 has significant performance improvements with the new `--io-threads` option.
+Customers have reported processing 20,000+ jobs/sec with a single Redis instance. Ensure you are running a recent version; Redis 6 has significant performance improvements with the `--io-threads` option.
 
 ## Memory
 
