@@ -10,7 +10,7 @@ Your deploy scripts **must** give Sidekiq N+5 seconds to shutdown cleanly after 
 
 ## Network Architecture
 
-I recommend running 1 or more Sidekiqs per app server in your production cluster.  At a previous employer, I ran two Sidekiq processes on three app servers, for six total processes.  With default concurrency of 25, this gave us 150 worker threads.  All six processes talked to the same Redis server and we used `high`, `default` and `low` queues to keep queue management and job priority as simple as possible.
+I recommend running 1 or more Sidekiqs per app server in your production cluster.  At a previous employer, I ran two Sidekiq processes on three app servers, for six total processes.  With a concurrency of 10, this gives you 60 worker threads.  All six processes talked to the same Redis server and we used `high`, `default` and `low` queues to keep queue management and job priority as simple as possible.
 
 Running separate worker machines for Sidekiq or using many different queues adds complexity where it was not needed for us.
 
