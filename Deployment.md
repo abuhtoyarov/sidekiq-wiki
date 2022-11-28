@@ -4,7 +4,7 @@ To safely shut down Sidekiq, you need to send it the TSTP signal as **early** as
 
 If any jobs are still running when the timeout is up, Sidekiq **will** push those jobs back to Redis so they can be rerun later.
 
-Your deploy scripts **must** give Sidekiq N+5 seconds to shutdown cleanly after the TERM signal. For example, if you send TERM and then send KILL 10 seconds later, you will lose jobs (if using Sidekiq) or duplicate jobs (if using Sidekiq Pro's super_fetch).
+Your deploy scripts **must** give Sidekiq N+5 seconds to shutdown cleanly after the TERM signal. For example, if you send TERM and then send KILL 10 seconds later, you can lose jobs (if using Sidekiq) or see duplicate job execution (if using Sidekiq Pro's super_fetch).
 
 [![Deployment](http://img.youtube.com/vi/50nm6pY2gwg/0.jpg)](https://www.youtube.com/watch?v=50nm6pY2gwg&list=PLjeHh2LSCFrWGT5uVjUuFKAcrcj5kSai1)
 
