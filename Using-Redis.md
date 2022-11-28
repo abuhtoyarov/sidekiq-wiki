@@ -30,26 +30,6 @@ end
 ```
 **NOTE:** Unknown parameters are passed to the underlying Redis client so any parameters supported by the driver can go in the Hash. Keys can be strings or symbols, and will be unified before being passed on to the Redis client.
 
-## Complete Control
-
-If you need complete control when creating the Redis connection, e.g. if you are using redis-failover or Redis Sentinel, you can provide Sidekiq with a pre-built connection pool:
-
-```ruby
-redis_conn = proc {
-  Redis.new # do anything you want here
-}
-
-Sidekiq.configure_client do |config|
-  config.redis = { url: ConnectionPool.new(size: 5, &redis_conn) }
-end
-
-Sidekiq.configure_server do |config|
-  config.redis = { url: ConnectionPool.new(size: 25, &redis_conn) }
-end
-```
-
-Note the size tuning.  You'll want to ensure you have plenty of connections for the threads running in each process.  Connections are created on demand so it's ok to specify a larger size (e.g. 20-30) if you aren't sure.  A Sidekiq server process requires at least (concurrency + 5) connections.
-
 ## Life in the Cloud
 
 One problem with cloud-based systems like EC2 and Heroku is unpredictable network performance.  You should tune your network timeouts to be a little more lenient if you are seeing occasional timeout errors, it defaults to 1 second.
