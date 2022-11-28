@@ -13,8 +13,6 @@ If you're on Heroku, set the `REDIS_PROVIDER` env var to the **name** of the env
 heroku config:set REDIS_PROVIDER=REDISCLOUD_URL
 ```
 
-You may also use the generic `REDIS_URL` which may be set to your own private Redis server.
-
 ## Using an initializer
 
 Prefeer to use the ENV variables above. If you have to use logic in Ruby, you can configure Redis in the initializer. Note that to configure the location of Redis, you must define *both* the `Sidekiq.configure_server` and `Sidekiq.configure_client` blocks. To do this put the following code into `config/initializers/sidekiq.rb`.  
