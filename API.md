@@ -194,9 +194,9 @@ Programmatic access to the current active worker set for all Sidekiq processes. 
 Note: This data changes asynchronously, updating every 5 seconds.  It is not millisecond-precise.
 
 ```ruby
-workers = Sidekiq::Workers.new
-workers.size # => 2
-workers.each do |process_id, thread_id, work|
+worker_set = Sidekiq::WorkSet.new
+worker_set.size # => 2
+worker_set.each do |process_id, thread_id, work|
   # process_id is a unique identifier per Sidekiq process
   # thread_id is a unique identifier per thread
   # work is a Hash which looks like:
