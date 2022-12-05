@@ -32,7 +32,11 @@ An unlimited license (unlimited usage for your organization) for Sidekiq Enterpr
 
 ## How do I determine my Sidekiq Enterprise license size?
 
-You can find your current thread usage by running this Ruby code in the **production** console for each app which uses or will use Sidekiq Enterprise.
+As of Sidekiq v6.2.0, you can also see the total concurrency for an application on the Busy page:
+
+![threads count location](https://user-images.githubusercontent.com/2911/112665717-967bff00-8e18-11eb-917e-7b429b9e7e46.png)
+
+Alternatively you can find your current thread usage by running this Ruby code in the **production** console for each app which uses or will use Sidekiq Enterprise.
 
 ```ruby
 app1 $ bundle exec rails console
@@ -43,9 +47,7 @@ app2 $ bundle exec rails console
 => 60
 ```
 
-That's a total of 135 threads for two apps. As of Sidekiq v6.2.0, you can also see the total concurrency for an application on the Busy page:
-
-![threads count location](https://user-images.githubusercontent.com/2911/112665717-967bff00-8e18-11eb-917e-7b429b9e7e46.png)
+That's a total of 135 threads for two apps.
 
 ## What happens if my subscription lapses?
 
