@@ -53,7 +53,7 @@ That's a total of 135 threads for two apps.
 
 If we cannot charge your card, we will email you and try three more times over a week. If it still fails, your subscription will be cancelled. You'll lose access to the gem server and priority support, you won't get any more updates or bug fixes and `bundle install` won't work anymore.
 
-**Please note that pricing can change.**  Once you purchase a Stripe subscription, you get that price forever **as long as you continue to pay on time**. If your subscription expires for non-payment, you will lose that pricing and need to repurchase at current pricing. If you wish to retain your old credentials, please purchase and then [send an email](mailto:support@contribsys.com?subject=Credentials) to request retaining the old credentials.
+**Please note that pricing can change.**  Once you purchase a Stripe subscription, you get that price for at least one year **as long as you continue to pay on time**. If your subscription expires for non-payment, you will lose that pricing and need to repurchase at current pricing. If you wish to retain your old credentials, please purchase and then [send an email](mailto:support@contribsys.com?subject=Credentials) to request retaining the old credentials.
 
 ## How do I buy Sidekiq Enterprise?
 
