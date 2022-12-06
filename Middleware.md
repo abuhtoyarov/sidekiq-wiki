@@ -134,6 +134,15 @@ Sidekiq.configure_server do |config|
 end
 ```
 
+## Request-Specific Context
+
+Sidekiq 6.3 adds support for serializing Rails' `ActiveSupport::CurrentAttributes` which ensures a job will have access to the same request-specific context as the HTTP request which created the job. See my [blog post for details](https://www.mikeperham.com/2022/07/29/sidekiq-and-request-specific-context/):
+
+```ruby
+require "sidekiq/middleware/current_attributes"
+Sidekiq::CurrentAttributes.persist(Myapp::Current) # Your AS::CurrentAttributes singleton
+```
+
 ### Middleware Ordering
 
 Sidekiq will print out the configured client and server middleware chains when started with `-v`.  Ordering can be critical if multiple middleware can conflict somehow. The [chain](https://github.com/mperham/sidekiq/blob/master/lib/sidekiq/middleware/chain.rb) class has the various APIs allowing you to adjust middleware ordering in your initializer.
