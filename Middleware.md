@@ -147,4 +147,4 @@ Sidekiq::CurrentAttributes.persist(Myapp::Current) # Your AS::CurrentAttributes 
 
 Sidekiq will print out the configured client and server middleware chains when started with `-v`.  Ordering can be critical if multiple middleware can conflict somehow. The [chain](https://github.com/mperham/sidekiq/blob/master/lib/sidekiq/middleware/chain.rb) class has the various APIs allowing you to adjust middleware ordering in your initializer.
 
-Previous: [[API]] Next: [[Resque Compatibility]]
+Previous: [[API]] Next: [[Testing]]
