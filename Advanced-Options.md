@@ -150,7 +150,7 @@ production:
 
 ## Capsules
 
-Starting in 7.0, Sidekiq allows you to declare Capsules which are designed to provide single-threaded or serial execution of a queue.
+Starting in 7.0, Sidekiq allows you to declare Capsules which can provide single-threaded or serial execution of a queue.
 
 ```ruby
 Sidekiq.configure_server do |config|
@@ -171,7 +171,7 @@ end
   end
 ```
 
-The result is that your high, default, and low queues will all draw from the same pool of 5 Threads and maximizes their concurrency.
+The result is that your high, default, and low queues will all draw from the same pool of 5 Threads which maximizes their concurrency.
 
 ## Connection Pooling
 
@@ -182,6 +182,7 @@ class HardJob
   include Sidekiq::Job
 
   MEMCACHED_POOL = ConnectionPool.new(size: 10, timeout: 3) { Dalli::Client.new }
+
   def perform(args)
     MEMCACHED_POOL.with do |dalli|
       dalli.set('foo', 'bar')
