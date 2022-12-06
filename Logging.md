@@ -18,10 +18,10 @@ All timestamps are in UTC. Timezones suck.
 Sidekiq's default logger is pretty simple:
 
 ```ruby
-Sidekiq.logger = Logger.new(STDOUT)
+Sidekiq.configure_server do |config|
+  config.logger = Logger.new(STDOUT)
+end
 ```
-
-Why make things more complex? YAGNI.
 
 ## Writing to the log
 
@@ -47,15 +47,6 @@ bundle exec sidekiq 2>&1 | logger -t sidekiq
 ```
 
 This will not work correctly with Upstart. If using Upstart, [take a look at this issue](https://github.com/mperham/sidekiq/issues/2957).
-
-## Quieting Logging In The Test Environment
-
-If you'd like to quiet Sidekiq's logging in your test suite, set the level to ERROR or FATAL in your test setup:
-
-```ruby
-require 'sidekiq/testing'
-Sidekiq.logger.level = Logger::ERROR
-```
 
 ## Default logger and verboseness
 
