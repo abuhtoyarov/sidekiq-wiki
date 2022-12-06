@@ -15,13 +15,13 @@ All timestamps are in UTC. Timezones suck.
 
 ## Logger
 
-Sidekiq's default logger is pretty simple:
-
 ```ruby
 Sidekiq.configure_server do |config|
-  config.logger = Logger.new(STDOUT)
+  config.logger = Sidekiq::Logger.new($stdout)
 end
 ```
+
+I recommend you log to STDOUT and let systemd or your process manager collect and rotate the log output. Don't replace Sidekiq's logger just to log directly to a file.
 
 ## Writing to the log
 
