@@ -19,7 +19,6 @@ Read for more info:
 * [[Middleware]]
 * [[Testing]]
 * [[Sharding]]
-* [[Resque Compatibility]]
 * [[Embedding]]
 * [[Problems and Troubleshooting]]
 * [[Related Projects]] - 3rd party add-ons for Sidekiq
