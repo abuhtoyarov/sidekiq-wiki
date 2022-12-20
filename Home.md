@@ -15,6 +15,7 @@ Read for more info:
 * [[Signals]]
 * [[Deployment]]
 * [[Monitoring]]
+* [[Metrics]]
 * [[API]]
 * [[Middleware]]
 * [[Testing]]
