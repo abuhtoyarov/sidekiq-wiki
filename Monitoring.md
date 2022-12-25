@@ -216,23 +216,7 @@ Sidekiq::Web.use Rack::Auth::Basic do |username, password|
 end
 ```
 
-## Standalone
-
-Here's an example `config.ru` for booting Sidekiq::Web in your choice of Rack server:
-
-```ruby
-require 'sidekiq'
-
-Sidekiq.configure_client do |config|
-  config.redis = { :size => 1 }
-end
-
-require 'sidekiq/web'
-run Sidekiq::Web
-```
-
 One click standalone app deploy on Heroku: [![Heroku Deploy](https://www.herokucdn.com/deploy/button.svg)](https://heroku.com/deploy?template=https://github.com/honeypotio/sidekiq_dashboard)
-
 
 You can mount sidekiq to existing Rack application as well:
 
@@ -247,7 +231,7 @@ run Rack::URLMap.new('/' => Sinatra::Application, '/sidekiq' => Sidekiq::Web)
 
 Note that Sidekiq::Web requires a valid Rack session to work.  If you see a `Forbidden` error when clicking a button in the Web UI, it's because the Rack session is not configured correctly.  Sidekiq cannot configure a session for you.  If you do not know how to set up a valid session in your system, your best option is to search StackOverflow or post a question there with the code you are using to run the Web UI.
 
-If you have wildcard domains with your Rails app and want to access the Web UI from all of them, see [issue #2730](/mperham/sidekiq/issues/2730).
+If you have wildcard domains with your Rails app and want to access the Web UI from all of them, you will want to configure the `domain` option of your cookiestore.
 
 #### Rails API Application Session Configuration
 
