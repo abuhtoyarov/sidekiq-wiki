@@ -24,6 +24,23 @@ end
 
 It must be mounted within the `draw` block so it can reuse the same Rails session. If you still get a session error, it's possible your Rails app is API-only. You must [enable sessions in an API-only Rails app](https://guides.rubyonrails.org/api_app.html#using-session-middlewares).
 
+## Standalone
+
+Here's sample code to run Sidekiq::Web by itself. Note we are configuring a cookie store for the session.
+
+```ruby
+# This is sidekiq_web.ru
+# Run with `bundle exec rackup sidekiq_web.ru` or similar.
+#
+# In a multi-process deployment, all Web UI instances should share
+# this secret key so they can all decode the encrypted browser cookies
+# and provide a working session.
+# Rails does this in /config/initializers/secret_token.rb
+secret_key = SecureRandom.hex(32)
+use Rack::Session::Cookie, secret: secret_key, same_site: true, max_age: 86400
+run Sidekiq::Web
+```
+
 ## Proxying the Web UI
 
 If you put nginx in front of Sidekiq's Web UI, make sure you set `X-Script-Name` to the root location so that the Web UI can properly construct URLs to the necessary CSS/JS assets:
