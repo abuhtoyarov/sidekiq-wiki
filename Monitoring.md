@@ -31,7 +31,10 @@ Here's sample code to run Sidekiq::Web by itself. Note we are configuring a cook
 ```ruby
 # This is sidekiq_web.ru
 # Run with `bundle exec rackup sidekiq_web.ru` or similar.
-#
+
+require 'securerandom'
+require 'sidekiq/web'
+
 # In a multi-process deployment, all Web UI instances should share
 # this secret key so they can all decode the encrypted browser cookies
 # and provide a working session.
