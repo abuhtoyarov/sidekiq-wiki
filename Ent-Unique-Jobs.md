@@ -71,6 +71,37 @@ MyWorker.set(unique_for: 300).perform_async(1,2,3)
 
 NB: The `set` API can be used to dynamically override any job option!
 
+## Lock Context
+
+Unique locks are based on `(class, queue, args)` but as of Sidekiq Enterprise 7.0.3, you can override this context. For example here's how to exclude the last argument in a job:
+
+```ruby
+class SomeJob
+  include Sidekiq::Job
+  sidekiq_options unique_for: 10.minutes
+
+  # Assume we want the unique lock to ignore the `c` argument.
+  # NB: any mutation of `job` here will affect what is pushed to Redis.
+  # NB: will not work for ActiveJobs, which use a slightly different
+  # payload format for their arguments.
+  #
+  # @param job Hash
+  # @return Array
+  def self.sidekiq_unique_context(job)
+    # dup so we don't mutate the args array!
+    a = job["args"].dup
+    # remove the last argument
+    # if you change the job arguments, don't forget to update this method too!
+    a.pop if a.size == 3
+
+    [job["class"], job["queue"], a]
+  end
+
+  def perform(a, b, c)
+  end
+end
+```
+
 ## Reliability
 
 The uniqueness feature makes an extra call to Redis before pushing the job.  This network call is not protected by `reliable_push` so uniqueness can raise network errors in your webapp and cause the push to Redis to fail.  This is a trait of any client middleware that makes a network call and not specific to uniqueness.
