@@ -85,6 +85,8 @@ Your purchase gets you unique access credentials for downloading the Pro and/or 
 1. We'll send you a warning email with details.  You need to remove the content and send a new email address so we can generate new credentials for you.  The old credentials will stop working immediately so you'll need to update your apps.
 2. If your credentials are publicized a second time, we reserve the right to permanently remove access (but won't unless it's really egregious - sloppy contractors happen).
 
+You can rotate your own credentials at any time using our [Rotate Credentials](https://billing.contribsys.com/rotate.cgi) page.
+
 ## Do I have to share the credentials with all of my developers?
 
 In general, yes. The credentials are required to download the gems and your developers will need the gems to use the commercial features. You can use [dotenv](https://github.com/bkeepers/dotenv) to load the unencrypted credentials in `.env` into each process, or you can use [blackbox](https://github.com/StackExchange/blackbox) or [chamber](https://github.com/thekompanee/chamber) to manage encrypted secrets. But the result should always be the same: set an environment variable for Bundler to use when it needs to access the Contributed Systems gem server.
