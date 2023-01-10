@@ -81,22 +81,22 @@ class SomeJob
   sidekiq_options unique_for: 10.minutes
 
   # Assume we want the unique lock to ignore the `c` argument.
-  # NB: any mutation of `job` here will affect what is pushed to Redis.
+  # NB: any mutation of `args` here will *not* affect what is pushed to Redis.
   # NB: will not work for ActiveJobs, which use a slightly different
   # payload format for their arguments.
   #
   # @param job Hash
   # @return Array
   def self.sidekiq_unique_context(job)
-    # dup so we don't mutate the args array!
-    a = job["args"].dup
+    a = job["args"]
     # remove the last argument
-    # if you change the job arguments, don't forget to update this method too!
     a.pop if a.size == 3
 
     [job["class"], job["queue"], a]
   end
 
+  # if you add a `d` argument, you'd better remember to update the code
+  # above or you'll have some strange behavior!
   def perform(a, b, c)
   end
 end
