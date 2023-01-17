@@ -28,7 +28,7 @@ For autoscaling and one-off processing tasks, you are allowed to double your lic
 
 If you wish to expand your Sidekiq Enterprise thread count beyond your current license, email [support&#64;contribsys.com](mailto:support&#64;contribsys.com) so we can update your account and let you know how we will bill you.
 
-An unlimited license (unlimited usage for your organization) for Sidekiq Enterprise is available for $60,000/yr.  Please email [support&#64;contribsys.com](mailto:support&#64;contribsys.com) to purchase.
+An unlimited license (unlimited usage for your organization) for Sidekiq Enterprise is available for $75,000/yr.  Please email [support&#64;contribsys.com](mailto:support&#64;contribsys.com) to purchase.
 
 ## How do I determine my Sidekiq Enterprise license size?
 
@@ -72,7 +72,7 @@ You will lose access to the Pro gem repository immediately so you need to change
 
 This is a common requirement for "on-site installs" or "appliances" sold to large corporations.
 
-The default commercial license is only appropriate for SaaS usage as it does not allow distribution.  Sidekiq Pro and Enterprise have an Appliance license option which **does** allow you to distribute them.  The Appliance license is $9,995/yr for Pro and $19,995/yr for Enterprise.  It allows you to distribute the Pro or Enterprise gems as part of your application and each of your customers to run Sidekiq Pro or Enterprise with up to 250 threads **as part of your application only**. Email [support&#64;contribsys.com](mailto:support&#64;contribsys.com) to purchase.
+The default commercial license is only appropriate for SaaS usage as it does not allow distribution.  Sidekiq Pro and Enterprise have an Appliance license option which **does** allow you to distribute them.  The Appliance license is $9,995/yr for Pro and $24,995/yr for Enterprise.  It allows you to distribute the Pro or Enterprise gems as part of your application and each of your customers to run Sidekiq Pro or Enterprise with up to 250 threads **as part of your application only**. Email [support&#64;contribsys.com](mailto:support&#64;contribsys.com) to purchase.
 
 ## Can you transfer a license?
 
