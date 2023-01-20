@@ -55,6 +55,14 @@ min: 0, max: 1, avg: 0.19 (1357 samples) -- 15.01 seconds range
 
 This says my average latency to localhost is 0.2ms or 200 microseconds: excellent.  With users seeing odd Redis behavior, I regularly see setups with latency over 5 seconds: terrible.  You can move to a different Redis provider or run your own Redis server on a dedicated machine but there's nothing Sidekiq can do if the network performance is terrible.  Contact your Redis provider and ask about your available options.
 
+## Lockdown
+
+If your IT organization insists on locking down Sidekiq's Redis user, you can use this configuration as a starting point:
+
+> acl setuser sidekiquser +@all -@admin -@dangerous +info allkeys
+
+I believe those restrictions work with all Sidekiq functionality today.
+
 ## Client naming
 
 If your Redis server supports it, you may instruct Sidekiq to use `CLIENT SETNAME` when establishing connections. This will make it easier to identify Sidekiq clients when debugging with `CLIENT LIST`.
