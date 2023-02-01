@@ -61,12 +61,15 @@ You can get a quote on the [Sidekiq Enterprising purchase page](https://billing.
 
 ## Can I upgrade from Sidekiq Pro?
 
-Yes, the Stripe billing portal allows you to upgrade, downgrade or cancel your Sidekiq subscription between Pro and Enterprise. It handles the subscription proration automatically. You can access the billing portal by requesting access here:
-https://billing.contribsys.com/update.cgi
+Yes:
 
-Enterprise customers also have access to Sidekiq Pro 2.x and greater so the upgrade is as simple as changing the Bundler's source URL. Your application code does not need to change at all.
+1. Purchase a new Sidekiq Enterprise subscription at [[https://billing.contribsys.com/sent/new.cgi]].
+2. Migrate your Bundler configuration and Gemfile according to the emailed instructions.
+3. Email support@contribsys.com, I will cancel your Pro subscription and prorate your account.
 
-You will lose access to the Pro gem repository immediately so you need to change your URL promptly. Any applications which access the gems via an Enterprise URL count in the Enterprise subscription thread count. If you wish to continue using Sidekiq Pro in some applications without counting against your Enterprise thread count, you must maintain a separate Pro subscription.
+Sidekiq Pro is included with Sidekiq Enterprise so your application code should not need to change at all.
+
+Any applications which access the gems via an Enterprise URL count in the Enterprise subscription thread count. If you wish to continue using Sidekiq Pro in some applications without counting against your Enterprise thread count, you must maintain a separate Pro subscription.
 
 ## Can I distribute Sidekiq Pro or Enterprise to my customers?
 
