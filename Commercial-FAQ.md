@@ -188,7 +188,7 @@ If a customer wishes to regain access they must acknowledge their error in dispu
 
 ## Purchasing via Resellers
 
-Resellers are welcome to purchase Sidekiq Pro or Sidekiq Enterprise for their customers. They must provide a distinct email address for each customer and be able to pay via credit card or invoice with no manual process on our part. We will not allow resellers who require annual handholding or manual processing.
+Resellers are welcome to purchase Sidekiq Pro or Sidekiq Enterprise for their customers. They must provide a distinct email address for each customer and be able to pay via credit card or invoice with no manual process on our part. We will not allow resellers (or any customers) who require annual handholding or manual processing for payment.
 
 ## Can you fill out my security or compliance documentation?
 
