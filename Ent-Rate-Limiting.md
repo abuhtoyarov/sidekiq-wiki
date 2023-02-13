@@ -146,7 +146,8 @@ Rate limiters do **not** slow down Sidekiq's job processing.  If you push 1000 j
 end
 ```
 
-Remember that Sidekiq's [scheduler checks every 5 seconds on average](https://github.com/mperham/sidekiq/wiki/Scheduled-Jobs#checking-for-new-jobs) so you can get a small clump of jobs running concurrently.
+Remember that Sidekiq's [scheduler checks every 5 seconds on
+average](https://github.com/sidekiq/sidekiq/wiki/Scheduled-Jobs#checking-for-new-jobs) so you can get a small clump of jobs running concurrently.
 
 ## Reschedules and Backoff
 
@@ -226,7 +227,11 @@ end
 
 ### TTL
 
-By default, Limiter metadata expires after 90 days.  If you are creating lots of dynamic limiters and want to minimize the memory overhead of having millions of unused limiters, you can pass in a `ttl` option with the number of seconds to live.  [I don't recommend a value lower than 24 hours](https://github.com/mperham/sidekiq/issues/3981#issuecomment-608698448).
+By default, Limiter metadata expires after 90 days.  If you are creating
+lots of dynamic limiters and want to minimize the memory overhead of
+having millions of unused limiters, you can pass in a `ttl` option with
+the number of seconds to live.  [I don't recommend a value lower than 24
+hours](https://github.com/sidekiq/sidekiq/issues/3981#issuecomment-608698448).
 
 ```ruby
 Sidekiq::Limiter.window("stripe-#{user_id}", 5, 30, ttl: 2.weeks)
@@ -254,11 +259,11 @@ require 'sidekiq-ent/web'
 
 Concurrent limiters track a number of metrics and expose those metrics in the UI.
 
-![screenshot](https://github.com/mperham/sidekiq/raw/main/examples/ent-concurrent.png)
+![screenshot](https://github.com/sidekiq/sidekiq/raw/main/examples/ent-concurrent.png)
 
 Bucket limiters track recent history so you can see a graph of recent usage.
 
-![screenshot](https://github.com/mperham/sidekiq/raw/main/examples/ent-bucket.png)
+![screenshot](https://github.com/sidekiq/sidekiq/raw/main/examples/ent-bucket.png)
 
 ## Notes
 

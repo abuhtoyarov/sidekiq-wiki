@@ -110,7 +110,8 @@ The solution is to reduce the number of queues or specialize your Sidekiq proces
 
 ## Metrics
 
-super_fetch increments the `jobs.poison` and `jobs.recovered.fetch` [Statsd metrics](https://github.com/mperham/sidekiq/wiki/Pro-Metrics#commercial-metrics) when it kills a poison pill job and recovers an orphaned job. When killing a poison pill, super_fetch logs this:
+super_fetch increments the `jobs.poison` and `jobs.recovered.fetch`
+[Statsd metrics](https://github.com/sidekiq/sidekiq/wiki/Pro-Metrics#commercial-metrics) when it kills a poison pill job and recovers an orphaned job. When killing a poison pill, super_fetch logs this:
 
     warn("Killed poison pill #{klass} #{jid}")
 
@@ -124,7 +125,11 @@ Sidekiq.configure_server do |config|
 end
 ```
 
-This feature is optional but highly recommended to enable.  It does have the drawback that client-side middleware is not invoked when enqueuing the scheduled jobs, since the entire operation takes place within Redis.  **It is not safe to enable if you are running Redis Cluster.**  [More detail](https://github.com/mperham/sidekiq/wiki/Using-Redis#architecture)
+This feature is optional but highly recommended to enable.  It does have
+the drawback that client-side middleware is not invoked when enqueuing
+the scheduled jobs, since the entire operation takes place within Redis.
+**It is not safe to enable if you are running Redis Cluster.**  [More
+detail](https://github.com/sidekiq/sidekiq/wiki/Using-Redis#architecture)
 
 
 ### Notes

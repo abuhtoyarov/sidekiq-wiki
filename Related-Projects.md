@@ -69,7 +69,7 @@ A number of 3rd party gems provide additional Sidekiq functionality.  Please not
  concurrency of specified workers.
 
 ### Recurring jobs
-* [**Sidekiq Enterprise**](https://github.com/mperham/sidekiq/wiki/Ent-Periodic-Jobs): the official Sidekiq solution for cron jobs
+* [**Sidekiq Enterprise**](https://github.com/sidekiq/sidekiq/wiki/Ent-Periodic-Jobs): the official Sidekiq solution for cron jobs
 * [**Sidekiq Cron**](https://github.com/ondrejbartas/sidekiq-cron): Schedule recurring jobs for Sidekiq workers using cron notation.
 * [**Sidekiq Scheduler**](https://github.com/Moove-it/sidekiq-scheduler)
 * [**Sidekiq TIP**](https://github.com/zzet/sidekiq-tip): Perform Sidekiq worker in allowed time interval
@@ -91,7 +91,7 @@ A number of 3rd party gems provide additional Sidekiq functionality.  Please not
 * [**sidekiq_status**](https://github.com/cryo28/sidekiq_status): Yet another rewrite from scratch of resque_status for Sidekiq.
 
 ### Unique Jobs
-* [**Sidekiq Enterprise**](https://github.com/mperham/sidekiq/wiki/Ent-Unique-Jobs)
+* [**Sidekiq Enterprise**](https://github.com/sidekiq/sidekiq/wiki/Ent-Unique-Jobs)
 * [**Sidekiq Middleware**](https://github.com/krasnoukhov/sidekiq-middleware): Unique jobs for Sidekiq
 * [**Sidekiq Unique Jobs**](https://github.com/mhenrixon/sidekiq-unique-jobs): Unique jobs for Sidekiq
 
@@ -106,6 +106,6 @@ A number of 3rd party gems provide additional Sidekiq functionality.  Please not
 * [**sidekiq-logstash**](https://github.com/iMacTia/sidekiq-logstash): Sidekiq plugin to log Structured logs in Logstash formatting.
 * [**sidekiq-iteration**](https://github.com/fatkodima/sidekiq-iteration): Make your long-running jobs interruptible and resumable by design.
 
-[**Add yours here!**](https://github.com/mperham/sidekiq/wiki/Related-Projects/_edit)
+[**Add yours here!**](https://github.com/sidekiq/sidekiq/wiki/Related-Projects/_edit)
 
 Previous: [[Testimonials]]

@@ -24,7 +24,8 @@ Some gems can be troublesome:
 * `scout_apm`: `bundle up scout_apm` to get a fixed version.
 * RMagick (see [#338](../issues/338), try mini_magick instead)
 * mail (use `Mail.eager_autoload!` per https://github.com/mikel/mail/issues/912)
-* `oj` and `yajl-ruby` both have compatibility issues with `json` that can [break Sidekiq](/mperham/sidekiq/issues/4751).
+* `oj` and `yajl-ruby` both have compatibility issues with `json` that
+can [break Sidekiq](/sidekiq/sidekiq/issues/4751).
 * In Rails 6.0, [ActionText can lock up Sidekiq](https://github.com/rails/rails/issues/36810). It is fixed in Rails 6.1 but has not been backported as of Rails 6.0.3.5.
 
 ## Writing thread-safe code
@@ -101,7 +102,7 @@ Limit the number of redis connections per process in config/sidekiq.yml. For exa
 :concurrency:  3
 ```
 
-See [#117](https://github.com/mperham/sidekiq/issues/117) for a discussion on the topic.  See [this calculator](http://manuelvanrijn.nl/sidekiq-heroku-redis-calc/) which can help you determine the right sizing for you.
+See [#117](https://github.com/sidekiq/sidekiq/issues/117) for a discussion on the topic.  See [this calculator](http://manuelvanrijn.nl/sidekiq-heroku-redis-calc/) which can help you determine the right sizing for you.
 
 ## Sidekiq Web is not reachable, and Rails returns an ActionController::RoutingError
 
@@ -192,7 +193,8 @@ bundle exec ruby -e 'puts Gem.loaded_specs.values.select{ |i| !i.extensions.empt
 ## Jobs are mysteriously disappearing or failing without anything in the logs!
 
 Often this is due to an old, left-over Sidekiq process that is still running.  Make sure old processes are killed.
-Also, you can have this issue on multi-app server, if you don't properly set [redis namespaces](https://github.com/mperham/sidekiq/wiki/Using-Redis) for each sidekiq instance.
+Also, you can have this issue on multi-app server, if you don't properly
+set [redis namespaces](https://github.com/sidekiq/sidekiq/wiki/Using-Redis) for each sidekiq instance.
 
 ## Why isn't Sidekiq using all of the available cores?
 

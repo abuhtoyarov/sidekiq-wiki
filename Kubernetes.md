@@ -12,7 +12,8 @@ During the termination lifecycle, [k8s will send a SIGTERM to the root process o
 
 > In practice, this means your application needs to handle the SIGTERM message and begin shutting down when it receives it. This means saving all data that needs to be saved, closing down network connections, finishing any work that is left, and other similar tasks.
 
-[Sidekiq uses the TERM signal to start shutting down within the `timeout`/`-t` seconds](https://github.com/mperham/sidekiq/wiki/Signals#term).
+[Sidekiq uses the TERM signal to start shutting down within the
+`timeout`/`-t` seconds](https://github.com/sidekiq/sidekiq/wiki/Signals#term).
 
 k8s also has its own concept of a grace period, indicated by the [`terminationGracePeriodSeconds`](https://kubernetes.io/docs/concepts/containers/container-lifecycle-hooks/#hook-handler-execution) in the pod's configuration. k8s will wait this amount of time before sending a SIGKILL to the container, forcefully terminating all processes.
 
@@ -79,7 +80,12 @@ If you do decide to implement autoscaling, there are several things to keep in m
 - Scaling up or down within k8s is not an instant operation. There will be latency when scaling up from k8s and the Sidekiq process starting. Sometimes, a scale up operation will finish but the queue has been empty for a few seconds (or minutes).
 - Sidekiq at high levels of concurrency can be dangerous to other systems, like your database or third parties. In the event of a scale-up event, you may start processing jobs faster at the expense of the health of your database. Be careful with write-heavy workloads and more than ~10 k8s pods consuming from a queue.
 
-Your HPA will need to use an ["external" metric](https://kubernetes.io/docs/tasks/run-application/horizontal-pod-autoscale-walkthrough/#autoscaling-on-metrics-not-related-to-kubernetes-objects). The configuration of these metrics will vary from setup to setup, but you'll likely need something reporting the latency of each queue to a system that k8s can read from. [A Sidekiq Enterprise Leader with a small snippet of code](https://github.com/mperham/sidekiq/wiki/Ent-Leader-Election#running-code-on-the-leader) is a good place to publish latency metrics from.
+Your HPA will need to use an ["external"
+metric](https://kubernetes.io/docs/tasks/run-application/horizontal-pod-autoscale-walkthrough/#autoscaling-on-metrics-not-related-to-kubernetes-objects).
+The configuration of these metrics will vary from setup to setup, but
+you'll likely need something reporting the latency of each queue to a
+system that k8s can read from. [A Sidekiq Enterprise Leader with a small
+snippet of code](https://github.com/sidekiq/sidekiq/wiki/Ent-Leader-Election#running-code-on-the-leader) is a good place to publish latency metrics from.
 
 ## Cloud Providers
 

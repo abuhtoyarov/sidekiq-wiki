@@ -25,7 +25,10 @@ Options passed on the command line will also override options specified in the c
 
 ## Queues
 
-By default, sidekiq uses a single queue called "default" in Redis.  If you want to use multiple queues, you can either specify them as arguments to the `sidekiq` command, or set them in the Sidekiq [configuration file](https://github.com/mperham/sidekiq/blob/main/examples/config.yml). Each queue can be configured with an optional weight.  A queue with a weight of 2 will be checked twice as often as a queue with a weight of 1:
+By default, sidekiq uses a single queue called "default" in Redis.  If
+you want to use multiple queues, you can either specify them as
+arguments to the `sidekiq` command, or set them in the Sidekiq
+[configuration file](https://github.com/sidekiq/sidekiq/blob/main/examples/config.yml). Each queue can be configured with an optional weight.  A queue with a weight of 2 will be checked twice as often as a queue with a weight of 1:
 
 As arguments...
 ```

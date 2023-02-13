@@ -8,7 +8,9 @@ queue = Sidekiq::Queue.new
 queue.delete_job(jid)
 ```
 
-* `Sidekiq::Queue#delete_by_class` - takes a class and deletes all corresponding jobs from the queue.  Returns the number of jobs deleted. The [Standard API notes](https://github.com/mperham/sidekiq/wiki/API#notes) apply to this method.
+* `Sidekiq::Queue#delete_by_class` - takes a class and deletes all
+corresponding jobs from the queue.  Returns the number of jobs deleted.
+The [Standard API notes](https://github.com/sidekiq/sidekiq/wiki/API#notes) apply to this method.
 
 ```ruby
 MyWorker.perform_async

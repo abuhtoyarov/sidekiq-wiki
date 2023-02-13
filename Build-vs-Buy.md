@@ -2,7 +2,7 @@ Open Source software is great, why should you pay money for Sidekiq Pro or Enter
 
 ## Pricing
 
-A senior developer is typically $10,000/mo or more.  The price of Sidekiq Pro is roughly $85/mo and Sidekiq Enterprise starts at $179/mo.  Is your business building infrastructure or user functionality?  How many days or weeks will it take your team to piece together similar functionality?  How long will they spend fixing bugs in production?  **Paying money for good infrastructure means you have more time to focus on user-facing features.**
+A senior developer is typically $10,000/mo or more.  The price of Sidekiq Pro is roughly $85/mo and Sidekiq Enterprise starts at $229/mo.  Is your business building infrastructure or user functionality?  How many days or weeks will it take your team to piece together similar functionality?  How long will they spend fixing bugs in production?  **Paying money for good infrastructure means you have more time to focus on user-facing features.**
 
 Baremetrics has a [Build vs Buy calculator](https://baremetrics.com/calculator).  Here's some **extremely** optimistic projections, now let the numbers speak for themselves:
 

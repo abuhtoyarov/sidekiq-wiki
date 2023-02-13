@@ -9,9 +9,17 @@ See [this page](http://devcenter.heroku.com/articles/procfile) for more details 
 
 ## Redis
 
-To connect to your Redis addon, you'll need to tell Sidekiq which environment variable name to use by setting REDIS_PROVIDER to the name of that variable, e.g. `heroku config:set REDIS_PROVIDER=REDISTOGO_URL`. Make sure you're using [discrete Redis instances](https://github.com/mperham/sidekiq/wiki/Using-Redis#multiple-redis-instances) for any other purposes such as a [Rails cache store](http://guides.rubyonrails.org/caching_with_rails.html#activesupport-cache-rediscachestore). Lacking the REDIS_PROVIDER variable Sidekiq can also use the REDIS_URL environment variable.
+To connect to your Redis addon, you'll need to tell Sidekiq which
+environment variable name to use by setting REDIS_PROVIDER to the name
+of that variable, e.g. `heroku config:set REDIS_PROVIDER=REDISTOGO_URL`.
+Make sure you're using [discrete Redis
+instances](https://github.com/sidekiq/sidekiq/wiki/Using-Redis#multiple-redis-instances) for any other purposes such as a [Rails cache store](http://guides.rubyonrails.org/caching_with_rails.html#activesupport-cache-rediscachestore). Lacking the REDIS_PROVIDER variable Sidekiq can also use the REDIS_URL environment variable.
 
-Heroku Redis 6.0 and later on production tiers requires TLS encryption but uses self-signed certificates. With the default SSL configuration, connections will fail with a self-signed-certificate error. This behavior can be configured for Sidekiq in an initializer file. See [Using Redis: Using an Initializer](https://github.com/mperham/sidekiq/wiki/Using-Redis#using-an-initializer).
+Heroku Redis 6.0 and later on production tiers requires TLS encryption
+but uses self-signed certificates. With the default SSL configuration,
+connections will fail with a self-signed-certificate error. This
+behavior can be configured for Sidekiq in an initializer file. See
+[Using Redis: Using an Initializer](https://github.com/sidekiq/sidekiq/wiki/Using-Redis#using-an-initializer).
 
 An example:
 
@@ -77,7 +85,13 @@ Don't tune the pool manually. All modern connection pools in Ruby are lazy, they
 Heroku puts a hard limit of 30 seconds on a process restart, Sidekiq's default of `-t 25` gives jobs 25 seconds to finish before starting the "force shutdown" procedure. After 25 seconds, Sidekiq will push any remaining unfinished jobs back to Redis and exit.
 Make sure your jobs are [idempotent](Best-Practices) so they will safely restart when the process starts back up.
 
-You can optionally use `require 'sidekiq/api';Sidekiq::ProcessSet.new.each(&:quiet!)` in a pre-deploy hook to give your jobs even more time to finish. If your pre-deploy process fails for some reason, you must still terminate Sidekiq using `Sidekiq::ProcessSet.new.each(&:stop!)`. Heroku will start new processes and they will start fetching jobs again. See [#5047](https://github.com/mperham/sidekiq/issues/5047).
+You can optionally use `require
+'sidekiq/api';Sidekiq::ProcessSet.new.each(&:quiet!)` in a pre-deploy
+hook to give your jobs even more time to finish. If your pre-deploy
+process fails for some reason, you must still terminate Sidekiq using
+`Sidekiq::ProcessSet.new.each(&:stop!)`. Heroku will start new processes
+and they will start fetching jobs again. See
+[#5047](https://github.com/sidekiq/sidekiq/issues/5047).
 
 ### Debugging
 

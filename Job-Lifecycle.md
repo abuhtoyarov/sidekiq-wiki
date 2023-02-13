@@ -1,12 +1,14 @@
-When first viewing the [Web UI](https://github.com/mperham/sidekiq/wiki/Monitoring#web-ui), you will probably notice counters for all of the possible states of a job. This is an explanation of what those states mean, and how jobs transition between them.
+When first viewing the [Web UI](https://github.com/sidekiq/sidekiq/wiki/Monitoring#web-ui), you will probably notice counters for all of the possible states of a job. This is an explanation of what those states mean, and how jobs transition between them.
 
 * **Processed** - successfully completed, and no further action will be taken.
 * **Failed** - the number of times all jobs were executed by Sidekiq and raised an error. Since the default retry policy is 25, a single job can lead to Failed increasing by 25. It's important to note that a job will never end up in Failed, as it's a purely transitive state. The only possible final states are Processed or Dead.
 * **Busy** - currently processing.
 * **Enqueued** - waiting for a turn in the processing queue (listed in chronological order, by queue).
-* **Retries** - failed, but will be [automatically retried](https://github.com/mperham/sidekiq/wiki/Error-Handling#automatic-job-retry) sometime in the future (listed in chronological order).
-* **Scheduled** - [configured](https://github.com/mperham/sidekiq/wiki/Scheduled-Jobs) to be run at some point in the future (may be enqueued when their processing time comes up).
-* **Dead** - will no longer be retried but is [saved](https://github.com/mperham/sidekiq/wiki/Error-Handling#dead-set) so it can be manually retried at some point in the near future.
+* **Retries** - failed, but will be [automatically
+retried](https://github.com/sidekiq/sidekiq/wiki/Error-Handling#automatic-job-retry) sometime in the future (listed in chronological order).
+* **Scheduled** - [configured](https://github.com/sidekiq/sidekiq/wiki/Scheduled-Jobs) to be run at some point in the future (may be enqueued when their processing time comes up).
+* **Dead** - will no longer be retried but is
+[saved](https://github.com/sidekiq/sidekiq/wiki/Error-Handling#dead-set) so it can be manually retried at some point in the near future.
 
 It's important to note that a single job can increment both the Processed and Failed counters if it fails once or more, but succeeds upon retry.
 

@@ -1,6 +1,6 @@
 I recommend using a tool to monitor your Sidekiq processes in production to ensure they are always up and aren't using too much memory or CPU. My recommendations:
 
-1. Use [Systemd](https://github.com/mperham/sidekiq/tree/main/examples/systemd) to start/stop Sidekiq.  This ensures if the Ruby VM crashes, the process will respawn immediately.
+1. Use [Systemd](https://github.com/sidekiq/sidekiq/tree/main/examples/systemd) to start/stop Sidekiq.  This ensures if the Ruby VM crashes, the process will respawn immediately.
 2. Sidekiq Enterprise has [multi-process](Ent-Multi-Process) mode which can monitor memory usage and restart bloated worker processes.
 
 # Web UI
@@ -176,7 +176,8 @@ end
 
 #### Rails with Google authentication
 
-@jonhyman breaks down [how Appboy uses Google to protect access to Sidekiq](https://github.com/mperham/sidekiq/issues/2460#issuecomment-125694743).
+@jonhyman breaks down [how Appboy uses Google to protect access to
+Sidekiq](https://github.com/sidekiq/sidekiq/issues/2460#issuecomment-125694743).
 
 #### Github authentication with `warden/github`
 
@@ -260,7 +261,7 @@ end
 
 If you do everything right, you should see this in your browser:
 
-![Web UI](https://github.com/mperham/sidekiq/blob/07acfad11df40b15f1408748be50a4d182daf5e6/examples/web-ui.png)
+![Web UI](https://github.com/sidekiq/sidekiq/blob/07acfad11df40b15f1408748be50a4d182daf5e6/examples/web-ui.png)
 
 ## Standalone with Basic Auth
 

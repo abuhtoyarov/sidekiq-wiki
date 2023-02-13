@@ -38,7 +38,7 @@ Just remember that Sidekiq will execute your job **at least** once, not **exactl
 
 Sidekiq is designed for parallel execution so design your jobs so you can run lots of them in parallel.  It has basic features for tuning concurrency (e.g. targeting a sidekiq process at a queue with a defined number of threads) but your system architecture is much simpler if you don't have such specialization.
 
-You can use a [connection pool](https://github.com/mperham/sidekiq/wiki/Advanced-Options#concurrency) to limit the overall number of connections to a resource-limited server if your Sidekiq processes are overwhelming it with traffic.
+You can use a [connection pool](https://github.com/sidekiq/sidekiq/wiki/Advanced-Options#concurrency) to limit the overall number of connections to a resource-limited server if your Sidekiq processes are overwhelming it with traffic.
 
 Sidekiq will not provide features which hack around a lack of concurrency in your jobs.
 

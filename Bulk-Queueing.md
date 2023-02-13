@@ -26,9 +26,10 @@ class LoaderWorker
 end
 ```
 
-You can reference the `push_bulk` code in [lib/sidekiq/client.rb:79-111](https://github.com/mperham/sidekiq/blob/bd29278ad7fafac40e0991d863ca2fbd720ccb3d/lib/sidekiq/client.rb#L79-L111)
+You can reference the `push_bulk` code in
+[lib/sidekiq/client.rb:79-111](https://github.com/sidekiq/sidekiq/blob/bd29278ad7fafac40e0991d863ca2fbd720ccb3d/lib/sidekiq/client.rb#L79-L111)
 
-Sidekiq 6.3.0 [introduced `perform_bulk`](https://github.com/mperham/sidekiq/pull/5042) method that encodes the best practice of 1000 jobs at a time. The less code you have to write, the better.
+Sidekiq 6.3.0 [introduced `perform_bulk`](https://github.com/sidekiq/sidekiq/pull/5042) method that encodes the best practice of 1000 jobs at a time. The less code you have to write, the better.
 
 ```ruby
 class LoaderWorker

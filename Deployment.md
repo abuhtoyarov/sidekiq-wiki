@@ -22,7 +22,7 @@ Running separate worker machines for Sidekiq or using many different queues adds
 
 If you want to run Sidekiq on your own server, use systemd to start Sidekiq as a system service.  This will ensure the process is restarted if Sidekiq crashes.
 
-Here's an example [systemd unit file](https://github.com/mperham/sidekiq/tree/main/examples/systemd). The systemd documentation has sections on [the .service file](http://0pointer.de/public/systemd-man/systemd.service.html) and [executing processes](http://0pointer.de/public/systemd-man/systemd.exec.html). **Every developer who uses Linux should read these pages many times**.
+Here's an example [systemd unit file](https://github.com/sidekiq/sidekiq/tree/main/examples/systemd). The systemd documentation has sections on [the .service file](http://0pointer.de/public/systemd-man/systemd.service.html) and [executing processes](http://0pointer.de/public/systemd-man/systemd.exec.html). **Every developer who uses Linux should read these pages many times**.
 
 ```
 systemctl stop sidekiq

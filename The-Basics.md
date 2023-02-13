@@ -15,7 +15,7 @@ These two methods are equivalent and create a Hash which represents the job, ser
 
 Redis provides data storage for Sidekiq.  It holds all the job data along with runtime and historical data to power Sidekiq's Web UI.
 
-See [Using Redis](https://github.com/mperham/sidekiq/wiki/Using-Redis) for info about connecting to Redis.
+See [Using Redis](https://github.com/sidekiq/sidekiq/wiki/Using-Redis) for info about connecting to Redis.
 
 ## Server
 

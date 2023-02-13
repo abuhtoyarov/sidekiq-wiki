@@ -207,7 +207,9 @@ end
 
 Middleware in the `Sidekiq::Testing.server_middleware` stack will be run in `inline` mode whenever jobs are run and in `fake` mode whenever `.drain` or `.perform_one` are called.
 
-Note that if your middleware is located at `lib/sidekiq/middleware/server/awesome_middleware.rb`, as described [here](https://github.com/mperham/sidekiq/wiki/Middleware), you'll need to require the class like `chain.add Sidekiq::Middleware::Server::AwesomeMiddleware` and define it like this in order for it to load properly into the testing chain:
+Note that if your middleware is located at
+`lib/sidekiq/middleware/server/awesome_middleware.rb`, as described
+[here](https://github.com/sidekiq/sidekiq/wiki/Middleware), you'll need to require the class like `chain.add Sidekiq::Middleware::Server::AwesomeMiddleware` and define it like this in order for it to load properly into the testing chain:
 
 ```ruby
 module Sidekiq::Middleware::Server

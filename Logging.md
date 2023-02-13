@@ -46,7 +46,8 @@ As of Sidekiq 6.0, Sidekiq does not directly support log redirection.  Your proc
 bundle exec sidekiq 2>&1 | logger -t sidekiq
 ```
 
-This will not work correctly with Upstart. If using Upstart, [take a look at this issue](https://github.com/mperham/sidekiq/issues/2957).
+This will not work correctly with Upstart. If using Upstart, [take a
+look at this issue](https://github.com/sidekiq/sidekiq/issues/2957).
 
 ## Default logger and verboseness
 

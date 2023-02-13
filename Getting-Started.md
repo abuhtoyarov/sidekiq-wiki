@@ -1,4 +1,6 @@
-Sidekiq makes every effort to make usage with modern Rails applications as simple as possible.  Please see the [ActiveJob page](https://github.com/mperham/sidekiq/wiki/Active+Job) if you want to use Sidekiq with ActiveJob.
+Sidekiq makes every effort to make usage with modern Rails applications
+as simple as possible.  Please see the [ActiveJob
+page](https://github.com/sidekiq/sidekiq/wiki/Active+Job) if you want to use Sidekiq with ActiveJob.
 
 # Rails
 
@@ -16,7 +18,8 @@ Run this command in your shell:
 rails generate sidekiq:job hard
 ```
 
-[It generates the job file as well as the test or spec, depending on the test framework you have configured.](https://github.com/mperham/sidekiq/blob/main/lib/generators/sidekiq/job_generator.rb)
+[It generates the job file as well as the test or spec, depending on the
+test framework you have configured.](https://github.com/sidekiq/sidekiq/blob/main/lib/generators/sidekiq/job_generator.rb)
 
 
   ```ruby
@@ -80,7 +83,7 @@ That's it.
 
 ## Plain Ruby
 
-`por.rb` in [`examples/`](https://github.com/mperham/sidekiq/tree/main/examples) is a "Plain Old Ruby" example.
+`por.rb` in [`examples/`](https://github.com/sidekiq/sidekiq/tree/main/examples) is a "Plain Old Ruby" example.
 
 Watch an overview:
 

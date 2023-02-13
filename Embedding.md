@@ -31,7 +31,7 @@ on_worker_shutdown do
 end
 ```
 
-Embedding does not [currently work](https://github.com/mperham/sidekiq/issues/5658) with Puma's phased restart feature.
+Embedding does not [currently work](https://github.com/sidekiq/sidekiq/issues/5658) with Puma's phased restart feature.
 
 ### Passenger
 

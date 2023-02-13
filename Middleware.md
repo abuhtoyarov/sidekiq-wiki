@@ -22,7 +22,7 @@ module MyMiddleware
     class CustomerJobAttribute
       # @param [String, Class] worker_class the string or class of the worker class being enqueued
       # @param [Hash] job the full job payload
-      #   * @see https://github.com/mperham/sidekiq/wiki/Job-Format
+      #   * @see https://github.com/sidekiq/sidekiq/wiki/Job-Format
       # @param [String] queue the name of the queue the job was pulled from
       # @param [ConnectionPool] redis_pool the redis pool
       # @return [Hash, FalseClass, nil] if false or nil is returned,
@@ -50,7 +50,7 @@ Not calling `yield` will result in no further middleware being called and the jo
 class MyMiddleware::Server::ErrorLogger
   # @param [Object] worker the worker instance
   # @param [Hash] job the full job payload
-  #   * @see https://github.com/mperham/sidekiq/wiki/Job-Format
+  #   * @see https://github.com/sidekiq/sidekiq/wiki/Job-Format
   # @param [String] queue the name of the queue the job was pulled from
   # @yield the next middleware in the chain or worker `perform` method
   # @return [Void]
@@ -145,6 +145,8 @@ Sidekiq::CurrentAttributes.persist(Myapp::Current) # Your AS::CurrentAttributes 
 
 ### Middleware Ordering
 
-Sidekiq will print out the configured client and server middleware chains when started with `-v`.  Ordering can be critical if multiple middleware can conflict somehow. The [chain](https://github.com/mperham/sidekiq/blob/master/lib/sidekiq/middleware/chain.rb) class has the various APIs allowing you to adjust middleware ordering in your initializer.
+Sidekiq will print out the configured client and server middleware
+chains when started with `-v`.  Ordering can be critical if multiple
+middleware can conflict somehow. The [chain](https://github.com/sidekiq/sidekiq/blob/master/lib/sidekiq/middleware/chain.rb) class has the various APIs allowing you to adjust middleware ordering in your initializer.
 
 Previous: [[API]] Next: [[Logging]]
