@@ -121,6 +121,29 @@ Sidekiq::Limiter.leaky("shopify-#{user_id}", 60, :minute, wait_timeout: 0)
 
 Leaky limiters track hit and miss counts along with the amount of time the caller spent sleeping while waiting.
 
+## Points
+
+Sidekiq Enterprise 7.1 adds a "points-based" leaky bucket rate limiter, which is useful for various GraphQL query endpoints at Shopify, GitHub, etc which rate limit based on query complexity. See issue [#5757](https://github.com/sidekiq/sidekiq/issues/5757) for a usecase and links to real-world rate limited endpoints and docs.
+
+Your bucket has 1000 points initially and refills at 50 points per second. This looks like this:
+
+```ruby
+lmt = Sidekiq::Limiter.points("shopify", 1000, 20)
+```
+
+Now every call needs to provide an `estimate` of the points required for a call, along with an optional step to correct the estimate after the fact. The remote service's query result will usually include the amount of points consumed by the query. You report that value back to the limiter with `points_used(actual)` to keep the rate limiting as accurate as possible:
+
+```ruby
+query_estimate = 200 # use endpoint docs for logic to determine needed points
+lmt.within_limit(estimate: query_estimate) do |handle|
+  # make the actual query here #
+  actual = 50 # maybe our estimate was pessimistic
+  handle.points_used(actual)
+end
+```
+
+For instance, [here's the documentation for calculating the points required for a Shopify GraphQL query](https://shopify.dev/docs/api/usage/rate-limits#graphql-admin-api-rate-limits).
+
 ## Unlimited
 
 The `unlimited` limiter is a rate limiter which always executes its block.  This useful for conditional rate limiting -- for example, admin users or customers at a certain tier of service don't have a rate limit.
