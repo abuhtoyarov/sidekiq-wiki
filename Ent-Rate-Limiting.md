@@ -214,7 +214,7 @@ Sidekiq::Limiter.configure do |config|
 end
 ```
 
-By default, the Sidekiq::Limiter API uses Sidekiq's default Redis pool so you don't need to configure anything.
+By default, the Sidekiq::Limiter API uses Sidekiq's default Redis pool so you don't need to configure anything. As of Sidekiq Enterprise 7.1, the rate limiter data model is [Cluster-safe](https://github.com/sidekiq/sidekiq/issues/5800) so you can use a cluster of Redis instances to run millions of rate limiters.
 
 ### Testing
 
