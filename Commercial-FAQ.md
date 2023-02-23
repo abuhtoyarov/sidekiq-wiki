@@ -85,10 +85,10 @@ Licenses are **not** transferrable to another company.  You can transfer the lic
 
 Your purchase gets you unique access credentials for downloading the Pro and/or Enterprise gems.  The license agreement requires you to keep these access credentials private.  If we find your access credentials are ever publicized:
 
-1. We'll send you a warning email with details.  You need to remove the content and send a new email address so we can generate new credentials for you.  The old credentials will stop working immediately so you'll need to update your apps.
+1. We'll send you a warning email with details.  You need to remove the content and [rotate your credentials](https://billing.contribsys.com/rotate.cgi). The old credentials will stop working immediately so you'll need to update your apps.
 2. If your credentials are publicized a second time, we reserve the right to permanently remove access (but won't unless it's really egregious - sloppy contractors happen).
 
-You can rotate your own credentials at any time using our [Rotate Credentials](https://billing.contribsys.com/rotate.cgi) page.
+You can rotate your credentials at any time using our [Rotate Credentials](https://billing.contribsys.com/rotate.cgi) page.
 
 ## Do I have to share the credentials with all of my developers?
 
