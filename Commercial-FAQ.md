@@ -194,6 +194,10 @@ Resellers are welcome to purchase Sidekiq Pro or Sidekiq Enterprise for their cu
 
 Not for Sidekiq Pro or a base Sidekiq Enterprise license. If you wish for us to fill out any paperwork, you must have at least a 300 thread Enterprise license.
 
+## Anonymous Purchase
+
+We reserve the right to refuse sales to any anonymous email accounts or generic email providers (e.g. `someguy@gmail.com`). Use an email address domain for an existing organization (`someguy@acme-widgets.com`).
+
 ## Ethics, Privacy and Information Usage
 
 Contributed Systems only collects enough customer information to fill out a standard invoice for billing purposes.  Customer information is never shared or sold to anyone.
