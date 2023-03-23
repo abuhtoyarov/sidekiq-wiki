@@ -19,6 +19,47 @@ k8s also has its own concept of a grace period, indicated by the [`terminationGr
 
 It's recommend to have the Sidekiq timeout set to a value **less than** the k8s `terminationGracePeriodSeconds`. If using the default Sidekiq timeout of 25 seconds, setting `terminationGracePeriodSeconds` in k8s to 30 seconds is recommended (the k8s default).
 
+**ATTENTION**
+
+**Do not run sidekiq with a shell command like this:** ```command: ["/bin/sh","-c", "bundle exec sidekiq -t 100 -e production --config config/sidekiq_custom.yml"]```
+
+If you use this approach, the ```TERM``` signal gets delivered only to the shell process, not to sidekiq directly (and therefore sidekiq doesn't terminate reliably - but only via the ```SIGKILL``` command which is triggered after ```terminationGracePeriodSeconds``` (default 30 seconds)). If you have a longer ```terminationGracePeriodSeconds``` sidekiq will continue to run until it get's ```SIGKILL```-ed!
+
+Better use following approach:
+
+```yml
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: sidekiq-deployment
+spec:
+  ...
+  template:
+    ...
+    spec:
+      terminationGracePeriodSeconds: 120 # wait a bit longer to shut it down
+      containers:
+        - name: sidekiq
+          ...
+          command: ["bundle", "exec", "sidekiq"]
+          args: ["-t", "100", "-e", "production", "-C", "config/custom_sidekiq_config.yml"]
+      ...
+```
+
+With this setup, you also don't need the often mentioned ```preStop```-hook:
+
+```yml
+lifecycle:
+  preStop:
+    exec:
+      # SIGTERM triggers a quick exit; gracefully terminate with TSTP instead
+      command: 
+        - /bin/sh
+        - -c
+        - echo 'kill -TERM $(ps aux | grep sidekiq | grep busy | awk '{ print $2 }')
+```
+
+
 ## Health Checks
 
 Each time k8s brings up a new pod, it needs to assert the pod is "healthy" before considering the action complete. "Healthy" for something serving web requests might mean that that pod responds with `200 OK` to a health check endpoint.
