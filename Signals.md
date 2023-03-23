@@ -25,7 +25,7 @@ Sidekiq Enterprise uses USR2 as the trigger for a [rolling restart](Ent-Rolling-
 
 ## TERM
 
-TERM signals that Sidekiq should shut down within the `-t` timeout option given at start-up.  It will stop accepting new work, but continue working on current messages (as with TSTP).  Any workers that do not finish within the timeout are forcefully terminated and their messages are pushed back to Redis to be executed again when Sidekiq starts up.  The timeout defaults to 25 seconds since all Heroku processes must exit ~~within 30 seconds~~.
+TERM signals that Sidekiq should shut down within the `-t` timeout option given at start-up.  It will stop fetching new jobs, but continue working on current jobs (as with TSTP).  Any jobs that do not finish within the timeout are forcefully terminated and pushed back to Redis to be executed again when Sidekiq starts up.  The timeout defaults to 25 seconds since all Heroku processes must exit ~~within 30 seconds~~.
 
 ## API
 
@@ -38,6 +38,6 @@ Sidekiq::ProcessSet.new.each(&:quiet!)
 
 ## Capistrano
 
-The capistrano integration sends TSTP at the very start of the deploy and sends TERM at the end of the deploy in order to give the maximum amount of time for Sidekiq workers to finish their work.  Since a Capistrano deploy might take 60 seconds or more, often the timeout defaults are fine because all the workers have finished their current job by the time TERM is signalled.
+The Capistrano integration sends TSTP at the very start of the deploy and sends TERM at the end of the deploy in order to give the maximum amount of time for jobs to finish.  Since a Capistrano deploy might take 60 seconds or more, often the timeout defaults are fine because all jobs have finished by the time TERM is signaled.
 
 Previous: [[Logging]] Next: [[FAQ]]
