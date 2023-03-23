@@ -49,6 +49,7 @@ spec:
 With this setup, you also don't need the often mentioned ```preStop```-hook:
 
 ```yml
+# NOT NEEDED!
 lifecycle:
   preStop:
     exec:
