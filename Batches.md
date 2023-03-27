@@ -128,7 +128,7 @@ In this case, the batch data will remain in Redis until it expires. The Web UI w
 
 ## Callback Details
 
-Batch callbacks run in their own job. If there are errors in the batch callback, it will retry like any other job.  You can specify a different queue for the callback jobs so they have a higher priority:
+Batch callbacks run in their own job, they are enqueued in the queue used by the final job in the batch to execute. If there are errors in the batch callback, it will retry like any other job. You can specify a different queue for the callback jobs so they have a higher priority:
 
 ```ruby
 batch = Sidekiq::Batch.new
