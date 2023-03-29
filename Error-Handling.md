@@ -156,18 +156,18 @@ class NoDeathJob
 end
 ```
 
-The retry delay can be customized using `sidekiq_retry_in`, if needed.
+The retry delay can be dynamically calculated by defining a `sidekiq_retry_in` method in your job class. Support for `:kill` and `:discard` was added in v6.5.2. Support for the third block parameter, jobhash, was added in v7.0.8.
 
 ```ruby
 class JobWithCustomRetry
   include Sidekiq::Job
   sidekiq_options retry: 5
 
-  # The current retry count and exception is yielded. The return value of the
+  # The current retry count, exception and job hash is yielded. The return value of the
   # block can be an integer to be used as the the delay in seconds, :kill to
-  # send the job to the DeadSet, or :discard  to permanently delete the job. A
+  # send the job to the DeadSet, or :discard  to throw away the job. A
   # return value of nil will use the default delay. 
-  sidekiq_retry_in do |count, exception|
+  sidekiq_retry_in do |count, exception, jobhash|
     case exception
     when SpecialException
       10 * (count + 1) # (i.e. 10, 20, 30, 40, 50)
