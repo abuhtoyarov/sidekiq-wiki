@@ -183,14 +183,14 @@ class JobWithCustomRetry
 end
 ```
 
-After retrying so many times, Sidekiq will call the `sidekiq_retries_exhausted` hook on your Job **if you've defined it**. The hook receives the queued message as an argument.  This hook is called right before Sidekiq moves the job to the Dead set.
+After retrying so many times, Sidekiq will call the `sidekiq_retries_exhausted` hook on your Job **if you've defined it**. The hook receives the queued job hash as an argument and is called right before Sidekiq moves the job to the Dead set.
 
 ```ruby
 class FailingJob
   include Sidekiq::Job
 
-  sidekiq_retries_exhausted do |msg, ex|
-    Sidekiq.logger.warn "Failed #{msg['class']} with #{msg['args']}: #{msg['error_message']}"
+  sidekiq_retries_exhausted do |job, ex|
+    Sidekiq.logger.warn "Failed #{job['class']} with #{job['args']}: #{job['error_message']}"
   end
   
   def perform(*args)
@@ -216,7 +216,7 @@ With this callback, you can email yourself, send a Slack message, etc so you kno
 
 ## Process Crashes
 
-If the Sidekiq process segfaults or crashes the Ruby VM, any jobs that were being processed are lost.  [Sidekiq Pro](https://sidekiq.org/products/pro.html) offers a [reliable queueing](Reliability) feature which does not lose those jobs.
+Sidekiq uses the exact same Redis logic as Resque for fetching jobs. This has a serious consequence: If the Sidekiq process segfaults or crashes the Ruby VM, any jobs that were executing will be lost. If the Sidekiq process is killed due to CPU or memory limits, any jobs that were executing will be lost. [Sidekiq Pro](https://sidekiq.org/products/pro.html) offers a [reliable queueing](Reliability) feature which does not lose those jobs.
 
 ## No More Bike Shedding
 
