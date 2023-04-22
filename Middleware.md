@@ -6,7 +6,7 @@ before it gets pushed.
 
 ## Custom middleware
 
-Sidekiq 5+ ships with no middleware out of the box.  Various gems and services will install middleware to track jobs or provide additional features. You may also add your own.
+Sidekiq 5+ ships with no middleware out of the box.  Various gems and services will install middleware to track jobs or provide additional features. You may also add your own (note that as of Sidekiq 7, you must include `Sidekiq::ClientMiddleware` or `Sidekiq::ServerMiddleware` in your client or server middleware, respectively)
 
 ### Client middleware
 
@@ -20,7 +20,10 @@ Not calling `yield` or returning anything other than `job` will result in no fur
 module MyMiddleware
   module Client
     class CustomerJobAttribute
-      # @param [String, Class] worker_class the string or class of the worker class being enqueued
+      include Sidekiq::ClientMiddleware
+
+      # @param [String, Class] job_class_or_string the class or string representation
+      #    of the class of the job being queued
       # @param [Hash] job the full job payload
       #   * @see https://github.com/sidekiq/sidekiq/wiki/Job-Format
       # @param [String] queue the name of the queue the job was pulled from
@@ -29,7 +32,7 @@ module MyMiddleware
       #   the job is not to be enqueued into redis, otherwise the block's
       #   return value is returned
       # @yield the next middleware in the chain or the enqueuing of the job
-      def call(worker_class, job, queue, redis_pool)
+      def call(job_class_or_string, job, queue, redis_pool)
         # return false/nil to stop the job from going to redis
         return false if queue != 'default'
         job['customer'] = Customer.current_id
@@ -48,13 +51,15 @@ Not calling `yield` will result in no further middleware being called and the jo
 
 ```ruby
 class MyMiddleware::Server::ErrorLogger
-  # @param [Object] worker the worker instance
-  # @param [Hash] job the full job payload
+  include Sidekiq::ServerMiddleware
+
+  # @param [Object] job_instance the instance of the job that was queued
+  # @param [Hash] job_payload the full job payload
   #   * @see https://github.com/sidekiq/sidekiq/wiki/Job-Format
   # @param [String] queue the name of the queue the job was pulled from
   # @yield the next middleware in the chain or worker `perform` method
   # @return [Void]
-  def call(worker, job, queue)
+  def call(job_instance, job_payload, queue)
     begin
       yield
     rescue => ex
