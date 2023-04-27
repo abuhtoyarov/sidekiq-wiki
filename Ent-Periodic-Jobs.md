@@ -177,7 +177,7 @@ mgr.register('1 * * * *', "PostalEventBatchJob", 'args' => ["one"])
 ```
 Args must be static since they are evaluated at boot time.
 
-* If you need a job to run in a local timezone, you can use a [tool like this](https://github.com/acima-credit/cron_zone_converter) to convert the cron expression into UTC.
+* If you need a job to run in a local timezone, you can use a [tool like this](https://github.com/acima-credit/cron_zone_converter/pkgs/rubygems/cron_zone_converter) to convert the cron expression into UTC.
 * **DEPRECATION** Before Sidekiq Enterprise v2.0.1, you could register a Class. Starting in Rails 6.0, initializers are not allowed to load application classes so the API was adjusted to pass class name as a String instead.
 ```
 Before:  mgr.register('0 * * * *', SomeHourlyWorkerClass)
