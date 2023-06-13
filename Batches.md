@@ -307,7 +307,7 @@ As of Sidekiq Pro 5.2.1, the death of a job in a child batch will cause its pare
 ## Notes
 
 - Prior to Sidekiq 7.1.1, a batch with zero jobs was invalid, its behavior is undefined. Starting with Sidekiq 7.1.1 batches with zero jobs will push a `Sidekiq::Batch::Empty` job to the `callback_queue` for the class. 
-- If you don't have a `callback_queue` defined for a class, the empty job will be pushed to the queue specified in your initializers `Sidekiq.default_configuration[:queue]` or if not defined there `"default"`
+- If you don't have a `callback_queue` defined for a class, the empty job will be pushed to the queue specified in your initializers `Sidekiq.default_configuration["queue"]` or if not defined there `"default"`
 - If you find that batches are stuck with Pending jobs, especially right around a deployment, verify you are gracefully restarting Sidekiq as designed: send TSTP as early as possible, TERM as late as possible, and never use `kill -9`.
 - You can dynamically add jobs to a Batch but **only** by another job within that batch (or child batch).  It is not safe to modify a Batch outside of the batch or within its callbacks.
 - Batches don't work well with ActiveJob; it has edge cases which break the job tracking.  Please use native Sidekiq::Jobs.
