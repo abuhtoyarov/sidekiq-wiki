@@ -84,9 +84,9 @@ and deleting them from the scheduled queue (**inefficient**).
 ss = Sidekiq::ScheduledSet.new
 # Use `scan` to filter elements in Redis, much faster
 # This will return any job payloads that match "*SomeWorker*"
-jobs = ss.scan("SomeWorker").select {|retri| retri.klass == 'SomeWorker' }
+jobs = ss.scan("SomeWorker").select {|retri| retri.display_class == 'SomeWorker' }
 # slower, pulls everything into Ruby
-jobs = ss.select {|retri| retri.klass == 'SomeWorker' }
+jobs = ss.select {|retri| retri.display_class == 'SomeWorker' }
 jobs.each(&:delete)
 ```
 Deleting a job by jid and timestamp (epoch)
@@ -149,7 +149,7 @@ Maybe you just deployed a long-overdue bugfix?  Iterate through the DeadSet, fin
 
 ```ruby
 ds.select do |job|
-  job.klass == 'FixedWorker' && job.args[0] == 123
+  job.display_class == 'FixedWorker' && job.args[0] == 123
 end.map(&:retry)
 ```
 
