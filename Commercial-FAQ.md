@@ -71,7 +71,7 @@ Yes:
 
 Sidekiq Pro is included with Sidekiq Enterprise so your application code should not need to change at all.
 
-Any applications which access the gems via an Enterprise URL count in the Enterprise subscription thread count. If you wish to continue using Sidekiq Pro in some applications without counting against your Enterprise thread count, you must maintain a separate Pro subscription.
+Any applications which access the gems via an Enterprise URL count in the Enterprise subscription thread count. If you wish to continue using Sidekiq Pro in some applications without counting against your Enterprise thread count, you must maintain a separate Pro subscription and the Sidekiq Pro processes must use a separate Redis database.
 
 ## Can I distribute Sidekiq Pro or Enterprise to my customers?
 
