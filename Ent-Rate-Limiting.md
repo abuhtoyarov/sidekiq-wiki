@@ -326,10 +326,6 @@ Concurrent limiters track a number of metrics and expose those metrics in the UI
 
 ![screenshot](https://github.com/sidekiq/sidekiq/raw/main/examples/ent-concurrent.png)
 
-Bucket limiters track recent history so you can see a graph of recent usage.
-
-![screenshot](https://github.com/sidekiq/sidekiq/raw/main/examples/ent-bucket.png)
-
 ## Notes
 
 * **Limiters are clock-sensitive.** All your machines running Sidekiq should use NTP to sync their clocks. (Redis can't be used as a definitive source of time as Lua functions cannot access the clock.)
