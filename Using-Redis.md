@@ -32,10 +32,10 @@ In 7.0, Sidekiq does not allow you to directly create your own connection pool a
 
 ## Life in the Cloud
 
-One problem with cloud-based systems like EC2 and Heroku can be multi-tenancy and unpredictable network performance.  You should tune your network timeouts to be a little more lenient if you are seeing occasional timeout errors, it defaults to 1 second.
+One problem with cloud-based systems like EC2 and Heroku can be multi-tenancy and unpredictable network performance.  You should tune your network and pool timeouts to be a little more lenient if you are seeing occasional timeout errors, it defaults to 1 second.
 
 ```ruby
-config.redis = { url: 'redis://...', network_timeout: 5 }
+config.redis = { url: 'redis://...', network_timeout: 5, pool_timeout: 5 }
 ```
 
 **REMEMBER: THIS IS A BANDAID** You are not solving the actual cause of the slow performance.
