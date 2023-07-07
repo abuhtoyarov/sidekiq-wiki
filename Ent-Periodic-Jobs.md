@@ -111,7 +111,7 @@ end
 
 ## Testing
 
-> "What happens if we misspell a class name in the `register` call?  How do we test it?"
+> "What happens if we misspell a class name in the `register` call or use invalid crontab syntax?  How do we test it?"
 
 Extract the registration block and call it in an integration test:
 
@@ -139,13 +139,9 @@ require 'test_helper'
 class PeriodicJobsTest < ActionDispatch::IntegrationTest
   test "periodic jobs exist" do
     require 'periodic_jobs'
-    PERIODIC_JOBS.call(Verifier.new)
-  end
-
-  class Verifier
-    def register(sched, name, *rest)
-      name.constantize if name.is_a?(String)
-    end
+    require "sidekiq-ent/periodic/testing"
+    ct = Sidekiq::Periodic::ConfigTester.new
+    ct.verify(&PERIODIC_JOBS)
   end
 end
 ```
@@ -154,9 +150,6 @@ The result:
 
 ```
 NameError: uninitialized constant Missing
-    test/integration/periodic_jobs_test.rb:11:in `register'
-    lib/periodic_jobs.rb:4:in `block in <top (required)>'
-    test/integration/periodic_jobs_test.rb:6:in `block in <class:PeriodicJobsTest>'
 ```
 
 ## Web UI
