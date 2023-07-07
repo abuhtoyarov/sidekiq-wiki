@@ -36,3 +36,14 @@ Sidekiq::Web.authorize do |env,method,path|
 end
 ...
 ```
+
+## Clearance Example
+
+```ruby
+require 'sidekiq-ent/web'
+
+Sidekiq::Web.authorize do |env, method, path|
+  user = env[:clearance].current_user
+  user && user.admin?
+end
+```
