@@ -135,10 +135,10 @@ HardJob.set(queue: :critical).perform_async(name, count)
 
 ## Concurrency
 
-You can tune the amount of concurrency in your Sidekiq process.  By default, one sidekiq process creates **10 threads**.  If that's crushing your machine with I/O, you can adjust it down:
+You can tune the amount of concurrency in your Sidekiq process.  By default, one sidekiq process creates **5 threads**.  If that's crushing your machine with I/O, you can adjust it down:
 
 ```
-bundle exec sidekiq -c 5
+bundle exec sidekiq -c 4
 RAILS_MAX_THREADS=3 bundle exec sidekiq
 ```
 
