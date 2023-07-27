@@ -208,11 +208,11 @@ class MyJob
   end
 
   def cancelled?
-    Sidekiq.redis {|c| c.exists("cancelled-#{jid}") } # Use c.exists? on Redis >= 4.2.0
+    Sidekiq.redis { |c| c.exists("cancelled-#{jid}") == 1 } # Use c.exists? on Redis >= 4.2.0
   end
 
   def self.cancel!(jid)
-    Sidekiq.redis {|c| c.setex("cancelled-#{jid}", 86400, 1) }
+    Sidekiq.redis { |c| c.set("cancelled-#{jid}", 1, ex: 86_400) }
   end
 end
 ```
