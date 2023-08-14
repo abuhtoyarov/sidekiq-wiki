@@ -4,6 +4,8 @@ Sidekiq has a similar notion of middleware to Rack: these are small bits of code
 before it gets pushed.
 * **Server middleware** runs 'around' job processing.
 
+If you call `perform_inline` both client and server middleware will run.
+
 ## Custom middleware
 
 Sidekiq 5+ ships with no middleware out of the box.  Various gems and services will install middleware to track jobs or provide additional features. You may also add your own (note that as of Sidekiq 7, you must include `Sidekiq::ClientMiddleware` or `Sidekiq::ServerMiddleware` in your client or server middleware, respectively)
