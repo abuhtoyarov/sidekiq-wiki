@@ -153,8 +153,8 @@ Note that the UI shows all in-progress batches.  Successful batches are removed 
 You can poll for the status of a batch (perhaps to show a progress bar as the batch is processed) using the built-in Rack endpoint.  Add it to your application's `config.ru`:
 
 ```ruby
-require 'sidekiq/pro/batch_status'
-use Sidekiq::Pro::BatchStatus
+require 'sidekiq/rack/batch_status'
+use Sidekiq::Rack::BatchStatus
 run Myapp::Application
 ```
 
