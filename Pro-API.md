@@ -1,6 +1,6 @@
-Sidekiq Pro adds a few API extensions which execute Lua scripts directly in the Redis process for maximum performance.
+Sidekiq Pro adds a few API extensions:
 
-* `Sidekiq::Queue#delete_job` - takes a JID and deletes the corresponding job from the given queue, if it exists.  Returns the deleted job or nil.
+* `Sidekiq::Queue#delete_job` - takes a JID and deletes the corresponding job from the given queue, if it exists.  Returns the deleted job or nil.  Executes as a Lua script directly in the Redis process for maximum performance.
 
 ```ruby
 jid = MyWorker.perform_async
