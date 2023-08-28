@@ -274,17 +274,27 @@ and [really complex workflows](https://github.com/sidekiq/sidekiq/wiki/Really-Co
 
 ## Testing
 
-Batches do not support the inline or fake testing modes, they always require Redis.  Your testing code can create a batch and execute those jobs but the batch will never run the :complete or :success callbacks.  Your testing code can manually execute the callbacks in order to simulate the batch finishing.
+Batches always require Redis to be running. Your test code can create a batch and execute those jobs (even with inline mode) but the batch will never run the :complete or :success callbacks until you add the middleware manually to the testing environment like this:
 
 ```ruby
+before :suite do
+  Sidekiq::Testing.server_middleware do |chain|
+    chain.add Sidekiq::Batch::Server
+  end
+end
+```
+
+Now your batch callbacks will run once all batch jobs have run.
+
+```ruby
+Sidekiq::Testing.inline!
 b = Sidekiq::Batch.new
 b.on(:success, "Something#done", "foo" => "bar")
 b.jobs do
   SomeJob.perform_async
   SomeJob.perform_async
 end
-# now simulate the callback
-Something.new.done(Sidekiq::Batch::Status.new(b.bid), {"foo" => "bar"})
+# Something#done should be called
 ```
 
 ## Death
