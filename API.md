@@ -63,6 +63,8 @@ Find a job by JID (WARNING: this is very inefficient if your queue is big!)
 > Sidekiq::Queue.new.find_job(somejid)
 ```
 
+Sidekiq Pro adds a few [API extensions](https://github.com/sidekiq/sidekiq/wiki/Pro-API), including `Sidekiq::Queue#delete_job` and `Sidekiq::Queue#delete_by_class`.
+
 ## Named Queues
 
 ### Scheduled
@@ -256,5 +258,6 @@ s.processed # => { "2012-12-03" => 124, "2012-12-02" => 345, "2012-12-01" => 355
 * The API exposes some operations which are **not** scalable and should not be used in an automated fashion or in bulk as part of your application functionality.
 * The API, at its core, is operating on shared mutable data structures within Redis **without locks**. This means that any iteration through the structure is best effort and results cannot be guaranteed.  For example, if you call `Sidekiq::Queue#find_job(jid)`, the call might miss a job if the queue is mutated during iteration.
 * A mostly quiet system may never notice these race conditions but a large, busy system likely will. You should not be scanning through queues/sets and deleting jobs unless something has gone wrong and you need to repair data manually.
+* Sidekiq Pro adds a few [API extensions](https://github.com/sidekiq/sidekiq/wiki/Pro-API), such as `Sidekiq::Queue#delete_job`, `Sidekiq::Queue#delete_by_class`, and an ability to pause queues.
 
 Previous: [[Monitoring]] Next: [[Middleware]]
