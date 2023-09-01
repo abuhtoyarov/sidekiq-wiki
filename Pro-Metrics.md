@@ -12,10 +12,8 @@ require 'datadog/statsd'
 #
 # You might consider installing a local caching DNS resolver instead (e.g. dnsmasq)
 # or performing the DNS resolution once, here in the initializer.
-#
-Sidekiq::Pro.dogstatsd = ->{ Datadog::Statsd.new("metrics.example.com", 8125) }
-
 Sidekiq.configure_server do |config|
+  config.dogstatsd = ->{ Datadog::Statsd.new("metrics.example.com", 8125) }
   config.server_middleware do |chain|
     require 'sidekiq/middleware/server/statsd'
     chain.add Sidekiq::Middleware::Server::Statsd
