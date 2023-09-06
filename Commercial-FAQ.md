@@ -174,13 +174,13 @@ If you purchased Sidekiq Enterprise years ago via Quickbooks invoice, each annua
 
 ## Can I request a change to the license terms?
 
-Sidekiq Pro is sold as is, no change to terms.  Sidekiq Enterprise customers purchasing 300 threads or more can ask for changes to the terms and conditions.  Email your concerns and we can negotiate something.
+Sidekiq Pro is sold as is, no change to terms.  Sidekiq Enterprise customers purchasing 400 threads or more can ask for changes to the terms and conditions.  Email your concerns and we can negotiate something.
 
 ## Can I pay via invoice and purchase order?
 
 Sidekiq Pro is credit card only, no exceptions.
 
-See the [purchase page](https://billing.contribsys.com/sent/) for Sidekiq Enterprise billing options. An annual emailed invoice is available for licenses 300 threads and up. Connect with Contributed Systems on [bill.com](https://www.bill.com) or Coupa for easy ACH payment. Customers are limited to five separate invoices per year. Beyond five licenses, the unlimited license is required.
+See the [purchase page](https://billing.contribsys.com/sent/) for Sidekiq Enterprise billing options. An annual emailed invoice is available for licenses 400 threads and up. Connect with Contributed Systems on [bill.com](https://www.bill.com) or Coupa for easy ACH payment. Customers are limited to five separate invoices per year. Beyond five licenses, the unlimited license is required.
 
 ## Disputing a Charge
 
@@ -194,7 +194,7 @@ Resellers are welcome to purchase Sidekiq Pro or Sidekiq Enterprise for their cu
 
 ## Can you fill out my security or compliance documentation?
 
-Not for Sidekiq Pro or a base Sidekiq Enterprise license. If you wish for us to fill out any paperwork, you must have at least a 300 thread Enterprise license.
+Not for Sidekiq Pro or a base Sidekiq Enterprise license. If you wish for us to fill out any paperwork, you must have at least a 400 thread Enterprise license.
 
 ## Anonymous Purchase
 
