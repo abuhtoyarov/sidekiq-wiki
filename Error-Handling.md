@@ -144,6 +144,18 @@ class NonRetryableJob
 end
 ```
 
+As of Sidekiq 7.1.3, you can retry for a period of time:
+
+```ruby
+class NonRetryableJob
+  include Sidekiq::Job
+  sidekiq_options retry_for: 48.hours
+
+  def perform(...)
+  end
+end
+```
+
 You can disable a job going to the Dead set:
 
 ```ruby
