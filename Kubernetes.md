@@ -65,6 +65,33 @@ lifecycle:
 
 Each time k8s brings up a new pod, it needs to assert the pod is "healthy" before considering the action complete. "Healthy" for something serving web requests might mean that that pod responds with `200 OK` to a health check endpoint.
 
+## Sidekiq Enterprise
+
+Sidekiq Enterprise 7.1.2 added support for a Kubernetes health check HTTP endpoint. Enable it like this:
+
+```ruby
+Sidekiq.configure_server do |config|
+  config.health_check(port=7433)
+end
+```
+
+And then you can do this:
+
+```
+$ curl -v http://localhost:7433/
+HTTP/1.0 200 OK
+Server: Sidekiq::HttpServer (Ruby 3.2.0)
+Content-type: application/json
+Content-length: 366
+Connection: close
+Date: Mon, 11 Sep 2023 17:41:46 GMT
+
+{"quiet":"false","info":{"hostname":"Mikes-MacBook-Pro.local","started_at":1694453901.020213,"pid":36477,"tag":"myapp","concurrency":5,"queues":["default"],"weights":[{"default":0}],"labels":["reliable"],"identity":"Mikes-MacBook-Pro.local:36477:8520a2e76d09","version":"7.1.3","embedded":false},"rss":"127808","beat":"1694453921.079236","busy":"0","rtt_us":"259"}
+$
+```
+
+## Sidekiq
+
 For Sidekiq processes, we need a different approach. Instead of using a web request, you can use a combination of Sidekiq lifecycle hooks and a [file-based `readinessProbe`](https://kubernetes.io/docs/tasks/configure-pod-container/configure-liveness-readiness-startup-probes/). 
 
 Keep in mind that Sidekiq will begin processing jobs from its Redis instance as soon as it is able to. It will not wait for a signal from k8s or another system to enable it to start processing jobs. Contrast this with k8s pods serving web traffic, where k8s might not route requests to them until a readiness probe has passed.
