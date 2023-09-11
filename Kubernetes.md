@@ -90,6 +90,8 @@ Date: Mon, 11 Sep 2023 17:41:46 GMT
 $
 ```
 
+The health check service does not support TLS; it is meant to be used within a private network only and not exposed publicly.
+
 ## Sidekiq
 
 For Sidekiq processes, we need a different approach. Instead of using a web request, you can use a combination of Sidekiq lifecycle hooks and a [file-based `readinessProbe`](https://kubernetes.io/docs/tasks/configure-pod-container/configure-liveness-readiness-startup-probes/). 
