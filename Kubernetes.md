@@ -71,7 +71,7 @@ Sidekiq Enterprise 7.1.2 added support for a Kubernetes health check HTTP endpoi
 
 ```ruby
 Sidekiq.configure_server do |config|
-  config.health_check(port=7433)
+  config.health_check(7433)
 end
 ```
 
