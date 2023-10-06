@@ -33,13 +33,23 @@ Sidekiq::Client.via(REDIS_B) do
 end
 ```
 
+## Sidekiq API
+
+You can use `sidekiq/api` with any shard by wrapping your API usage within a `Sidekiq::Client.via` block which pre-selects the pool for that shard:
+
+```ruby
+> Sidekiq::Queue.all
+=> [#<Sidekiq::Queue:0x0000000108597af0 @name="default", @rname="queue:default">]
+> Sidekiq::Client.via(POOL) { Sidekiq::Queue.all }
+=> []
+```
+
 ## Limitations
 
-Sharding comes with some serious limitations:
+Sharding comes with some limitations:
 
-1. The Sidekiq API (all the code in `sidekiq/api`) does not support sharding, it only works with the default global Redis connection in `Sidekiq.redis`
-1. The Web UI has the same restriction.  You need to start a different Rack process for each Redis shard you want to monitor with the Web UI. (Sidekiq Pro supports multiple Web UIs in the same process)
-1. You need to spin up Sidekiq processes to execute jobs from each Redis instance.  A Sidekiq server process only executes jobs from a single Redis instance.
+1. The OSS Web UI is limited to the default connection pool. Sidekiq Pro supports multiple shards in the same process, see [Pro-Web-UI](/sidekiq/sidekiq/wiki/Pro-Web-UI#sharding).
+1. You need to spin up Sidekiq processes to execute jobs from each Redis instance. A Sidekiq process only executes jobs from a single Redis instance.
 1. Sharding increases the complexity of your system.  It's harder to mentally track which jobs are going where, making debugging harder.
 
 I don't recommend sharding unless all other options are unavailable.
