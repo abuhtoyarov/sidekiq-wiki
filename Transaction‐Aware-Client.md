@@ -1,12 +1,8 @@
-## Transaction-Aware Client
-
 > **Note:** This feature is currently in _beta_ and might be under active development. While great care has been taken to ensure stability, please handle with care and report any issues you encounter.
 
 The Transaction-Aware Client is a powerful addition to Sidekiq's functionality, enabling the queuing of Sidekiq jobs only when their surrounding Active Record transaction successfully commits.
 
 Remember that transactional job pushing doesn't support `push_bulk` inside transactions to prevent potential excessive memory utilization.
-
-### Usage
 
 To make use of the Transaction-Aware Client feature, include `after_commit_everywhere` in your `Gemfile`.
 
