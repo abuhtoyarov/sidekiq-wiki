@@ -5,7 +5,7 @@ Sidekiq 7.0 introduces a new subsystem for gathering job execution data along wi
 - How has the performance of Job X changed recently?
 - When did any deploys occur during this time?
 
-The graphs only show data for **the last hour** and the data is only retained in Redis for 8 hours. This isn't meant to replace a full-blown APM like AppSignal, DataDog, New Relic, Scout, Skylight, etc.
+The graphs show data for **the last hour** by default. The data is retained in Redis for 8 hours. The Metrics tab isn't meant to replace a full-blown APM like AppSignal, DataDog, New Relic, Scout, Skylight, etc.
 
 ## Metrics Home
 
