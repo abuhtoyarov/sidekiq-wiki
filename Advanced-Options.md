@@ -205,6 +205,8 @@ Sidekiq allows you to use `-e production`, `RAILS_ENV=production` or `APP_ENV=pr
 ## Transaction-Aware Client
 > **Note:** This feature is currently in _beta_ and might be under active development. While great care has been taken to ensure stability, please handle with care and report any issues you encounter.
 
+> **Note:** Does not work with ActiveJob version below 7.1
+
 The Transaction-Aware Client is a powerful addition to Sidekiq's functionality, enabling the queuing of Sidekiq jobs only when their surrounding Active Record transaction successfully commits.
 
 Remember that transactional job pushing doesn't support `push_bulk` inside transactions to prevent potential excessive memory utilization.
