@@ -137,6 +137,28 @@ HTTP/1.1 200 OK
 HTTP/1.1 200 OK
 ```
 
+
+## How do I upgrade Sidekiq Pro or Sidekiq Enterprise?
+
+Make sure you've locked Sidekiq to a specific major version in your `Gemfile`:
+
+```ruby
+gem "sidekiq", "~>7.2" # Version locked to <8, >=7.2.0
+source "hostname" do
+  gem "sidekiq-pro"
+  gem "sidekiq-ent"
+end
+```
+
+Now ask Bundler to upgrade the commercial gem (it will also upgrade all dependencies "underneath" the gem):
+
+```sh
+bundle up sidekiq-pro # Sidekiq Pro
+bundle up sidekiq-ent # Sidekiq Enterprise
+```
+
+Warning: Running only `bundle up sidekiq` can lead to errors due to version mismatch. If your subscription has lapsed, you will get a `401 Error` from Bundler.
+
 ## Can I use Sidekiq Pro or Enterprise in an Open Source app?
 
 That's tricky. First you need to determine your Open Source requirements:
