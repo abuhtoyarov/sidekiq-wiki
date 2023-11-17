@@ -28,7 +28,7 @@ For autoscaling and one-off processing tasks, you are allowed to double your lic
 
 If you wish to expand your Sidekiq Enterprise thread count beyond your current license, email [support&#64;contribsys.com](mailto:support&#64;contribsys.com) so we can update your account and let you know how we will bill you.
 
-An unlimited license (unlimited usage for your organization) for Sidekiq Enterprise is available for $75,000/yr.  Please email [support&#64;contribsys.com](mailto:support&#64;contribsys.com) to purchase.
+An unlimited license (unlimited usage for your organization) for Sidekiq Enterprise is available for $74,500/yr.  Please email [support&#64;contribsys.com](mailto:support&#64;contribsys.com) to purchase.
 
 ## How do I determine my Sidekiq Enterprise license size?
 
