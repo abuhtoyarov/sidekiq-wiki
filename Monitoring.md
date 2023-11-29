@@ -345,6 +345,7 @@ Now when you hit http://example.com/queue-latency, the body of the response will
 
 The Web UI provides overall system data at `/stats`:
 
+`% curl http://localhost:3000/sidekiq/stats`
 ```json
 {
   "sidekiq": {
@@ -367,6 +368,7 @@ The Web UI provides overall system data at `/stats`:
 
 ...and provides queue size data at `/stats/queues`:
 
+`% curl http://localhost:3000/sidekiq/stats/queues`
 ```json
 {
   "default": 0,
