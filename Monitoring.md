@@ -341,9 +341,9 @@ match "queue-latency" => proc { [200, {"Content-Type" => "text/plain"}, [Sidekiq
 
 Now when you hit http://example.com/queue-latency, the body of the response will be either 'OK' or 'UHOH'.
 
-## Using the built-in dashboard
+## Using the Web UI
 
-Sidekiq provides a JSON formatted dashboard at `/dashboard/stats`. You get this :
+The Web UI provides overall system data at `/stats`:
 
 ```json
 {
@@ -362,6 +362,16 @@ Sidekiq provides a JSON formatted dashboard at `/dashboard/stats`. You get this 
     "used_memory_human": "602.31M",
     "used_memory_peak_human": "1.01G"
   }
+}
+```
+
+...and provides queue size data at `/stats/queues`:
+
+```json
+{
+  "default": 0,
+  "bulk": 1234,
+  "critical": 1
 }
 ```
 
