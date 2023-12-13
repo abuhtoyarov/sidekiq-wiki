@@ -128,6 +128,16 @@ Sidekiq.configure_server do |config|
 end
 ```
 
+## Backtrace Cleaning
+
+You can provide a backtrace cleaner for any backtraces which go through Sidekiq's global exception handlers like this:
+
+```ruby
+Sidekiq.configure_server do |config|
+  config[:backtrace_cleaner] = ->(bt) { bt[0..5] }
+end
+```
+
 ## API Changes
 
 The old `Sidekiq::Logging` class was removed in Sidekiq 6.0.  You should not be accessing any Sidekiq internal classes to use the logger.  Use `logger` directly in your jobs or use `Sidekiq.logger` elsewhere.
