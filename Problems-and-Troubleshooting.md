@@ -70,7 +70,7 @@ This may be caused by rails' use of `Rails.cache`. By default, `Model.cache_key`
 
 ### "Cannot find ModelName with ID=12345"
 
-Sidekiq is so fast that it is quite easy to get transactional race conditions where a job will try to access a database record that has not committed yet.  The clean solution is to use `after_commit`:
+Sidekiq is so fast that it is quite easy to get transactional race conditions where a job will try to access a database record that has not committed yet. One solution is to use an `after_commit` callback:
 
 ```ruby
 class User < ActiveRecord::Base
@@ -82,9 +82,9 @@ class User < ActiveRecord::Base
 end
 ```
 
-Note: pre-Rails v5.0, `after_commit` will not be invoked in your tests if you have `use_transactional_fixtures` enabled. [test_after_commit](https://github.com/grosser/test_after_commit) has been written to help out in this case. This is not needed in Rails v5.0+
+You can also enable [transactional push](Advanced-Options#transactional-push) so jobs are only enqueued upon commit.
 
-If you aren't using ActiveRecord models, use a scheduled perform to run after you can be sure the transaction has committed:
+It's a bit of a hack, but you can also schedule the job to run in a few seconds so the transaction has time to commit:
 
 ```ruby
 MyWorker.perform_in(5.seconds, 1, 2, 3)
