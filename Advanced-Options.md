@@ -202,28 +202,24 @@ This ensures that even if you have lots of concurrency, you'll only have 10 conn
 
 Sidekiq allows you to use `-e production`, `RAILS_ENV=production` or `APP_ENV=production` to control the current environment. APP_ENV is nice because the name is not tech-specific (unlike RAILS_ENV or RACK_ENV).
 
-## Transaction-Aware Client
-> **Note:** This feature is currently in _beta_ and might be under active development. While great care has been taken to ensure stability, please handle with care and report any issues you encounter.
+## Transactional Push
 
-> **Note:** Does not work with ActiveJob version below 7.1
+Transactional push enqueues Sidekiq jobs only when any surrounding Active Record transaction successfully commits. Transactional push doesn't support `push_bulk` to prevent potential excessive memory utilization.
 
-The Transaction-Aware Client is a powerful addition to Sidekiq's functionality, enabling the queuing of Sidekiq jobs only when their surrounding Active Record transaction successfully commits.
-
-Remember that transactional job pushing doesn't support `push_bulk` inside transactions to prevent potential excessive memory utilization.
-
-To make use of the Transaction-Aware Client feature, include `after_commit_everywhere` in your `Gemfile`.
+To make use of transactional push, include `after_commit_everywhere` in your `Gemfile`.
 
 ```ruby
 # Gemfile
 gem "after_commit_everywhere"
 ```
-In your Sidekiq initializer, invoke:
+To enable it for all jobs, place this in your Sidekiq initializer:
 
 ```ruby
 # config/initializers/sidekiq.rb
 Sidekiq.transactional_push!
 ```
-For individual job level usage:
+
+This will enable it only for a specific type of job:
 
 ```ruby
 class MyJob
