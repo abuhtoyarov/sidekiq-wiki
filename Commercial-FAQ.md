@@ -4,7 +4,9 @@ Sidekiq Pro and Sidekiq Enterprise are extensions to Sidekiq which add more func
 
 ## Is there a trial version?
 
-There's no free trial but we do offer a 14 day period with full refund if it does not work for you.
+We do not have pre-sales demos or free trials. Sidekiq is free, well-known and widely available. If Sidekiq is working for you, you can purchase one month of Pro or Enterprise and try it in development and/or production. If you are not happy with the result, please write to support@contribsys.com and we will refund your month.
+
+There are several thousand customers using Sidekiq Pro or Enterprise across the globe, including most of the "big" Ruby users. The largest scale I'm aware of is one customer running a peak of 250,000 jobs per second or 20 billion jobs per day across ~100 Redis shards.
 
 ## Can I get a discount?
 
