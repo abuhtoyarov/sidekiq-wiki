@@ -1,8 +1,8 @@
-Sidekiq Enterprise will automatically elect a **leader** from the set of running processes, aka the "Senate".  The leader is extremely useful when you want to coordinate work across the entire cluster without duplication of effort.
+Sidekiq Enterprise will automatically elect a **leader** from the set of running processes, aka the "Senate". The leader is extremely useful when you want to coordinate work across the entire cluster without duplication of effort.
 
 ## The Election Process
 
-The first time a Sidekiq Enterprise process starts, it will check Redis for the current leader.  If the leader's info is current, the process will automatically configure itself as a follower.  If there's no leader information, the process will attempt a coup and elect itself leader.  Viva la revolución!
+The first time a Sidekiq Enterprise process starts, it will check Redis for the current leader. If the leader's info is current, the process will automatically configure itself as a follower. If there's no leader information, the process will attempt a coup and elect itself leader. Viva la revolución!
 
 There's no need for Raft, Paxos or other fancy algorithms because there's no distributed consensus going on here: Redis determines who is leader.
 
@@ -12,10 +12,10 @@ Leader processes automatically "step down" when they exit, ensuring that another
 
 ## Running Code on the Leader
 
-You can start your own actors within Sidekiq and use the Leader API to determine if your actor is running within the Leader process:
+You can start your own threads within Sidekiq and use the Leader API to determine if your thread is running within the Leader process:
 
 ```ruby
-# Define an actor which does something within the Leader process only
+# Define a service which does something within the Leader process
 # every 30 seconds.
 class MyActor
   include Sidekiq::Component
@@ -48,7 +48,7 @@ end
 
 Sidekiq.configure_server do |config|
   config.on(:startup) do
-    $my = MyActor.new(config)
+    $my = MyService.new(config)
     $my.start
   end
   config.on(:quiet) do
