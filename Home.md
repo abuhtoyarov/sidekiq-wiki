@@ -7,6 +7,7 @@ Read for more info:
 * [[Best Practices]]
 * [[Job Lifecycle]]
 * [[Using Redis]]
+* [[Using Dragonfly]]
 * [[Error Handling]]
 * [[Advanced Options]]
 * [[Scheduled Jobs]]
