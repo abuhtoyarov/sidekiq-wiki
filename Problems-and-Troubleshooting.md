@@ -154,7 +154,7 @@ If your ActiveRecord connection pool size is smaller than Sidekiq's concurrency,
 pool: <%= ENV['RAILS_MAX_THREADS'] || Sidekiq.options[:concurrency] %>
 ```
 
-Here's a great Youtube video from @adamlogic on how to resolve these errors:
+Here's a great Youtube video (and [blog post](https://judoscale.com/blog/active-record-connection-pool)) from @adamlogic on how to resolve these errors:
 
 [![Connection Errors](http://img.youtube.com/vi/XOfELjqm188/0.jpg)](https://www.youtube.com/watch?v=XOfELjqm188 "Connection Errors")
 
