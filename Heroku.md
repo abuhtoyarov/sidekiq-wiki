@@ -68,7 +68,7 @@ Sidekiq will pay attention to a few well-known environment variables:
 
 ### Dyno Types
 
-The best value dyno types for Rails apps are the `2x` and `Performance-L` dynos. I don't suggest using `1x` or `Performance-M` dynos unless you have a specific reason. If you wish to use a `2x` dyno, keep your concurrency low, e.g. `-c 3`, as 1GB is not much memory for large Rails app. If you are using a `Performance-L` dyno, Sidekiq will only utilize one of the eight cores of the dyno unless you are using Sidekiq Enterprise's [Multi-Process](Ent-Multi-Process) feature.
+The best value dyno types for Rails apps are the [`2x` and `Performance-L` dynos](https://judoscale.com/guides/how-many-dynos). I don't suggest using `1x` or `Performance-M` dynos unless you have a specific reason. If you wish to use a `2x` dyno, keep your concurrency low, e.g. `-c 3`, as 1GB is not much memory for large Rails app. If you are using a `Performance-L` dyno, Sidekiq will only utilize one of the eight cores of the dyno unless you are using Sidekiq Enterprise's [Multi-Process](Ent-Multi-Process) feature.
 
 ```
 worker: SIDEKIQ_MAXMEM_MB=1750 bundle exec sidekiqswarm ...
