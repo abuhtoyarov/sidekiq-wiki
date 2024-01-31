@@ -87,7 +87,7 @@ The Sidekiq benchmark was slightly revamped in `bin/multi_queue_bench` to scale 
 We used an AWS `c5.4xlarge` to run Dragonfly and a monstrous 96-core `c5a.24xlarge` to run the benchmark.
 All job types are no-op `Sidekiq::Job`.
 We run Dragonfly with `dragonfly --proactor_threads=n --shard_round_robin_prefix="queue"`, where `n` is the number of threads that Dragonfly uses.
-This is different from Redis, which is single threaded and scales vertically via the Redis cluster.
+This is different from Redis, which is single-threaded and scales horizontally via Redis Cluster.
 To fully demonstrate performance and scalability, we ran the benchmark with 3 different setups: `RUBY_YJIT_ENABLE=1 PROCESSES=96 QUEUES=k THREADS=10 ./multi_queue_bench`, with `k=1, 2, 8`.
 We used Ruby with version 3.3.0 and Sidekiq trunk.
 
