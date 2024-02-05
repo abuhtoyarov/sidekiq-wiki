@@ -39,7 +39,7 @@ These are some general recommendations that will help things run smoothly in the
 
 **Name your queues based on priority or urgency.** Some teams name their queues using domain specific terms that are no help at all when it comes to planning queue priority or latency requirements. “Urgent”, “default”, and “low” are much easier to work with. You might take a step further and embrace [Gusto’s approach](https://engineering.gusto.com/scaling-sidekiq-at-gusto/) of latency-based queue names such as “within_30_seconds”, “within_5_minutes”, etc. This approach makes it *very* clear which queues have priority and when queue latency is unacceptable.
 
-**Keep your jobs as small as possible!** Embrace the fan-out approach [ref?]. [say more here] Smaller jobs are much easier to scale, but we’ll talk later about strategies to use when this isn’t possible.
+**Keep your jobs as small as possible!** [Fan out large jobs into many small jobs.](https://naildrivin5.com/blog/2023/11/09/fan-out-sidekiq-jobs-to-manage-large-workloads.html) Smaller jobs are much easier to scale, but we’ll talk later about strategies to use when this isn’t possible.
 
 **Run a single Sidekiq process per container.** You can add Sidekiq Swarm later, but don’t assume you’ll need it. This is one less variable to juggle when scaling. Keep it simple.
 
