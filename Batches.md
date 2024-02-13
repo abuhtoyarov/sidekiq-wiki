@@ -66,6 +66,8 @@ batch.jobs do
 end
 ```
 
+Batch#jobs does not support Sidekiq's transactional push feature. Batch jobs **always** push at the end of the `jobs` block, even in a transaction.
+
 ## Status
 
 To fetch the status for a Batch programmatically, you use `Sidekiq::Batch::Status`:
@@ -112,7 +114,7 @@ Regarding success, if a job fails continually **it's possible the success event 
 
 :death and :success are not mutually exclusive but the death callback firing means that the batch will not fire success without manual intervention. If you deploy a fix and manually re-enqueue a dead batch job, the batch can still fire :success.
 
-Do not create a batch with no jobs as it will never fire callbacks or finish.  Your code should explicitly handle that empty case to avoid creating a Batch unnecessarily.
+As of Sidekiq Pro 7.1, empty Batches are legal and allowed. An empty batch will automatically create a `Sidekiq::Batch::Empty` job which fires any callbacks.
 
 ## Linger and Expiration
 
@@ -122,7 +124,7 @@ Pending batches will expire in Redis after 30 days. Callbacks won't trigger and 
 
 ## Manually deleting a job for a batch
 
-Say you have a batch `b` with three jobs, `j1`, `j2` and `j3`. Suppose `b` has a success callback. `j1` and `j2` complete successfully but `j3` fails for some reason. If you delete the job `j3` manually, then the batch callback will _never automatically complete_. (It is recommended that you allow jobs to [intelligently cancel themselves](FAQ#how-do-i-cancel-a-sidekiq-job).)
+Say you have a batch `b` with three jobs, `j1`, `j2` and `j3`. Suppose `b` has a success callback. `j1` and `j2` complete successfully but `j3` fails for some reason. If you delete the job `j3` manually, then the batch callback will _never automatically complete_. (It is recommended that you allow jobs to [cancel themselves](FAQ#how-do-i-cancel-a-sidekiq-job).)
 
 In this case, the batch data will remain in Redis until it expires. The Web UI will show the batch as waiting on a job that has now been deleted. This is another reason to avoid directly deleting jobs -- cancellation does not suffer from this problem.
 
@@ -168,7 +170,7 @@ Then you can query the server to get a JSON blob of data about a batch by passin
 
 ## Huge Batches
 
-**Warning**: this functionality is only available if you use the `Sidekiq::Job` API; it does not work with _ActiveJob_.
+**Warning**: this functionality is only available if you use the `Sidekiq::Job` API; it does not work with ActiveJob.
 
 Batches can contain hundreds of thousands of jobs but loading all those jobs in serial can take a long time.  There's no reason why you can't parallelize the loading of a batch by first creating a batch with an initial set of jobs whose only purpose is to *load other jobs into the batch*, perhaps 1000 each:
 
@@ -316,14 +318,12 @@ As of Sidekiq Pro 5.2.1, the death of a job in a child batch will cause its pare
 
 ## Notes
 
-- A Batch with zero jobs is invalid, its behavior is undefined.  **Every batch must contain a job.**
+- Before Sidekiq Pro 7.1, a Batch with zero jobs was invalid, its behavior was undefined. As of 7.1, empty Batches will push a Sidekiq::Batch::Empty job which will execute any callbacks.
 - If you find that batches are stuck with Pending jobs, especially right around a deployment, verify you are gracefully restarting Sidekiq as designed: send TSTP as early as possible, TERM as late as possible, and never use `kill -9`.
 - You can dynamically add jobs to a Batch but **only** by another job within that batch (or child batch).  It is not safe to modify a Batch outside of the batch or within its callbacks.
-- Batches don't work well with ActiveJob; it has edge cases which break the job tracking.  Please use native Sidekiq::Jobs.
-- Don't ever disable retries in a batch job.  If the job fails, it disappears and the batch will never succeed.  You need retries to diagnose and fix the job so the batch succeeds.
-- Avoid using job uniqueness with a batch.  If an error is raised while
-defining the batch jobs, the lock will remain in Redis but the job will
-never be pushed to Redis. See [sidekiq/sidekiq#3662](/sidekiq/sidekiq/issues/3662) for details.
+- Batches don't work well with ActiveJob because an ActiveJob retry looks like a success to Sidekiq. Please use native Sidekiq::Jobs.
+- Don't ever disable retries in a batch job.  If the job fails, it disappears and the batch will never succeed. You need retries to diagnose and fix the job so the batch succeeds.
+- Be careful using job uniqueness with a batch. If an error is raised while defining the batch jobs, the lock will remain in Redis but the job will never be pushed to Redis. See [sidekiq/sidekiq#3662](/sidekiq/sidekiq/issues/3662) for details.
 - Batches can contain scheduled jobs too, e.g. `perform_in(10.minutes)`.  This will prevent the batch from finishing until that scheduled job runs.
 - I've heard from multiple customers using batches with millions of jobs.  It is not known how high Batches scale but I recommend verifying your Redis instance sizing before pushing the envelope.
 - Seeing "negative pending" batches?  Make sure you've configured Redis
