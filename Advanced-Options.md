@@ -164,7 +164,7 @@ Sidekiq.configure_server do |config|
 end
 ```
 
-**Do not declare a capsule for each queue.** Instead, "normal" queues should be declared in the config file or via the command line `-q` argument as above. If you configure Sidekiq like this: `bundle exec sidekiq -q high -q default -q low -c 5`, you will implicitly get this:
+**Do not declare a capsule for each queue.** Instead, "normal" queues should be declared in the config file or via the command line `-q` argument. If you configure Sidekiq like this: `bundle exec sidekiq -q high -q default -q low -c 5`, you will implicitly get this:
 
 ```ruby
   # Example only, do NOT configure the default capsule in Ruby!
