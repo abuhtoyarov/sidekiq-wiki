@@ -93,7 +93,7 @@ Your purchase gets you unique access credentials for downloading the Pro and/or 
 2. [Rotate your credentials](https://billing.contribsys.com/rotate.cgi). The old credentials will stop working immediately.
 3. Remove the content and reply to the email so I know the content has been removed.
 
-If your credentials are publicized a second time, we reserve the right to permanently remove access (but won't unless it's really egregious - sloppy contractors happen).
+If your credentials are publicized a second time, we reserve the right to permanently remove access (but won't unless it's really egregious - sloppy contractors happen). If you don't respond within 24 hours, the account will be locked until you email us.
 
 You can rotate your credentials at any time with the [Rotate Credentials](https://billing.contribsys.com/rotate.cgi) page.
 
