@@ -130,12 +130,13 @@ Looking up gems ["sidekiq-pro"]
 Verify `curl` can use your `username:password` credentials:
 
 ```
-# Sidekiq Pro
+# Sidekiq Pro customers
 % curl -I https://username:password@gems.contribsys.com/gems/sidekiq-pro-5.5.0.gem
 HTTP/1.1 200 OK
 
-# Sidekiq Enterprise
+# Sidekiq Enterprise customers
 % curl -I https://username:password@enterprise.contribsys.com/gems/sidekiq-ent-2.2.3.gem
+% curl -I https://username:password@enterprise.contribsys.com/gems/sidekiq-pro-5.5.0.gem
 HTTP/1.1 200 OK
 ```
 
