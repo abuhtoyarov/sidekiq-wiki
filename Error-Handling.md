@@ -15,15 +15,17 @@ Sidekiq has a number of features to handle errors of all types.
 
 Gems can attach to Sidekiq's global error handlers so they will be informed any time there is an error inside Sidekiq.  Error services should all provide integration automatically by including their gem within your application's Gemfile.
 
-You can create your own error handler by providing something which responds to `call(exception, context_hash)`:
+You can create your own error handler by providing something which responds to `call(exception, context_hash, config)`:
 
 ```ruby
 Sidekiq.configure_server do |config|
-  config.error_handlers << proc {|ex,ctx_hash| MyErrorService.notify(ex, ctx_hash) }
+  config.error_handlers << proc {|ex,ctx_hash,config| MyErrorService.notify(ex, ctx_hash) }
 end
 ```
 
-Note that error handlers are only relevant to the Sidekiq server process.  They aren't active in Rails console, for instance.
+`ex` is the actual Exception raised. `context_hash` is an optional hash with the job payload and any additional context for the error. `config` gives you access to Sidekiq's configuration.
+
+Note that error handlers are only relevant to the Sidekiq server process. They aren't active in Rails console, for instance.
 
 ## Backtrace Logging
 
