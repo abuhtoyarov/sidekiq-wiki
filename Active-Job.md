@@ -98,9 +98,8 @@ class ExampleJob < ActiveJob::Base
 end
 ```
 
-Sidekiq will not run sidekiq_retries_exhausted blocks on an ActiveJob
-job, but you can add this functionality to ActiveJob with some server
-shimming if you like, as described [here](https://github.com/sidekiq/sidekiq/issues/4496#issuecomment-677838552). 
+Sidekiq supports `sidekiq_retries_exhausted` and `sidekiq_retry_in` blocks on an ActiveJob
+job as of 7.1.3. 
 
 ## Action Mailer
 
