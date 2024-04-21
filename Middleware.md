@@ -147,7 +147,9 @@ Sidekiq 6.3 adds support for serializing Rails' `ActiveSupport::CurrentAttribute
 
 ```ruby
 require "sidekiq/middleware/current_attributes"
-Sidekiq::CurrentAttributes.persist(Myapp::Current) # Your AS::CurrentAttributes singleton
+Sidekiq::CurrentAttributes.persist(Myapp::Current) # Your AS::CurrentAttributes singleton, or...
+Sidekiq::CurrentAttributes.persist("Myapp::Current") # initializers shouldn't load classes so we use the class name instead, or...
+Sidekiq::CurrentAttributes.persist(["Myapp::Current", "Another::Current"]) # if you have multiple globals...
 ```
 
 ### Middleware Ordering
