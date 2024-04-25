@@ -316,6 +316,17 @@ and perform any necessary manual repair.  This API is still pretty rudimentary; 
 
 As of Sidekiq Pro 5.2.1, the death of a job in a child batch will cause its parent batch's death callback to run.
 
+## "Stuck" Batches
+
+Some customers have seen batches which get "stuck" with pending jobs which can't be found. There's generally one of several reasons:
+
+1. A job was lost due to a process crash. If you have super_fetch enabled, this job should be eventually rescued and retried.
+If you don't have super_fetch activated, please activate it ASAP!
+2. A job was lost due to the process being killed during a deploy. This can be caused by long-running jobs which don't allow    Sidekiq to shut down within 30 seconds. Use a gem like [`sidekiq-iteration`](https://github.com/fatkodima/sidekiq-iteration) to    create well-behaved jobs which can shut down quickly and safely.
+3. A job was registered with a Batch but was never pushed to Redis. This can happen when you create a Batch but are using the    transactional client feature which delays the actual push to Redis until the current database transaction has committed. This    delay creates a window of time where process death leads to a corrupt batch (fixed in Sidekiq 7.2.2).
+
+Stuck batches are almost always due to forced process death. Remember to use the TSTP signal to give your processes as much time as possible to stop and never use `kill -9` in production.
+
 ## Notes
 
 - Before Sidekiq Pro 7.1, a Batch with zero jobs was invalid, its behavior was undefined. As of 7.1, empty Batches will push a Sidekiq::Batch::Empty job which will execute any callbacks.
@@ -328,4 +339,4 @@ As of Sidekiq Pro 5.2.1, the death of a job in a child batch will cause its pare
 - I've heard from multiple customers using batches with millions of jobs.  It is not known how high Batches scale but I recommend verifying your Redis instance sizing before pushing the envelope.
 - Seeing "negative pending" batches?  Make sure you've configured Redis
 with [`maxmemory-policy noeviction`](https://github.com/sidekiq/sidekiq/wiki/Using-Redis#memory).
-- Seeing "positive pending" batches but can't find those pending jobs? They are likely in a super_fetch private queue. This can happen if your deploys are misconfigured and creating orphaned jobs. Check your `-t` shutdown timeout value (default: 25) and make sure your deploy tool is giving Sidekiq at least N+5 (i.e. 30) seconds before killing the process.
+- Seeing "positive pending" batches but can't find those pending jobs? They may be in a super_fetch private queue. This can happen if your deploys are misconfigured and creating orphaned jobs. Check your `-t` shutdown timeout value (default: 25) and make sure your deploy tool is giving Sidekiq at least N+5 (i.e. 30) seconds before killing the process.
