@@ -8,6 +8,10 @@ require 'sidekiq/api'
 
 The Web UI uses the API exclusively - **anything you can do in the UI can be scripted with the API**.
 
+## Overview
+
+See my blog post at [https://www.mikeperham.com/2021/04/20/a-tour-of-the-sidekiq-api/](https://www.mikeperham.com/2021/04/20/a-tour-of-the-sidekiq-api/) for a good introduction to the API and its ethos.
+
 ## Queue
 
 Get all queues
