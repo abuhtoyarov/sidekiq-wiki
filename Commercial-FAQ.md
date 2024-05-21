@@ -240,10 +240,11 @@ The Sidekiq software runs on your servers. Contributed Systems never has access 
 Contributed Systems LLC
 PO Box 247
 Lake Oswego, OR 97034
+
+Federal EIN: 47-1292117
+DUNS: 06-399-4983
 ```
 
 All billing/support inquiries: info@contribsys.com
-Federal EIN: 47-1292117
-DUNS: 06-399-4983
 
-Please find our W-9 available here: [[https://www.icloud.com/iclouddrive/0f2mjE0qFfJR_f7OGvop1coHw#contribsys-w9]]
+Please find our W9 here: [[https://www.icloud.com/iclouddrive/0f2mjE0qFfJR_f7OGvop1coHw#contribsys-w9]]
