@@ -21,3 +21,7 @@ TODO
 ## Enumerator Support
 
 Explain CSV, ActiveRecord, Batches, etc.
+
+## Notes
+
+* See also Shopify's [job-iteration](https://github.com/Shopify/job-iteration) gem.
