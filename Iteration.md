@@ -9,9 +9,9 @@ Your job should include the `Sidekiq::IterableJob` module. You will need to prov
 * `build_enumerator` accepts any arguments to the job along with a `cursor` keyword argument. You return an Enumerator of the remaining items to process.
 * `each_iteration` accepts an item along with the array of job arguments.
 
-Here's an IterableJob which creates 1000 DB records. It can be interrupted at any time during that loop.
+Here we create 50 jobs, each of which creates 1000 DB records. Those 50 jobs may execute concurrently but each can be interrupted at any time during that 1000 record loop.
 
-> 100.times { |idx| PostCreator.perform_async(idx*1000, 1000) }
+> 50.times { |idx| PostCreator.perform_async(idx*1000, 1000) }
 
 ```ruby
 class PostCreator
@@ -19,8 +19,8 @@ class PostCreator
 
   # Each PostCreator job creates N Posts but is interruptible; upon Ctrl-C
   # it will save the Post it is creating, save the current cursor
-  # and immediately exit.
-  # It will resume (via retry) at the next cursor value.
+  # and schedule itself to restart shortly in the future.
+  # It will resume at the next cursor value, not at 0.
   def build_enumerator(start_at, count, **kwargs)
     @start_at = start_at
     @count = count
@@ -28,12 +28,12 @@ class PostCreator
     array_enumerator((start_at...(start_at + count)).to_a, **kwargs)
   end
 
-  def each_iteration(pid, *)
+  def each_iteration(pid, *_unused_args)
     Post.create!(id: pid, title: "Post #{pid}", body: "Body of post #{pid}")
   end
 
   # Once our 1000 Posts have been created, we can do some operation
-  # to those Posts in bulk.
+  # to those 1000 Posts in bulk.
   def on_complete
     logger.info { "#{@start_at} complete, updating..." }
     PostUpdater.perform_async(@start_at, @count)
@@ -43,13 +43,13 @@ end
 
 ## Persisting state
 
-The updated cursor is persisted to Redis if the job raises an error or every five seconds. The cursor can be anything, an Integer index, a more complex Hash structure, etc. but it must be serializable to JSON.
+The updated cursor is persisted to Redis if the job raises an error or every five seconds. The cursor can be anything, an Integer index, a more complex Hash structure, etc. but it must be serializable to JSON. See **Enumerator Support** for examples.
 
 If your job crashes the Sidekiq process, it's possible for the cursor to be reset to the last savepoint and items to be processed more than once. As always, leverage DB transactions to ensure idempotency and consistent data.
 
 ## Enumerator Support
 
-The iteration subsystem provides helper methods to create Enumerators for a few common usecases. See `lib/sidekiq/job/iterable/enumerators.rb` for APIs for ActiveRecord queries, batched AR queries, CSV file processing, etc. If you want to efficiently process millions of DB records in groups of 1000 at a time, there's an API for you!
+The iteration subsystem provides helper methods to create Enumerators for a few common usecases. See [`lib/sidekiq/job/iterable/enumerators.rb`](https://github.com/sidekiq/sidekiq/blob/main/lib/sidekiq/job/iterable/enumerators.rb) for APIs for ActiveRecord queries, batched AR queries, CSV file processing, etc. If you want to efficiently process millions of DB records in groups of 1000 at a time, there's an API for you!
 
 ## Notes
 
