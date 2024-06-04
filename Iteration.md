@@ -1,32 +1,44 @@
-Starting with v7.3, Sidekiq allows jobs to declare themselves as Iteratable. This means that the job can be decomposed into a sequence of elements to process; Sidekiq can stop and restart the job anywhere within this sequence using a cursor. This makes deployments with long-running jobs much safer and cleaner, as long as those long-running jobs are Iteratable.
+Starting with v7.3, Sidekiq allows jobs to declare themselves as Iterable. This means that the job can be decomposed into a sequence of elements to process; Sidekiq can stop and restart the job anywhere within this sequence using a cursor. This makes deployments with long-running jobs much safer and cleaner, as long as those long-running jobs are Iterable.
 
 > This functionality was donated and adapted from @fatkodima's `sidekiq-iteration` gem which itself was heavily influenced by Shopify's `job-iteration` gem. Many thanks to him and the Shopify engineers who designed and developed this API.
 
 ## Setup
 
-Your job should include the `Sidekiq::IteratableJob` module. You will need to provide two methods:
+Your job should include the `Sidekiq::IterableJob` module. You will need to provide two methods:
 
 * `build_enumerator` accepts any arguments to the job along with a `cursor` keyword argument. You return an Enumerator of the remaining items to process.
 * `each_iteration` accepts an item along with the array of job arguments.
 
+Here's an IterableJob which creates 1000 DB records. It can be interrupted at any time during that loop.
+
+> 100.times { |idx| PostCreator.perform_async(idx*1000, 1000) }
+
 ```ruby
-class ProcessUsersJob
+class PostCreator
   include Sidekiq::IterableJob
 
-  def build_enumerator(*args, **kwargs)
-    # See also the helper methods in `sidekiq/job/iterable/enumerators.rb`
-    array_enumerator(*args, **kwargs)
+  # Each PostCreator job creates N Posts but is interruptible; upon Ctrl-C
+  # it will save the Post it is creating, save the current cursor
+  # and immediately exit.
+  # It will resume (via retry) at the next cursor value.
+  def build_enumerator(start_at, count, **kwargs)
+    @start_at = start_at
+    @count = count
+    logger.info { "Creating posts for #{start_at}" }
+    array_enumerator((start_at...(start_at + count)).to_a, **kwargs)
   end
 
-  def each_iteration(itemid, *args)
-    Model.transaction do
-      item = Model.find(itemid)
-      # Do something with item.
-      # Use .transaction to keep database changes idempotent.
-    end
+  def each_iteration(pid, *)
+    Post.create!(id: pid, title: "Post #{pid}", body: "Body of post #{pid}")
+  end
+
+  # Once our 1000 Posts have been created, we can do some operation
+  # to those Posts in bulk.
+  def on_complete
+    logger.info { "#{@start_at} complete, updating..." }
+    PostUpdater.perform_async(@start_at, @count)
   end
 end
-ProcessUsersJob.perform_async(1,2,3,4)
 ```
 
 ## Persisting state
