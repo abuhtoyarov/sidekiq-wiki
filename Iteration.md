@@ -4,7 +4,7 @@ Starting with v7.3, Sidekiq allows jobs to declare themselves as Iterable. This 
 
 ## Setup
 
-Your job should include the `Sidekiq::IterableJob` module. You will need to provide two methods:
+Your job class should include the `Sidekiq::IterableJob` module, not `Sidekiq::Job`. You will need to provide two methods:
 
 * `build_enumerator` accepts any arguments to the job along with a `cursor` keyword argument. You return an Enumerator of the remaining items to process.
 * `each_iteration` accepts an item along with the array of job arguments.
@@ -32,8 +32,10 @@ class PostCreator
     Post.create!(id: pid, title: "Post #{pid}", body: "Body of post #{pid}")
   end
 
-  # Once our 1000 Posts have been created, we can do some operation
-  # to those 1000 Posts in bulk.
+  # Once our 1000 Posts have been created, we can do some operation to
+  # those 1000 Posts in bulk. Keep in mind that only the 1000 for this job are done,
+  # not all 50,000. If you want to know when all 50k of the Posts have been created,
+  # you'll need Sidekiq Pro's Batch feature.
   def on_complete
     logger.info { "#{@start_at} complete, updating..." }
     PostUpdater.perform_async(@start_at, @count)
@@ -50,6 +52,15 @@ If your job crashes the Sidekiq process, it's possible for the cursor to be rese
 ## Enumerator Support
 
 The iteration subsystem provides helper methods to create Enumerators for a few common usecases. See [`lib/sidekiq/job/iterable/enumerators.rb`](https://github.com/sidekiq/sidekiq/blob/main/lib/sidekiq/job/iterable/enumerators.rb) for APIs for ActiveRecord queries, batched AR queries, CSV file processing, etc. If you want to efficiently process millions of DB records in groups of 1000 at a time, there's an API for you!
+
+## Callbacks
+
+`Sidekiq::IterableJob` includes callback methods you can override:
+
+* on_start - the first time this job is started
+* on_resume - any future time this job is started after interruption
+* on_complete - when your Enumerator has finished
+* on_stop - when we are done processing for now, can be due to completion or interruption
 
 ## Notes
 
