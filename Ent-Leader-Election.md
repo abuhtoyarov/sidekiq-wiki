@@ -12,12 +12,12 @@ Leader processes automatically "step down" when they exit, ensuring that another
 
 ## Running Code on the Leader
 
-You can start your own threads within Sidekiq and use the Leader API to determine if your thread is running within the Leader process:
+You can start your own threads within Sidekiq and use the Leader API to determine if your thread is running within the Leader process. Here's am example of creating your own custom service within Sidekiq 7.x.
 
 ```ruby
 # Define a service which does something within the Leader process
 # every 30 seconds.
-class MyActor
+class MyService
   include Sidekiq::Component
 
   def initialize(config)
@@ -26,7 +26,7 @@ class MyActor
   end
 
   def start
-    @thread = Thread.new(&method(:process))
+    @thread = safe_thread("myservice", &method(:process))
   end
 
   def stop
@@ -39,7 +39,8 @@ class MyActor
     until @done
       if leader?
         # I am the leader, do something
-        redis {|c| c.get("some-key") }
+        # redis {|c| c.get("some-key") }
+        logger.info "ping"
       end
       sleep 30
     end
@@ -48,11 +49,10 @@ end
 
 Sidekiq.configure_server do |config|
   config.on(:startup) do
-    $my = MyService.new(config)
-    $my.start
+    config.lookup("myservice", MyService).start
   end
   config.on(:quiet) do
-    $my.stop
+    config.lookup("myservice")&.stop
   end
 end
 ```
