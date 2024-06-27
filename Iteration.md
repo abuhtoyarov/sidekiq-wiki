@@ -72,7 +72,9 @@ The cursor stores the current point in the dataset being processed. For instance
 
 When the job is executing, the cursor is persisted to Redis if the job raises an error or every five seconds. The cursor can be anything, an Integer index, a more complex Hash structure, etc. but it must be serializable to JSON. See **Enumerator Support** for examples.
 
-After every iteration, Sidekiq calls `Sidekiq::Job#stopping?`. This is a new method available to all Sidekiq::Jobs which returns true if the Sidekiq process is in the process of shutting down. If stopping is true, the IterableJob will flush its current state to Redis and raise `Sidekiq::Job::Interrupted`, so it can be re-enqueued and restarted with the latest cursor. The retry subsystem ignores this exception but other subsystems (like Batches) will treat it as a failure.
+After every iteration, Sidekiq calls `Sidekiq::Job#interrupted?`. This is a new method available to all Sidekiq::Jobs which returns true if the Sidekiq process is in the process of shutting down. If interrupted? is true, the IterableJob will flush its current state to Redis and raise `Sidekiq::Job::Interrupted`, so it can be re-enqueued and restarted with the latest cursor. The retry subsystem ignores this exception but other subsystems (like Batches) will treat it as a failure.
+
+Since Sidekiq gives jobs 25 seconds to finish by default (`-t 25`), each iteration in your Job must not take more than 25 seconds or the process supervisor (i.e. systemd, heroku, k8s) may kill -9 your Sidekiq process, causing job loss.
 
 If your job crashes the Sidekiq process, it's possible for the cursor to be reset to the last savepoint and items to be processed more than once. As always, leverage DB transactions to ensure idempotency and consistent data.
 
