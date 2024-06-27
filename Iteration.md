@@ -1,12 +1,12 @@
-Starting with v7.3, Sidekiq allows jobs to declare themselves as Iterable. This means that the job can be decomposed into a sequence of elements to process; Sidekiq can stop and restart the job anywhere within this sequence using a cursor. This makes deployments with long-running jobs much safer and cleaner, as long as those long-running jobs are Iterable.
+Starting with v7.3, Sidekiq allows jobs to declare themselves as Iterable. This means that the job can be decomposed into a sequence of elements to process; Sidekiq can stop and restart the job anywhere within this sequence using a cursor. This makes deployments with long-running jobs safer and cleaner, as long as those long-running jobs are Iterable.
 
 > This functionality was donated and adapted from @fatkodima's `sidekiq-iteration` gem which itself was heavily influenced by Shopify's `job-iteration` gem. Many thanks to him and the Shopify engineers who designed and developed this API.
 
 ## Setup
 
-Your job class should include the `Sidekiq::IterableJob` module, not `Sidekiq::Job`. You will need to provide two methods:
+Your job class must include the `Sidekiq::IterableJob` module, not `Sidekiq::Job`. You will need to provide two methods:
 
-* `build_enumerator` accepts any arguments to the job along with a `cursor` keyword argument. You return an Enumerator of the remaining items to process.
+* `build_enumerator` accepts any arguments to the job along with a `cursor` keyword argument. You return an Enumerator which yields `(item, updated_cursor)` for each item to process.
 * `each_iteration` accepts an item along with the array of job arguments.
 
 Here we create 50 PostCreator jobs, each of which creates 1000 DB records. Those 50 jobs may execute concurrently but each can be interrupted at any time during that 1000 record loop. Job 0 creates Posts 0-999, Job 1 creates Post 1000-1999, etc.
