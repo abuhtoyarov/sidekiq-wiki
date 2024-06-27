@@ -59,8 +59,8 @@ The iteration subsystem provides helper methods to create Enumerators for a few 
 
 * on_start - the first time this job is started
 * on_resume - any future time this job is started after interruption
-* on_complete - when your Enumerator has finished
 * on_stop - when we are done processing for now, can be due to completion or interruption
+* on_complete - when your Enumerator has finished
 
 ## How It Works
 
@@ -76,9 +76,11 @@ Sidekiq stores a Hash of iteration data in Redis at the key `it-#{jid}`:
 
 The cursor stores the current point in the dataset being processed. For instance, if you are processing a CSV file, the cursor might be a row number. For an Array, it would be the current index.
 
-> Have a good example of an IterableJob in your app? Open an issue and include your code, we'll clean it up and post it here!
-
 The iteration data in Redis is removed after `on_complete` is fired. It will expire after 30 days if the job dies.
+
+## More Examples
+
+> Have a good example of an IterableJob in your app? Open an issue and include your code, we'll clean it up and post it here!
 
 ## Notes
 
