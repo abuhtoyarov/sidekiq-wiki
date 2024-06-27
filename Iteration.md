@@ -9,7 +9,7 @@ Your job class should include the `Sidekiq::IterableJob` module, not `Sidekiq::J
 * `build_enumerator` accepts any arguments to the job along with a `cursor` keyword argument. You return an Enumerator of the remaining items to process.
 * `each_iteration` accepts an item along with the array of job arguments.
 
-Here we create 50 jobs, each of which creates 1000 DB records. Those 50 jobs may execute concurrently but each can be interrupted at any time during that 1000 record loop.
+Here we create 50 PostCreator jobs, each of which creates 1000 DB records. Those 50 jobs may execute concurrently but each can be interrupted at any time during that 1000 record loop. Job 0 creates Posts 0-999, Job 1 creates Post 1000-1999, etc.
 
 > 50.times { |idx| PostCreator.perform_async(idx*1000, 1000) }
 
@@ -43,12 +43,6 @@ class PostCreator
 end
 ```
 
-## Persisting state
-
-The updated cursor is persisted to Redis if the job raises an error or every five seconds. The cursor can be anything, an Integer index, a more complex Hash structure, etc. but it must be serializable to JSON. See **Enumerator Support** for examples.
-
-If your job crashes the Sidekiq process, it's possible for the cursor to be reset to the last savepoint and items to be processed more than once. As always, leverage DB transactions to ensure idempotency and consistent data.
-
 ## Enumerator Support
 
 The iteration subsystem provides helper methods to create Enumerators for a few common usecases. See [`lib/sidekiq/job/iterable/enumerators.rb`](https://github.com/sidekiq/sidekiq/blob/main/lib/sidekiq/job/iterable/enumerators.rb) for APIs for ActiveRecord queries, batched AR queries, CSV file processing, etc. If you want to efficiently process millions of DB records in groups of 1000 at a time, there's an API for you!
@@ -75,6 +69,10 @@ Sidekiq stores a Hash of iteration data in Redis at the key `it-#{jid}`:
 ```
 
 The cursor stores the current point in the dataset being processed. For instance, if you are processing a CSV file, the cursor might be a row number. For an Array, it would be the current index.
+
+When the job is executing, the cursor is persisted to Redis if the job raises an error or every five seconds. The cursor can be anything, an Integer index, a more complex Hash structure, etc. but it must be serializable to JSON. See **Enumerator Support** for examples.
+
+If your job crashes the Sidekiq process, it's possible for the cursor to be reset to the last savepoint and items to be processed more than once. As always, leverage DB transactions to ensure idempotency and consistent data.
 
 The iteration data in Redis is removed after `on_complete` is fired. It will expire after 30 days if the job dies.
 
