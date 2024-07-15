@@ -225,23 +225,6 @@ Defining the class like `class Sidekiq::Middleware::Server::AwesomeMiddleware` w
 
 Sidekiq's API does not have a testing mode, e.g. something like `Sidekiq::ScheduledSet.new.each(...)` will always hit Redis.  You can use `Sidekiq::Testing.disable!` to set up jobs in order to use the API in your tests against a real Redis instance.
 
-### Testing Batches
-
-Batches are a high-level integration between many jobs.  It's difficult to actually run the full batch implementation when testing: I suggest firing callbacks manually rather than trying to set up the batch middleware.
-
-```ruby
-Sidekiq::Testing.inline! do
-  b = Sidekiq::Batch.new
-  b.on(:success, SomeCallback)
-  b.jobs do
-    # inline will perform jobs immediately
-    5.times { HardWorker.perform_async }
-  end
-  # fire callback manually
-  SomeCallback.new.on_success(nil, nil)
-end
-```
-
 ### RSpec
 
 See the [rspec-sidekiq](https://github.com/philostler/rspec-sidekiq) gem.
