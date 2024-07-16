@@ -128,6 +128,16 @@ Sidekiq.configure_server do |config|
 end
 ```
 
+## Skipping default job logging
+
+As of v7.3.0, you can skip Sidekiq's default start/finish job logging.
+
+```ruby
+Sidekiq.configure_server do |config|
+  config[:skip_default_job_logging] = true
+end
+```
+
 ## Backtrace Cleaning
 
 You can provide a backtrace cleaner for any backtraces which go through Sidekiq's global exception handlers like this:
