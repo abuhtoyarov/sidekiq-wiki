@@ -206,6 +206,8 @@ Sidekiq allows you to use `-e production`, `RAILS_ENV=production` or `APP_ENV=pr
 
 Transactional push enqueues Sidekiq jobs only when any surrounding Active Record transaction successfully commits. Transactional push doesn't support `push_bulk` to prevent potential excessive memory utilization.
 
+Be careful if you are using multiple databases. Sidekiq has no context to determine which connection pool to use so the database connection associated with `ActiveRecord::Base` is always used.
+
 To make use of transactional push, include `after_commit_everywhere` in your `Gemfile`.
 
 ```ruby
