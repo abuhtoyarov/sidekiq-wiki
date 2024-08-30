@@ -64,4 +64,12 @@ Read for more info:
 
 [[https://www.mikeperham.com]] has dozens of good Sidekiq blog posts with various tips and tricks.
 
+* [How Sidekiq Works](https://www.mikeperham.com/how-sidekiq-works/)
+* [Queue Fairness with Multi-tenancy](https://www.mikeperham.com/2019/12/17/workload-isolation-with-queue-sharding/)
+* [Host-specific Queues](https://www.mikeperham.com/2013/11/13/advanced-sidekiq-host-specific-queues/)
+* [Storing Data with Redis](https://www.mikeperham.com/2015/09/24/storing-data-with-redis/)
+* [A Tour of the Sidekiq API](https://www.mikeperham.com/2021/04/20/a-tour-of-the-sidekiq-api/)
+* [Sidekiq and Request-Specific Context](https://www.mikeperham.com/2022/07/29/sidekiq-and-request-specific-context/)
+* [Job Iteration in Sidekiq](https://www.mikeperham.com/2024/07/03/iteration-and-sidekiq-7.3.0/)
+
 Next: [Getting Started](Getting-Started)
