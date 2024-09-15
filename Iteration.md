@@ -90,8 +90,12 @@ The iteration data in Redis is removed after `on_complete` is fired. It will exp
 class ExampleJob
   include Sidekiq::IterableJob
 
+  # Here we have a Record in our DB which has an associated CSV file.
+  # We want to iterate through that file and create a child record for each row.
   def build_enumerator(record_id, cursor:)
     @record = Example::Record.find(record_id)
+
+    # Download the file locally to process
     Tempfile.create do |tempfile|
       tempfile.write(@record.file.download)
       csv = CSV.open(tempfile.path, headers: true, col_sep: ';')
@@ -102,15 +106,7 @@ class ExampleJob
   def each_iteration(row, _record_id)
     name, identifier, status_code = row.values_at('name', 'identifier', 'status_code')
     ApplicationRecord.transaction do
-      response = Example::Response.new(
-        name,
-        identifier,
-        status_code,
-        Example::Response::STATUS_AVAILABLE
-      )
-
       Example::Creator.create!(
-        response:,
         source: Example::Source.create!(
           response_type: 'batch_webhook',
           identifier:,
@@ -118,8 +114,7 @@ class ExampleJob
             example_id: @record.example_id,
             record_id: @record.id,
             name:,
-            status_code:,
-            row_number: @_cursor
+            status_code:
           }
         )
       )
@@ -127,13 +122,14 @@ class ExampleJob
   end
 
   def on_complete
-    gcs_file_path = "#{Example::Constants::VERIFIED_PATH}#{@record.file_name}"
+    verified_file_path = "#{VERIFIED_PATH}#{@record.file_name}"
 
+    # Once processed, we move the CSV file to the verified bucket.
     Tempfile.create do |tempfile|
       tempfile.write(@record.file.download)
-      GCS.bucket(Example::Constants::GCS_BUCKET).create_file(
+      YourCloud.bucket(BUCKET).create_file(
         tempfile.path,
-        gcs_file_path
+        verified_file_path
       )
     end
   end
