@@ -84,6 +84,62 @@ The iteration data in Redis is removed after `on_complete` is fired. It will exp
 
 > Have a good example of an IterableJob in your app? Open an issue and include your code, we'll clean it up and post it here!
 
+### CSV
+
+```ruby
+class ExampleJob
+  include Sidekiq::IterableJob
+
+  def build_enumerator(record_id, cursor:)
+    @record = Example::Record.find(record_id)
+    Tempfile.create do |tempfile|
+      tempfile.write(@record.file.download)
+      csv = CSV.open(tempfile.path, headers: true, col_sep: ';')
+      CsvEnumerator.new(csv).rows(cursor:)
+    end
+  end
+
+  def each_iteration(row, _record_id)
+    name, identifier, status_code = row.values_at('name', 'identifier', 'status_code')
+    ApplicationRecord.transaction do
+      response = Example::Response.new(
+        name,
+        identifier,
+        status_code,
+        Example::Response::STATUS_AVAILABLE
+      )
+
+      Example::Creator.create!(
+        response:,
+        source: Example::Source.create!(
+          response_type: 'batch_webhook',
+          identifier:,
+          data: {
+            example_id: @record.example_id,
+            record_id: @record.id,
+            name:,
+            status_code:,
+            row_number: @_cursor
+          }
+        )
+      )
+    end
+  end
+
+  def on_complete
+    gcs_file_path = "#{Example::Constants::VERIFIED_PATH}#{@record.file_name}"
+
+    Tempfile.create do |tempfile|
+      tempfile.write(@record.file.download)
+      GCS.bucket(Example::Constants::GCS_BUCKET).create_file(
+        tempfile.path,
+        gcs_file_path
+      )
+    end
+  end
+end
+```
+
 ## Notes
 
 * Shopify's [job-iteration](https://github.com/Shopify/job-iteration) gem.
