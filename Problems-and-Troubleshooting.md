@@ -262,6 +262,16 @@ Since Rails 6.0.2.1, the query cache is skipped for `find_each`, `find_in_batche
 
 On Linux, Ruby uses the default glibc implementation for allocating all memory.  This implementation is very prone to memory fragmentation and can lead to huge bloat.  **The simplest thing to do is to add `MALLOC_ARENA_MAX=2` to the environment for your Ruby processes.**  A more complete solution requires you to switch to jemalloc.  See [my blog post](https://www.mikeperham.com/2018/04/25/taming-rails-memory-bloat/) and [Nate Berkopec's blog post](https://www.speedshop.co/2017/12/04/malloc-doubles-ruby-memory.html) on the subject.
 
+### APM Tracing
+
+APM services like Datadog and New Relic can collect detailed trace data for requests and job and upload that trace data after completion. However if you have a long-running job, tracing can collect minutes or even hours of data before uploading the entire massive trace, bloating your process. With Datadog, you can enable partial flushing in an initializer:
+
+```ruby
+Datadog.configure do |c|
+  c.tracing.partial_flush.enabled = Sidekiq.server?
+end
+```
+
 ### Debugging Memory Bloat
 
 If none of the above seem to be your issue you can try to investigate further by using the below worker or integrating part of it into one of your own workers. 
