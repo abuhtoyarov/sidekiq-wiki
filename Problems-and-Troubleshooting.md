@@ -268,7 +268,7 @@ APM services like Datadog and New Relic can collect detailed trace data for requ
 
 ```ruby
 Datadog.configure do |c|
-  c.tracing.partial_flush.enabled = Sidekiq.server?
+  c.tracing.partial_flush.enabled = true
 end
 ```
 
