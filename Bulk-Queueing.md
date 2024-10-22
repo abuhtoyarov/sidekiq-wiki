@@ -2,7 +2,7 @@ The `push_bulk` method allows us to push a large number of jobs to Redis. This m
 
 This method takes the same arguments as #push except that args is expected to be an Array of Arrays.  All other keys are duplicated for each job.  Each job is run through the client middleware pipeline and each job gets its own JID as normal.
 
-It returns an array of the of pushed jobs' JIDs.  The number of jobs pushed can be less than the number given if the middleware stopped processing for one or more jobs.
+It returns an array of JIDs, one for each pushed job.  The number of jobs pushed can be less than the number given if any client [[middleware]] stops the processing for one or more jobs.
 
 ```rb
 200.times do |idx|
@@ -29,7 +29,9 @@ end
 You can reference the `push_bulk` code in
 [lib/sidekiq/client.rb:79-111](https://github.com/sidekiq/sidekiq/blob/bd29278ad7fafac40e0991d863ca2fbd720ccb3d/lib/sidekiq/client.rb#L79-L111)
 
-Sidekiq 6.3.0 [introduced `perform_bulk`](https://github.com/sidekiq/sidekiq/pull/5042) method that encodes the best practice of 1000 jobs at a time. The less code you have to write, the better.
+### perform_bulk
+
+Sidekiq 6.3.0 [introduced the `perform_bulk`](https://github.com/sidekiq/sidekiq/pull/5042) method, which is a thin wrapper around `push_bulk`.
 
 ```ruby
 class LoaderWorker
