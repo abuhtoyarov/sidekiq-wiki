@@ -54,20 +54,6 @@ Environment=SIDEKIQ_COUNT=2
 ExecStart=/usr/local/bin/bundle exec sidekiqswarm -e production
 ```
 
-### upstart
-
-Sidekiq has a [sample upstart conf file
-here](/sidekiq/sidekiq/blob/main/examples/upstart/sidekiq.conf).
-Starting sidekiqswarm instead is almost identical, just update [the
-`exec` line](/sidekiq/sidekiq/blob/main/examples/upstart/sidekiq.conf#L65) within the script block and configure the environment as necessary:
-
-```
-# if you want to override the default number of processes
-env SIDEKIQ_COUNT=2
-
-exec bundle exec sidekiqswarm -e production
-```
-
 ## Signals and Controlling a Swarm
 
 Use the standard upstart and systemd tools to manage the service for your swarm, e.g. `systemctl restart sidekiq`.
@@ -110,7 +96,8 @@ If your application initializers use network connections, spawn threads or creat
 ```ruby
 Sidekiq.configure_server do |config|
   config.on(:fork) do
-    ActiveRecord::Base.clear_active_connections!
+    ActiveRecord::Base.clear_active_connections!                    # Rails < 7.2
+    ActiveRecord::Base.connection_handler.clear_active_connections! # Rails 7.2+
   end
 end
 ```
@@ -122,7 +109,7 @@ If you see weird behavior with preload enabled and normal behavior without it, s
 The parent process can watch all children and restart any that get above a certain memory usage.  Set the `SIDEKIQ_MAXMEM_MB` environment variable with the maximum memory in megabytes.  If a child goes over that limit, the parent will detect it and do the following:
 
 1. Send USR2 to child
-2. Child will stop pulling new jobs, finish existing jobs and exit (this is the rolling restart feature)
+2. Child will stop fetching new jobs, finish existing jobs and exit (this is the rolling restart feature)
 4. Parent waits for the child to exit and forks a new child
 
-Please see the [[Problems and Troubleshooting]] page for more tips on taming process RSS.
+Please see the [[Problems and Troubleshooting]] page for more tips on taming process bloat.
