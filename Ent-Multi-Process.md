@@ -102,6 +102,8 @@ Sidekiq.configure_server do |config|
 end
 ```
 
+Connection pools from the `connection_pool` gem are fork-safe and do not need any special logic.
+
 If you see weird behavior with preload enabled and normal behavior without it, search the issues and open a new issue if you don't find anything relevant.
 
 ## Memory Monitoring
