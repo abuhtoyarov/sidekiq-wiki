@@ -96,15 +96,15 @@ If your application initializers use network connections, spawn threads or creat
 ```ruby
 Sidekiq.configure_server do |config|
   config.on(:fork) do
-    ActiveRecord::Base.clear_active_connections!                    # Rails < 7.2
-    ActiveRecord::Base.connection_handler.clear_active_connections! # Rails 7.2+
+    # re-open a socket
+    # respawn a thread
   end
 end
 ```
 
-Connection pools from the `connection_pool` gem are fork-safe and do not need any special logic.
+**Note**: Connection pools from `connection_pool` v2.4+ are fork-safe and do not need any special logic. Rails's ActiveRecord connection pools are fork-safe as of v5.2.
 
-If you see weird behavior with preload enabled and normal behavior without it, search the issues and open a new issue if you don't find anything relevant.
+If you see weird behavior with preload enabled and normal behavior without it, search the issues and open a new issue if you don't find anything relevant, we'll help you out.
 
 ## Memory Monitoring
 
