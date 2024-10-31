@@ -40,7 +40,7 @@ The profiler output is stored in Redis as a Hash with key "token-jid", e.g. "mik
   token: <token>,
   data: <gzip'd JSON>,
   jid: <jid>,
-  class: <jobtype>
+  type: <jobtype>
 }
 ```
 
@@ -48,4 +48,6 @@ The profiler output data can be quite large so Sidekiq uses gzip to compress it 
 
 If your job retries many times, every execution will overwrite that hash with new data. You may wish to include `retry: false` to disable automatic retries.
 
-Future versions of Sidekiq will have a Profile tab in the Web UI which makes this easy.
+## Web UI
+
+The Web UI provides a new Profiles tab with a listing of all profile recordings in Redis. You can click a button and see your profile in the Firefox Viewer or download the profile's raw JSON for further analysis.
