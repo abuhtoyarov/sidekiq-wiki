@@ -45,4 +45,6 @@ The profiler output is stored in Redis as a Hash with key "token-jid", e.g. "mik
 
 The profiler output data can be quite large so Sidekiq uses gzip to compress it for storage, be careful not to profile every job and quickly fill up your Redis! Profiling data expires after 12 hours.
 
+If your job retries many times, every execution will overwrite that hash with new data. You may wish to include `retry: false` to disable automatic retries.
+
 Future versions of Sidekiq will have a Profile tab in the Web UI which makes this easy.
