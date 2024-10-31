@@ -36,10 +36,11 @@ The profiler output is stored in Redis as a Hash with key "token-jid", e.g. "mik
 ```
 #{token}-#{jid}:
 {
-  start_at: <timestamp>,
+  started_at: <timestamp>,
   token: <token>,
   data: <gzip'd JSON>,
-  jid: <jid>
+  jid: <jid>,
+  class: <jobtype>
 }
 ```
 
