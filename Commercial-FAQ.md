@@ -42,10 +42,10 @@ Alternatively you can find your current thread usage by running this Ruby code i
 
 ```ruby
 app1 $ bundle exec rails console
-> require 'sidekiq/api'; Sidekiq::ProcessSet.new.sum{|pr| pr["concurrency"]}
+> require 'sidekiq/api'; Sidekiq::ProcessSet.new.total_concurrency
 => 75
 app2 $ bundle exec rails console
-> require 'sidekiq/api'; Sidekiq::ProcessSet.new.sum{|pr| pr["concurrency"]}
+> require 'sidekiq/api'; Sidekiq::ProcessSet.new.total_concurrency
 => 60
 ```
 
