@@ -164,19 +164,7 @@ Sidekiq.configure_server do |config|
 end
 ```
 
-**Do not declare a capsule for each queue.** Instead, "normal" queues should be declared in the config file or via the command line `-q` argument. If you configure Sidekiq like this: `bundle exec sidekiq -q high -q default -q low -c 5`, you will implicitly get this:
-
-```ruby
-  # Example only, do NOT configure the default capsule in Ruby!
-  config.capsule("default") do |cap|
-    cap.concurrency = 5
-    cap.queues = %w[high default low]       # strict priority
-    #cap.queues = %w[high,3 default,2 low,1] # weighted priority
-    #cap.queues = %w[high,1 default,1 low,1] # random priority
-  end
-```
-
-The result is that your high, default, and low queues will all draw from the same pool of 5 Threads which maximizes their concurrency.
+**Do not declare a capsule for each queue.** Instead, "normal" queues should be declared in the config file or via the command line `-q` argument. More detailed Capsule documentation can be found here: [capsule.md](https://github.com/sidekiq/sidekiq/blob/main/docs/capsule.md).
 
 ## Connection Pooling
 
