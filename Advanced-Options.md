@@ -159,7 +159,8 @@ Starting in 7.0, Sidekiq allows you to declare Capsules which can provide single
 Sidekiq.configure_server do |config|
   config.capsule("unsafe") do |cap|
     cap.concurrency = 1
-    cap.queues = %w[single]
+    cap.queues = %w[queue_a queue_b] # strict priority
+    # cap.queues = %w[queue_a,3 queue_b,1] # weighted
   end
 end
 ```
