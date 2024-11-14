@@ -45,7 +45,7 @@ The profiler output is stored in Redis as a Hash with key "token-jid", e.g. "mik
 }
 ```
 
-The profiler output data can be large so Sidekiq uses gzip to compress it for storage, be careful not to profile every job and quickly fill up your Redis! Profiling data expires after 12 hours.
+The profiler output data can be large so Sidekiq uses gzip to compress it for storage, be careful not to profile every job and quickly fill up your Redis! Profiling data expires after 24 hours.
 
 If your job retries many times, every execution will overwrite that hash with new data. You may wish to include `retry: false` to disable automatic retries.
 
@@ -53,6 +53,12 @@ If your job retries many times, every execution will overwrite that hash with ne
 
 The Web UI provides a new Profiles tab with a listing of all profile recordings in Redis. You can click the View button and see your profile in the Firefox Viewer or download the profile's raw JSON for further analysis.
 
-## Profile Data
+<img width="1065" alt="Screenshot 2024-11-14 at 5 39 16 PM" src="https://github.com/user-attachments/assets/877e10b6-8bd6-4f3a-871c-e4824a3df9ef">
 
-By default, Sidekiq uses the public profiler instance at `profiler.firefox.com` which is run and maintained by Mozilla. When you click the View button in Sidekiq::Web, your profile data is uploaded to p.f.c for viewing. Profiling data generally does not contain anything sensitive but it does contain the names of your application classes and methods. If this is still a concern, you'll want to avoid using this feature. I'm not aware of any official retention policy from Mozilla for your uploaded profiles.
+
+## Profile Data and Security
+
+Firefox Profiler is a complex JavaScript SPA which can't be maintained or distributed by the Sidekiq project.
+Instead Sidekiq uses the public instance at `profiler.firefox.com` which is run and maintained by Mozilla. When you click the View button in the Web UI, your profile data is uploaded to p.f.c for viewing. Profiling data generally does not contain anything sensitive but it does contain the names of your application classes and methods. It should never contain any application data.
+
+I'm not aware of any official data retention policy from Mozilla for your uploaded profiles. Your profiling data does not leave your system until you click View. You can use the Data button to see the raw JSON.
