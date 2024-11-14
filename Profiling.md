@@ -26,7 +26,7 @@ $ bundle exec rails console
 > HardJob.set(profile: "token").perform_async("mike", 2, nil)
 ```
 
-The purpose of the token is to associate profile data to **you** and makes it easier to find your data if other team members are also profiling their jobs. Typically I just use "mike" as my token.
+The purpose of `token` is to associate profile data to **you** and makes it easier to find your data if other team members are also profiling their jobs. Typically I just use "mike" as my token.
 
 
 # Data Model
@@ -40,7 +40,8 @@ The profiler output is stored in Redis as a Hash with key "token-jid", e.g. "mik
   token: <token>,
   data: <gzip'd JSON>,
   jid: <jid>,
-  type: <jobtype>
+  type: <jobtype>,
+  sid: <storeid> # the profile's storage id at profiler.firefox.com
 }
 ```
 
@@ -50,4 +51,8 @@ If your job retries many times, every execution will overwrite that hash with ne
 
 ## Web UI
 
-The Web UI provides a new Profiles tab with a listing of all profile recordings in Redis. You can click a button and see your profile in the Firefox Viewer or download the profile's raw JSON for further analysis.
+The Web UI provides a new Profiles tab with a listing of all profile recordings in Redis. You can click the View button and see your profile in the Firefox Viewer or download the profile's raw JSON for further analysis.
+
+## Profile Data
+
+By default, Sidekiq uses the public profiler instance at `profiler.firefox.com` which is run and maintained by Mozilla. When you click the View button in Sidekiq::Web, your profile data is uploaded to p.f.c for viewing. Profiling data generally does not contain anything sensitive but it does contain the names of your application classes and methods. If this is still a concern, you'll want to avoid using this feature. I'm not aware of any official retention policy from Mozilla for your uploaded profiles.
