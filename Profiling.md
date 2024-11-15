@@ -1,6 +1,6 @@
 ## Prepare
 
-**You must be using Ruby 3.3+**. Add Vernier to your `Gemfile`:
+**You must be using Ruby 3.3+**. Add [Vernier](https://github.com/jhawthorn/vernier) to your `Gemfile`:
 
 ```ruby
 gem "vernier", "~> 1.3"
