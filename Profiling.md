@@ -17,7 +17,7 @@ $ bundle exec rails console
 > HardJob.set(profile: "token").perform_async("mike", 2, nil)
 ```
 
-The purpose of `token` is to associate profile data to **you**, making it easier to find your profiles if other team members are also profiling their jobs. Typically I just use "mike" as my token.
+The purpose of `token` is to associate profile data to **you**, making it easier to find your profiles if other team members are also profiling their jobs. Typically I just use "mike" as my token. Profiling works fine with Rails and Active Jobs.
 
 ## Data Model
 
