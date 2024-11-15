@@ -10,7 +10,7 @@ gem "vernier", "~> 1.3"
 
 1. Start Sidekiq.
 2. Open a console.
-3. Pick a job type you wish to profile and kick off a job with a special option:
+3. Pick a job type you wish to profile and kick off a job with the special `profile` option:
 
 ```
 $ bundle exec rails console
@@ -19,9 +19,18 @@ $ bundle exec rails console
 
 The purpose of `token` is to associate profile data to **you**, making it easier to find your profiles if other team members are also profiling their jobs. Typically I just use "mike" as my token. Profiling works fine with Rails and Active Jobs.
 
-## Data Model
+## API
 
-The profiler output is stored in Redis as a Hash with key "token-jid", e.g. "mike-1234567890abcdef".
+You can access profile data via `Sidekiq::ProfileSet`:
+
+```ruby
+ps = Sidekiq::ProfileSet.new
+ps.each do |profile|
+  p profile
+end
+```
+
+The profiled data is stored in Redis as a Hash with key "token-jid", e.g. "mike-1234567890abcdef".
 
 ```
 #{token}-#{jid}:
@@ -35,7 +44,7 @@ The profiler output is stored in Redis as a Hash with key "token-jid", e.g. "mik
 }
 ```
 
-The profiler output data can be large so Sidekiq uses gzip to compress it for storage. Be careful not to profile every job and quickly fill up your Redis! Profiling data expires after 24 hours.
+Vernier's profiler output can be large so Sidekiq uses gzip to compress it for storage. Be careful not to profile every job and quickly fill up your Redis! Profiling data expires after 24 hours.
 
 Profiling only saves data if the job is successful. Failures will retry as normal.
 
