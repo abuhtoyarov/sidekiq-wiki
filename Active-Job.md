@@ -197,7 +197,17 @@ jid = job.provider_job_id
 
 ## Performance
 
-Benchmarks show that Active Job is 2-20x times slower pushing jobs to Redis and has ~3x the processing overhead (with Rails 5.1.4 and Sidekiq 5.1.1). As with all benchmarks performance can change from version to version, YMMV.
+See [https://gist.github.com/mperham/42307b8b135cd546ed68550e9af8a631](https://gist.github.com/mperham/42307b8b135cd546ed68550e9af8a631) for a current benchmark between Sidekiq and Solid Queue. Active Job adds about 30% overhead versus Sidekiq's native Sidekiq::Job API.
+
+Sidekiq is roughly 10x faster to enqueue jobs and 10x faster to execute jobs than Solid Queue due to transactional overhead.
+
+Time to execute 500,000 no-op jobs:
+
+| System         | Time |
+|----------------|------|
+| Sidekiq/native | 19.0 |
+| Sidekiq/AJ     | 25.6 |
+| Solid Queue/AJ | 293  |
 
 ## Queue Prefixes
 
