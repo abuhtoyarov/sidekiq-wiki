@@ -1,4 +1,4 @@
-Rails 4.2 introduced Active Job. Active Job is a standard interface for interacting with job runners. Active Job can be configured to work with Sidekiq.
+Active Job is the Rails standard interface for interacting with job runners. Active Job can be configured to work with Sidekiq.
 
 ## Active Job Setup
 
@@ -39,7 +39,7 @@ ExampleJob.perform_later args
 
 At this point, Sidekiq will run the job for us. If the job for some reason fails, Sidekiq will retry as normal. 
 
-Note: This can be confusing when comparing Sidekiq and ActiveJob documentation, as ActiveJob does not provide a retry mechanism on its own, but rest assured: failed ActiveJob jobs will retry.
+Note: This can be confusing when comparing Sidekiq and ActiveJob documentation, as ActiveJob does not provide a retry mechanism on its own, but failed ActiveJob jobs will retry.
 
 ## Queues
 
@@ -197,9 +197,9 @@ jid = job.provider_job_id
 
 ## Performance
 
-See [https://gist.github.com/mperham/42307b8b135cd546ed68550e9af8a631](https://gist.github.com/mperham/42307b8b135cd546ed68550e9af8a631) for a current benchmark between Sidekiq and Solid Queue. Active Job adds about 30% overhead versus Sidekiq's native Sidekiq::Job API.
+See [https://gist.github.com/mperham/42307b8b135cd546ed68550e9af8a631](https://gist.github.com/mperham/42307b8b135cd546ed68550e9af8a631) for a Rails 8.0 benchmark test between Sidekiq and Solid Queue. Active Job adds about 30% overhead versus Sidekiq's native Sidekiq::Job API.
 
-Sidekiq is roughly 10x faster to enqueue jobs and 10x faster to execute jobs than Solid Queue due to transactional overhead.
+Sidekiq is roughly 15x faster to enqueue jobs and 15x faster to execute jobs than Solid Queue due to transactional overhead.
 
 Time to execute 500,000 no-op jobs:
 
@@ -215,4 +215,4 @@ Active Job allows you to configure a queue prefix. Don't use environment-specifi
 
 ## Commercial Features
 
-Some of Sidekiq Pro and Sidekiq Enterprise's features will break in unpredictable ways if you try to use Active Job with those features.  For instance, creating Active Jobs within a Batch will work in the base case but fail if you use Active Job's retry mechanism in those jobs.  When in doubt, don't mix your use of Active Job with Sidekiq's native APIs.
+A few Sidekiq Pro and Sidekiq Enterprise features will break in unpredictable ways if you try to use Active Job with those features. For instance, creating Active Jobs within a Batch will work in the base case but fail if you use Active Job's retry mechanism in those jobs.
