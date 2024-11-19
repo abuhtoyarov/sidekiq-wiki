@@ -22,7 +22,7 @@ gem "vernier"
 
 ```
 $ bundle exec rails console
-> HardJob.set(profile: "token").perform_async("mike", 2, nil)
+> HardJob.set(profile: "token").perform_async(...)
 ```
 
 The purpose of `token` is to associate profile data to **you**, making it easier to find your profiles if other team members are also profiling their jobs. Typically I just use "mike" as my token. Profiling works fine with Rails and Active Jobs.
@@ -33,6 +33,12 @@ The purpose of `token` is to associate profile data to **you**, making it easier
 - Your profiling data is uploaded to `profiler.firefox.com` when you click the View button in the Web UI.
 - Remember to profile in **production** mode. Development mode will add a lot of noise and won't reflect production exactly.
 - Never add `profile` to a job's default `sidekiq_options`. Profiling slows down execution significantly and adds a large chunk of data to Redis; you want to profile manually only.
+
+## Web UI
+
+The Web UI provides a new Profiles tab with a listing of all profile recordings in Redis. You can click the View button and see your profile in the Firefox Viewer. You can click the Data button to see or download the profile's raw JSON.
+
+<img width="1065" alt="Screenshot 2024-11-14 at 5 39 16 PM" src="https://github.com/user-attachments/assets/877e10b6-8bd6-4f3a-871c-e4824a3df9ef">
 
 ## API
 
@@ -62,12 +68,6 @@ The profiled data is stored in Redis as a Hash with key "token-jid", e.g. "mike-
 Vernier's profiler output can be large so Sidekiq uses gzip to compress it for storage. Be careful not to profile every job and quickly fill up your Redis! Profiling data expires after 24 hours.
 
 Profiling only saves data if the job is successful. Failures will retry as normal.
-
-## Web UI
-
-The Web UI provides a new Profiles tab with a listing of all profile recordings in Redis. You can click the View button and see your profile in the Firefox Viewer. You can click the Data button to see or download the profile's raw JSON.
-
-<img width="1065" alt="Screenshot 2024-11-14 at 5 39 16 PM" src="https://github.com/user-attachments/assets/877e10b6-8bd6-4f3a-871c-e4824a3df9ef">
 
 ## Profile Data and Security
 
