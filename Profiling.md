@@ -1,16 +1,24 @@
+Job profiling is an amazing superpower for those who have mastered its complexities. Sidekiq makes it as easy as possible to profile your jobs.
+
+Profiling allows you to see the code executed by your job and how much time it took to execute. This makes it really easy to find slow spots in your job where you can optimize, e.g. you might find a slow query which is missing a database index.
+
+Teaching you how to use a profiler is beyond the scope of this wiki page but I recommend watching this Youtube video by the author of Vernier:
+
+![Using Vernier](https://www.youtube.com/watch?v=0LMjx3xkjlY)
+
 ## Prepare
 
-**You must be using Ruby 3.3+**. Add [Vernier](https://github.com/jhawthorn/vernier) to your `Gemfile`:
+Add [Vernier](https://vernier.prof) to your `Gemfile`:
 
 ```ruby
-gem "vernier", "~> 1.3"
+gem "vernier"
 ```
 
 ## Run
 
 1. Start Sidekiq.
 2. Open a console.
-3. Pick a job type you wish to profile and kick off a job with the special `profile` option:
+3. Pick a job type you wish to profile and kick off a job with the special `profile` token:
 
 ```
 $ bundle exec rails console
@@ -18,6 +26,12 @@ $ bundle exec rails console
 ```
 
 The purpose of `token` is to associate profile data to **you**, making it easier to find your profiles if other team members are also profiling their jobs. Typically I just use "mike" as my token. Profiling works fine with Rails and Active Jobs.
+
+## Notes
+
+- Vernier requires Ruby 3.2.1+.
+- Your profiling data is uploaded to `profiler.firefox.com` when you click the View button in the Web UI.
+- Remember to profile in **production** mode. Development mode will add a lot of noise and won't reflect production exactly.
 
 ## API
 
