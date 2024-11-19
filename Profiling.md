@@ -25,11 +25,12 @@ $ bundle exec rails console
 > HardJob.set(profile: "token").perform_async(...)
 ```
 
-The purpose of `token` is to associate profile data to **you**, making it easier to find your profiles if other team members are also profiling their jobs. Typically I just use "mike" as my token. Profiling works fine with Rails and Active Jobs.
+The purpose of `token` is to associate profile data to **you**, making it easier to find your profiles if other team members are also profiling their jobs. Typically I just use "mike" as my token.
 
 ## Notes
 
 - Vernier requires Ruby 3.2.1+.
+- Profiling works fine with Active Jobs.
 - Your profiling data is uploaded to `profiler.firefox.com` when you click the View button in the Web UI.
 - Remember to profile in **production** mode. Development mode will add a lot of noise and won't reflect production exactly.
 - Never add `profile` to a job's default `sidekiq_options`. Profiling slows down execution significantly and adds a large chunk of data to Redis; you want to profile manually only.
