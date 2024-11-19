@@ -4,7 +4,7 @@ Profiling allows you to see the code executed by your job and how much time it t
 
 Teaching you how to use a profiler is beyond the scope of this wiki page but I recommend watching this Youtube video by the author of Vernier:
 
-![Using Vernier](http://img.youtube.com/vi/0LMjx3xkjlY/0.jpg)](https://www.youtube.com/watch?v= 0LMjx3xkjlY)
+[![Using Vernier](http://img.youtube.com/vi/0LMjx3xkjlY/0.jpg)](https://www.youtube.com/watch?v= 0LMjx3xkjlY)
 
 ## Prepare
 
