@@ -38,7 +38,7 @@ The purpose of `token` is to associate profile data to **you**, making it easier
 
 The Web UI provides a new Profiles tab with a listing of all profile recordings in Redis. You can click the View button and see your profile in the Firefox Viewer. You can click the Data button to see or download the profile's raw JSON.
 
-<img width="1065" alt="Screenshot 2024-11-14 at 5 39 16 PM" src="https://github.com/user-attachments/assets/877e10b6-8bd6-4f3a-871c-e4824a3df9ef">
+<img width="947" alt="Screenshot 2024-11-19 at 10 59 43 AM" src="https://github.com/user-attachments/assets/e8410f59-2417-42bf-9a47-f058ab466da8">
 
 ## API
 
