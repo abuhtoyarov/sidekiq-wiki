@@ -76,3 +76,16 @@ Profiling only saves data if the job is successful. Failures will retry as norma
 Firefox Profiler is a complex JavaScript single page application which can't be maintained or distributed by the Sidekiq project. Instead Sidekiq uses the public instance at `profiler.firefox.com` which is run and maintained by Mozilla. When you click the View button in the Web UI, your profile data is uploaded to p.f.c for viewing. Profiling data generally does not contain anything sensitive but it does contain the names of your application classes and methods. It should never contain any application data.
 
 I'm not aware of any official data retention policy from Mozilla for your uploaded profiles but your profiling data does not leave your system until you click View. You can use the Data button to access the raw JSON, should you wish to run your own Firefox Profiler instance locally.
+
+
+### Disabling Uploads
+
+If you wish to disable remote profile uploads, adjust your `config/routes.rb` like this:
+
+```ruby
+require "sidekiq/web"
+
+Sidekiq::Web::PROFILE_OPTIONS[:store_url] = nil
+```
+
+The View button will disappear in the Web UI. Downloading the JSON data directly via the Data button will be your only option.
