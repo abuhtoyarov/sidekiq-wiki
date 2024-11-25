@@ -45,35 +45,11 @@ Note: This can be confusing when comparing Sidekiq and ActiveJob documentation, 
 
 Sidekiq requires you to define the queues to process when it starts. You do this by listing the queue names in `config/sidekiq.yml` or using the `-q` argument in order of priority: `bundle exec sidekiq -q critical -q high -q default -q low`
 
-Before Rails 6.1, different types of jobs were put in different queues.
-Unfortunately this leads to an increase in queues that need to be enabled in Sidekiq with each Rails version upgrade or these jobs will silently sit in Redis and not execute.
-I've always recommended using just a few prioritized queues like `low`, `default`, `high` and `critical`.
-Thus I recommend disabling the standard Rails queues; instead let all jobs go to `default` or prioritize them:
-
-```ruby
-# config/application.rb
-module Myapp
-  class Application < Rails::Application
-    config.load_defaults "6.0"
-
-    # nil will use the "default" queue
-    # some of these options will not work with your Rails version
-    # add/remove as necessary
-    config.action_mailer.deliver_later_queue_name = nil # defaults to "mailers"
-    config.action_mailbox.queues.routing    = nil       # defaults to "action_mailbox_routing"
-    config.active_storage.queues.analysis   = nil       # defaults to "active_storage_analysis"
-    config.active_storage.queues.purge      = nil       # defaults to "active_storage_purge"
-    config.active_storage.queues.mirror     = nil       # defaults to "active_storage_mirror"
-    # config.active_storage.queues.purge    = :low      # alternatively, put purge jobs in the `low` queue
-  end
-end
-```
-
-[Since Rails 6.1](https://github.com/rails/rails/pull/40766) you don't need to worry about this.
+You can define the queue for a mailer
 
 ## Customizing error handling
 
-Before Rails 6.0.1, Active Job does not support the full richness of Sidekiq's `retry` feature out of the box. Instead, it has a [simpler abstraction for encoding retries upon encountering specific exceptions](https://edgeapi.rubyonrails.org/classes/ActiveJob/Exceptions/ClassMethods.html).
+Active Job has subtle semantic differences in its job error handling. It has a [class-level API for declaring retry behavior upon encountering specific exceptions](https://edgeapi.rubyonrails.org/classes/ActiveJob/Exceptions/ClassMethods.html). Sidekiq prefers you to use standard Ruby idioms like `begin; rescue`.
 
 ```ruby
 class ExampleJob < ActiveJob::Base
@@ -86,19 +62,8 @@ end
 
 The default Active Job retry scheme—when using `retry_on`—is 5 retries, 3 seconds apart.  Once this is done (after 15-30 seconds), Active Job will kick the job back to Sidekiq, where Sidekiq's retries with exponential backoff will take over.
 
-As of Sidekiq 6.0.1 you can use `sidekiq_options` with your Rails 6.0.1+ Active Jobs and configure the standard Sidekiq retry mechanism.
-
-```ruby
-class ExampleJob < ActiveJob::Base
-  sidekiq_options retry: 5
-
-  def perform(*args)
-    # Perform Job
-  end
-end
-```
-
-Sidekiq supports `sidekiq_retries_exhausted` and `sidekiq_retry_in` blocks on an ActiveJob
+* You can use `sidekiq_options` with your Active Jobs and configure the standard Sidekiq retry mechanism.
+* Sidekiq supports `sidekiq_retries_exhausted` and `sidekiq_retry_in` blocks on an ActiveJob
 job as of 7.1.3. 
 
 ## Action Mailer
@@ -125,19 +90,14 @@ UserMailer.welcome_email(@user).deliver_now
 
 With Sidekiq we had the option to send emails with a set delay. We can do this through Active Job as well.
 
-Old syntax for delayed message in Sidekiq:
-
-```ruby
-UserMailer.delay_for(1.hour).welcome_email(@user.id)
-UserMailer.delay_until(5.days.from_now).welcome_email(@user.id)
-```
-
-New syntax to send delayed message through Active Job:
+Syntax to send delayed message through Active Job:
 
 ```ruby
 UserMailer.welcome_email(@user).deliver_later(wait: 1.hour)
 UserMailer.welcome_email(@user).deliver_later(wait_until: 5.days.from_now)
 ```
+
+[deliver_later](https://apidock.com/rails/ActionMailer/MessageDelivery/deliver_later) allows you to customize a number of options for the email job.
 
 ## Using Global ID
 
