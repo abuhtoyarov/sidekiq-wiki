@@ -30,7 +30,7 @@ The purpose of `token` is to associate profile data to **you**, making it easier
 
 - Vernier requires Ruby 3.2.1+.
 - Profiling works fine with Active Jobs.
-- Your profiling data is uploaded to `profiler.firefox.com` when you click the View button in the Web UI.
+- Your profiling data is uploaded to `profiler.firefox.com` when you click the View button in the Web UI. Click "Invert call stack" to quickly find hotspots.
 - Remember to profile in **production** mode. Development mode will add a lot of noise and won't reflect production exactly.
 - Never add `profile` to a job's default `sidekiq_options`. Profiling slows down execution and adds a large chunk of data to Redis; you want to profile manually only.
 
@@ -47,7 +47,7 @@ You can access profile data via `Sidekiq::ProfileSet`:
 ```ruby
 ps = Sidekiq::ProfileSet.new
 ps.each do |profile|
-  p profile
+  p profile # profile.started_at, profile.jid, profile.token, etc
 end
 ```
 
@@ -75,7 +75,7 @@ Profiling only saves data if the job is successful. Failures will retry as norma
 
 Firefox Profiler is a complex JavaScript single page application which can't be maintained or distributed by the Sidekiq project. Instead Sidekiq uses the public instance at `profiler.firefox.com` which is run and maintained by Mozilla. When you click the View button in the Web UI, your profile data is uploaded to p.f.c for viewing. Profiling data generally does not contain anything sensitive but it does contain the names of your application classes and methods. It should never contain any application data.
 
-I'm not aware of any official data retention policy from Mozilla for your uploaded profiles but your profiling data does not leave your system until you click View. You can use the Data button to access the raw JSON, should you wish to run your own Firefox Profiler instance locally.
+I'm not aware of any official data retention policy from Mozilla for your uploaded profiles but your profiling data does not leave your system until you click View. You can use the Data button to access the raw JSON should you wish to run your own Firefox Profiler instance locally.
 
 
 ### Disabling Uploads
