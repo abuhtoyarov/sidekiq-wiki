@@ -85,7 +85,9 @@ If you wish to disable remote profile uploads, adjust your `config/routes.rb` li
 ```ruby
 require "sidekiq/web"
 
-Sidekiq::Web::PROFILE_OPTIONS[:store_url] = nil
+Sidekiq::Web.configure do |config|
+  config[:profile_store_url] = nil
+end
 ```
 
 The View button will disappear in the Web UI. Downloading the JSON data directly via the Data button will be your only option.
