@@ -16,7 +16,7 @@ Read for more info:
 * [[Iteration]]
 * [[Signals]]
 * [[Deployment]]
-* [[Scaling]]
+* [Scaling](Scaling-Sidekiq)
 * [[Monitoring]]
 * [[Metrics]]
 * [[API]]
