@@ -16,6 +16,7 @@ Read for more info:
 * [[Iteration]]
 * [[Signals]]
 * [[Deployment]]
+* [[Scaling]]
 * [[Monitoring]]
 * [[Metrics]]
 * [[API]]
