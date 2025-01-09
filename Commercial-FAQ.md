@@ -232,7 +232,7 @@ We reserve the right to refuse sales to any anonymous email accounts or generic 
 
 Contributed Systems only collects enough customer information to fill out a standard invoice for billing purposes.  Customer information is never shared or sold to anyone.
 
-The Sidekiq software runs on your servers. Contributed Systems never has access to any private user data. Sidekiq Enterprise does phone home daily with aggregate usage numbers for billing purposes, per Section 11 of the COMM-LICENSE.
+We do not provide SOC2 or other data security reports because **the Sidekiq software runs on your servers**. Contributed Systems never has access to any private user data. Sidekiq Enterprise does phone home daily with aggregate usage numbers for billing purposes, per Section 11 of the COMM-LICENSE.
 
 ## Contact Info
 
