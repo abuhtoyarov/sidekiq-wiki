@@ -5,7 +5,12 @@ Rails' [CurrentAttributes](https://api.rubyonrails.org/classes/ActiveSupport/Cur
 Sidekiq supports persisting these attributes into every job payload to preserve any implicit state. Sidekiq will restore these attributes when the job executes.
 
 ```ruby
-# config/initializers/sidekiq.rb, see issue #4982
+# Put this in config/initializers/sidekiq.rb
+#
 require "sidekiq/middleware/current_attributes"
-Sidekiq::CurrentAttributes.persist(Myapp::Current) # Your AS::CurrentAttributes singleton
+
+# Your AS::CurrentAttributes singleton, don't use
+# the class directly as you shouldn't load app classes
+# in your initializers.
+Sidekiq::CurrentAttributes.persist("Myapp::Current")
 ```
