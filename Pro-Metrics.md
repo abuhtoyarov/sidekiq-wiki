@@ -6,14 +6,23 @@ Sidekiq Pro can send runtime metrics to Statsd for distribution.  Set up a globa
 # Add gem 'dogstatsd-ruby' to your Gemfile
 require 'datadog/statsd'
 
-# Be careful here.  I've found that when using UDP, Statsd can perform a DNS lookup
-# on this hostname for every single packet. This can lead to mysterious but severe
+# WARNING Be careful here. I've found that when using UDP, Statsd can perform a DNS lookup
+# on the hostname for every single packet. This can lead to mysterious but severe
 # performance issues.
 #
 # You might consider installing a local caching DNS resolver instead (e.g. dnsmasq)
 # or performing the DNS resolution once, here in the initializer.
 Sidekiq.configure_server do |config|
-  config.dogstatsd = ->{ Datadog::Statsd.new("metrics.example.com", 8125) }
+
+  # As of Sidekiq Pro 8.0, this is the recommended Statsd tag/namespace configuration.
+  # Read more about global tags: https://docs.datadoghq.com/getting_started/tagging/unified_service_tagging/
+  config.dogstatsd = ->{ 
+    Datadog::Statsd.new("metrics.example.com", 8125,
+      tags: ["env:#{config[:environment]}", "service:sidekiq"],
+      namespace: Rails.application.name
+    )
+  }
+
   config.server_middleware do |chain|
     require 'sidekiq/middleware/server/statsd'
     chain.add Sidekiq::Middleware::Server::Statsd
@@ -81,7 +90,7 @@ Slick!
 
 ## Commercial Metrics
 
-Several other metrics are sent for various Pro and Enterprise features:
+Several other metrics are sent for various Pro features:
 
 ```
 jobs.expired - when a job is expired
@@ -93,6 +102,10 @@ batch.complete - when a batch is completed
 batch.success - when a batch is successful
 ```
 
+## Historical Data
+
+See [[Ent-Historical-Metrics]].
+
 ## statsd-ruby
 
-As of Sidekiq Pro 6.0, the `dogstatsd-ruby` gem is the only supported Statsd client library. `statsd-ruby` support was removed as it was not getting nearly as much maintenance and it does not support features like tagging.
+As of Sidekiq Pro 7.0, the `dogstatsd-ruby` gem is the only supported Statsd client library. `statsd-ruby` support was removed as it was not getting nearly as much maintenance and it does not support features like tagging.
