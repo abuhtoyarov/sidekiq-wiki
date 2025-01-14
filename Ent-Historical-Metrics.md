@@ -21,21 +21,29 @@ end
 
 Sidekiq Enterprise sends the following metrics:
 
-* sidekiq.processed - Number of job executions completed (success or failure)
-* sidekiq.failures - Number of job executions which raised an error
-* sidekiq.enqueued - Total Size of all known queues
-* sidekiq.retries - Total Retries Size
-* sidekiq.dead - Total Dead Size
-* sidekiq.scheduled - Total Scheduled Size
-* sidekiq.busy - Total Busy Size
-* sidekiq.queue.size (with tag `queue:#{x}`) - Current Size of queue x
-* sidekiq.queue.latency (with tag `queue:default`) - Latency of the Default Queue
+* $PREFIX.processed - Number of job executions completed (success or failure)
+* $PREFIX.failures - Number of job executions which raised an error
+* $PREFIX.enqueued - Total Size of all known queues
+* $PREFIX.retries - Total Retries Size
+* $PREFIX.dead - Total Dead Size
+* $PREFIX.scheduled - Total Scheduled Size
+* $PREFIX.busy - Total Busy Size
+* $PREFIX.queue.size (with tag `queue:#{x}`) - Current Size of queue x
+* $PREFIX.queue.latency (with tag `queue:default`) - Latency of the Default Queue
 
-The statsd namespace will be prepended to each metric, e.g. "myapp.sidekiq.busy".
+The prefix was `sidekiq.` in Sidekiq Enterprise \< 8 and changed to `history.` in Sidekiq Enterprise 8+. This was changed to avoid users seeing doubled naming like `sidekiq.sidekiq.busy` when using `sidekiq` for the namespace.
+
+## Namespace
+
+Any namespace passed to the client configuration will be prepended to each metric, e.g. this code will create metrics which look like "myapp.sidekiq.history.busy":
+
+```ruby
+Sidekiq::Pro.dogstatsd = -> { Datadog::Statsd.new("localhost", 8125, namespace: "#{Rails.application.name}.sidekiq") }
+```
 
 ## Custom
 
-Notice above that latency is not gathered by default for every queue because it is a relatively expensive operation. You can add custom history metrics by passing a block to retain_history which collects more metrics, including any further important queue latencies. Here we are adding the latency for the `bulk` and `critical` queues:
+Notice above that latency is not gathered for every queue because it is a relatively expensive operation. You can add custom history metrics by passing a block to retain_history which collects more metrics, including any further important queue latencies. Here we are adding the latency for the `bulk` and `critical` queues:
 
 ```ruby
 Sidekiq.configure_server do |config|
@@ -43,7 +51,7 @@ Sidekiq.configure_server do |config|
     s.batch do |b|
       %w(bulk critical).each do |qname|
         q = Sidekiq::Queue.new(qname)
-        b.gauge("sidekiq.queue.latency", q.latency, tags: ["queue:#{qname}"])
+        b.gauge("history.queue.latency", q.latency, tags: ["queue:#{qname}"])
       end
     end
   end
