@@ -104,7 +104,7 @@ batch.success - when a batch is successful
 
 ## Historical Data
 
-See [[Ent-Historical-Metrics]].
+Sidekiq Pro is limited to metrics which are focused on individual job executions. For global historical data (e.g. charting the numbers you see in the Web UI) please read [[Ent-Historical-Metrics]].
 
 ## statsd-ruby
 
