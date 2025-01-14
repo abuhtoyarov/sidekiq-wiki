@@ -35,10 +35,16 @@ The prefix was `sidekiq.` in Sidekiq Enterprise \< 8 and changed to `history.` i
 
 ## Namespace
 
-Any namespace passed to the client configuration will be prepended to each metric, e.g. this code will create metrics which look like "myapp.history.busy":
+Any namespace passed to the client configuration will be prepended to each metric, e.g. this code will create metrics which look like "myapp.history.busy" tagged with "service:sidekiq":
 
 ```ruby
-Sidekiq::Pro.dogstatsd = -> { Datadog::Statsd.new("localhost", 8125, namespace: Rails.application.name, tags: ["service:sidekiq"]) }
+Sidekiq.configure_server do |config|
+  config.dogstatsd = -> {
+    Datadog::Statsd.new("localhost", 8125,
+      namespace: Rails.application.name,
+      tags: ["service:sidekiq", "env:#{config[:environment]}"])
+  }
+end
 ```
 
 Where possible we recommend reading and following the [Datadog best practices for tagging](https://docs.datadoghq.com/getting_started/tagging/unified_service_tagging/).
