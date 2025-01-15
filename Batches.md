@@ -168,8 +168,6 @@ Then you can query the server to get a JSON blob of data about a batch by passin
 {"complete":true,"bid":"bc7f822afbb40747","total":10,"pending":0,"description":null,"failures":0,"created_at":1367700200.1111438,"fail_info":[]}
 ```
 
-**NB: This feature is deprecated and will be removed in Sidekiq Pro 8.0.** The full source code for the feature [can be found here](https://github.com/sidekiq/sidekiq/issues/6462#issuecomment-2415156919) for those who wish to continue using it.
-
 ## Huge Batches
 
 **Warning**: this functionality is only available if you use the `Sidekiq::Job` API; it does not work with ActiveJob.
