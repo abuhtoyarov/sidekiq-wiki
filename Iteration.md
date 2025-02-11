@@ -47,6 +47,16 @@ end
 
 The iteration subsystem provides helper methods to create Enumerators for a few common usecases. See [`lib/sidekiq/job/iterable/enumerators.rb`](https://github.com/sidekiq/sidekiq/blob/main/lib/sidekiq/job/iterable/enumerators.rb) for APIs for ActiveRecord queries, batched AR queries, CSV file processing, etc. If you want to efficiently process millions of DB records in groups of 1000 at a time, there's an API for you!
 
+## Cancellation
+
+Iterable jobs can be very long-running so Sidekiq provides the option to cancel the job mid-execution. This will stop the job after the current iteration step and return immediately, counting it as a successful execution. This can be executed in any process but it is asynchronous, the job will stop at some point in the near future:
+
+```ruby
+job = MyIterableJob.new
+job.jid = "12345"
+job.cancel!
+```
+
 ## Callbacks
 
 `Sidekiq::IterableJob` includes callback methods you can override:
@@ -54,6 +64,7 @@ The iteration subsystem provides helper methods to create Enumerators for a few 
 * on_start - the first time this job is started
 * on_resume - any future time this job is started after interruption
 * on_stop - when we are done processing for now, can be due to completion or interruption
+* on_cancel - if the job was cancelled during execution
 * on_complete - when your Enumerator has finished
 
 ## How It Works
