@@ -13,7 +13,7 @@ Read for more info:
 * [[Scheduled Jobs]]
 * [[Active Job]]
 * [[Logging]]
-* [[Iteration]]
+* [[Iteration]] - **new** in 7.3
 * [[Signals]]
 * [[Deployment]]
 * [Scaling](Scaling-Sidekiq)
