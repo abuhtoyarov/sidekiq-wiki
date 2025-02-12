@@ -10,7 +10,7 @@ There are several thousand customers using Sidekiq Pro or Enterprise across the 
 
 ## Can I get a discount?
 
-For Sidekiq Pro, there are no discounts or deals.  For Sidekiq Enterprise, discounts are available for larger volumes and payment periods.  The [Sidekiq Enterprise purchase page](https://billing.contribsys.com/sent/) will show you those discounts as you select larger options.
+For Sidekiq Pro, there are no discounts or deals.  For Sidekiq Enterprise, discounts are available for larger volumes.  The [Sidekiq Enterprise purchase page](https://billing.contribsys.com/sent/) will show you those discounts as you select larger options.
 
 ## What is the license?
 
