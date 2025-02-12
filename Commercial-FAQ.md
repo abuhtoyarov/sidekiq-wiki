@@ -230,7 +230,7 @@ We reserve the right to refuse sales to any anonymous email accounts or generic 
 
 ## Ethics, Privacy and Information Usage
 
-Contributed Systems only collects enough customer information to fill out a standard invoice for billing purposes.  Customer information is never shared or sold to anyone.
+Contributed Systems only collects enough customer information to fill out a standard invoice for billing purposes. Customer information is never shared or sold to anyone.
 
 We do not provide SOC2 or other data security reports because **the Sidekiq software runs on your servers**. Contributed Systems never has access to any private user data. Sidekiq Enterprise does phone home daily with aggregate usage numbers for billing purposes, per Section 11 of the COMM-LICENSE.
 
@@ -243,6 +243,7 @@ Lake Oswego, OR 97034
 
 Federal EIN: 47-1292117
 DUNS: 06-399-4983
+LEI: 984500FB5F9XE88E5957
 ```
 
 All billing/support inquiries: info@contribsys.com
