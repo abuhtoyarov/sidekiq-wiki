@@ -10,6 +10,17 @@ page](https://github.com/sidekiq/sidekiq/wiki/Active+Job) if you want to use Sid
   gem 'sidekiq'
   ```
 
+2. Add these two lines to `config/routes.rb`:
+
+```ruby
+require "sidekiq/web" # require the web UI
+
+Rails.application.routes.draw do
+  mount Sidekiq::Web => "/sidekiq" # access it at http://localhost:3000/sidekiq
+  ...
+end
+```
+
 2. Add a job in `app/sidekiq` to process jobs asynchronously:
 
 Run this command in your shell:
