@@ -75,7 +75,7 @@ HardJob.perform_in(5.minutes, 'bob', 5)
 HardJob.perform_at(5.minutes.from_now, 'bob', 5)
 ```
 
-**Note:** _The `5.minutes` syntax is Rails-specific. If you are not using Rails, pass in a number representing seconds:
+**Note:** The `5.minutes` syntax is Rails-specific. If you are not using Rails, pass in a number representing seconds:
 
 ```ruby
 HardJob.perform_in(5*60, 'bob', 5)
