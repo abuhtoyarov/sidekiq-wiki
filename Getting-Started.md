@@ -6,9 +6,9 @@ page](https://github.com/sidekiq/sidekiq/wiki/Active+Job) if you want to use Sid
 
 - Add sidekiq to your Gemfile:
 
-  ```ruby
-  gem 'sidekiq'
-  ```
+```ruby
+bundle add sidekiq
+```
 
 - Add these two lines to `config/routes.rb`:
 
