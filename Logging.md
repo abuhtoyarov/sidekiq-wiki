@@ -51,7 +51,7 @@ look at this issue](https://github.com/sidekiq/sidekiq/issues/2957).
 
 ## Default logger and verboseness
 
-Sidekiq defaults to using Ruby's standard library [`Logger`](http://www.ruby-doc.org/stdlib/libdoc/logger/rdoc/Logger.html). Log levels thus follow the [stdlib documentation](http://www.ruby-doc.org/stdlib/libdoc/logger/rdoc/Logger.html).
+Sidekiq defaults to using Ruby's standard [`Logger`](https://docs.ruby-lang.org/en/3.4/Logger.html).
 
 In production environments, a log level of `INFO` may be too verbose for your needs. For quieter logs that use less disk space, you can change the log level to only show `WARN` and higher:
 
