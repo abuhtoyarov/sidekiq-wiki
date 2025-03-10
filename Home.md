@@ -7,23 +7,24 @@ Read for more info:
 * [[Best Practices]]
 * [[Job Lifecycle]]
 * [[Using Redis]]
-* [[Using Dragonfly]]
+* [[Using Dragonfly]] - ⚡️7.3 ⚡️ 
 * [[Error Handling]]
 * [[Advanced Options]]
 * [[Scheduled Jobs]]
 * [[Active Job]]
 * [[Logging]]
-* [[Iteration]] - ⚡️**New** in 7.3 ⚡️
+* [[Iteration]] - ⚡️7.3 ⚡️
+* [[Profiling]] - ⚡️8.0 ⚡️
 * [[Signals]]
 * [[Deployment]]
 * [Scaling](Scaling-Sidekiq)
 * [[Monitoring]]
-* [[Metrics]]
+* [[Metrics]] - ⚡️7.0 ⚡️ 
 * [[API]]
 * [[Middleware]]
 * [[Testing]]
 * [[Sharding]]
-* [[Embedding]]
+* [[Embedding]] - ⚡️7.0 ⚡️ 
 * [[Problems and Troubleshooting]]
 * [[Related Projects]] - 3rd party add-ons for Sidekiq
 * [[FAQ]]
