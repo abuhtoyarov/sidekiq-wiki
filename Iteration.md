@@ -151,3 +151,5 @@ end
 
 * Shopify's [job-iteration](https://github.com/Shopify/job-iteration) gem.
 * fatkodima's [sidekiq-iteration](https://github.com/fatkodima/sidekiq-iteration) gem.
+* Judoscale's thorough [blog post on Iterable Jobs](https://judoscale.com/blog/sidekiq-iterable-jobs)
+* My blog post on [Iteration in Sidekiq 7.3.0](https://www.mikeperham.com/2024/07/03/iteration-and-sidekiq-7.3.0/)
