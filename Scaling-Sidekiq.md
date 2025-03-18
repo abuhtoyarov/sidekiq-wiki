@@ -116,4 +116,4 @@ Just remember that _most apps don’t need this_! Make sure you’ve worked thro
 
 ## Further reading
 
-Nate Berkopec dives deep into many of the ideas discussed above in his excellent book [Sidekiq in Practice](https://nateberk.gumroad.com/l/sidekiqinpractice). He also has an in-depth article that explains the relationship between [processes, threads, and the GVL](https://www.speedshop.co/2020/05/11/the-ruby-gvl-and-scaling.html). For more on latency-based queue names, check out [Scaling Sidekiq at Gusto](https://engineering.gusto.com/scaling-sidekiq-at-gusto/).
+Nate Berkopec dives deep into many of the ideas discussed above in his excellent book [Sidekiq in Practice](https://nateberk.gumroad.com/l/sidekiqinpractice). He also has an in-depth article that explains the relationship between [processes, threads, and the GVL](https://www.speedshop.co/2020/05/11/the-ruby-gvl-and-scaling.html). For more on latency-based queue names, check out [Scaling Sidekiq at Gusto](https://engineering.gusto.com/scaling-sidekiq-at-gusto-3f9e3279e63).
