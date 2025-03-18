@@ -47,15 +47,15 @@ Read for more info:
 
 [Purchase Sidekiq Enterprise](https://billing.contribsys.com/sent/)
 
-* [Rolling Restarts and Long-Running Jobs](wiki/Ent-Rolling-Restarts)
-* [Rate Limiting](wiki/Ent-Rate-Limiting)
-* [Periodic Jobs](wiki/Ent-Periodic-Jobs)
-* [Unique Jobs](wiki/Ent-Unique-Jobs)
-* [Leader Election](wiki/Ent-Leader-Election)
-* [Historical Metrics](wiki/Ent-Historical-Metrics)
-* [Multi-Process](wiki/Ent-Multi-Process)
-* [Job Argument Encryption](wiki/Ent-Encryption)
-* [Web UI Authorization](wiki/Ent-Web-UI)
+* [Rolling Restarts and Long-Running Jobs](Ent-Rolling-Restarts)
+* [Rate Limiting](Ent-Rate-Limiting)
+* [Periodic Jobs](Ent-Periodic-Jobs)
+* [Unique Jobs](Ent-Unique-Jobs)
+* [Leader Election](Ent-Leader-Election)
+* [Historical Metrics](Ent-Historical-Metrics)
+* [Multi-Process](Ent-Multi-Process)
+* [Job Argument Encryption](Ent-Encryption)
+* [Web UI Authorization](Ent-Web-UI)
 
 ## Commercial Aspects
 
