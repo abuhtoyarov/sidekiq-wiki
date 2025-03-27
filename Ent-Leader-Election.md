@@ -51,7 +51,7 @@ Sidekiq.configure_server do |config|
   config.on(:startup) do
     config.lookup("myservice", MyService).start
   end
-  config.on(:quiet) do
+  config.on(:shutdown) do
     config.lookup("myservice")&.stop
   end
 end
