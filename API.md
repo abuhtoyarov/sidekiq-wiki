@@ -207,8 +207,7 @@ worker_set.size # => 2
 worker_set.each do |process_id, thread_id, work|
   # process_id is a unique identifier per Sidekiq process
   # thread_id is a unique identifier per thread
-  # work is a Hash which looks like:
-  # { 'queue' => name, 'run_at' => timestamp, 'payload' => msg }
+  # work is a Sidekiq::Work instance with accessors for 'queue', 'run_at', and 'payload'
   # run_at is an epoch Integer.
   # payload is a Hash which looks like:
   # { 'retry' => true,
@@ -216,7 +215,7 @@ worker_set.each do |process_id, thread_id, work|
   #   'class' => 'Redacted',
   #   'args' => [1, 2, 'foo'],
   #   'jid' => '80b1e7e46381a20c0c567285',
-  #   'enqueued_at' => 1427811033.2067106 }
+  #   'enqueued_at' => 14278110332067 }
 end
 ```
 
