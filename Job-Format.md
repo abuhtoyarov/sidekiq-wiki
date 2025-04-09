@@ -9,8 +9,8 @@ At bare minimum, a job requires five fields:
   "class": "SomeWorker",
   "jid": "b4a577edbccf1d805744efa9", // 12-byte random number as 24 char hex string
   "args": [1, "arg", true],
-  "created_at": 1234567890,
-  "enqueued_at": 1234567890
+  "created_at": 1234567890123,
+  "enqueued_at": 1234567890123
 }
 ```
 
@@ -42,9 +42,9 @@ If writing server middleware and have integrated Sidekiq with ActiveJob the form
   "retry": true,
   "wait": "0.1",
   "jid": "d774900367dc8b2962b2479c", // Note different JID
-  "created_at": 1234567890,
+  "created_at": 1234567890123,
   "locale": "en",
-  "enqueued_at": 1234567890,
+  "enqueued_at": 1234567890123,
   "error_message": null,
   "error_class": null,
   "failed_at": null,
@@ -84,9 +84,13 @@ Sidekiq's retry feature adds several elements to the job payload, necessary for 
   "error_message": "wrong number of arguments (2 for 3)", // the exception message
   "error_class": "ArgumentError", // the exception class
   "error_backtrace": ["line 0", "line 1", ...], // some or all of the exception's backtrace, optional, array of strings
-  "failed_at": 1234567890, // the first time the job failed
-  "retried_at": 1234567890 // the last time the job failed
+  "failed_at": 1234567890123, // the first time the job failed
+  "retried_at": 1234567890123 // the last time the job failed
 }
 ```
 
-The last two items are timestamps stored as epoch integers.
+The last two items are timestamps.
+
+## Changes
+
+Before 8.0, Sidekiq used epoch seconds as a Float, `1234567890.123`, for all `*_at` timestamps. Sidekiq 8.0 changes all `*_at` timestamps to use Integer millseconds since epoch. Instead of `1234567890.123`, the value will be `1234567890123`. This was done to avoid floating point numbers (which have a long, sad history in JSON and JS).
