@@ -80,7 +80,8 @@ status.pending # jobs which have not succeeded yet => 17
 status.created_at # => 2012-09-04 21:15:05 -0700
 status.complete? # if all jobs have executed at least once => false
 status.join # blocks until the batch is considered complete, note that some jobs might have failed
-status.failure_info # an array of failed jobs
+status.failure_info  # an array of failed jobs (Sidekiq <8)
+status.failed_jids   # an array of failed JIDs (Sidekiq 8+)
 status.data # a hash of data about the batch which can easily be converted to JSON for javascript usage
 ```
 
