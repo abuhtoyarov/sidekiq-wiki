@@ -158,6 +158,11 @@ The Web UI exposes a "Cron" tab with any registered jobs. You can see an overvie
 
 ![screenshot](https://github.com/sidekiq/sidekiq/blob/main/examples/ent-periodic.png)
 
+As of Sidekiq Enterprise 8.0.1, you can also manually enqueue, pause or unpause your periodic jobs.
+
+<img width="1015" alt="Screenshot 2025-04-24 at 10 49 20 AM" src="https://github.com/user-attachments/assets/f1ecc345-c8a6-47e1-a9f6-9c95f9a3c679" />
+
+
 ## Notes
 
 * The leader process enqueues cron jobs. A quiet leader still enqueues cron jobs; it only stops when shutdown is signaled.
