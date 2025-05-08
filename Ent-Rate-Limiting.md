@@ -80,7 +80,7 @@ You can see recent usage history for bucket limiters in the Web UI.
 
 ## Window
 
-Window means that each interval is a sliding window: you can perform N operations at 12:42:51.999 but can't perform another N operations until 12:42:52.999.
+Window means that each interval is started at time of use: you can perform N operations at 12:42:51.773 but can't perform another N operations until 12:42:52.773. This moves bursting from cardinal time boundaries where bucket resets.
 
 Here's an example using a window limiter of 5 per second (notice how the name includes the user's ID, making it a user-specific limiter).
 Let's say we want to call Stripe on behalf of a user:
