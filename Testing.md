@@ -10,7 +10,7 @@ Sidekiq provides the following three testing modes:
 Sidekiq allows you to dynamically configure the testing harness with the following methods:
 
 ```ruby
-require 'sidekiq/testing' 
+require 'sidekiq/testing'
 Sidekiq::Testing.fake! # fake is the default mode
 Sidekiq::Testing.inline!
 Sidekiq::Testing.disable!
@@ -195,9 +195,12 @@ MyMailer.delay.send_welcome_email('foo@example.com')
 assert_equal 1, Sidekiq::Extensions::DelayedMailer.jobs.size
 ```
 
-### Testing Server Middleware
+### Testing Middleware
 
-By default, the test harness (in either mode) does not run any server side middleware.  You can add middleware to the harness with the following:
+#### Server Middleware
+
+By default, the test harness (in either mode) does not run any server side middleware.
+You can add middleware to the harness with the following:
 
 ```ruby
 Sidekiq::Testing.server_middleware do |chain|
@@ -220,6 +223,23 @@ end
 ```
 
 Defining the class like `class Sidekiq::Middleware::Server::AwesomeMiddleware` won't work properly in the test environment because `Sidekiq::Middleware::Server` isn't loaded automatically. You'll probably also have to require the middleware file explicitly.
+
+#### Client Middleware
+
+Depending on how you've configured your test harness and what initialization has been run, the `Sidekiq::Client`'s middleware chain might not be empty.
+This is often fine, but can be problematic if you want to test some custom client middleware in isolation.
+The simplest way to do that is go get a fresh `Sidekiq::Client` instance, add your middleware to it, and then `.push` a job to it.
+
+```ruby
+client = Sidekiq::Client.new(chain: Sidekiq::Middleware::Chain.new)
+client.middleware.add(MyMiddleware)
+client.push("class" => MyJob, "args" => ["what", "ever"])
+
+assert_equal(1, MyJob.jobs.size)
+```
+
+Notice that we explicitly pass a new `chain:` to `Sidekiq::Client.new`.
+This is necessary to ensure we get a fresh, empty middleware chain, rather than defaulting to the `Sidekiq.default_configuration.client_middleware` instance, which might have other middleware in it.
 
 ### API
 
