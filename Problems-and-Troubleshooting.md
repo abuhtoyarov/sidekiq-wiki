@@ -62,6 +62,24 @@ module Foo
 
 Please don't open a Sidekiq issue for a code loading problem unless you can point to a bug in Sidekiq.
 
+### Sidekiq loses jobs on deployment
+
+This is frequently due to using a bash script to start Sidekiq:
+
+```bash
+#!/bin/bash
+
+SIDEKIQ_PRELOAD= bundle exec sidekiqswarm
+```
+
+Bash **does not forward signals to child processes by default** so this process will never get TERM in order to shutdown gracefully! You must use `exec` (or more complex Bash code using `trap` and `wait`) to receive signals:
+
+```bash
+#!/bin/bash
+
+exec env SIDEKIQ_PRELOAD= bundle exec sidekiqswarm
+```
+
 ### Job status polling works in development, not in production
 
 If you poll your model periodically (say, from an ajax request) to determine when your background job has completed, and your background completes in less than a second, you may run into an issue where your job polling logic works in development mode but sporadically in production.
