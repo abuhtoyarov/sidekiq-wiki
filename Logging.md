@@ -110,7 +110,7 @@ module Sidekiq
             message: message,
             origin: "sidekiq",
           }
-          c = ctx
+          c = Sidekiq::Context.current
           hash["ctx"] = c unless c.empty?
           Sidekiq.dump_json(hash) << "\n"
         end
