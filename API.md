@@ -209,7 +209,7 @@ worker_set.each do |process_id, thread_id, work|
   # thread_id is a unique identifier per thread
   # work is a Sidekiq::Work instance with accessors for 'queue', 'run_at', and 'payload'
   # run_at is an epoch Integer.
-  # payload is a Hash which looks like:
+  # payload is a JSON String which can be decoded to the job hash, like:
   # { 'retry' => true,
   #   'queue' => 'default',
   #   'class' => 'Redacted',
