@@ -109,8 +109,17 @@ batches.duration_dist => distribution (time)
 
 Sidekiq Pro is limited to metrics which are focused on individual job executions. For global historical data (e.g. charting the numbers you see in the Web UI) please read [[Ent-Historical-Metrics]].
 
+## Distributions
+
+All `*_dist` metrics use the [proprietary Datadog `distribution` datatype](https://docs.datadoghq.com/metrics/distributions/), which provide much better histograms for monitoring. You can disable these datatypes if you wish to avoid proprietary extensions:
+
+```ruby
+Sidekiq.configure_server { |c|
+  c[:use_datadog_extensions] = false
+}
+```
+
 ## Notes
 
 * As of Sidekiq Pro 7.0, the `dogstatsd-ruby` gem is the only supported Statsd client library. `statsd-ruby` support was removed as it was not getting nearly as much maintenance and it does not support features like tagging.
 * As of Sidekiq Pro 8.0, all metrics are prefixed with `sidekiq.` so you do not need to declare a `sidekiq` namespace anymore.
-* All `*_dist` metrics use the [proprietary Datadog `distribution` datatype](https://docs.datadoghq.com/metrics/distributions/), which provide much better histograms for monitoring.
