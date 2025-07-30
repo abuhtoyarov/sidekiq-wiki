@@ -46,6 +46,7 @@ jobs.count => counter
 jobs.success => counter
 jobs.failure => counter
 jobs.perform => gauge (time)
+jobs.perform_dist => distribution (time)
 ```
 
 i.e. `count` will always be incremented.  `success` or `failure` will be incremented based on the outcome.  `perform` tracks the amount of time (in milliseconds) spent in the worker. Your Statsd system may provide additional metrics based on these explicit ones..
@@ -100,12 +101,16 @@ jobs.poison - when a poison pill job is detected and killed by super_fetch
 batch.created - when a batch is created
 batch.complete - when a batch is completed
 batch.success - when a batch is successful
+batches.duration => gauge (time)
+batches.duration_dist => distribution (time)
 ```
 
 ## Historical Data
 
 Sidekiq Pro is limited to metrics which are focused on individual job executions. For global historical data (e.g. charting the numbers you see in the Web UI) please read [[Ent-Historical-Metrics]].
 
-## statsd-ruby
+## Notes
 
-As of Sidekiq Pro 7.0, the `dogstatsd-ruby` gem is the only supported Statsd client library. `statsd-ruby` support was removed as it was not getting nearly as much maintenance and it does not support features like tagging.
+* As of Sidekiq Pro 7.0, the `dogstatsd-ruby` gem is the only supported Statsd client library. `statsd-ruby` support was removed as it was not getting nearly as much maintenance and it does not support features like tagging.
+* As of Sidekiq Pro 8.0, all metrics are prefixed with `sidekiq.` so you do not need to declare a `sidekiq` namespace anymore.
+* All `*_dist` metrics use the [proprietary Datadog `distribution` datatype](https://docs.datadoghq.com/metrics/distributions/), which provide much better histograms for monitoring.
