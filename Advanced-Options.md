@@ -197,31 +197,18 @@ Transactional push enqueues Sidekiq jobs only when any surrounding Active Record
 
 Be careful if you are using multiple databases. Sidekiq has no context to determine which connection pool to use so the database connection associated with `ActiveRecord::Base` is always used.
 
-To make use of transactional push, include `after_commit_everywhere` in your `Gemfile`.
-
-```ruby
-# Gemfile
-gem "after_commit_everywhere"
-```
-To enable it for all jobs, place this in your Sidekiq initializer:
+Place this in your Sidekiq initializer:
 
 ```ruby
 # config/initializers/sidekiq.rb
 Sidekiq.transactional_push!
 ```
 
-This will enable it only for a specific type of job:
+For Rails \<7.2, include `after_commit_everywhere` in your `Gemfile`.
 
 ```ruby
-class MyJob
-  include Sidekiq::Job
-  sidekiq_options client_class: Sidekiq::TransactionAwareClient
-  def perform
-    # Your job's code here
-  end
-end
+# Gemfile
+gem "after_commit_everywhere"
 ```
-
-With `Sidekiq::TransactionAwareClient` in use, jobs will not be queued for execution in case of an `ActiveRecord::Rollback` error, ensuring only successfully committed transactions generate Sidekiq jobs.
 
 Previous: [[Error Handling]] Next: [[Scheduled Jobs]]
