@@ -27,7 +27,7 @@ Sidekiq uses BRPOP to fetch a job from the queue in Redis.  This is very efficie
 
 Sidekiq does its best to never lose jobs but it can't guarantee it; the only way to guarantee job durability is to **not remove it from Redis until it is complete**.  For instance, if Sidekiq is restarted mid-job, it will try to push the unfinished jobs back to Redis but networking issues can prevent this.
 
-Sidekiq Pro offers an alternative fetch strategy, super_fetch, for job processing using Redis' [RPOPLPUSH](http://redis.io/commands/rpoplpush) command which keeps jobs in Redis.  To enable super_fetch:
+Sidekiq Pro offers an alternative fetch strategy, super_fetch, for job processing using Redis' [LMOVE](http://redis.io/commands/lmove) command which keeps jobs in Redis.  To enable super_fetch:
 
 ```ruby
 Sidekiq.configure_server do |config|
@@ -47,14 +47,14 @@ INFO: SuperFetch activated
 
 ### Recovering Jobs
 
-When a Sidekiq process dies without warning (e.g. `kill -9` or a Ruby VM crash), its jobs in progress become orphans.  On process startup, super_fetch will look for orphaned jobs:
+When a Sidekiq process dies without warning (e.g. `kill -9` or a Ruby VM crash), its jobs in progress become orphans.  On process startup, super_fetch will look for orphaned jobs for all registered processes:
 
 1. if the process's heartbeat has expired (it takes 60 seconds to expire); AND
-2. if an hour has passed since the last orphan check
+2. if a minute has passed since the last orphan check
 
-The orphan check requires a complete SCAN of the Redis database; it can take a substantial amount of time (i.e. over a few seconds) if your Redis database has a lot of keys.  As always, I recommend using a separate Redis database or instance for cache data vs job data.  The hour buffer prevents Sidekiq from slamming Redis with constant SCANs and ensures that you don't have a continual cycle of process death due to recovered jobs which are poison pills.
+Additionally the orphan check will run a complete SCAN of the Redis database for orphaned queues once an hour; it can take a substantial amount of time (i.e. over a few seconds) if your Redis database has a lot of keys. As always, I recommend using a separate Redis database or instance for cache data vs job data. The hour buffer prevents Sidekiq from slamming Redis with heavyweight SCANs. The minute buffer in (2) ensures that you don't have a vicious cycle of process death due to recovered jobs which are poison pills.
 
-In summary, super_fetch might recover jobs in 5 minutes or 3 hours, there's no guarantee.  Restarting a process is the best way to signal Sidekiq Pro to look for orphans.
+In summary, super_fetch might recover jobs in 5 minutes or 3 hours, there's no guarantee. Restarting a process is the best way to signal Sidekiq Pro to look for orphans.
 
 ### Notification
 
