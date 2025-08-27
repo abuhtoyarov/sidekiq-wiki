@@ -78,7 +78,7 @@ class MyMiddleware::Server::ErrorLogger
   def initialize(options=nil)
     # options == { :foo => 1, :bar => 2 }
   end
-  def call(worker, job, queue)
+  def call(job_instance, job_payload, queue)
     begin
       yield
     rescue => ex
