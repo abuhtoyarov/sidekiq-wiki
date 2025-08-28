@@ -222,17 +222,17 @@ After 20 rate limit failures (approx one day), the middleware will treat the fai
 
 ## Limiters are not Composable
 
-The Rate Limiting API can enforce "no more than 5 per minute" but it cannot enforce "2 concurrently AND no more than 5 per minute". This does not work:
+The Rate Limiting API can enforce "no more than 5 per minute" but it cannot enforce "no more than 100 per hour AND no more than 5 per minute". This will not work correctly:
 
 ```ruby
-Sidekiq::Limiter.concurrent("concurrent", 2) do
-  Sidekiq::Limiter.window("window", 5, :minute) do
+Sidekiq::Limiter.window("hourly", 100, :hour) do
+  Sidekiq::Limiter.window("minutely", 5, :minute) do
     # all good? nope!
   end
 end
 ```
 
-In this case, our recommendation is to enforce the concurrent limit (as that is very efficient) and let the remote side raise an error if you violate the window limit. See the "Custom Errors" section below to treat those remote exceptions as an OverLimit error.
+In this case, our recommendation is to enforce the smaller timespan limit (in this case, per minute) and let the remote side raise an error if you violate the hourly limit. See the "Custom Errors" section below to treat those remote exceptions as an OverLimit error.
 
 ## Advanced Options
 
