@@ -220,6 +220,20 @@ After 20 rate limit failures (approx one day), the middleware will treat the fai
 2015-05-28T23:25:23.159Z 73456 TID-oxf94yioo LimitedWorker JID-41c51a2123eef30dbad4544a INFO: erp over rate limit, rescheduling for later
 ```
 
+## Limiters are not Composable
+
+The Rate Limiting API can enforce "no more than 5 per minute" but it cannot enforce "2 concurrently AND no more than 5 per minute". This does not work:
+
+```ruby
+Sidekiq::Limiter.concurrent("concurrent", 2) do
+  Sidekiq::Limiter.window("window", 5, :minute) do
+    # all good? nope!
+  end
+end
+```
+
+In this case, our recommendation is to enforce the concurrent limit (as that is very efficient) and let the remote side raise an error if you violate the window limit. See the "Custom Errors" section below to treat those remote exceptions as an OverLimit error.
+
 ## Advanced Options
 
 Place the `Sidekiq::Limiter.configure` block in your initializer to configure these options.
