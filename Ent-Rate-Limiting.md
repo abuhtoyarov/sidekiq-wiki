@@ -240,6 +240,12 @@ Sidekiq::Limiter.configure do |config|
 end
 ```
 
+You can also configure the backoff policy per limiter:
+
+```ruby
+Sidekiq::Limiter.window("some-name", 10, :minute, backoff: ->(limiter, job, exception) { (300 * job['overrated']) + rand(300) + 1 })
+```
+
 ### Redis
 
 Rate limiting is unusually hard on Redis for a Sidekiq feature.
