@@ -98,7 +98,7 @@ Date: Mon, 11 Sep 2023 17:41:46 GMT
 $
 ```
 
-The health check service does not support TLS; it is meant to be used within a private network only and not exposed publicly.
+The health check has several limitations: it does not support https/TLS as it is meant to be used within a private network only and not exposed publicly. It is incompatible with `sidekiqswarm` since one port cannot map onto multiple processes.
 
 ## Sidekiq
 
