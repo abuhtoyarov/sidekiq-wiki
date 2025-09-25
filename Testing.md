@@ -5,9 +5,9 @@ Sidekiq provides a few options for testing your workers.
 Sidekiq provides the following three testing modes:
 - A test fake that pushes all jobs into a `jobs` array
 - An inline mode that runs the job immediately instead of enqueuing it
-- The test harness can be disabled.  Jobs are pushed to redis.
+- The test harness can be disabled. Jobs are pushed to redis.
 
-Sidekiq allows you to dynamically configure the testing harness with the following methods:
+Sidekiq allows you to dynamically configure the testing harness mode with the following methods:
 
 ```ruby
 require 'sidekiq/testing'
@@ -19,7 +19,8 @@ Sidekiq::Testing.disable!
 > Warning: Requiring `sidekiq/testing` will automatically call `Sidekiq::Testing.fake!`,
 > so your jobs will not go to Redis. Don't require `sidekiq/testing` in any production code.
 
-Each of the above methods also accepts a block.
+Each of the above methods also accepts a block. When passing a block, the mode change only
+applies to the current Thread and is not process-wide.
 An example:
 
 ```ruby
@@ -32,7 +33,9 @@ Sidekiq::Testing.inline! do
   # Some other tests
 end
 
-# Here we're back to fake testing again.
+# Here we're back to fake testing again. Note that `inline` will only be
+# active during the block for the current Thread. Other Threads (e.g.
+# Capybara) will see `fake` mode.
 ```
 
 To query the current state, use the following methods:
@@ -184,16 +187,6 @@ end
 ```
 
 Jobs will then be executed immediately.
-
-### Testing delay and delay_for methods
-
-You can access the jobs queue from `Sidekiq::Extensions::DelayedMailer` (ActionMailer), `Sidekiq::Extensions::DelayedModel` (ActiveRecord), or `Sidekiq::Extensions::DelayedClass` (everything else) similarly.
-
-```ruby
-assert_equal 0, Sidekiq::Extensions::DelayedMailer.jobs.size
-MyMailer.delay.send_welcome_email('foo@example.com')
-assert_equal 1, Sidekiq::Extensions::DelayedMailer.jobs.size
-```
 
 ### Testing Middleware
 
