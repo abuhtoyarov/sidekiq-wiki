@@ -56,3 +56,11 @@ Sidekiq.configure_server do |config|
   end
 end
 ```
+
+## Rigging the Election
+
+> NB: this is a dangerous option and misconfgurations or bad logic can lead to complete failure of entire subsystems. Caveat developer!
+
+If you have thousands of Sidekiq processes, you might want to limit leadership to a smaller subset of processes.
+Use `SIDEKIQ_LEADER=false bundle exec sidekiq ...` to opt a process out of leadership.
+
