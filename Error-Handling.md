@@ -6,7 +6,7 @@ Sidekiq has a number of features to handle errors of all types.
 
 ## Ethos
 
-Sidekiq retries are for **unexpected** errors: bugs, 3rd service downtime, etc. If you have a system which needs a business process to handle expected errors, that's not appropriate for retries. Use a state machine and other application logic to handle those expected errors.
+Sidekiq retries are for **unexpected** errors: bugs, 3rd party service downtime, etc. If you have a system which needs a business process to handle expected errors, that's not appropriate for retries. Use a state machine and other application logic to handle those expected errors.
 
 ## Best Practices
 
