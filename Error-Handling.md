@@ -201,7 +201,7 @@ class JobWithCustomRetry
 end
 ```
 
-After retrying so many times, Sidekiq will call the `sidekiq_retries_exhausted` hook on your Job **if you've defined it**. The hook receives the queued job hash as an argument and is called right before Sidekiq moves the job to the Dead set.
+After retrying so many times, Sidekiq will call the `sidekiq_retries_exhausted` hook on your Job **if you've defined it**. The hook receives the queued job hash as an argument and is called right before Sidekiq moves the job to the Dead set. Return `:discard` if you don't want to bother saving it.
 
 ```ruby
 class FailingJob
