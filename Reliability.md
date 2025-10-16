@@ -21,7 +21,7 @@ Read on for more detail. This screencast gives a quick overview:
 
 [![Reliability](http://img.youtube.com/vi/3HY6lcAvuhU/0.jpg)](https://www.youtube.com/watch?v=3HY6lcAvuhU&list=PLjeHh2LSCFrWGT5uVjUuFKAcrcj5kSai1 "Reliability")
 
-Note: this video is somewhat out of date as it discusses previous reliability solutions ("`reliable_fetch`", "`timed_fetch`") which are no longer available. `super_fetch` has replaced both.
+Note: this video is somewhat out of date as it discusses previous reliability solutions (`reliable_fetch`, `timed_fetch`) which are no longer available. `super_fetch` has replaced both.
 
 ## Using super_fetch
 
