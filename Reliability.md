@@ -27,7 +27,7 @@ Sidekiq uses BRPOP to fetch a job from the queue in Redis.  This is very efficie
 
 Sidekiq does its best to never lose jobs but it can't guarantee it; the only way to guarantee job durability is to **not remove it from Redis until it is complete**.  For instance, if Sidekiq is restarted mid-job, it will try to push the unfinished jobs back to Redis but networking issues can prevent this.
 
-Sidekiq Pro offers an alternative fetch strategy, super_fetch, for job processing using Redis' [LMOVE](http://redis.io/commands/lmove) command which keeps jobs in Redis.  To enable super_fetch:
+Sidekiq Pro offers an alternative fetch strategy, super_fetch, for job processing using Redis' [LMOVE](http://redis.io/commands/lmove) command which keeps jobs in Redis. To enable super_fetch:
 
 ```ruby
 Sidekiq.configure_server do |config|
@@ -58,7 +58,7 @@ In summary, super_fetch might recover jobs in 5 minutes or 3 hours, there's no g
 
 ### Notification
 
-As of v5.2, Sidekiq Pro will fire a callback when super_fetch rescues an orphaned job.
+As of v5.2, Sidekiq Pro can fire a callback when super_fetch rescues an orphaned job.
 
 ```ruby
 config.super_fetch! do |jobstr, pill|
@@ -134,5 +134,4 @@ detail](https://github.com/sidekiq/sidekiq/wiki/Using-Redis#architecture)
 
 ### Notes
 
-* super_fetch is more sensitive to Redis network latency than Sidekiq's default basic_fetch, especially if you have lots of queues and high concurrency.  This can result in idle processor threads, starved for jobs.  Check out [[Using Redis]] for tips on measuring Redis latency.
-* Older versions of Sidekiq Pro offered `reliable_fetch` and `timed_fetch`.  These algorithms are now deprecated and no longer documented.
+* `super_fetch` is more sensitive to Redis network latency than Sidekiq's default `basic_fetch`, especially if you have lots of queues and high concurrency. This can result in idle processor threads, starved for jobs. Check out [[Using Redis]] for tips on measuring Redis latency.
