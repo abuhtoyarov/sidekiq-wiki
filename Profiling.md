@@ -14,17 +14,27 @@ Add [Vernier](https://vernier.prof) to your `Gemfile`:
 gem "vernier"
 ```
 
-## Run
+## Profiling CPU usage
 
 1. Start Sidekiq in production.
 2. Open a console in production.
-3. Pick a job type you wish to profile and kick off a job with the special `profile` token:
+3. Pick a job type you wish to profile and kick off a job with the special `profile` token in IRB:
 
-```
-$ rails r 'SomeJob.set(profile: "token").perform_async(...)'
+```ruby
+> SomeJob.set(profile: "token").perform_async(...)
 ```
 
 The purpose of `token` is to associate profile data to **you**, making it easier to find your profiles if other team members are also profiling their jobs. Typically I just use "mike" as my token.
+
+## Profiling Memory
+
+You can profile memory usage with `:retained` mode:
+
+```ruby
+> SomeJob.set(profile: "token", profile_options: { mode: "retained", gc: true }).perform_async(...)
+```
+
+See the [Vernier documentation](https://github.com/jhawthorn/vernier#README) for more details.
 
 ## Notes
 
