@@ -63,9 +63,9 @@ Read for more info:
 * [[Commercial FAQ]]
 * [[Commercial collaboration]]
 
-## Useful Blog Posts
+## Top Posts from @mperham
 
-[[https://www.mikeperham.com]] has dozens of good Sidekiq blog posts with various tips and tricks.
+[[https://www.mikeperham.com]] has many good Sidekiq blog posts with various tips and tricks. Some highlights:
 
 * [How Sidekiq Works](https://www.mikeperham.com/how-sidekiq-works/)
 * [Queue Fairness with Multi-tenancy](https://www.mikeperham.com/2019/12/17/workload-isolation-with-queue-sharding/)
@@ -74,5 +74,12 @@ Read for more info:
 * [A Tour of the Sidekiq API](https://www.mikeperham.com/2021/04/20/a-tour-of-the-sidekiq-api/)
 * [Sidekiq and Request-Specific Context](https://www.mikeperham.com/2022/07/29/sidekiq-and-request-specific-context/)
 * [Job Iteration in Sidekiq](https://www.mikeperham.com/2024/07/03/iteration-and-sidekiq-7.3.0/)
+
+## Other Excellent Links
+
+* [Scaling Sidekiq at Gusto](https://engineering.gusto.com/scaling-sidekiq-at-gusto-3f9e3279e63) 
+* [Scaling Sidekiq at Gusto, vol. 2](https://engineering.gusto.com/scaling-sidekiq-at-gusto-vol-2-52a67cc31002)
+* [Autoscaling Sidekiq at ChartMogul](https://chartmogul.com/blog/autoscaling-sidekiq/)
+* [The Ultimate Guide to Scaling Sidekiq](https://judoscale.com/blog/ultimate-guide-scaling-sidekiq)
 
 Next: [Getting Started](Getting-Started)
