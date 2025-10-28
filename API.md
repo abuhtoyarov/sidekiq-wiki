@@ -95,16 +95,16 @@ jobs = ss.scan("SomeWorker").select {|retri| retri.display_class == 'SomeWorker'
 jobs = ss.select {|retri| retri.display_class == 'SomeWorker' }
 jobs.each(&:delete)
 ```
-Deleting a job by jid and timestamp (epoch)
+
+Deleting a job by jid:
 ```ruby
-time = Time.zone.now.to_f
 jid = '80b1e7e46381a20c0c567285'
-Sidekiq::ScheduledSet.new.delete_by_jid(time, jid)
+Sidekiq::ScheduledSet.new.find_job(jid) {|j| j.delete }
 ```
 
 ### Retries
 
-When a job raises an error, Sidekiq places it in the RetrySet for automatic retry later.  Jobs are sorted based on when they will next retry.
+When a job raises an error, Sidekiq places it in the RetrySet for automatic retry later. Jobs are sorted based on when they will next retry.
 
 ```ruby
 rs = Sidekiq::RetrySet.new
