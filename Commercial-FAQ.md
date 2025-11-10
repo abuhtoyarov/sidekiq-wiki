@@ -234,7 +234,7 @@ Contributed Systems only collects enough customer information to fill out a stan
 
 We do not provide SOC2 or other data security reports because **the Sidekiq software runs on your servers**. Contributed Systems never has access to any private user data. Sidekiq Enterprise does phone home daily with aggregate usage numbers for billing purposes, per Section 11 of the COMM-LICENSE.
 
-You may also be interested in our [software development lifecycle](https://github.com/sidekiq/sidekiq/blob/main/docs/sdlc.md) and [vulnerability management](https://github.com/sidekiq/sidekiq/blob/main/docs/SECURITY.md) policies.
+Per ISO 27001, we have documented our [software development lifecycle](https://github.com/sidekiq/sidekiq/blob/main/docs/sdlc.md) and [vulnerability management](https://github.com/sidekiq/sidekiq/blob/main/docs/SECURITY.md) policies.
 
 ## Contact Info
 
