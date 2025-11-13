@@ -217,19 +217,22 @@ class MyJob
 end
 ```
 
-## How do I safely rename a Worker?
+## How do I safely rename a Job class?
 
-If you have jobs in Redis it is **not safe** to rename a Worker since the name is serialized into the job payload.  Here's *one weird trick they don't want you to know* to rename Workers safely:
+If you have jobs in Redis it is **not safe** to rename a Job class since the name is serialized into the job payload.  Here's one weird trick they don't want you to know to rename Jobs safely:
 
 ```ruby
-class MyNewWorker
+# app/jobs/my_new_job.rb
+class MyNewJob
   ...
 end
-# XXX Delete this alias in a few weeks when old jobs are safely gone
-MyOldWorker = MyNewWorker
+
+# app/jobs/my_old_job.rb
+# XXX Delete this file in a few weeks when old jobs are safely gone.
+MyOldJob = MyNewJob
 ```
 
-It's that easy!
+You're just aliasing the old class name to the new class. It's that easy!
 
 ## How to calculate the number of Redis connection used by Sidekiq?
 
