@@ -1,16 +1,16 @@
 # Frequently Asked Questions
 
-## How does sidekiq compare to resque or delayed_job?
+## How does Sidekiq compare to Resque or Delayed Job?
 
 Essentially all three perform the same task, executing background jobs, but go about it differently:
 
 1. **Delayed Job** uses your SQL database for storage and processes jobs in a single-threaded process.  It's simple to set up but the performance and scalability aren't great.  I would not use delayed_job for systems processing 100,000s of jobs/day.
 1. **Resque** uses Redis for storage and processes messages in a single-threaded process.  The redis requirement makes it a little more difficult to set up, compared to delayed_job, but redis is far better as a queue than a SQL database.  Being single-threaded means that processing 20 jobs in parallel requires 20 processes, which can take a lot of memory.
-1. **Sidekiq** uses redis for storage and processes jobs in a multi-threaded process.  It's just as easy to set up as resque but more efficient in terms of raw processing speed. _Your worker code has to be thread-safe._
+1. **Sidekiq** uses Redis for storage and processes jobs in a multi-threaded process.  It's just as easy to set up as Resque but more efficient in terms of raw processing speed. _Your worker code has to be thread-safe._
 
-## What kind of performance can I expect to see with sidekiq?
+## What kind of performance can I expect to see with Sidekiq?
 
-Performance is too variable to give a simple answer.  Most server-side work is dominated by I/O time and Sidekiq shines when lots of I/O is present.  You should see an order of magnitude improvement or more with one Sidekiq process vs one Resque or Delayed::Job process.
+Performance is too variable to give a simple answer.  Most server-side work is dominated by I/O time and Sidekiq shines when lots of I/O is present.  You should see an order of magnitude improvement or more with one Sidekiq process vs one Resque or Delayed Job process.
 
 One large customer I'm aware of is processing ~500,000 jobs/min with Sidekiq with another customer reporting a peak of ~50,000 jobs/sec across several Redis shards.  Note that on dedicated hardware, Redis should be able to handle anywhere from 5,000 to 20,000 jobs/sec depending on features in use.  After that, you'll need to shard your application to use multiple Redis instances or use multiple independent applications.
 
@@ -72,23 +72,19 @@ db0:keys=266128,expires=261259,avg_ttl=153283764
 
 ## Wouldn't it be awesome if Sidekiq supported {MongoDB, postgresql, mysql, SQS, ...} for persistence?
 
-Not really.  Redis provides me with an efficient set of data structures to build functionality on top of.  I'd need to abstract those structures to an API, write adapters for each system, test on various versions and then document functional and performance limitations of each system.  Just so some small percentage of my user base can avoid Redis.  Sidekiq uses **all** of the data structures Redis provides: lists, sorted sets, hashes.
+Not really.  Redis provides me with an efficient set of data structures to build functionality on top of.  I'd need to abstract those structures to an API, write adapters for each system, test on various versions and then document functional and performance limitations of each system.  Just so some small percentage of my user base can avoid Redis. Sidekiq uses **all** of the data structures Redis provides: lists, sorted sets, hashes.
 
-If you want a queueing system that uses X, use a queuing system that uses X!  Sidekiq's mantra is **simple and efficient**.  Redis is both.  Abstracting data storage is neither.
+If you want a queueing system that uses X, use a queuing system that uses X!  Sidekiq's mantra is **simple and efficient**.  Redis is both. Abstracting data storage is neither.
 
 ## Why am I seeing a lot of "Can't find ModelName with ID=12345" errors with Sidekiq?
 
-Your client is creating the Model instance within a transaction and pushing a job to Sidekiq.  Sidekiq is trying to execute your job before the transaction has actually committed.  Use Rails's `after_commit :on => :create` hook or move the job creation outside of the transaction block.
+Your client is creating the Model instance within a transaction and pushing a job to Sidekiq. Sidekiq is trying to execute your job before the transaction has actually committed. Enable [Sidekiq's `transactional_push` feature](https://github.com/sidekiq/sidekiq/wiki/Advanced-Options#transactional-push).
 
 ## How can I process a certain queue in serial?
 
-You can't, by design.  Sidekiq is designed for asynchronous processing of jobs that can be completed in isolation and independent of each other.  Jobs will be popped off of Redis in the order in which they were pushed but there's no guarantee that Job #1 will execute fully before Job #2 is started.
+You can use a custom capsule to limit a queue to one Thread but this only limits per-process. If you have 20 Sidekiq processes, you could have 20 Threads, each processing jobs from that queue. In general it's a bad idea to expect serial execution in a distributed system, especially with unpredictable Retries.
 
-If you need serial execution, you should look into other systems which give those types of guarantees.
-
-Note you can create a Sidekiq process dedicated to processing a queue with a single worker.  This will give you serial execution but it's a hack.
-
-Also note you can use third-party extensions for sidekiq to achieve that goal.
+If you need serial execution, look into [Job Iteration](Iteration).
 
 ## Why don't CSS/JS/IMG assets load properly when I go to Sidekiq's Web UI?
 
@@ -142,14 +138,15 @@ If you are integrating two different systems, you might want to kick off a job w
 require 'securerandom'
 require 'json'
 
+now_millis = ::Process.clock_gettime(::Process::CLOCK_REALTIME, :millisecond)
 redis = Redis.new(:url => 'redis://hostname:port/db')
-msg = { "class" => 'MyWorker',
+msg = { "class" => 'MyJob',
         "queue" => 'default',
         "args" => [1, 2, 3],
         'retry' => true,
         'jid' => SecureRandom.hex(12),
-        'created_at' => Time.now.to_f,
-        'enqueued_at' => Time.now.to_f }
+        'created_at' => now_millis,
+        'enqueued_at' => now_millis }
 redis.lpush("queue:default", JSON.dump(msg))
 ```
 
@@ -159,7 +156,7 @@ To get the queue to show up under the "Queues" tab and the "Enqueued" count to b
 redis.sadd("queues", "default")
 ```
 
-This is the simplest setup.  Adding support for namespaces or ActiveJob is more complicated.
+This is the simplest setup. Adding support for namespaces or ActiveJob is more complicated.
 
 ## How can I tell when a job has finished?
 
@@ -171,7 +168,9 @@ You have two options:
 
 ## What happens to long-running jobs when Sidekiq restarts?
 
-By default, Sidekiq 6+ gives workers 25 seconds to shut down.  (Run Sidekiq <6 with `-t 25`.)  This is carefully chosen because Heroku and AWS ECS give a process 30 seconds to shutdown before killing it.  After 25 seconds, any remaining jobs still in progress are pushed back onto Redis so they can be immediately restarted when Sidekiq starts back up.  Remember that Sidekiq will run your jobs AT LEAST once so they need to be [idempotent](Best-Practices).  This is one example of how a job can be run twice.
+By default, Sidekiq 6+ gives workers 25 seconds to shut down. This is carefully chosen because Heroku and AWS ECS give a process 30 seconds to shutdown before killing it. After 25 seconds, any remaining jobs still in progress are pushed back onto Redis so they can be immediately restarted when Sidekiq starts back up. Remember that Sidekiq will run your jobs AT LEAST once so they need to be [idempotent](Best-Practices). This is one example of how a job can be run twice.
+
+If you have jobs which take longer than 30 seconds to process, these are considered "long-running" and should use the [[Iteration]] feature if possible to play nicely with Sidekiq.
 
 Sidekiq Enterprise supports [rolling restarts](Ent-Rolling-Restarts) where Sidekiq will wait as long as necessary for jobs to finish, hours if necessary.
 
@@ -196,7 +195,9 @@ In your worker, configure jobs to go to the hostname-specific queue: `sidekiq_op
 
 ## How do I cancel a Sidekiq job?
 
-Sidekiq does not provide this functionality; it's safer and better for the application to do it.  You should implement something like this:
+An [Iterable Job](Iteration) can be cancelled.
+
+You can also implement something like this:
 
 ``` ruby
 class MyJob
@@ -208,7 +209,7 @@ class MyJob
   end
 
   def cancelled?
-    Sidekiq.redis { |c| c.exists("cancelled-#{jid}") == 1 } # Use c.exists? on Redis >= 4.2.0
+    Sidekiq.redis { |c| c.exists("cancelled-#{jid}") == 1 }
   end
 
   def self.cancel!(jid)
