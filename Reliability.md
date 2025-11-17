@@ -106,7 +106,7 @@ When using weighted ordering, sidekiq will randomly choose a queue to check, wit
 
 ### Limitations
 
-Because of [Redis limits](https://github.com/redis/redis/issues/1785), super_fetch has to poll the queues in Redis for jobs, rather than blocking. If you have M queues being processed by N processes, you will get M * N `rpoplpush` Redis calls per second which can lead to a lot of Redis traffic and CPU burn.
+Because of [Redis limits](https://github.com/redis/redis/issues/1785), super_fetch has to poll the queues in Redis for jobs, rather than blocking. If you have M queues being processed by N processes, you will get M * N Redis calls per second which can lead to a lot of traffic and CPU burn.
 
 The solution is to reduce the number of queues or specialize your Sidekiq processes: have each process only handle 3-4 queues.
 
