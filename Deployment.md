@@ -10,9 +10,9 @@ Your deploy scripts **must** give Sidekiq N+5 seconds to shutdown cleanly after 
 
 ## Network Architecture
 
-I recommend running 1 or more Sidekiqs per app server in your production cluster.  At a previous employer, I ran two Sidekiq processes on three app servers, for six total processes.  With a concurrency of 10, this gives you 60 worker threads.  All six processes talked to the same Redis server and we used `high`, `default` and `low` queues to keep queue management and job priority as simple as possible.
+I recommend running 1 or more Sidekiq processes per app server in your production cluster. At a previous employer, I ran two Sidekiq processes on three app servers, for six total processes.  With a concurrency of 10, this gives you 60 worker threads.  All six processes talked to the same Redis server and we used `high`, `default` and `low` queues to keep queue management and job priority as simple as possible.
 
-Running separate worker machines for Sidekiq or using many different queues adds complexity where it was not needed for us.
+Running separate machines for Sidekiq or using many different queues adds complexity where it was not needed for us.
 
 ## Heroku
 
@@ -35,7 +35,7 @@ Sidekiq Enterprise's [`sidekiqswarm`](Ent-Multi-Process) binary makes it trivial
 
 ## Capistrano
 
-Use the `capistrano-sidekiq` gem ([github](https://github.com/seuros/capistrano-sidekiq)).  Integrated support has been removed.  Warning: Capistrano uses daemonization by default so if the Sidekiq process crashes, it will not restart automatically.
+Use the `capistrano-sidekiq` gem ([github](https://github.com/seuros/capistrano-sidekiq)). Integrated support has been removed. Warning: Capistrano uses daemonization by default so if the Sidekiq process crashes, it will not restart automatically.
 
 ## Events
 
@@ -57,19 +57,12 @@ Sidekiq.configure_server do |config|
 end
 ```
 
-This can be extremely useful if you want to start/stop your own threads/actors or signal.
+This can be useful if you want to start/stop your own threads/actors.
 
-Sidekiq Pro users can use `:quiet` to signal long-running jobs that they need to prepare for an upcoming restart (this requires super_fetch to be enabled).
+Long running jobs (jobs running longer than the default 25 second timeout) can lead to job loss or duplicate execution.
+We strongly urge these jobs to use the `Sidekiq::Job#interrupted?` method or the [[Iteration]] pattern (both available in 7.3+) to ensure they work well with Sidekiq.
 
 ```ruby
-# config/initializers/sidekiq.rb
-$shutdown_pending = false
-Sidekiq.configure_server do |config|
-  config.on(:quiet) do
-    $shutdown_pending = true
-  end
-end
-
 # some_job.rb
 def perform
   # This job might process 1000s of items and take an hour.
@@ -78,8 +71,8 @@ def perform
   # where it left off.
   big_list_of_items.find_each do |item|
     process(item)
-    # Sidekiq Pro will restart job immediately on process restart
-    raise Sidekiq::Shutdown if $shutdown_pending
+    # Sidekiq will restart the job immediately on process restart
+    raise Sidekiq::Shutdown if interrupted?
   end
 end
 ```
