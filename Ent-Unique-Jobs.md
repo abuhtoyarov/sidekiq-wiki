@@ -105,6 +105,16 @@ class SomeJob
 end
 ```
 
+## Query
+
+You can query for the state of a lock with the `locked?` API:
+
+```ruby
+Sidekiq::Enterprise::Unique.locked?(queue=nil, klass, args) # jid | nil
+```
+
+It will return the JID holding the lock or `nil` if unlocked. Queue is optional; Sidekiq will check `sidekiq_options` if you do not pass it in.
+
 ## Reliability
 
 The uniqueness feature makes an extra call to Redis before pushing the job.  This network call is not protected by `reliable_push` so uniqueness can raise network errors in your webapp and cause the push to Redis to fail.  This is a trait of any client middleware that makes a network call and not specific to uniqueness.
