@@ -276,7 +276,7 @@ end
 ```
 
 By default, the Sidekiq::Limiter API uses Sidekiq's default Redis pool so you don't need to configure anything.
-As of Sidekiq Enterprise 7.1, the rate limiter data model is [Cluster-safe](https://github.com/sidekiq/sidekiq/issues/5800) so you can use a cluster of Redis instances to store millions of rate limiters.
+As of Sidekiq Enterprise 7.1, the rate limiter data model is [Cluster-safe](https://github.com/sidekiq/sidekiq/issues/5800) so you can use a cluster of Redis instances to [scale huge transactional datasets with millions/billions of rate limiters](https://www.mikeperham.com/2023/05/08/scaling-huge-transactional-datasets-with-redis-cluster/).
 
 ### Testing
 
