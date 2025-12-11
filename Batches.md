@@ -269,6 +269,23 @@ batch.delete
 
 Deleting a batch will break Sidekiq if there are still jobs associated with that batch in Redis.
 
+## Tagging
+
+In 8.1, Batches can be tagged to make them searchable or visible to users. You provide an Array of Strings which will be indexed in Redis. **This feature requires Redis 7.4 or Valkey 9.0**. Tags must be regexp "word" characters, with an optional colon to separate key/values, more precisely: `\A\w+(:\w+)?\z`. No emoji, sorry! 😢
+
+```ruby
+b = Sidekiq::Batch.new
+b.tags = %w(customer:1234 lang:fr acme_corp)
+```
+
+You can filter batches in the Web UI or use the API:
+
+```ruby
+Sidekiq::BatchSet.new.scan_tags("customer:1234") do |bid|
+  Sidekiq::Batch::Status.new(bid)
+end
+```
+
 ## Complex Workflows
 
 Learn how Batches can enable some [complex
