@@ -211,4 +211,4 @@ For Rails \<7.2, include `after_commit_everywhere` in your `Gemfile`.
 gem "after_commit_everywhere"
 ```
 
-Previous: [[Error Handling]] Next: [[Scheduled Jobs]]
+Previous: [Error Handling](Error-Handling) Next: [Scheduled Jobs](Scheduled-Jobs)
