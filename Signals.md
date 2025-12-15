@@ -40,4 +40,4 @@ Sidekiq::ProcessSet.new.each(&:quiet!)
 
 The Capistrano integration sends TSTP at the very start of the deploy and sends TERM at the end of the deploy in order to give the maximum amount of time for jobs to finish.  Since a Capistrano deploy might take 60 seconds or more, often the timeout defaults are fine because all jobs have finished by the time TERM is signaled.
 
-Previous: [[Logging]] Next: [[FAQ]]
+Previous: [Logging](Logging) Next: [FAQ](FAQ)
