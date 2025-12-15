@@ -2,41 +2,41 @@ Sidekiq is a full-featured background job framework for Ruby.  It aims to be sim
 
 Read for more info:
  
-* [[Getting Started]]
-* [[The Basics]]
-* [[Best Practices]]
-* [[Job Lifecycle]]
-* [[Using Redis]]
-* [[Using Dragonfly]] - ⚡️7.3 ⚡️ 
-* [[Error Handling]]
-* [[Advanced Options]]
-* [[Scheduled Jobs]]
-* [[Active Job]]
-* [[Logging]]
-* [[Iteration]] - ⚡️7.3 ⚡️
-* [[Profiling]] - ⚡️8.0 ⚡️
-* [[Signals]]
-* [[Deployment]]
-* [Scaling](Scaling-Sidekiq)
-* [[Monitoring]]
-* [[Metrics]] - ⚡️7.0 ⚡️ 
-* [[API]]
-* [[Middleware]]
-* [[Testing]]
-* [[Sharding]]
-* [[Embedding]] - ⚡️7.0 ⚡️ 
-* [[Problems and Troubleshooting]]
-* [[Related Projects]] - 3rd party add-ons for Sidekiq
-* [[FAQ]]
+* [Getting Started](Getting-Started)
+* [The Basics](The-Basics)
+* [Best Practices](Best-Practices)
+* [Job Lifecycle](Job-Lifecycle)
+* [Using Redis](Using-Redis)
+* [Using Dragonfly](Using-Dragonfly) - ⚡️7.3 ⚡️ 
+* [Error Handling](Error-Handling)
+* [Advanced Options](Advanced-Options)
+* [Scheduled Jobs](Scheduled-Jobs)
+* [Active Job](Active-Job)
+* [Logging](Logging)
+* [Iteration](Iteration) - ⚡️7.3 ⚡️
+* [Profiling](Profiling) - ⚡️8.0 ⚡️
+* [Signals](Signals)
+* [Deployment](Deployment)
+* [Scaling](Scaling)
+* [Monitoring](Monitoring)
+* [Metrics](Metrics) - ⚡️7.0 ⚡️ 
+* [API](API)
+* [Middleware](Middleware)
+* [Testing](Testing)
+* [Sharding](Sharding)
+* [Embedding](Embedding) - ⚡️7.0 ⚡️ 
+* [Problems and Troubleshooting](Problems-and-Troubleshooting)
+* [Related Projects](Related-Projects) - 3rd party add-ons for Sidekiq
+* [FAQ](FAQ)
 
 ## Sidekiq Pro
 
 [Purchase Sidekiq Pro](https://billing.contribsys.com/spro/)
 
-* [[Batches]]
+* [Batches](Batches)
   - [Complex Workflows](Complex-Job-Workflows-with-Batches)
   - [Really Complex Workflows](Really-Complex-Workflows-with-Batches)
-* [[Reliability]]
+* [Reliability](Reliability)
 * [Client-side Reliability](Pro-Reliability-Client)
 * [Metrics](Pro-Metrics)
 * [Expiring Jobs](Pro-Expiring-Jobs)
@@ -59,13 +59,13 @@ Read for more info:
 
 ## Commercial Aspects
 
-* [[Commercial Support]]
-* [[Commercial FAQ]]
-* [[Commercial collaboration]]
+* [Commercial Support](Commercial-Support)
+* [Commercial FAQ](Commercial-FAQ)
+* [Commercial Collaboration](Commercial-Collaboration)
 
 ## Top Posts from @mperham
 
-[[https://www.mikeperham.com]] has many good Sidekiq blog posts with various tips and tricks. Some highlights:
+[https://www.mikeperham.com](https://www.mikeperham.com) has many good Sidekiq blog posts with various tips and tricks. Some highlights:
 
 * [How Sidekiq Works](https://www.mikeperham.com/how-sidekiq-works/)
 * [Queue Fairness with Multi-tenancy](https://www.mikeperham.com/2019/12/17/workload-isolation-with-queue-sharding/)
