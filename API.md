@@ -263,4 +263,4 @@ s.processed # => { "2012-12-03" => 124, "2012-12-02" => 345, "2012-12-01" => 355
 * A mostly quiet system may never notice these race conditions but a large, busy system likely will. You should not be scanning through queues/sets and deleting jobs unless something has gone wrong and you need to repair data manually.
 * Sidekiq Pro adds a few [API extensions](https://github.com/sidekiq/sidekiq/wiki/Pro-API), such as `Sidekiq::Queue#delete_job`, `Sidekiq::Queue#delete_by_class`, and an ability to pause queues.
 
-Previous: [[Monitoring]] Next: [[Middleware]]
+Previous: [Monitoring](Monitoring) Next: [Middleware](Middleware)
