@@ -77,4 +77,4 @@ def perform
 end
 ```
 
-Previous: [[Delayed Extensions]] Next: [[Monitoring]]
+Previous: [Deployment](Deployment) Next: [Monitoring](Monitoring)
