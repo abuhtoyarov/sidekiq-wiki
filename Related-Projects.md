@@ -27,6 +27,7 @@ A number of 3rd party gems provide additional Sidekiq functionality.  Please not
 * [**sidekiq-grouping**](https://github.com/gzigzigzeo/sidekiq-grouping): Lets you group similar tasks to run them all as a single task. Is useful to reduce number of similar counter update queries, grouping separate background indexing queries into a bulks, etc.
 * [**sidekiq-merger**](https://github.com/dtaniwaki/sidekiq-merger): Merge tasks occurring before the execution time. Useful especially for bulk notifications.
 * [**sidekiq_workflows**](https://github.com/easymarketing/sidekiq_workflows): Adding a workflow API on top of Sidekiq **Pro**. Unlike other gems, this one has been created specifically to integrate with Sidekiq Pro's batches.
+* [ruby-reactor](https://github.com/arturictus/ruby_reactor) - Ruby Reactor implements the Saga pattern with compensation-based error handling and DAG-based execution planning. It supports async execution via Sidekiq and persistence via Redis.
 
 ### Heroku
 * [**Sidekiq Heroku Autoscale**](https://github.com/gmac/sidekiq-heroku-autoscale): Dynamically start, stop, and scale Heroku Sidekiq dynos based on jobs in the queue (an updated take on the [**autoscaler**](https://github.com/JustinLove/autoscaler) project).
