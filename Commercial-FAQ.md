@@ -202,7 +202,7 @@ If you purchased Sidekiq Enterprise years ago via Quickbooks invoice, each annua
 
 ## Can I request a change to the license terms?
 
-Nope. We no longer allow custom terms or agreements. This is pre-packaged software already used by thousands of customers. If you have an edit or suggestion to make our terms more fair, please open a public Discussion.
+As of 2026, we no longer allow custom terms or agreements. This is pre-packaged software already used by thousands of customers. If you have an edit or suggestion to make our terms more fair, please open a public Discussion.
 
 ## Can I pay via invoice and purchase order?
 
