@@ -34,7 +34,7 @@ You can profile memory usage with `:retained` mode:
 > SomeJob.set(profile: "token", profile_options: { mode: "retained", gc: true }).perform_async(...)
 ```
 
-See the [Vernier documentation](https://github.com/jhawthorn/vernier#README) for more details.
+See the [Vernier documentation](https://github.com/jhawthorn/vernier#options) for more details.
 
 ## Notes
 
