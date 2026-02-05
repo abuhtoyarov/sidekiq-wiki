@@ -39,7 +39,7 @@ See the [Vernier documentation](https://github.com/jhawthorn/vernier#README) for
 ## Notes
 
 - Vernier requires Ruby 3.2.1+.
-- Profiling works fine with Active Jobs.
+- Active Job does not support arbitrary key/values in the job payload, making it impossible to enable profiling in your Active Jobs, e.g. `SomeJob.set(profile: "sometoken").perform_later(...)` will not work because Rails will discard the `profile` element when serializing the job to Redis. The only known workarounds are to use `Sidekiq::Job` or manually serialize the job yourself using `Sidekiq::Client.push`.
 - Your profiling data is uploaded to `profiler.firefox.com` when you click the View button in the Web UI. Click "Invert call stack" to quickly find hotspots.
 - Remember to profile in **production** mode. Development mode will add a lot of noise and won't reflect production exactly.
 - Never add `profile` to a job's default `sidekiq_options`. Profiling slows down execution and adds a large chunk of data to Redis; you want to profile manually only.
