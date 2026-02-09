@@ -36,13 +36,15 @@ You can profile memory usage with `:retained` mode:
 
 See the [Vernier documentation](https://github.com/jhawthorn/vernier#options) for more details.
 
-## Notes
+## Active Job
 
-- Vernier requires Ruby 3.2.1+.
-- Active Job does not support arbitrary key/values in the job payload, making it impossible to enable profiling in your Active Jobs, e.g. `SomeJob.set(profile: "sometoken").perform_later(...)` will not work because Rails will discard the `profile` element when serializing the job to Redis. The only known workarounds are to use `Sidekiq::Job` or manually serialize the job yourself using `Sidekiq::Client.push`.
-- Your profiling data is uploaded to `profiler.firefox.com` when you click the View button in the Web UI. Click "Invert call stack" to quickly find hotspots.
-- Remember to profile in **production** mode. Development mode will add a lot of noise and won't reflect production exactly.
-- Never add `profile` to a job's default `sidekiq_options`. Profiling slows down execution and adds a large chunk of data to Redis; you want to profile manually only.
+Active Job does not support adding arbitrary key/values to the job payload via `set`, making it impossible to dynamically enable profiling in your Active Jobs, e.g. `SomeJob.set(profile: "sometoken").perform_later(...)` will not work because `ActiveJob::Core#set` will discard the `profile` element. The only known workarounds are to use `Sidekiq::Job` or reopen the class right before issuing the job. If you are in Rails console, like so:
+
+```ruby
+$ bundle exec rails c
+> class SomeJob; sidekiq_options profile: "mike"; end
+> SomeJob.perform_later(123)
+```
 
 ## Web UI
 
@@ -101,3 +103,11 @@ end
 ```
 
 The View button will disappear in the Web UI. Downloading the JSON data directly via the Data button will be your only option.
+
+## Notes
+
+- Vernier requires Ruby 3.2.1+.
+- Your profiling data is uploaded to `profiler.firefox.com` when you click the View button in the Web UI. Click "Invert call stack" to quickly find hotspots.
+- Remember to profile in **production** mode. Development mode will add a lot of noise and won't reflect production exactly.
+- Never add `profile` to a job's default `sidekiq_options`. Profiling slows down execution and adds a large chunk of data to Redis; you want to profile manually only.
+
