@@ -158,4 +158,4 @@ Sidekiq will print out the configured client and server middleware
 chains when started with `-v`.  Ordering can be critical if multiple
 middleware can conflict somehow. The [chain](https://github.com/sidekiq/sidekiq/blob/master/lib/sidekiq/middleware/chain.rb) class has the various APIs allowing you to adjust middleware ordering in your initializer.
 
-Previous: [[API]] Next: [[Logging]]
+Previous: [API](API) Next: [Logging](Logging)

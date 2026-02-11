@@ -15,7 +15,7 @@ issue](https://github.com/sidekiq/sidekiq/issues/1689) for more details.
 
 ## Checking for New Jobs
 
-Sidekiq's scheduler is **not** meant to be second-precise.  It checks for scheduled jobs **approximately** every 5 seconds by default (15 seconds before Sidekiq 5.1). This also applies to the `retry` queue (see [[Error-Handling]]). You can adjust this interval:
+Sidekiq's scheduler is **not** meant to be second-precise.  It checks for scheduled jobs **approximately** every 5 seconds by default (15 seconds before Sidekiq 5.1). This also applies to the `retry` queue (see [Error Handling](Error-Handling)). You can adjust this interval:
 
 ```ruby
 Sidekiq.configure_server do |config|
@@ -27,4 +27,4 @@ end
 
 Sidekiq Enterprise supports [periodic jobs](Ent-Periodic-Jobs).  Other 3rd party gems also offer cron-like functionality.
 
-Previous: [[Advanced Options]] Next: [[Deployment]]
+Previous: [Advanced Options](Advanced-Options) Next: [Deployment](Deployment)

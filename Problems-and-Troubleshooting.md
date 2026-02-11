@@ -200,7 +200,7 @@ Only two things can cause a Ruby VM to crash: a VM bug or a native gem bug.  Sid
 
 * Ruby can have a bug - make sure you are running the latest Ruby version
 * native gem bugs can cause crashes - **make sure you are running the latest version of all native gems so you have the latest fixes**
-* every time the Sidekiq process crashes, any messages being processed are lost.  You can avoid this with Sidekiq Pro's [[Reliability]] feature.
+* every time the Sidekiq process crashes, any messages being processed are lost.  You can avoid this with Sidekiq Pro's [Reliability](Reliability) feature.
 
 You can get a list of all native gems in your app with this command:
 
@@ -386,4 +386,4 @@ I don't accept generic memory leak issues for Sidekiq.  **Memory leaks can be ca
 Read [Sam Saffron's blog post about memory leaks](http://samsaffron.com/archive/2015/03/31/debugging-memory-leaks-in-ruby) for how to instrument and track down any leaks in your Sidekiq processes.
 
 
-Previous: [[Sharding]] Next: [[Testimonials]]
+Previous: [Sharding](Sharding)

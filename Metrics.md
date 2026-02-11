@@ -57,7 +57,7 @@ Here's how to contribute:
 2. Pull down all dependencies: `bundle && cd myapp && bundle`
 3. Make sure Foreman is installed: `gem install foreman`
 3. Start all subsystems (Web UI, Sidekiq, job seeder) with Foreman: `foreman start`
-4. Open [[http://localhost:3000/sidekiq/metrics]]
+4. Open [http://localhost:3000/sidekiq/metrics](http://localhost:3000/sidekiq/metrics)
 
 Refresh the Metrics page over the next few minutes as jobs are performed and metrics data streams into Redis.
 The Ruby code is in `lib/sidekiq/metrics`. The Web UI is in `web/views/metrics*.erb`.

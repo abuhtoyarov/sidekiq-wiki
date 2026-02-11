@@ -239,5 +239,3 @@ Sidekiq uses the exact same Redis logic as Resque for fetching jobs. This has a 
 ## No More Bike Shedding
 
 Sidekiq's retry mechanism is a set of best practices but many people have suggested various knobs and options to tweak in order to handle their own edge case.  This way lies madness.  Design your code to work well with Sidekiq's retry mechanism as it exists today or patch the JobRetry class to add your own logic.  I'm no longer accepting any functional changes to the retry mechanism unless you make an **extremely** compelling case for why Sidekiq's thousands of users would want that change.
-
-Previous: [[Using Redis]] Next: [[Advanced Options]]

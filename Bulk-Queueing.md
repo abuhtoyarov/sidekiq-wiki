@@ -2,7 +2,7 @@ The `push_bulk` method allows us to push a large number of jobs to Redis. This m
 
 This method takes the same arguments as #push except that args is expected to be an Array of Arrays.  All other keys are duplicated for each job.  Each job is run through the client middleware pipeline and each job gets its own JID as normal.
 
-It returns an array of JIDs, one for each pushed job.  The number of jobs pushed can be less than the number given if any client [[middleware]] stops the processing for one or more jobs.
+It returns an array of JIDs, one for each pushed job.  The number of jobs pushed can be less than the number given if any client [middleware](Middleware) stops the processing for one or more jobs.
 
 ```rb
 200.times do |idx|

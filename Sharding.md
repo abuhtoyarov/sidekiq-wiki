@@ -54,4 +54,4 @@ Sharding comes with some limitations:
 
 I don't recommend sharding unless all other options are unavailable.
 
-Previous: [[Testing]] Next: [[Problems and Troubleshooting]]
+Previous: [Testing](Testing) Next: [Problems and Troubleshooting](Problems-and-Troubleshooting)

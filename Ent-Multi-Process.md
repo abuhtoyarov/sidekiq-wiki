@@ -114,4 +114,4 @@ The parent process can watch all children and restart any that get above a certa
 2. Child will stop fetching new jobs, finish existing jobs and exit (this is the rolling restart feature)
 4. Parent waits for the child to exit and forks a new child
 
-Please see the [[Problems and Troubleshooting]] page for more tips on taming process bloat.
+Please see the [Problems and Troubleshooting](Problems-and-Troubleshooting) page for more tips on taming process bloat.

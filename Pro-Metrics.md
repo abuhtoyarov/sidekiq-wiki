@@ -1,4 +1,4 @@
-Sidekiq Pro can send runtime metrics to Statsd for distribution.  Set up a global metrics handler and add the [[middleware]] to track job execution.
+Sidekiq Pro can send runtime metrics to Statsd for distribution.  Set up a global metrics handler and add the [middleware](Middleware) to track job execution.
 
 ## Enabling Metrics
 
@@ -107,7 +107,7 @@ batches.duration_dist => distribution (time)
 
 ## Historical Data
 
-Sidekiq Pro is limited to metrics which are focused on individual job executions. For global historical data (e.g. charting the numbers you see in the Web UI) please read [[Ent-Historical-Metrics]].
+Sidekiq Pro is limited to metrics which are focused on individual job executions. For global historical data (e.g. charting the numbers you see in the Web UI) please read [Ent-Historical-Metrics](Ent-Historical-Metrics).
 
 ## Distributions
 

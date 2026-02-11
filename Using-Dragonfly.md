@@ -116,4 +116,4 @@ This would avoid potential issues such as cache eviction, conflicting configurat
 * [Monitoring In-memory Data Stores](https://www.dragonflydb.io/blog/monitoring-in-memory-datastores) covers the most essential things you should monitor when using Dragonfly.
 * `BRPOPLPUSH` and other `B*` commands are **blocking**; large latency spikes with them are **normal** and not a cause for concern.
 
-Previous: [[Best Practices]] Next: [[Error Handling]]
+Previous: [Best Practices](Best-Practices) Next: [Error Handling](Error-Handling)

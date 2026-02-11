@@ -255,4 +255,4 @@ Sidekiq::Testing.inline!
 ...
 ```
 
-Previous: [[FAQ]] Next: [[Sharding]]
+Previous: [FAQ](FAQ) Next: [Sharding](Sharding)

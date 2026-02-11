@@ -12,7 +12,7 @@ UserMailer.delay_for(5.days).find_more_friends_email(@user.id)
 UserMailer.delay_until(5.days.from_now).find_more_friends_email(@user.id)
 ```
 
-**It is recommended to avoid passing an object instance to mailer methods.** Instead, pass an object id and then re-instantiate the object in the mailer method, per [[Best Practices]].
+**It is recommended to avoid passing an object instance to mailer methods.** Instead, pass an object id and then re-instantiate the object in the mailer method, per [Best Practices](Best-Practices).
 
 ## ActiveRecord
 
@@ -55,4 +55,4 @@ The extensions have two drawbacks:
 
 For these reasons, they are disabled by default.
 
-Previous: [[Scheduled Jobs]] Next: [[Deployment]]
+Previous: [Scheduled Jobs](Scheduled-Jobs) Next: [Deployment](Deployment)

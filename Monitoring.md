@@ -409,4 +409,4 @@ Sidekiq::Web.set :session_secret, Rails.application.secret_key_base
 ```
 
 
-Previous: [[Deployment]] Next: [[API]]
+Previous: [Deployment](Deployment) Next: [API](API)

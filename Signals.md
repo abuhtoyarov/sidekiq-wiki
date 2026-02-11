@@ -29,7 +29,7 @@ TERM signals that Sidekiq should shut down within the `-t` timeout option given 
 
 ## API
 
-The Sidekiq [[API]] has helpers to send those signals to processes which are running in an environment where you cannot use signals, e.g. JRuby, Heroku or other environments.  For example:
+The Sidekiq [API](API) has helpers to send those signals to processes which are running in an environment where you cannot use signals, e.g. JRuby, Heroku or other environments.  For example:
 
 ```
 require 'sidekiq/api'

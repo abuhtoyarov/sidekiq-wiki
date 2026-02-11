@@ -67,7 +67,7 @@ You can get a quote on the [Sidekiq Enterprising purchase page](https://billing.
 
 Yes:
 
-1. Purchase a new Sidekiq Enterprise subscription at [[https://billing.contribsys.com/sent/new.cgi]].
+1. Purchase a new Sidekiq Enterprise subscription at [https://billing.contribsys.com/sent/new.cgi](https://billing.contribsys.com/sent/new.cgi).
 2. Migrate your Bundler configuration and Gemfile according to the emailed instructions.
 3. Email support@contribsys.com, I will cancel your Pro subscription and prorate your account.
 
@@ -250,4 +250,4 @@ LEI: 984500FB5F9XE88E5957
 
 All billing/support inquiries: info@contribsys.com
 
-Please find our W9 here: [[https://www.icloud.com/iclouddrive/0cc1qaBi6az1Eg93JYwrLZzDQ#contribsys-w9]]
+Please find our W9 here: [https://www.icloud.com/iclouddrive/0cc1qaBi6az1Eg93JYwrLZzDQ#contribsys-w9](https://www.icloud.com/iclouddrive/0cc1qaBi6az1Eg93JYwrLZzDQ#contribsys-w9)

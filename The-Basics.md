@@ -21,5 +21,4 @@ See [Using Redis](https://github.com/sidekiq/sidekiq/wiki/Using-Redis) for info 
 
 Each Sidekiq server process pulls jobs from the queue in Redis and processes them.  Like your web processes, Sidekiq boots Rails so your jobs and workers have the full Rails API, including Active Record, available for use.  The server will instantiate the worker and call `perform` with the given arguments. Everything else is up to your code.
 
-Previous: [[Getting Started]]
-Next: [[Best Practices]]
+Previous: [Getting Started](Getting-Started) Next: [Best Practices](Best-Practices)

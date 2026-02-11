@@ -4,7 +4,7 @@ Sidekiq Enterprise has the ability to send queue processing metrics to Statsd fo
 
 ### Configure a Statsd client
 
-See the [[Pro Metrics]] page for how to tell Sidekiq about your Statsd server.
+See the [Pro-Metrics](Pro-Metrics) page for how to tell Sidekiq about your Statsd server.
 
 ### Enable History
 

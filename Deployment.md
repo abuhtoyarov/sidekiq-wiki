@@ -16,7 +16,7 @@ Running separate machines for Sidekiq or using many different queues adds comple
 
 ## Heroku
 
-[[Heroku]] has its own page now.
+[Heroku](Heroku) has its own page now.
 
 ## Running your own Process
 
@@ -60,7 +60,7 @@ end
 This can be useful if you want to start/stop your own threads/actors.
 
 Long running jobs (jobs running longer than the default 25 second timeout) can lead to job loss or duplicate execution.
-We strongly urge these jobs to use the `Sidekiq::Job#interrupted?` method or the [[Iteration]] pattern (both available in 7.3+) to ensure they work well with Sidekiq.
+We strongly urge these jobs to use the `Sidekiq::Job#interrupted?` method or the [Iteration](Iteration) pattern (both available in 7.3+) to ensure they work well with Sidekiq.
 
 ```ruby
 # some_job.rb

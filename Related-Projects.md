@@ -108,5 +108,3 @@ A number of 3rd party gems provide additional Sidekiq functionality.  Please not
 * [**sidekiq-iteration**](https://github.com/fatkodima/sidekiq-iteration): Make your long-running jobs interruptible and resumable by design.
 
 [**Add yours here!**](https://github.com/sidekiq/sidekiq/wiki/Related-Projects/_edit)
-
-Previous: [[Testimonials]]

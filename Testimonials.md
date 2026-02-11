@@ -59,5 +59,3 @@ Piotr Usewicz, @pusewicz, [Homestay.com](http://www.homestay.com):
 Kyle Drake, @kyledrake, [Neocities](https://neocities.org):
 
 > Neocities has used Sidekiq since day one for our endless async worker requirements: Site screenshotting, CDN cache purging, site archiving, thumbnails for images, emails, anti-spam machine learning algorithms, and much more. Simply put, Neocities would not have been possible without Sidekiq. I mean, I literally built another Geocities in an insanely hostile modern web with *one person* using it, WTF. It's stable, it's reliable, and I can trust it to do the work. It's one of the greatest power toys in Ruby's arsenal, and is the killer app of Tony Arcieri's infrastructure work to improve Ruby concurrency without resorting to the flaming tire fire that is EventMachine. Most importantly, it completely challenges the popular notion that Ruby Can't Scale. Absolutely brilliant.
-
-Previous: [[Problems and Troubleshooting]] Next: [[Related Projects]]

@@ -97,4 +97,4 @@ Watch an overview:
 
 [![Getting Started](http://img.youtube.com/vi/bfPb1zD91Rg/0.jpg)](https://www.youtube.com/watch?v=bfPb1zD91Rg&index=1&list=PLjeHh2LSCFrWGT5uVjUuFKAcrcj5kSai1 "Getting Started")
 
-Next: [[The Basics]]
+Next: [The Basics](The-Basics)

@@ -136,4 +136,4 @@ detail](https://github.com/sidekiq/sidekiq/wiki/Using-Redis#architecture)
 
 ### Notes
 
-* `super_fetch` is more sensitive to Redis network latency than Sidekiq's default `basic_fetch`, especially if you have lots of queues and high concurrency. This can result in idle processor threads, starved for jobs. Check out [[Using Redis]] for tips on measuring Redis latency.
+* `super_fetch` is more sensitive to Redis network latency than Sidekiq's default `basic_fetch`, especially if you have lots of queues and high concurrency. This can result in idle processor threads, starved for jobs. Check out [Using Redis](Using-Redis) for tips on measuring Redis latency.

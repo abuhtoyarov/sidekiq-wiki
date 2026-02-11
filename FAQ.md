@@ -162,15 +162,15 @@ This is the simplest setup. Adding support for namespaces or ActiveJob is more c
 
 You have two options:
 
-1. Use a 3rd-party plugin to track the status of a given job; see the [[Related Projects]] page. If you want to surface the status of a job in your app's UI, have your page poll the server every few seconds, and then leverage the functionality of one of these plugins to send the status back via JSON.
+1. Use a 3rd-party plugin to track the status of a given job; see the [Related Projects](Related-Projects) page. If you want to surface the status of a job in your app's UI, have your page poll the server every few seconds, and then leverage the functionality of one of these plugins to send the status back via JSON.
  
-2. [Sidekiq Pro](http://sidekiq.org/pro)'s [[Batches]] feature can fire a callback in your code when one or more jobs has completed.
+2. [Sidekiq Pro](http://sidekiq.org/pro)'s [Batches](Batches) feature can fire a callback in your code when one or more jobs has completed.
 
 ## What happens to long-running jobs when Sidekiq restarts?
 
 By default, Sidekiq 6+ gives workers 25 seconds to shut down. This is carefully chosen because Heroku and AWS ECS give a process 30 seconds to shutdown before killing it. After 25 seconds, any remaining jobs still in progress are pushed back onto Redis so they can be immediately restarted when Sidekiq starts back up. Remember that Sidekiq will run your jobs AT LEAST once so they need to be [idempotent](Best-Practices). This is one example of how a job can be run twice.
 
-If you have jobs which take longer than 30 seconds to process, these are considered "long-running" and should use the [[Iteration]] feature if possible to play nicely with Sidekiq.
+If you have jobs which take longer than 30 seconds to process, these are considered "long-running" and should use the [Iteration](Iteration) feature if possible to play nicely with Sidekiq.
 
 Sidekiq Enterprise supports [rolling restarts](Ent-Rolling-Restarts) where Sidekiq will wait as long as necessary for jobs to finish, hours if necessary.
 
@@ -245,4 +245,4 @@ server_connections  = concurrency + redis_reserved
 
 [Source](https://github.com/sidekiq/sidekiq/issues/117), [tool](http://manuelvanrijn.nl/sidekiq-heroku-redis-calc/), [additional resource](https://medium.com/appaloosa-store-engineering/you-should-revise-your-redis-max-connections-setting-8136f063c916)
 
-Previous: [[Signals]] Next: [[Testing]]
+Previous: [Signals](Signals) Next: [Testing](Testing)
