@@ -1,5 +1,39 @@
 Sidekiq provides a few options for testing your workers.
 
+## New API
+
+This new API is available in Sidekiq 8.1.1. You don't need to require anything.
+
+```ruby
+# Activating a testing mode
+# Calling without a block will enable the testing mode process-wide
+Sidekiq.testing!(:fake)     # save enqueued jobs to a process-local Array
+Sidekiq.testing!(:inline)   # run jobs inline
+Sidekiq.testing!(:disabled) # Enqueue jobs to Redis as normal
+
+# Calling with a block will enable the testing mode only for that
+# Thread for the duration of the block
+Sidekiq.testing!(:fake) do
+  # SomeJob.jobs.size == 0
+  SomeJob.perform_async
+  # SomeJob.jobs.size == 1
+end
+```
+
+### Migration
+
+If you see a deprecation warning about `sidekiq/testing`, you can migrate to the new API like so:
+
+```ruby
+# Before
+require "sidekiq/testing"
+
+# After
+Sidekiq.testing!(:fake)
+```
+
+That's all. The old API automatically activated `:fake` mode when requiring the code, which was seen as a bad practice. The new API hides how the code is loaded and instead makes user intent more explicit: "I want to enable a test mode."
+
 ### Setup
 
 Sidekiq provides the following three testing modes:
