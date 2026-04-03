@@ -61,7 +61,7 @@ If we cannot charge your card, we will email you and try three more times over a
 
 ## How do I buy Sidekiq Enterprise?
 
-You can get a quote on the [Sidekiq Enterprising purchase page](https://billing.contribsys.com/sent/) and purchase in seconds.
+You can get a quote on the [Sidekiq Enterprising purchase page](https://billing.contribsys.com/sent/new.cgi) and purchase in seconds.
 
 ## Can I upgrade from Sidekiq Pro?
 
