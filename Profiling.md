@@ -38,12 +38,29 @@ See the [Vernier documentation](https://github.com/jhawthorn/vernier#options) fo
 
 ## Active Job
 
-Active Job does not support adding arbitrary key/values to the job payload via `set`, making it impossible to dynamically enable profiling in your Active Jobs, e.g. `SomeJob.set(profile: "sometoken").perform_later(...)` will not work because `ActiveJob::Core#set` will discard the `profile` element. The only known workarounds are to use `Sidekiq::Job` or reopen the class right before issuing the job. If you are in Rails console, like so:
+Active Job does not support adding arbitrary key/values to the job payload via `set`, we can make it work with a tweak to your job's base class:
 
 ```ruby
-$ bundle exec rails c
-> class SomeJob; sidekiq_options profile: "mike"; end
-> SomeJob.perform_later(123)
+# lib/profileable_job.rb
+module ProfileableJob
+  attr_accessor :profile
+
+  # extend `set` so it knows to extract our attribute
+  def set(options = {})
+    self.profile = options[:profile] || options["profile"]
+    super
+  end
+end
+# app/jobs/application_job.rb
+class ApplicationJob < ActiveJob::Base
+  include ProfileableJob
+end
+```
+
+Then specify the profile option when you want to profile a job:
+
+```ruby
+MyActiveJob.set(profile: "token").perform_later
 ```
 
 ## Web UI
