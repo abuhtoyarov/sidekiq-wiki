@@ -9,7 +9,7 @@ This new API is available in Sidekiq 8.1.1. You don't need to require anything.
 # Calling without a block will enable the testing mode process-wide
 Sidekiq.testing!(:fake)     # save enqueued jobs to a process-local Array
 Sidekiq.testing!(:inline)   # run jobs inline
-Sidekiq.testing!(:disabled) # Enqueue jobs to Redis as normal
+Sidekiq.testing!(:disable) # Enqueue jobs to Redis as normal
 
 # Calling with a block will enable the testing mode only for that
 # Thread for the duration of the block
